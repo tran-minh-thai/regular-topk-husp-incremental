@@ -1,0 +1,17 @@
+# Dữ liệu lớn không nằm trong kho mã — xem 4.2.3 cẩm nang
+datasets/raw/
+datasets/*.csv
+datasets/*.zip
+datasets/*.tsv
+
+# Kết quả đo trên máy phát triển: tồn tại nhưng đừng lẫn với results/ khi export
+*.class
+target/
+build/
+*.iml
+.idea/
+.vscode/
+
+# Rác hệ điều hành
+.DS_Store
+Thumbs.db

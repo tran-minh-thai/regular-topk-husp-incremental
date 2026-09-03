@@ -1,0 +1,23 @@
+{
+  "run_id": "20260903T174407",
+  "note": "English-only sources, no cross-references outside the repository",
+  "command": [
+    "python3",
+    "tools/check_source_language.py",
+    "--path",
+    "."
+  ],
+  "repository_root": "<repository root>",
+  "working_directory": "<repository root>",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "exit_code": 0,
+  "started_at": "2026-09-03T17:44:07",
+  "git_commit": "9e87772a98adbfd43b7aa87c9e6d2686f143d688",
+  "git_tree": "MODIFIED (26 files)",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

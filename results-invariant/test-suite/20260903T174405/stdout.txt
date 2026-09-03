@@ -24,27 +24,27 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running irhuspminer.regularity.RegularityTrackerTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in irhuspminer.regularity.RegularityTrackerTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhuspminer.IrhuspMinerStaticDifferentialTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in irhuspminer.IrhuspMinerStaticDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhuspminer.IrhuspMinerIncrementalDifferentialTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in irhuspminer.IrhuspMinerIncrementalDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhuspminer.utility.SequenceUtilityGroundTruthTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in irhuspminer.utility.SequenceUtilityGroundTruthTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running preprocessing.io.TransactionReaderTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in preprocessing.io.TransactionReaderTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running preprocessing.BatchSplitterTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in preprocessing.BatchSplitterTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running preprocessing.SequenceBuilderTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in preprocessing.SequenceBuilderTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhusprule.RuleFilterTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in irhusprule.RuleFilterTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhusprule.RuleModelInvariantTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in irhusprule.RuleModelInvariantTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhusprule.IrhuspRuleIncrementalDifferentialTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in irhusprule.IrhuspRuleIncrementalDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] Running irhusprule.RuleMeasuresGroundTruthTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in irhusprule.RuleMeasuresGroundTruthTest
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -53,6 +53,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  0.633 s
-[INFO] Finished at: 2026-09-02T21:24:07+07:00
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
 [INFO] ------------------------------------------------------------------------

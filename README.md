@@ -136,16 +136,24 @@ customer_id,timestamp,item_id,quantity,unit_profit
 |---|---|
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
 | `verify_rule_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất và đòi bộ kiểm phải đỏ ở từng ca |
-| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra |
+| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy |
+| `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 
 ```bash
 python3 tools/check_source_language.py --path .
+python3 tools/check_artifact_provenance.py
 python3 tools/verify_rule_tests_reject_faults.py
 python3 tools/run_and_record.py --into results-invariant/test-suite -- mvn -o test
 ```
 
 Chạy mọi thứ qua `run_and_record.py`, **kể cả lượt chạy thử nhanh** — đó chính
-là lượt hay sinh ra con số được trích lại về sau.
+là lượt hay sinh ra con số được trích lại về sau. Sau bất kỳ lần viết lại lịch
+sử git nào, chạy `check_artifact_provenance.py`: mã băm commit ghi trong hiện
+vật **không tự cập nhật**, và một hiện vật trỏ tới commit không còn tồn tại thì
+không tra ngược được.
+
+`.gitattributes` tắt chuẩn hoá xuống dòng cho cả ba cây kết quả, để byte của
+hiện vật giữ nguyên qua checkout trên mọi hệ điều hành.
 
 ## Phạm vi có chủ định
 

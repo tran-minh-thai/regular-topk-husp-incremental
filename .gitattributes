@@ -1,0 +1,6 @@
+# Artifacts are evidence. Their bytes must survive checkout unchanged on every
+# platform, line endings included -- a line ending has already once been the
+# only thing that told two mislabelled artifacts apart.
+results/**            -text
+results-probe/**      -text
+results-invariant/**  -text

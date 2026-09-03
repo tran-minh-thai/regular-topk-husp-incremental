@@ -32,7 +32,10 @@ import shutil
 import subprocess
 import sys
 
+import re
+
 MAIN = "src/main/java/irhusprule"
+TIMING_SUFFIX = re.compile(r",?\s*Time elapsed:.*$")
 TEST_SELECTOR = "IrhuspRuleIncrementalDifferentialTest,RuleMeasuresGroundTruthTest,RuleModelInvariantTest,RuleFilterTest"
 
 INJECTIONS = [
@@ -151,8 +154,9 @@ def main():
                 "what": injection["what"],
                 "status": "CAUGHT" if caught else "NOT_CAUGHT",
                 "maven_exit_code": code,
+                # Timing is stripped: this report lives in the machine-independent tree.
                 "failing_test_lines": [
-                    line.strip() for line in log.splitlines()
+                    TIMING_SUFFIX.sub("", line.strip()) for line in log.splitlines()
                     if "Tests run" in line or "FAILURE" in line or "ERROR]" in line
                 ][:12],
             })

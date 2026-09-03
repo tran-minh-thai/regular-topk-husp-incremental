@@ -15,8 +15,13 @@ Two failure modes of fault injection itself are guarded against:
 * the sources may be left mutated if the run is interrupted. Originals are
   restored in a finally block, and their sha256 is compared afterwards.
 
+The report directory has to be named explicitly. Measurement artifacts are
+kept OUTSIDE this repository, and where they live is a property of the working
+setup, not of the code -- baking a path in here would make the repository
+assume a directory layout it cannot see.
+
 Usage:
-    python3 tools/verify_rule_tests_reject_faults.py [--report-dir DIR]
+    python3 tools/verify_rule_tests_reject_faults.py --report-dir DIR
 
 Run it from the repository root (the directory holding pom.xml).
 """
@@ -111,7 +116,8 @@ def command_output(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--report-dir", default="results-invariant/rule-fault-injection")
+    parser.add_argument("--report-dir", required=True,
+                        help="directory the report is written under; keep it outside this repository")
     args = parser.parse_args()
 
     if not pathlib.Path("pom.xml").exists():

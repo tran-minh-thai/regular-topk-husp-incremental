@@ -13,8 +13,12 @@ language versions, the full stdout and stderr, and the exit code. A commit hash
 recorded from a dirty tree describes code that was never run, so the tree state
 is recorded next to it rather than being quietly assumed clean.
 
+The destination has to be named explicitly, and belongs OUTSIDE this
+repository: a run record is a measurement, not source code, and where those
+are kept is a property of the working setup rather than of the code.
+
 Usage:
-    python3 tools/run_and_record.py --into results-invariant/some-question -- mvn -o test
+    python3 tools/run_and_record.py --into ../somewhere/some-question -- mvn -o test
 """
 
 import argparse

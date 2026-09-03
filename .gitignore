@@ -4,7 +4,14 @@ datasets/*.csv
 datasets/*.zip
 datasets/*.tsv
 
-# Kết quả đo trên máy phát triển: tồn tại nhưng đừng lẫn với results/ khi export
+# Hiện vật đo và sổ nội bộ KHÔNG nằm trong kho này — xem README.md
+results/
+results-probe/
+results-invariant/
+CHANGELOG.md
+RUNBOOK.md
+
+# Sản phẩm biên dịch
 *.class
 target/
 build/

@@ -132,3 +132,63 @@ sạch: bộ kiểm báo **2 phát hiện** (dấu thanh tiếng Việt + số h
   trích số hiệu đề cương (*"theo Mục 9 đề cương"*). Chúng vi phạm cùng nguyên
   tắc vừa dọn, nhưng sửa chúng phải viết lại lịch sử git nên **chưa làm** —
   chờ quyết định.
+
+---
+
+## 2026-09-03 — Viết lại toàn bộ lịch sử git: danh tính thật, thông điệp tiếng Anh
+
+**TRƯỚC.** Bốn commit, hai vấn đề nằm ở hai commit gốc:
+
+- tác giả và người commit là **danh tính giả** `IRHUSP Researcher
+  <researcher@example.com>` — một địa chỉ không tồn tại nằm trong kho sẽ công bố;
+- thông điệp viết **tiếng Việt**, và một trong hai trích số hiệu tài liệu nội bộ
+  (*"theo Mục 9 đề cương"*) — đúng thứ nguyên tắc mã-tiếng-Anh cấm, vì số hiệu ấy
+  **chết** ngay khi đề cương đánh số lại.
+
+**ĐO GÌ.**
+
+- Viết lại bằng `git filter-branch` với hai bộ lọc: một đổi danh tính **chỉ ở
+  commit mang địa chỉ giả** (giữ nguyên hai commit đã đúng), một thay thông điệp
+  theo dòng tiêu đề. Ngày tháng gốc giữ nguyên.
+- **Phép kiểm cốt lõi:** so **mã băm cây tệp của cả bốn commit** trước và sau.
+  Thông điệp và danh tính nằm ngoài cây, nên cây phải trùng khít; lệch một cái là
+  đã đụng nội dung.
+- Quét lại toàn bộ tham chiếu tìm địa chỉ giả và tìm số hiệu tài liệu nội bộ.
+
+**SAU.**
+
+- **4/4 cây tệp TRÙNG KHÍT** — không một byte nội dung nào đổi.
+- 0 lần xuất hiện của địa chỉ giả; 0 số hiệu đề cương/cẩm nang trong thông điệp.
+- Bộ kiểm: **54 phép kiểm, 0 thất bại**, chạy từ cây sạch, hiện vật
+  `results-invariant/rule-gate2-test-suite/20260903T102218/` ghi
+  `git_commit: f43daf7…`, `git_tree: clean`.
+
+**Một bẫy đã gặp trong chính lượt này.** Sau khi `filter-branch` chạy xong, phép
+quét vẫn báo **2 lần** xuất hiện địa chỉ giả. Không phải bộ lọc hỏng: `filter-branch`
+để lại tham chiếu sao lưu `refs/original/...` trỏ vào bản CŨ, và `git log --all`
+đọc cả chúng. Phải xoá `refs/original`, xoá nhật ký tham chiếu, rồi dọn rác thì mới
+sạch. Bài học chung: **quét theo tham chiếu thì phải biết mình đang quét những tham
+chiếu nào** — con số 2 ấy đúng, chỉ là nó nói về thứ khác với thứ đang hỏi.
+
+**HẾT HIỆU LỰC — và đây là phần đắt nhất.**
+
+Viết lại lịch sử làm **mọi mã băm commit đổi**, nên mọi hiện vật đã ghi mã băm cũ
+nay **trỏ vào commit không còn tồn tại**. Đo được **2 mã băm chết** trong
+`results-invariant/`:
+
+| mã băm ghi trong hiện vật | hiện vật | trạng thái |
+|---|---|---|
+| `120c57cfe262…` | `rule-gate2-test-suite/20260903T071543/` | **CHẾT** — commit đã bị viết lại |
+| `6b50cbfbc1be…` | ba hiện vật ngày 2026-09-02 | **CHẾT** — commit đã bị viết lại |
+
+Ba hiện vật ngày 02-09 vốn đã khai `git_tree: MODIFIED`, tức mã băm ấy **chưa bao
+giờ** mô tả mã đã chạy; nay nó còn không tồn tại. **Không sửa các tệp ấy** — chúng
+là hiện vật, ghi lại đúng những gì đã xảy ra. Ghi ở đây rằng chúng **không tra ngược
+được**, thay vì gắn cho chúng một mã băm đoán.
+
+Lượt chạy **có hiệu lực** để trích số là `20260903T102218` (mã băm sống, cây sạch).
+
+**Nhận ra được vì đã đo.** Câu hỏi *"còn hiện vật nào trỏ vào commit không còn nữa"*
+cơ giới hoá được: trích mọi `git_commit` trong `results-invariant/`, rồi kiểm từng
+cái bằng `git cat-file -e`. Không chạy phép kiểm ấy thì hai mã băm chết nằm im
+trong kho và người đọc sau tưởng chúng tra được.

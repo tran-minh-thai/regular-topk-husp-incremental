@@ -1,3 +1,5 @@
+<!-- historical-record: mọi trích dẫn dưới đây là bản ghi lại thứ ĐÃ BỊ GỠ ở nơi khác, không phải một trích dẫn đang có hiệu lực. Bộ kiểm tham chiếu chéo bỏ qua tệp mang dấu này — sửa nhật ký để chiều bộ kiểm là làm hỏng chính thứ nhật ký dùng để làm. -->
+
 # NHẬT KÝ KHO MÃ — chỉ thêm, không sửa mục cũ
 
 Tệp này là **nhật ký**: ghi theo thời gian, **không bao giờ sửa một mục đã ghi**.
@@ -192,3 +194,58 @@ Lượt chạy **có hiệu lực** để trích số là `20260903T102218` (mã
 cơ giới hoá được: trích mọi `git_commit` trong `results-invariant/`, rồi kiểm từng
 cái bằng `git cat-file -e`. Không chạy phép kiểm ấy thì hai mã băm chết nằm im
 trong kho và người đọc sau tưởng chúng tra được.
+
+---
+
+## 2026-09-03 — Tài liệu trong kho không còn trích tài liệu NGOÀI kho
+
+**TRƯỚC.** Bộ kiểm chỉ quét tệp `.java`, nên nợ vừa dọn trong mã vẫn nguyên
+trong tài liệu. Đo được **16 chỗ** trích sổ tay/đề cương nội bộ và khoảng **25
+chỗ** trích số hiệu bản thảo, nằm ở `README.md`, `RUNBOOK.md`,
+`datasets/README.md` — ví dụ *"mục 4.2.3 cẩm nang"*, *"đề cương Mục 9"*,
+*"Nhóm nội dung 2"*, *"baibao.tex mục 3.6"*, *"Định lý thm:pruning"*,
+*"eq:reg-lazy"*, *"Thuật toán 1/2/3/4"*.
+
+Hai thứ này hỏng theo hai kiểu khác nhau, và **cả hai đều hỏng lặng lẽ**:
+
+- trích **sổ tay/đề cương**: hai tài liệu ấy **không nằm trong kho và sẽ không
+  bao giờ nằm trong kho**, nên với người đọc kho thì câu trích ấy không chỉ vào
+  đâu cả;
+- trích **số hiệu bản thảo**: chết ngay khi bản thảo đánh số lại, mà không có
+  gì báo — câu văn vẫn đọc trôi, chỉ là nó trỏ sai chỗ.
+
+**ĐO GÌ.** Thay từng chỗ trích bằng **chính nguyên tắc, phát biểu bằng lời**,
+chứ không bằng một số hiệu. Ví dụ *"số liệu thời gian phụ thuộc máy theo mục
+2.2.5 của cẩm nang"* thành một đoạn nói rõ hai lớp số (phụ thuộc máy và không
+phụ thuộc máy) khác nhau ở đâu và vì sao phải tách ngay từ lúc ghi. Cách này
+làm tài liệu **dài hơn nhưng tự đứng được**, và không có gì để chết.
+
+Rồi mở rộng `tools/check_source_language.py` sang `.md`, với **luật riêng cho
+mỗi loại tệp**: tệp mã phải tiếng Anh; tài liệu được viết tiếng Việt, nhưng cả
+hai đều không được trích ra ngoài kho.
+
+**SAU.**
+
+- `python3 tools/check_source_language.py --path .` → **39 tệp mã + 3 tài liệu,
+  0 phát hiện**. Hiện vật: `results-invariant/doc-cross-reference-cleanup/20260903T102914/`.
+- Bộ kiểm: **54 phép kiểm, 0 thất bại** — sửa tài liệu không đụng mã.
+- Tiêm lỗi để chứng minh bộ kiểm mở rộng **bác bỏ được**, 4 ca, bắt **4/4**:
+  trích sổ tay nội bộ vào tài liệu · trích nhãn bản thảo vào tài liệu · trích
+  số hiệu bản thảo vào tệp mã · **gỡ dấu historical-record khỏi nhật ký**.
+
+**Một quyết định thiết kế đáng ghi: nhật ký này TỰ KHAI, không bị liệt tên.**
+
+Nhật ký chứa đầy trích dẫn của chính những chuỗi vừa bị cấm — vì công việc của
+nó là **ghi lại cái đã bị gỡ**. Một phép đếm không tách "câu **dùng** một trích
+dẫn" khỏi "câu **nói về** một trích dẫn" sẽ báo nhật ký là vi phạm, và sức ép
+sẽ đẩy người ta đi sửa nhật ký cho vừa lòng bộ kiểm — tức phá đúng thứ nhật ký
+tồn tại để làm.
+
+Cách xử: nhật ký mang dấu `historical-record` ở đầu tệp, và bộ kiểm bỏ qua
+**tệp nào tự mang dấu ấy**. Đây là **thuộc tính tệp tự khai**, KHÔNG phải danh
+sách tên tệp loại trừ — danh sách tên sẽ lạc hậu ngay lần thêm tệp nhật ký thứ
+hai. Ca tiêm lỗi thứ tư kiểm đúng điều này: gỡ dấu đi thì bộ kiểm bắt ngay, tức
+phép bỏ qua ấy **có thật sự đang bỏ qua thứ gì đó**, không phải một nhánh chết.
+
+**HẾT HIỆU LỰC.** Không con số kết quả nào bị ảnh hưởng. Câu *"bộ kiểm hiện chỉ
+quét tệp `.java`"* ở các mục nhật ký trước **hết hiệu lực**: nay quét cả `.md`.

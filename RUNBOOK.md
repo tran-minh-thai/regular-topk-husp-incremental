@@ -1,18 +1,22 @@
 # RUNBOOK — lệnh cho máy đo
 
 Tệp này liệt kê CHÍNH XÁC các lệnh cần chạy trên máy đo để tái tạo mọi con số
-trong `results/`. Đi theo git (không phải chép tay), vì bản thảo trích số từ
-đây phải trỏ đúng lần chạy đang báo cáo (cẩm nang mục "Giá trị mặc định trỏ
-tới thư mục lần chạy phải trỏ ĐÚNG lần chạy đang báo cáo").
+trong `results/`. Nó tới máy đo **bằng git**, không bằng chép tay: chép tay
+không để lại dấu vết nào nói lượt chạy đã dùng bản lệnh nào, nên con số sinh
+ra sẽ không tra ngược được về đúng lần chạy đã báo cáo.
 
 ## Máy đo đã khai báo
 
-_(điền khi chốt cấu hình phần cứng dùng để đo thời gian/bộ nhớ trong bài —
-CPU, RAM, hệ điều hành, phiên bản JDK; số liệu thời gian/bộ nhớ PHỤ THUỘC MÁY
-theo mục 2.2.5 của cẩm nang, nên phải khai đúng máy này trong mọi bảng có
-cột thời gian.)_
+_(điền khi chốt cấu hình phần cứng dùng để đo thời gian/bộ nhớ — CPU, RAM,
+hệ điều hành, phiên bản JDK.)_
 
-## Số lần lặp tối thiểu (mục 2.4.1 cẩm nang)
+Số liệu thời gian và bộ nhớ PHỤ THUỘC MÁY, nên mọi bảng có cột thời gian phải
+khai đúng máy này. Ngược lại, các đại lượng dạng BỘ ĐẾM (số kết quả, số nút
+duyệt, số lượt quét) không phụ thuộc máy — chúng thuộc `results-invariant/`
+và đo ở máy nào cũng dùng được. Hai lớp số ấy phải tách nhau ngay từ lúc ghi,
+không phải lúc viết bài.
+
+## Số lần lặp tối thiểu
 
 | Thời gian một lần chạy | Số lần lặp tối thiểu |
 |---|---|
@@ -23,8 +27,9 @@ cột thời gian.)_
 
 ## Làm nóng môi trường
 
-_(điền quy trình warm-up cụ thể trước khi đo — không viết mơ hồ "đã warm-up",
-theo mục 2.4.4.)_
+_(điền quy trình warm-up CỤ THỂ trước khi đo: chạy bao nhiêu lượt bỏ đi,
+trên dữ liệu nào. Viết "đã warm-up" mà không nói làm gì thì người đọc không
+tái lập được, và chính người viết cũng không kiểm lại được.)_
 
 ## Lệnh chạy
 
@@ -32,11 +37,11 @@ _(điền dần khi có script thật, mỗi lệnh gắn với bảng/hình c�
 thảo, ví dụ:)_
 
 ```
-# Nội dung 3.1 — Chainstore, 5 lô đều (20% mỗi lô), Tầng 3 (đề xuất)
+# Chainstore, 5 lô đều (20% mỗi lô), thuật toán đề xuất, chế độ gia tăng
 ./run.sh --dataset chainstore --batches 5 --mode incremental --algo irhusp-miner
 ```
 
-## Cổng chi phí (mục 2.2.8 cẩm nang)
+## Cổng chi phí
 
 Cổng quyết định một phép kiểm có chạy hay không phải khoá theo THỜI GIAN ĐO
 ĐƯỢC hoặc một phép dò chi phí chạy trước, KHÔNG khoá theo số bản ghi. Ghi rõ

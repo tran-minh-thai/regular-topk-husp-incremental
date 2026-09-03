@@ -3,7 +3,9 @@
 Đây là kho mã nguồn (git repo) của đề tài **"Khai thác gia tăng Top-k mẫu chuỗi
 và luật hữu ích cao đều đặn cho phân tích khách hàng"**. Toàn bộ thư mục này
 là ranh giới công bố: đẩy = `git push`, không có bước lọc thủ công nào trước
-khi đẩy (xem CAM_NANG_TONG_HOP.md mục 4.3.0e).
+khi đẩy. Kho không chứa gì phải lọc — không bản thảo, không hiện vật cần che,
+không sổ nội bộ — nên cái cổng "nội dung bài có lọt không" đơn giản là không
+tồn tại.
 
 ## Hai thuật toán
 
@@ -29,18 +31,18 @@ code/
 │   │   │   ├── model/            ItemUtility, Element, QSequence, SequenceDatabase
 │   │   │   ├── SequenceBuilder   build() từ đầu + merge() gia tăng, không mine lại
 │   │   │   └── BatchSplitter     chia lô theo % hoặc theo mốc thời gian tường minh
-│   │   ├── irhuspminer/      IRHUSP-Miner — Thuật toán 1/2 (khai thác TĨNH) — ĐÃ CÀI
-│   │   │   ├── regularity/       Occ(P)/reg(P) tính lười (baibao.tex muc 3.6):
+│   │   ├── irhuspminer/      IRHUSP-Miner — khai thác TĨNH và GIA TĂNG — ĐÃ CÀI
+│   │   │   ├── regularity/       Occ(P)/reg(P) tính LƯỜI — tính lại theo yêu cầu, không đóng băng:
 │   │   │   │                     OccurrenceIndex, PeriodMultiset, GlobalDatabaseSize,
-│   │   │   │                     RegularityTracker (InsertOccurrence, eq:reg-lazy)
-│   │   │   ├── utility/          Dinh nghia 1-16 cua Wang & Huang 2018 (baibao.tex muc 3.7-3.8):
-│   │   │   │                     Pattern, SequenceUtility (u_SD, TSU_SD, PEU_D)
-│   │   │   ├── CandidateNode     mot nut trong cay ung vien (mau + TSU_SD + u_SD + Occ/reg)
-│   │   │   ├── IrhuspMinerStatic  Thuat toan 1 (khai thac tinh) + Expand, cat tia TSU/reg;
-│   │   │   │                     mineFull() tra ve ca "cay song sot" + theta cuoi (MiningResult)
-│   │   │   ├── MiningResult       goi ket qua mot vong khai thac: topK + thetaFinal + cay song sot
-│   │   │   ├── LdbPartition       phan hoach LDB/NDB (Dinh nghia 18, Wang & Huang 2018)
-│   │   │   └── IrhuspMinerIncremental  Thuat toan 3 (cap nhat gia tang) -- DA CAI DAT, xem "Trang thai"
+│   │   │   │                     RegularityTracker (InsertOccurrence O(log m))
+│   │   │   ├── utility/          các đại lượng utility/TSU/PEU theo định nghĩa của công trình
+│   │   │   │                     được kế thừa: Pattern, SequenceUtility (u_SD, TSU_SD, PEU_D)
+│   │   │   ├── CandidateNode     một nút trong cây ứng viên (mẫu + TSU_SD + u_SD + Occ/reg)
+│   │   │   ├── IrhuspMinerStatic  khai thác TĨNH + Expand, cắt tỉa kết hợp TSU và đều đặn;
+│   │   │   │                     mineFull() trả về cả "cây sống sót" + theta cuối (MiningResult)
+│   │   │   ├── MiningResult       gói kết quả một vòng: topK + thetaFinal + cây sống sót
+│   │   │   ├── LdbPartition       phân hoạch chuỗi ĐƯỢC CHẠM / KHÔNG CHẠM bởi lô cập nhật
+│   │   │   └── IrhuspMinerIncremental  cập nhật GIA TĂNG — ĐÃ CÀI, xem "Trạng thái"
 │   │   └── irhusprule/       IRHUSP-Rule — sinh và duy trì luật — ĐÃ CÀI (CỔNG 2)
 │   │       ├── SequentialRule    luật X⇒Y + 4 đại lượng đếm + 7 độ đo O(1); chặn vi phạm bao hàm
 │   │       ├── RuleId, RuleSet   định danh (mẫu nguồn, vị trí tách) và tập luật kèm n
@@ -50,10 +52,9 @@ code/
 │   │       └── RuleThresholds, RuleFilter, RuleReport  lọc, xếp hạng, báo cáo giải thích
 │   └── test/java/
 │       ├── preprocessing/    JUnit 5 cho toàn bộ Mô-đun 1
-│       ├── irhuspminer/      JUnit 5: doi chieu voi so lieu cong bo cua Wang & Huang 2018,
-│       │                     Vi du 3.9 cua baibao.tex, doi chieu vi sai (differential testing)
-│       │                     Thuat toan 1 voi mot bo khai thac vet can doc lap, va doi chieu
-│       │                     Thuat toan 3 (gia tang) voi khai thac lai tu dau bang Thuat toan 1
+│       ├── irhuspminer/      JUnit 5: đối chiếu với số liệu ĐÃ CÔNG BỐ của công trình kế thừa;
+│       │                     đối chiếu vi sai khai thác TĨNH với một bộ vét cạn độc lập;
+│       │                     và đối chiếu khai thác GIA TĂNG với khai thác lại từ đầu
 │       └── irhusprule/       JUnit 5: ví dụ số tính tay, đối chiếu vi sai luật gia tăng với
 │                             sinh lại từ đầu, bất biến bao hàm/phép tách, lọc và báo cáo
 ├── tools/                công cụ đọc HIỆN VẬT (không đọc bản thảo) — xem 4.3.0c
@@ -73,12 +74,13 @@ Dunnhumby, UCI Online Retail II) phải xuất ra trước khi đưa vào
 đầu là header, tự động bỏ qua nếu phát hiện).
 
 Ba cây kết quả tách theo THƯ MỤC (không tách bằng cột `is_probe`), theo đúng
-quy tắc 4.3.0e của cẩm nang: `results-probe/` không được có cột thời gian và
-bộ nhớ; `results/` chỉ ghi từ máy đo đã khai; `results-invariant/` (số lượng
-kết quả, số nút duyệt, kích thước cấu trúc dữ liệu…) đo máy nào cũng dùng
-được.
+cùng một nguyên tắc: cột thì lọc được, mà lọc thì quên được. `results-probe/`
+KHÔNG được có cột thời gian và bộ nhớ — thiếu cột thì không ai trích nhầm
+được, dù có muốn; `results/` chỉ ghi từ máy đo đã khai; `results-invariant/`
+(số lượng kết quả, số nút duyệt, kích thước cấu trúc dữ liệu…) đo máy nào
+cũng dùng được.
 
-## Baseline ba tầng (Mục 8 đề cương)
+## Baseline ba tầng
 
 | Tầng | Vai trò | Thuật toán |
 |---|---|---|
@@ -86,9 +88,10 @@ kết quả, số nút duyệt, kích thước cấu trúc dữ liệu…) đo m
 | 2 | Khai thác gia tăng hiện có (đối thủ trực tiếp) | IncUSP-Miner+ [2] · Pre-HUSPM [16] · US-Rule [7] |
 | 3 | Đề xuất | IRHUSP-Miner · IRHUSP-Rule |
 
-Nguyên tắc 2.3.4: mọi cấu hình ở cả ba tầng, kể cả baseline, phải triển khai
-trên cùng một bộ cấu trúc dữ liệu, chỉ khác cờ bật/tắt, để tách được đóng góp
-THUẬT TOÁN khỏi đóng góp CÀI ĐẶT.
+Mọi cấu hình ở cả ba tầng, kể cả baseline, phải triển khai trên CÙNG một bộ
+cấu trúc dữ liệu, chỉ khác cờ bật/tắt. Nếu không, phần chênh lệch đo được có
+thể đến từ chất lượng CÀI ĐẶT chứ không từ THUẬT TOÁN, và không có cách nào
+tách hai thứ ấy ra sau khi đã đo.
 
 ## Trạng thái
 
@@ -98,29 +101,27 @@ element), và chia lô mô phỏng CSDL tăng trưởng (theo % hoặc theo mố
 gian). Bất biến quan trọng nhất — `merge` gia tăng liên tiếp cho đúng nội
 dung như `build` lại từ đầu — có test riêng xác nhận.
 
-**IRHUSP-Miner — Thuật toán 1/2 (khai thác TĨNH) đã cài đặt và kiểm chứng**
-(gói `irhuspminer/`, tương ứng baibao.tex mục 3.6-3.8, sau khi CỔNG 1 —
-mô hình hình thức + chứng minh — đã qua trước khi viết code, đúng nguyên tắc
-của cẩm nang):
-- `regularity/`: cài đặt đúng cơ chế tính `reg(P)` LƯỜI (lazy, công thức
-  eq:reg-lazy) và `InsertOccurrence` O(log m) của baibao.tex mục 3.6, kiểm
-  chứng bằng cách tái hiện chính xác Ví dụ 3.9 (bao gồm tình huống chu kỳ
-  biên trôi khi CSDL tăng trưởng mà mẫu không hề xuất hiện thêm), cộng 100
+**IRHUSP-Miner — khai thác TĨNH đã cài đặt và kiểm chứng**
+(gói `irhuspminer/`, viết sau khi CỔNG 1 — mô hình hình thức và chứng minh —
+đã xong, theo đúng thứ tự chứng minh trước, cài đặt sau):
+- `regularity/`: tính `reg(P)` theo kiểu LƯỜI — tính lại tại thời điểm gọi,
+  không đóng băng — cộng `InsertOccurrence` O(log m). Kiểm chứng bằng ca then
+  chốt: một mẫu có thể xấu đi độ đều đặn CHỈ vì CSDL dài thêm, dù nó không
+  xuất hiện thêm lần nào; giá trị đóng băng sẽ báo sai đúng ở ca ấy. Cộng 100
   phép thử ngẫu nhiên đối chiếu với tính lại từ đầu theo đúng định nghĩa.
 - `utility/`: cài đặt trực tiếp Định nghĩa 1-16 của Wang & Huang 2018 (utility,
   TSU, PEU). Kiểm chứng ĐỘC LẬP bằng cách tái hiện đúng 16 giá trị số công bố
   trong chính bài báo gốc (Bảng 1, Ví dụ 3.1) — kể cả hai nhánh rẽ khác nhau
   của công thức TSU cho mẫu độ dài ≥ 2 (Định nghĩa 16).
-- `IrhuspMinerStatic`: Thuật toán 1 + Expand, cắt tỉa kết hợp TSU/đều đặn
-  (Định lý thm:pruning). Kiểm chứng bằng đối chiếu vi sai (differential
-  testing) với một bộ khai thác vét cạn hoàn toàn độc lập (không dùng Định
-  lý cắt tỉa, chỉ dùng điều kiện an toàn tuyệt đối "mẫu không xuất hiện thì
-  dừng") trên 25 tổ hợp (k, maxReg) khác nhau — phát hiện và sửa một lỗi
-  phá hòa (tie-break) không xác định trong quá trình kiểm chứng này.
+- `IrhuspMinerStatic`: duyệt sâu + Expand, cắt tỉa kết hợp cận TSU và đều
+  đặn. Kiểm chứng bằng đối chiếu vi sai với một bộ khai thác vét cạn hoàn
+  toàn độc lập (KHÔNG cắt tỉa gì, chỉ dừng ở điều kiện an toàn tuyệt đối
+  "mẫu không xuất hiện ở đâu thì mọi mở rộng của nó cũng không") trên 25 tổ
+  hợp (k, maxReg) — phát hiện và sửa một lỗi phá hoà (tie-break) không xác
+  định trong chính lượt kiểm chứng này.
 
-**IRHUSP-Miner — Thuật toán 3 (cập nhật gia tăng, LDB/NDB) đã cài đặt và kiểm
-chứng** (baibao.tex mục 3.7-3.8, gói `irhuspminer/`: `MiningResult`,
-`LdbPartition`, `IrhuspMinerIncremental`):
+**IRHUSP-Miner — cập nhật GIA TĂNG đã cài đặt và kiểm chứng** (gói
+`irhuspminer/`: `MiningResult`, `LdbPartition`, `IrhuspMinerIncremental`):
 - Thiết kế hai bước theo đúng lập luận đúng đắn đã xây dựng trước khi viết mã
   (CỔNG 1): (1) cập nhật các mẫu ĐÃ theo dõi từ vòng trước — mẫu "không chạm"
   bởi ΔSD giữ nguyên u_SD/TSU_SD CHÍNH XÁC (không quét lại), chỉ truy vấn lại
@@ -133,14 +134,14 @@ chứng** (baibao.tex mục 3.7-3.8, gói `irhuspminer/`: `MiningResult`,
   Wang & Huang để tránh quét NDB khi phát hiện nút mới — ở đây mỗi khi phát
   hiện nút mới, toàn bộ cây con dưới nó được quét lại đầy đủ trên SD'. Kết quả
   ĐÚNG (đã kiểm chứng) nhưng CHƯA tối ưu bằng thuật toán gốc cho nhánh này.
-- Kiểm chứng bằng đối chiếu vi sai (differential testing) với tiêu chí đúng
-  đắn chính tắc của đề tài (eq:incremental-problem): khai thác gia tăng PHẢI
-  cho Top-k khớp tuyệt đối với khai thác lại từ đầu bằng Thuật toán 1. Bao
+- Kiểm chứng bằng đối chiếu vi sai với chính tiêu chí định nghĩa ra bài
+  toán: khai thác gia tăng PHẢI cho Top-k khớp tuyệt đối với khai thác lại
+  từ đầu trên CSDL đã tăng trưởng. Bao
   gồm các kịch bản: nối dài chuỗi khách hàng có sẵn, thêm khách hàng hoàn
   toàn mới, mặt hàng chưa từng xuất hiện xuất hiện lần đầu qua ΔSD, quét
   ngẫu nhiên, và — quan trọng nhất — NHIỀU vòng gia tăng liên tiếp
   (SD→SD1→SD2→SD3, mỗi vòng dùng kết quả của vòng gia tăng TRƯỚC chứ không
-  phải luôn từ Thuật toán 1 "sạch"). Kịch bản nhiều vòng liên tiếp này đã
+  phải luôn từ một lượt khai thác "sạch"). Kịch bản nhiều vòng liên tiếp đã
   PHÁT HIỆN một lỗi thực sự trong quá trình phát triển: nhầm lẫn giữa "ngưỡng
   tham gia heap Top-k của vòng hiện tại" (phải bắt đầu từ 0, giống hệt Thuật
   toán 1) và "ngưỡng cắt tỉa TSU an toàn đã biết trước" (= theta_final của
@@ -151,7 +152,7 @@ chứng** (baibao.tex mục 3.7-3.8, gói `irhuspminer/`: `MiningResult`,
   vòng liên tiếp) khớp tuyệt đối sau khi sửa.
 
 **Còn mở**: tích hợp đầy đủ trường phụ `LMTSU`/`PEU(t,s)` theo đúng Chiến
-lược 2-6 của Wang & Huang cho nhánh phát hiện ứng viên mới của Thuật toán 3
+lược 2-6 của Wang & Huang cho nhánh phát hiện ứng viên mới của bản gia tăng
 (phạm vi có chủ định, xem trên); hiệu năng của `IrhuspMinerStatic`/`IrhuspMinerIncremental`
 hiện quét lại toàn bộ CSDL/toàn bộ subtree khi cần (đúng theo định nghĩa
 nhưng chưa tối ưu — chưa dùng projected-DB/extension-position kiểu bài gốc);
@@ -162,26 +163,26 @@ Java trên thư viện SPMF (tái sử dụng cấu trúc dữ liệu cơ bản,
 sánh công bằng) sẽ được tích hợp khi bắt đầu benchmark thực nghiệm so với
 baseline, không cần cho việc kiểm chứng đúng đắn ở giai đoạn này.
 
-**IRHUSP-Rule (Nhóm nội dung 2) — CỔNG 1 (mô hình hình thức + chứng minh) đã
-xong trong baibao.tex mục `sec:rule`; CỔNG 2 (cài đặt + kiểm chứng) ĐÃ XONG,
+**IRHUSP-Rule (tầng luật) — CỔNG 1 (mô hình hình thức + chứng minh) đã
+xong trong bản thảo; CỔNG 2 (cài đặt + kiểm chứng) ĐÃ XONG,
 gói `irhusprule/`.** Phần CỔNG 1 chốt các nội dung sau:
 - Trích xuất luật `r_{t,p}: X⇒Y` từ mẫu `t` đã có trong `TopK_SD` của
   IRHUSP-Miner (tách tại vị trí `p`, giữ `X`, `Y` dưới dạng `Pattern` con —
   không gộp phẳng — để tái dùng nguyên vẹn `SequenceUtility.occursIn` và
   `uDatabase` đã có, không cần cài đặt mới cho ba độ đo cơ bản `support`,
   `confidence`, `utility`). Đã chứng minh `confidence ∈ [0,1]` hình thức
-  (Mệnh đề `prop:rule-support-bound`) và ghi rõ đây là một thu hẹp có chủ
+  và ghi rõ đây là một thu hẹp có chủ
   định so với định nghĩa "xuất hiện rải rác" tổng quát của RuleGrowth/HUSRM
-  (Nhận xét `rem:rule-scope`), hợp lý vì luật luôn sinh từ mẫu đã khai thác.
+  hợp lý vì luật luôn sinh từ mẫu đã khai thác.
 - Bốn độ đo diễn giải (lift, conviction, all-confidence, Kulczynski) — công
   thức đã đối chiếu độc lập với hai nguồn (mhahsler/arules,
-  Tan-Kumar-Srivastava) và khớp đúng ví dụ số của đề cương mục 5.7.
-- Thuật toán 4 (`IRHUSP-Rule-Incremental`, cùng phong cách danh sách đánh số
-  lồng nhau, tái dùng LDB/NDB của mục `ssec:ldb-ndb`) và Định lý
-  `thm:rule-exact` (đúng đắn tuyệt đối, chứng minh trực tiếp từ Bổ đề
-  `lem:monotone-containment` đã có, không phụ thuộc một chứng minh hình
-  thức riêng cho toàn bộ Thuật toán 3).
-- Cơ chế lọc/xếp hạng + báo cáo giải thích (mục `ssec:rule-filter`) mới ở
+  Tan-Kumar-Srivastava) và khớp đúng ví dụ số đã tính tay.
+- Thủ tục duy trì luật GIA TĂNG (tái dùng phân hoạch chuỗi được-chạm /
+  không-chạm đã có) kèm phát biểu đúng đắn TUYỆT ĐỐI của nó, chứng minh trực
+  tiếp từ bổ đề đơn điệu của phép chứa mẫu dưới tăng trưởng chỉ-chèn-thêm —
+  không phụ thuộc vào một chứng minh hình thức riêng cho toàn bộ phần khai
+  thác gia tăng.
+- Cơ chế lọc/xếp hạng + báo cáo giải thích mới ở
   mức thiết kế, không cần chứng minh (không có rủi ro âm/dương tính giả).
 
 **CỔNG 2 của IRHUSP-Rule đã cài đặt và kiểm chứng** (gói `irhusprule/`, 9 lớp
@@ -208,7 +209,7 @@ bằng phép so mã byte):
   sống đều còn sống); `|Occ(Y)|` là đại lượng MỚI, cần một lượt quét riêng vì
   hậu tố nói chung không phải nút của cây.
 - `IrhuspRuleIncremental` — duy trì tập luật khi CSDL tăng trưởng. `|Occ(t)|`,
-  `u(t)`, `|Occ(X)|` đọc từ cây đã được Thuật toán 3 cập nhật; chỉ `|Occ(Y)|`
+  `u(t)`, `|Occ(X)|` đọc từ cây đã được bản khai thác gia tăng cập nhật; chỉ `|Occ(Y)|`
   phải tự duy trì, và CHỈ quét các chuỗi được nối dài. Công thức cộng dồn
   đếm **xuất hiện THỰC SỰ MỚI** (`Y` có trong bản mới của chuỗi và KHÔNG có
   trong bản cũ của chính chuỗi đó), không phải mọi chuỗi LDB có chứa `Y` —
@@ -261,6 +262,6 @@ và so mã băm sau khi chạy), và đòi bộ kiểm phải đỏ ở cả 5. 
   VÔ HIỆU, ca kiểm sẽ rỗng mà vẫn báo đạt.
 - Vòng chạy SAU (`20260902T212226`) bắt **5/5**.
 
-Còn mở của Nhóm nội dung 2: đánh giá hit-rate@k so với RuleGrowth/ERMiner và
-benchmark hiệu năng hoãn đến Nhóm nội dung 3 (Thực nghiệm), khi có dữ liệu
-thực và máy đo đã khai báo trong RUNBOOK.md.
+Còn mở của tầng luật: đánh giá hit-rate@k so với RuleGrowth/ERMiner và
+benchmark hiệu năng hoãn đến pha THỰC NGHIỆM, khi đã có dữ liệu thực và máy
+đo được khai báo trong RUNBOOK.md.

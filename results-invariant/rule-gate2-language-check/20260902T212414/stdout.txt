@@ -1,0 +1,3 @@
+files scanned: 39
+files with findings: 15
+findings: 95

@@ -1,0 +1,20 @@
+{
+  "run_id": "20260903T102218",
+  "note": "full unit test suite, clean tree, after the history rewrite that removed the placeholder identity",
+  "command": [
+    "mvn",
+    "-o",
+    "test"
+  ],
+  "working_directory": "<repository root>",
+  "exit_code": 0,
+  "started_at": "2026-09-03T10:22:18",
+  "finished_at": "2026-09-03T10:22:20",
+  "git_commit": "f43daf79acb0ccbeafff363b3a96755cbae74ebf",
+  "git_tree": "clean",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

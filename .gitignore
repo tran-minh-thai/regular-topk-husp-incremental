@@ -4,12 +4,10 @@ datasets/*.csv
 datasets/*.zip
 datasets/*.tsv
 
-# Hiện vật đo và sổ nội bộ KHÔNG nằm trong kho này — xem README.md
-results/
-results-probe/
-results-invariant/
+# Sổ ghi chép nội bộ KHÔNG thuộc kho công bố — nó ghi quá trình làm việc,
+# không phải thứ người đọc cần để chạy lại. Hiện vật đo thì NGƯỢC LẠI: chúng
+# nằm trong kho, vì không có chúng thì con số trong bài không tra ngược được.
 CHANGELOG.md
-RUNBOOK.md
 
 # Sản phẩm biên dịch
 *.class

@@ -1,0 +1,21 @@
+{
+  "run_id": "20260903T102914",
+  "note": "cross-reference check extended to markdown, after removing every reference to documents outside this repository",
+  "command": [
+    "python3",
+    "tools/check_source_language.py",
+    "--path",
+    "."
+  ],
+  "working_directory": "<repository root>",
+  "exit_code": 0,
+  "started_at": "2026-09-03T10:29:14",
+  "finished_at": "2026-09-03T10:29:14",
+  "git_commit": "0ff55a0024e9db7bcec4b18003628a6c49d3ad7c",
+  "git_tree": "MODIFIED (5 files)",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

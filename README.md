@@ -3,8 +3,9 @@
 Khai thác **Top-k mẫu chuỗi hữu ích cao ĐỀU ĐẶN** và **luật tuần tự** sinh từ
 các mẫu ấy, có **cập nhật gia tăng** khi cơ sở dữ liệu lớn lên.
 
-Kho này chỉ chứa **mã nguồn** và **phần dựng dữ liệu**. Hiện vật đo, sổ ghi
-chép và bản thảo nằm ngoài kho.
+Kho này chứa **mã nguồn**, **phần dựng dữ liệu**, **hiện vật đo** và **hướng
+dẫn thiết lập** — đủ để một người khác chạy lại và đối chiếu từng con số. Sổ
+ghi chép quá trình làm việc và bản thảo nằm ngoài kho.
 
 ## Bài toán
 
@@ -98,8 +99,27 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │       └── RuleThresholds, RuleFilter, RuleReport
 ├── src/test/java/                JUnit 5, phản chiếu cấu trúc trên
 ├── datasets/                     script dựng dữ liệu + manifest checksum
-└── tools/                        công cụ kiểm tra và ghi lại lượt chạy
+├── tools/                        công cụ kiểm tra và ghi lại lượt chạy
+├── RUNBOOK.md                    lệnh chạy trên máy đo, đi theo git
+├── results/                      đo THỜI GIAN — chỉ ghi từ máy đo đã khai
+├── results-probe/                đo thăm dò trên máy phát triển
+└── results-invariant/            đại lượng dạng BỘ ĐẾM — máy nào đo cũng dùng được
 ```
+
+### Ba cây kết quả, tách bằng THƯ MỤC
+
+Tách bằng thư mục chứ không bằng một cột `is_probe`: cột thì lọc được, mà lọc
+thì quên được.
+
+| cây | chạy ở đâu | có cột thời gian |
+|---|---|---|
+| `results-probe/` | máy nào cũng được | **không** — thiếu cột thì không ai trích nhầm được |
+| `results/` | **chỉ máy đo đã khai trong RUNBOOK.md** | có |
+| `results-invariant/` | máy nào cũng được | không — bộ đếm không phụ thuộc máy |
+
+Mỗi lượt chạy ghi kèm `run_meta.json`: lệnh nguyên văn, commit, **trạng thái
+cây làm việc**, môi trường. Một mã băm commit ghi từ cây còn sửa dở mô tả mã
+**chưa từng chạy**, nên trạng thái ấy được ghi ra chứ không giả định là sạch.
 
 ## Định dạng dữ liệu vào
 
@@ -118,15 +138,14 @@ customer_id,timestamp,item_id,quantity,unit_profit
 | `verify_rule_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất và đòi bộ kiểm phải đỏ ở từng ca |
 | `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra |
 
-Hai công cụ sau ghi hiện vật ra **ngoài kho** và bắt buộc phải nêu đường dẫn
-đích — nơi cất hiện vật là thuộc tính của môi trường làm việc, không phải của
-mã nguồn.
-
 ```bash
 python3 tools/check_source_language.py --path .
-python3 tools/verify_rule_tests_reject_faults.py --report-dir <ngoài-kho>/fault-injection
-python3 tools/run_and_record.py --into <ngoài-kho>/test-suite -- mvn -o test
+python3 tools/verify_rule_tests_reject_faults.py
+python3 tools/run_and_record.py --into results-invariant/test-suite -- mvn -o test
 ```
+
+Chạy mọi thứ qua `run_and_record.py`, **kể cả lượt chạy thử nhanh** — đó chính
+là lượt hay sinh ra con số được trích lại về sau.
 
 ## Phạm vi có chủ định
 

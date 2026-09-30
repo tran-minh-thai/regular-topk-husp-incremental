@@ -50,6 +50,10 @@ import java.util.TreeSet;
  * there, so a pattern absent from every touched sequence has no descendant in
  * one either. That is what makes it safe to stop at an untouched node.
  *
+ * <p>The regularity threshold is a fixed number of sequences, the same in every
+ * round; {@link #mine} refuses a previous result mined with another one. Every
+ * argument below about regularity relies on that.
+ *
  * <p>(d) Regularity of an untouched node CAN still worsen, purely because the
  * database got longer while the pattern gained nothing. That is handled by
  * re-reading it from the existing tracker against the new database size --
@@ -184,6 +188,12 @@ public final class IrhuspMinerIncremental {
      * to admit or reject.
      */
     public MiningResult mine(MiningResult prior) {
+        if (prior.getMaxReg() != maxReg) {
+            throw new IllegalArgumentException("the previous round was mined with regularity threshold "
+                    + prior.getMaxReg() + " and this round asks for " + maxReg + ": the threshold is a fixed "
+                    + "number of sequences, the same in every round; children cut as irregular under one "
+                    + "threshold were not recorded and may be regular under another");
+        }
         Map<Pattern, CandidateNode> tree = new LinkedHashMap<>();
         Map<Pattern, Double> prunedMax = new LinkedHashMap<>();
         PriorityQueue<CandidateNode> heap = new PriorityQueue<>(IrhuspMinerStatic.TOPK_ORDER.reversed());

@@ -150,7 +150,7 @@ public final class IrhuspMinerStatic {
         held.sort(TOPK_ORDER);
         List<CandidateNode> topK = new ArrayList<>(held.subList(0, Math.min(k, held.size())));
         double thetaFinal = topK.size() == k ? topK.get(k - 1).getUSD() : 0.0;
-        MiningResult result = new MiningResult(topK, thetaFinal, theta[0], tree, prunedMax);
+        MiningResult result = new MiningResult(topK, thetaFinal, theta[0], maxReg, tree, prunedMax);
         counters.recordResult(result);
         return result;
     }

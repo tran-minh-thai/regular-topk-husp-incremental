@@ -39,14 +39,16 @@ public final class MiningResult {
     private final List<CandidateNode> topK;
     private final double thetaFinal;
     private final double pruningThreshold;
+    private final long maxReg;
     private final Map<Pattern, CandidateNode> survivingTree;
     private final Map<Pattern, Double> prunedMax;
 
-    public MiningResult(List<CandidateNode> topK, double thetaFinal, double pruningThreshold,
+    public MiningResult(List<CandidateNode> topK, double thetaFinal, double pruningThreshold, long maxReg,
                         Map<Pattern, CandidateNode> survivingTree, Map<Pattern, Double> prunedMax) {
         this.topK = Collections.unmodifiableList(topK);
         this.thetaFinal = thetaFinal;
         this.pruningThreshold = pruningThreshold;
+        this.maxReg = maxReg;
         this.survivingTree = Collections.unmodifiableMap(survivingTree);
         this.prunedMax = Collections.unmodifiableMap(new LinkedHashMap<>(prunedMax));
     }
@@ -63,6 +65,17 @@ public final class MiningResult {
     /** Utility of the k'-th pattern held for pruning, or zero when fewer than k' qualify. */
     public double getPruningThreshold() {
         return pruningThreshold;
+    }
+
+    /**
+     * The regularity threshold this round was mined with: a fixed number of
+     * sequences, the same in every round. A later round can continue from
+     * this result only with the same threshold, because children cut for
+     * being irregular were not recorded; under a larger threshold some of
+     * them would be regular and nothing would lead back to them.
+     */
+    public long getMaxReg() {
+        return maxReg;
     }
 
     /** Every pattern that survived pruning this round, not only the top-k ones. */

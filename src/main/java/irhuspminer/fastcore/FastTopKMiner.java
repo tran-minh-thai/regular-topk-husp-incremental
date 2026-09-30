@@ -553,7 +553,7 @@ public final class FastTopKMiner {
         held.sort(RANKING);
         List<CandidateNode> topK = new ArrayList<>(held.subList(0, Math.min(k, held.size())));
         double thetaFinal = topK.size() == k ? topK.get(k - 1).getUSD() : 0.0;
-        MiningResult result = new MiningResult(topK, thetaFinal, theta, tree, prunedMax);
+        MiningResult result = new MiningResult(topK, thetaFinal, theta, maxReg, tree, prunedMax);
         stats.treeSize = tree.size();
         stats.prunedMaxEntries = prunedMax.size();
         return result;

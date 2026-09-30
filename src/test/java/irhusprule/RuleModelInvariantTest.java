@@ -208,7 +208,7 @@ class RuleModelInvariantTest {
             stripped.put(node.getPattern(), node);
         }
         MiningResult withoutAncestors = new MiningResult(full.getTopK(), full.getThetaFinal(),
-                full.getPruningThreshold(), stripped, full.getPrunedMax());
+                full.getPruningThreshold(), full.getMaxReg(), stripped, full.getPrunedMax());
 
         IrhuspRuleMiner viaScan = new IrhuspRuleMiner(db);
         RuleSet fromScan = viaScan.generate(withoutAncestors);

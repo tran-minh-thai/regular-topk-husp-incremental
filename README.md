@@ -46,6 +46,10 @@ utility** và **đều đặn**. Bản gia tăng cập nhật kết quả từ v
   lại trên toàn bộ tập mặt hàng; nếu chưa tới thì giá trị được mang sang vòng
   sau.
 
+**Ngưỡng đều đặn là một số chuỗi cố định**, giống nhau ở mọi vòng (không tính
+theo tỉ lệ số chuỗi). Mọi lập luận gia tăng về độ đều đặn dựa vào điều này, nên
+bản gia tăng **từ chối** kết quả vòng trước được khai thác với ngưỡng khác.
+
 Độ đều đặn được tính **lười** — tính lại tại thời điểm hỏi, không đóng băng —
 vì một mẫu có thể xấu đi chỉ do cơ sở dữ liệu dài thêm, dù nó không xuất hiện
 thêm lần nào.

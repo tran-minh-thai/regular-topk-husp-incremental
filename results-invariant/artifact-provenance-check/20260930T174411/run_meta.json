@@ -1,0 +1,22 @@
+{
+  "run_id": "20260930T174411",
+  "note": "provenance of every artifact",
+  "command": [
+    "python3",
+    "tools/check_artifact_provenance.py"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-09-30T17:44:11",
+  "git_commit": "c431567ce47ea05165b57e5e68456363507966e2",
+  "git_tree": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

@@ -6,7 +6,10 @@ Three things are checked, each of which has actually gone wrong here:
 * the recorded commit must be a real hash of a commit that still exists.
   Records have carried git's own error text in that field, and records have
   pointed at commits that a history rewrite removed. Either way a reader who
-  trusts the field is sent to something that does not exist;
+  trusts the field is sent to something that does not exist. A commit that a
+  later rewrite replaced counts as existing only when COMMIT_MAP.tsv maps it
+  to a commit that does exist; such records are counted separately, so the
+  reader sees how many go through the map;
 * the tree state must be recorded, so a hash from a dirty tree is not mistaken
   for the code that ran;
 * the machine-independent trees (results-invariant/, results-probe/) must hold
@@ -35,7 +38,20 @@ REDACTION_MARK = "timing redacted"
 
 
 def commit_exists(commit):
-    return subprocess.run(["git", "cat-file", "-e", commit], capture_output=True).returncode == 0
+    return subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], capture_output=True).returncode == 0
+
+
+def load_commit_map(path=pathlib.Path("COMMIT_MAP.tsv")):
+    mapping = {}
+    if not path.exists():
+        return mapping
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or line.startswith("old_commit"):
+            continue
+        fields = line.split("\t")
+        if len(fields) >= 2 and HASH.match(fields[0]) and HASH.match(fields[1]):
+            mapping[fields[0]] = fields[1]
+    return mapping
 
 
 def main():
@@ -52,6 +68,8 @@ def main():
             if meta_path.name in PROVENANCE_FILES:
                 runs.append((tree, meta_path))
 
+    commit_map = load_commit_map()
+    through_map = 0
     findings = []
     for tree, meta_path in runs:
         run_dir = meta_path.parent
@@ -65,7 +83,14 @@ def main():
         if not HASH.match(commit):
             findings.append((run_dir, f"commit field is not a hash: {commit[:60]!r}"))
         elif not commit_exists(commit):
-            findings.append((run_dir, f"commit {commit[:12]} no longer exists in this repository"))
+            mapped = commit_map.get(commit)
+            if mapped is None:
+                findings.append((run_dir, f"commit {commit[:12]} no longer exists in this repository "
+                                          f"and COMMIT_MAP.tsv does not map it"))
+            elif not commit_exists(mapped):
+                findings.append((run_dir, f"commit {commit[:12]} maps to {mapped[:12]}, which does not exist"))
+            else:
+                through_map += 1
 
         tree_state = meta.get("git_tree", meta.get("git_tree_state"))
         if not tree_state or not str(tree_state).startswith(("clean", "MODIFIED")):
@@ -81,6 +106,7 @@ def main():
                             break
 
     print(f"artifact runs examined: {len(runs)}")
+    print(f"commits found only through COMMIT_MAP.tsv: {through_map} of {len(runs)}")
     print(f"findings: {len(findings)}")
     for run_dir, what in findings:
         print(f"  {run_dir}\n      {what}")

@@ -1,0 +1,137 @@
+{
+  "generated_at": "20260930T155015",
+  "tool": "tools/verify_miner_tests_reject_faults.py",
+  "tool_sha256": "b8bb9edca011719ca66afa82fd5b542156ab7fccfae132029ba46a1cd5acf4f9",
+  "engine_sha256": "5042f5e030ee2cbc9bdd41d28135c920986f39b4a5778b7002b86bf4a52b8439",
+  "git_commit": "10aa9504b5cd6a6fce1061a442c0bf39aff99053",
+  "git_tree_state": "MODIFIED",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "(whole suite)",
+  "injections_attempted": 4,
+  "injections_caught": 4,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "floor-back-to-previous-threshold",
+      "file": "src/main/java/irhuspminer/IrhuspMinerIncremental.java",
+      "what": "prunes against the previous round's final threshold instead of the safe floor",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "IrhuspMinerPruningBufferTest.bufferEqualToK",
+        "IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK",
+        "IrhuspMinerPruningBufferTest.bufferOfThreeTimesK",
+        "IrhuspMinerPruningBufferTest.bufferOfTwiceK",
+        "IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_mixed",
+        "IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly",
+        "IrhuspMinerThresholdDropTest.topKPatternLosingRegularityMustNotHidePatternsBelowTheOldThreshold",
+        "MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion",
+        "MinerWorkCountersTest.countersOfTheThresholdDropCounterexample"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion --",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfTheThresholdDropCounterexample --",
+        "[ERROR] Tests run: 5, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IrhuspMinerThresholdDropTest.topKPatternLosingRegularityMustNotHidePatternsBelowTheOldThreshold --",
+        "[ERROR] irhuspminer.IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_mixed --",
+        "[ERROR] irhuspminer.IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly --",
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfThreeTimesK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfTwiceK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferEqualToK --"
+      ]
+    },
+    {
+      "name": "reexpansion-step-skipped",
+      "file": "src/main/java/irhuspminer/IrhuspMinerIncremental.java",
+      "what": "ignores the previous round's pruned-branch records: nothing is re-expanded or carried",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "IrhuspMinerPruningBufferTest.bufferEqualToK",
+        "IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK",
+        "IrhuspMinerPruningBufferTest.bufferOfThreeTimesK",
+        "IrhuspMinerPruningBufferTest.bufferOfTwiceK",
+        "IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly",
+        "MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion",
+        "MinerWorkCountersTest.countersOfTheThresholdDropCounterexample",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_extendOnly",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixed",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixedWithBuffer",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_newCustomersOnly"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion --",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfTheThresholdDropCounterexample --",
+        "[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly --",
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfThreeTimesK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfTwiceK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK --",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferEqualToK --",
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixedWithBuffer --"
+      ]
+    },
+    {
+      "name": "tracked-node-cut-not-recorded",
+      "file": "src/main/java/irhuspminer/IrhuspMinerIncremental.java",
+      "what": "cuts a tracked node on its bound without recording that bound under its parent",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_extendOnly",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixed",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixedWithBuffer",
+        "PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_newCustomersOnly"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK --",
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixedWithBuffer --",
+        "[ERROR] irhuspminer.PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_extendOnly --",
+        "[ERROR] irhuspminer.PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixed --",
+        "[ERROR] irhuspminer.PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_newCustomersOnly --",
+        "[ERROR] Failures:",
+        "[ERROR]   IrhuspMinerPruningBufferTest.bufferOfOneAndAHalfK:41->assertAllProtocols:56->assertChain:115 NEW_CUSTOMERS_ONLY, k' = 1.5k: 1 of 1500 rounds differ from mining from scratch; first: trial 149, round 1, k=3, k'=5, maxReg=4: incremental [[4]=30.0, [3]=17.0, [4][3]=15.0] vs from scratch [[4]=30.0, [5]=19.0, [3]=17.0] ==> expected: <0> but was: <1>",
+        "[ERROR]   PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_extendOnly:62->assertInvariantAlongChains:85->assertInvariant:132 trial 10, round 3: [2][1] is regular, missing from the tree, with bound 19.0, but the record under [2] is 11.0 ==> expected: <true> but was: <false>",
+        "[ERROR]   PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixed:57->assertInvariantAlongChains:85->assertInvariant:132 trial 14, round 0: [2] is regular, missing from the tree, with bound 23.0, but the record under  is 6.0 ==> expected: <true> but was: <false>",
+        "[ERROR]   PrunedBranchInvariantTest.invariantHoldsAfterEveryRound_mixedWithBuffer:67->assertInvariantAlongChains:85->assertInvariant:132 trial 22, round 0: [1, 3][5] is regular, missing from the tree, with bound 23.0, but the record under [1, 3] is null ==> expected: <true> but was: <false>"
+      ]
+    },
+    {
+      "name": "touched-test-visits-not-counted",
+      "file": "src/main/java/irhuspminer/IrhuspMinerIncremental.java",
+      "what": "the test whether the update touched a pattern stops counting its sequence visits",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion",
+        "MinerWorkCountersTest.countersOfTheThresholdDropCounterexample"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion --",
+        "[ERROR] irhuspminer.MinerWorkCountersTest.countersOfTheThresholdDropCounterexample --",
+        "[ERROR] Failures:",
+        "[ERROR]   MinerWorkCountersTest.countersOfARoundThatNeedsReexpansion:141 touched test 1, then 12 passes over the one LDB sequence ==> expected: <13> but was: <12>",
+        "[ERROR]   MinerWorkCountersTest.countersOfTheThresholdDropCounterexample:82 touched test 1; rescan 3 passes; discovered <a> 2 passes, <c> 3 passes, its children 2 passes; 2 LDB sequences each ==> expected: <21> but was: <20>",
+        "[ERROR] Tests run: 69, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    }
+  ]
+}

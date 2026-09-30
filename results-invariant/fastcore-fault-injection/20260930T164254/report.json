@@ -1,0 +1,143 @@
+{
+  "generated_at": "20260930T164254",
+  "tool": "tools/verify_fastcore_tests_reject_faults.py",
+  "tool_sha256": "9b55da86aa35180f5b7f29bef9f118470b2ff786f6a74f373f5fadd439e44826",
+  "engine_sha256": "8a6b700a962dc899d55c8d7dfb0ef5f38e9c2f27986fd444e73a5973bab9706e",
+  "git_commit": "d7defe52f6a8bffe0a1e19b6ad1afa5b6bdf880f",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "(whole suite)",
+  "injections_attempted": 5,
+  "injections_caught": 5,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "cut-when-bound-equals-threshold",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "cuts a candidate whose bound equals the threshold",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie:67 trial 7, k=7, maxReg=6, EUCS=false bound=PEU regularityPruning=false ==> expected: <[[1][3]=4.0, [1, 3]=4.0, [2, 4][2][5]=4.0, [3]=4.0, [1]=3.0, [1][1, 3]=3.0, [2][2][5]=3.0]> but was: <[[1][3]=4.0, [1, 3]=4.0, [2, 4][2][5]=4.0, [3]=4.0, [1]=3.0, [1][1, 3]=3.0, [2, 4][2]=3.0]>",
+        "[ERROR] Tests run: 80, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "swu-cut-not-recorded",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "cuts a candidate for its sequence-weighted utility without recording it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration:76 trial 42, k=3, maxReg=5, EUCS=false bound=TSU regularityPruning=false: [4][2][1, 3] is regular and missing, its subtree reaches 22.0, the record under [4][2][1] is null ==> expected: <true> but was: <false>",
+        "[ERROR] Tests run: 80, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "accept-without-regularity",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "treats every projected pattern as regular",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases",
+        "FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie",
+        "FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold",
+        "FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration --",
+        "[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases:37 trial 2, k=3, k'=3, maxReg=2, EUCS=false bound=NONE regularityPruning=false ==> expected: <[[1]=24.0]> but was: <[[1, 2][4]=38.0, [2][4]=33.0, [1][4]=31.0]>",
+        "[ERROR]   FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie:67 trial 0, k=4, maxReg=2, EUCS=false bound=NONE regularityPruning=false ==> expected: <[[4]=6.0]> but was: <[[1][2, 3]=6.0, [3][3]=6.0, [4]=6.0, [4][2, 3]=6.0]>",
+        "[ERROR]   FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold:102 fast core EUCS=false bound=NONE regularityPruning=false, k=1 maxReg=1 ==> expected: <[[5]=10.0]> but was: <[[1][1]=45.0]>",
+        "[ERROR]   FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration:76 trial 0, k=2, maxReg=4, EUCS=false bound=NONE regularityPruning=false: tracked [1, 3] is not regular ==> expected: <true> but was: <false>"
+      ]
+    },
+    {
+      "name": "eucs-stops-one-entry-early",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "stops the co-occurrence scan at the last entry that still reaches the threshold",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases",
+        "FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie",
+        "FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases --",
+        "[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases:37 trial 7, k=3, k'=3, maxReg=6, EUCS=true bound=NONE regularityPruning=false ==> expected: <[[1, 2][1, 2]=36.0, [1][1, 2]=33.0, [4][5]=29.0]> but was: <[[1, 2][1, 2]=36.0, [1][1, 2]=33.0, [2]=28.0]>",
+        "[ERROR]   FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie:67 trial 14, k=3, maxReg=6, EUCS=true bound=NONE regularityPruning=false ==> expected: <[[4][3, 5][2, 3]=5.0, [5][2, 4][1, 2]=5.0, [2, 4][1, 2]=4.0]> but was: <[[2, 4][1, 2]=4.0, [3][3]=4.0, [3, 5][2, 3]=4.0]>",
+        "[ERROR]   FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold:102 fast core EUCS=true bound=NONE regularityPruning=false, k=21 maxReg=5 ==> expected: <[[1][1]=45.0, [1][1, 2]=36.0, [1, 2]=34.0, [1][5]=33.0, [4][1, 2]=33.0, [1][1][5]=32.0, [3][5]=32.0, [1]=30.0, [1][4]=28.0, [1, 2][5]=28.0, [4]=28.0, [1, 4][1, 2][5]=27.0, [4][1]=27.0, [1, 4][1, 2]=26.0, [1, 4][1][5]=24.0, [1, 4][5]=24.0, [3]=24.0, [4][5]=24.0, [1][4, 5][1, 2]=23.0, [1, 4][1]=23.0, [2, 3, 7][5]=23.0]> but was: <[[1][1]=45.0, [1][1, 2]=36.0, [1, 2]=34.0, [1][5]=33.0, [4][1, 2]=33.0, [1][1][5]=32.0, [3][5]=32.0, [1]=30.0, [1][4]=28.0, [1, 2][5]=28.0, [4]=28.0, [1, 4][1, 2][5]=27.0, [4][1]=27.0, [1, 4][1, 2]=26.0, [1, 4][1][5]=24.0, [1, 4][5]=24.0, [3]=24.0, [4][5]=24.0, [1][4, 5][1, 2]=23.0, [1, 4][1]=23.0, [1][4][1, 2]=22.0]>",
+        "[ERROR] Tests run: 80, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]"
+      ]
+    },
+    {
+      "name": "node-condition-cut-not-recorded",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "cuts every child of a tracked node by the node condition without recording it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration:76 trial 2, k=4, maxReg=4, EUCS=false bound=NONE regularityPruning=false: [11][7, 12] is regular and missing, its subtree reaches 15.0, the record under [11][7] is null ==> expected: <true> but was: <false>",
+        "[ERROR] Tests run: 80, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    }
+  ]
+}

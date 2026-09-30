@@ -1,0 +1,17 @@
+injections attempted: 5
+  CAUGHT                   cut-when-bound-equals-threshold
+      failed: FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie
+  CAUGHT                   swu-cut-not-recorded
+      failed: FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration
+  CAUGHT                   accept-without-regularity
+      failed: FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases
+      failed: FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie
+      failed: FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold
+      failed: FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration
+  CAUGHT                   eucs-stops-one-entry-early
+      failed: FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceOnRandomDatabases
+      failed: FastCoreDifferentialTest.everyConfigurationMatchesTheReferenceWhenUtilitiesTie
+      failed: FastCorePaperSampleTest.bothMinersReproduceTheIndependentResultForEveryKAndRegularityThreshold
+  CAUGHT                   node-condition-cut-not-recorded
+      failed: FastCorePrunedBranchInvariantTest.recordsCoverEveryMissingSubtreeInEveryConfiguration
+report: results-invariant/fastcore-fault-injection/20260930T164254/report.json

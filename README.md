@@ -50,6 +50,16 @@ utility** và **đều đặn**. Bản gia tăng cập nhật kết quả từ v
 vì một mẫu có thể xấu đi chỉ do cơ sở dữ liệu dài thêm, dù nó không xuất hiện
 thêm lần nào.
 
+**Hai lõi tĩnh.** `IrhuspMinerStatic` tính mọi đại lượng thẳng từ định nghĩa
+(liệt kê mọi cách nhúng), nên kiểm được nhưng chậm; nó là **bộ đối chiếu**.
+`fastcore/FastTopKMiner` chuyển từ lõi ngưỡng cố định của
+[rhuspm-miner](https://github.com/tran-minh-thai/rhuspm-miner) (bố trí CSR, cơ
+sở dữ liệu chiếu ba mảng, EUCS, cận PEU/TSU/LA-PEU) sang Top-k với ngưỡng
+tăng dần: mọi phép so dùng ngưỡng hiện hành, không lọc toàn cục theo ngưỡng,
+và mọi lần cắt ghi dưới nút cha một cận **không phụ thuộc ngưỡng**, để vòng
+gia tăng sau dùng được. Mười sáu tổ hợp cờ đều phải trả về cùng Top-k với bộ
+đối chiếu.
+
 ### IRHUSP-Rule — `src/main/java/irhusprule/`
 
 Từ mỗi mẫu Top-k có từ hai itemset trở lên, tách tại mọi **vị trí tách** để
@@ -100,6 +110,7 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │   │   ├── IrhuspMinerIncremental  cập nhật gia tăng
 │   │   ├── MiningResult          Top-k + ngưỡng cuối + cây sống sót + cận nhánh bị cắt
 │   │   ├── MinerWorkCounters     bộ đếm công việc, không phụ thuộc máy
+│   │   ├── fastcore/             lõi tĩnh Top-k nhanh (FastTopKMiner, FastCoreConfig, FastCoreStatistics)
 │   │   ├── CandidateNode, LdbPartition
 │   └── irhusprule/
 │       ├── SequentialRule        luật + bốn đại lượng đếm + bảy độ đo
@@ -150,7 +161,7 @@ tăng — không còn chính xác.
 | công cụ | việc |
 |---|---|
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
-| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
+| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
 | `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
 | `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 

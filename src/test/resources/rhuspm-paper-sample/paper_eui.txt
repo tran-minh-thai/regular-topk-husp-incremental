@@ -1,0 +1,9 @@
+# External utility table: the unit profit of each item
+# Format: itemID:profit
+1:5
+2:3
+3:2
+4:4
+5:1
+6:10
+7:1

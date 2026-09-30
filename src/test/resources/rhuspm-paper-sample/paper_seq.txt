@@ -1,0 +1,14 @@
+# Sample database used as the worked example throughout the paper
+# Format: item[quantity] ... -1 ends an event, -2 ends the sequence
+# S1: item 1 repeats, in events 1 and 3
+1[2] 2[1] 6[1] -1 3[5] -1 1[1] 4[1] -1 5[1] -2
+# S2:
+2[2] 3[2] 7[2] -1 4[1] 5[2] -2
+# S3: item 1 repeats, in events 1 and 2
+1[1] 4[2] -1 1[2] 2[1] -1 5[1] -2
+# S4:
+2[1] 3[1] 7[1] -1 5[3] -2
+# S5: item 1 repeats, in events 1 and 3
+1[2] -1 4[1] 5[1] -1 1[1] 2[1] -2
+# S6:
+3[4] 4[2] -1 5[2] 6[1] -2

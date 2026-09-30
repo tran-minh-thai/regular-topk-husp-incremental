@@ -1,0 +1,16 @@
+import algorithms.AlgoRHUSPMiner;
+import java.util.*;
+public class RunPaper {
+    public static void main(String[] a) throws Exception {
+        AlgoRHUSPMiner m = new AlgoRHUSPMiner();
+        m.useEUCS = false; m.boundMode = AlgoRHUSPMiner.BOUND_NONE; m.useRegPruning = false; m.label = "NOPRUNE";
+        m.forcedMinUtil = Long.parseLong(a[0]); m.forcedMaxReg = Integer.parseInt(a[1]);
+        m.runAlgorithm("datasets/paper_seq.txt", "datasets/paper_eui.txt", a[2], "paper", 0, 0);
+        List<String> rows = new ArrayList<>();
+        for (Map.Entry<String, AlgoRHUSPMiner.PatternResult> e : m.finalPatterns.entrySet())
+            rows.add(e.getKey() + "\t" + e.getValue().utility + "\t" + e.getValue().periodicity);
+        Collections.sort(rows);
+        System.out.println("# minUtil=" + m.getMinUtility() + " maxReg=" + m.getMaxRegularity() + " numSeq=" + m.getNumSequences() + " totalUtil=" + m.getTotalDBUtility() + " patterns=" + rows.size());
+        for (String r : rows) System.out.println(r);
+    }
+}

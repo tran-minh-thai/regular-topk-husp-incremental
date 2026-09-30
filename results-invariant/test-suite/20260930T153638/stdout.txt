@@ -1,0 +1,114 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.irhusp:irhusp-code >-----------------------
+[INFO] Building irhusp-code 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ irhusp-code ---
+[INFO] skip non existing resourceDirectory <repository root>/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ irhusp-code ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ irhusp-code ---
+[INFO] Copying 0 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ irhusp-code ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ irhusp-code ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running irhuspminer.IrhuspMinerThresholdDropTest
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: the incremental top-k must equal mining from scratch even when the threshold drops ==> expected: <[[3]]> but was: <[]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at irhuspminer.IrhuspMinerThresholdDropTest.topKPatternLosingRegularityMustNotHidePatternsBelowTheOldThreshold(IrhuspMinerThresholdDropTest.java:64)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: MIXED: 12 of 1500 rounds differ from mining from scratch; first: trial 12, round 3, k=4, maxReg=5: incremental [[5], [5][3], [1], [2]] vs from scratch [[3], [5], [5][3], [1]] ==> expected: <0> but was: <12>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at irhuspminer.IrhuspMinerThresholdDropTest.assertChainedRoundsMatch(IrhuspMinerThresholdDropTest.java:150)
+	at irhuspminer.IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_mixed(IrhuspMinerThresholdDropTest.java:90)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: NEW_CUSTOMERS_ONLY: 22 of 1500 rounds differ from mining from scratch; first: trial 1, round 0, k=3, maxReg=4: incremental [[1], [2]] vs from scratch [[5], [1], [2]] ==> expected: <0> but was: <22>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at irhuspminer.IrhuspMinerThresholdDropTest.assertChainedRoundsMatch(IrhuspMinerThresholdDropTest.java:150)
+	at irhuspminer.IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly(IrhuspMinerThresholdDropTest.java:85)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[INFO] Running irhuspminer.regularity.RegularityTrackerTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhuspminer.IrhuspMinerStaticDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhuspminer.IrhuspMinerIncrementalDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhuspminer.utility.SequenceUtilityGroundTruthTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running preprocessing.io.TransactionReaderTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running preprocessing.BatchSplitterTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running preprocessing.SequenceBuilderTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhusprule.RuleFilterTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhusprule.RuleModelInvariantTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhusprule.IrhuspRuleIncrementalDifferentialTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] Running irhusprule.RuleMeasuresGroundTruthTest
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_mixed:90->assertChainedRoundsMatch:150 MIXED: 12 of 1500 rounds differ from mining from scratch; first: trial 12, round 3, k=4, maxReg=5: incremental [[5], [5][3], [1], [2]] vs from scratch [[3], [5], [5][3], [1]] ==> expected: <0> but was: <12>
+[ERROR]   IrhuspMinerThresholdDropTest.chainedRoundsMatchFromScratch_newCustomersOnly:85->assertChainedRoundsMatch:150 NEW_CUSTOMERS_ONLY: 22 of 1500 rounds differ from mining from scratch; first: trial 1, round 0, k=3, maxReg=4: incremental [[1], [2]] vs from scratch [[5], [1], [2]] ==> expected: <0> but was: <22>
+[ERROR]   IrhuspMinerThresholdDropTest.topKPatternLosingRegularityMustNotHidePatternsBelowTheOldThreshold:64 the incremental top-k must equal mining from scratch even when the threshold drops ==> expected: <[[3]]> but was: <[]>
+[INFO] 
+[ERROR] Tests run: 59, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.
+[ERROR] 
+[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

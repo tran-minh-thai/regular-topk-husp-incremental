@@ -69,6 +69,21 @@ def command_output(args):
         return "unavailable"
 
 
+def tree_state():
+    """The tree state as the run recorder writes it.
+
+    This used to compare command_output() of `git status --porcelain` with the
+    empty string. command_output() returns "unavailable" for an empty output,
+    so a clean tree was reported as MODIFIED, always. The lines are counted
+    here instead, and a failing git call is reported as such.
+    """
+    status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True)
+    if status.returncode != 0:
+        return "unavailable (git status failed)"
+    changed = len([line for line in status.stdout.splitlines() if line.strip()])
+    return "clean" if changed == 0 else f"MODIFIED ({changed} files)"
+
+
 def verify(injections, selector, report_dir, tool_path):
     """Runs every injection; returns the process exit code the caller should use."""
     if not pathlib.Path("pom.xml").exists():
@@ -134,7 +149,7 @@ def verify(injections, selector, report_dir, tool_path):
         "tool_sha256": sha256(tool_path),
         "engine_sha256": sha256(__file__),
         "git_commit": command_output(["git", "rev-parse", "HEAD"]),
-        "git_tree_state": "MODIFIED" if command_output(["git", "status", "--porcelain"]) != "" else "clean",
+        "git_tree_state": tree_state(),
         "platform": platform.platform(),
         "python": platform.python_version(),
         "java": command_output(["java", "-version"]),

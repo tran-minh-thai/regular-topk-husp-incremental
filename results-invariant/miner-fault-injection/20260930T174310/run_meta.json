@@ -1,0 +1,23 @@
+{
+  "run_id": "20260930T174310",
+  "note": "miner fault injection with the 100-round chain test present",
+  "command": [
+    "python3",
+    "tools/verify_miner_tests_reject_faults.py"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-09-30T17:43:10",
+  "git_commit": "f094edd4e43a5dd79f1686616bf59c0ac4634efe",
+  "git_tree": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "MODIFIED (1 files)"
+}

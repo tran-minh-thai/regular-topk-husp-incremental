@@ -24,6 +24,16 @@ Two things this tool refuses to do quietly:
   performance number. The number of redacted lines is recorded so the
   redaction itself is visible.
 
+And one thing it no longer writes at all: an absolute path of the machine the
+run was made on. Records used to carry the repository root and working
+directory as absolute paths, and Maven's own output repeats the repository
+root. That path names a user's home directory, means nothing on any other
+machine, and is exactly what a published artifact must not carry. Paths are
+now recorded relative to the repository root, and every occurrence of the
+repository root or the home directory in the captured output is replaced by a
+placeholder. The number of replacements is recorded, like the timing
+redaction, so the scrubbing is visible rather than silent.
+
 Usage:
     python3 tools/run_and_record.py --into results-invariant/some-question -- mvn -o test
 """
@@ -40,6 +50,8 @@ import sys
 MACHINE_INDEPENDENT_TREES = {"results-invariant", "results-probe"}
 TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed", re.IGNORECASE)
 REDACTED = "[timing redacted: machine-dependent, not kept in this tree]"
+ROOT_PLACEHOLDER = "<repository root>"
+HOME_PLACEHOLDER = "<home>"
 
 
 def first_line(args, cwd=None):
@@ -68,6 +80,28 @@ def redact_timing(text):
         else:
             kept.append(line)
     return "\n".join(kept) + ("\n" if text.endswith("\n") else ""), redacted
+
+
+def scrub_paths(text, root):
+    """Replace the repository root, then the home directory, by placeholders.
+
+    The root goes first because it lies inside the home directory: the other
+    order would leave '<home>/...' fragments that still name the layout of
+    this machine. Returns the scrubbed text and the number of replacements.
+    """
+    home = str(pathlib.Path.home())
+    count = 0
+    for absolute, placeholder in ((str(root), ROOT_PLACEHOLDER), (home, HOME_PLACEHOLDER)):
+        count += text.count(absolute)
+        text = text.replace(absolute, placeholder)
+    return text, count
+
+
+def relative_to_root(path, root):
+    try:
+        return pathlib.Path(path).resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return "(outside the repository)"
 
 
 def main():
@@ -108,6 +142,15 @@ def main():
         stdout, n1 = redact_timing(stdout)
         stderr, n2 = redact_timing(stderr)
         redacted = n1 + n2
+    stdout, p1 = scrub_paths(stdout, root)
+    stderr, p2 = scrub_paths(stderr, root)
+    recorded_command = []
+    p3 = 0
+    for argument in command:
+        scrubbed, n = scrub_paths(argument, root)
+        recorded_command.append(scrubbed)
+        p3 += n
+    scrubbed_paths = p1 + p2 + p3
 
     stamp = started.strftime("%Y%m%dT%H%M%S")
     target = target_parent / stamp
@@ -118,11 +161,12 @@ def main():
     meta = {
         "run_id": stamp,
         "note": args.note,
-        "command": command,
-        "repository_root": str(root),
-        "working_directory": str(pathlib.Path.cwd()),
+        "command": recorded_command,
+        "repository": root.name,
+        "working_directory": relative_to_root(pathlib.Path.cwd(), root),
         "tree_kind": "machine-independent" if machine_independent else "machine-dependent",
         "timing_lines_redacted": redacted,
+        "absolute_paths_scrubbed": scrubbed_paths,
         "exit_code": result.returncode,
         "started_at": started.isoformat(timespec="seconds"),
         "git_commit": commit,
@@ -139,7 +183,8 @@ def main():
 
     sys.stdout.write(result.stdout)
     sys.stderr.write(result.stderr)
-    print(f"\nrecorded: {target}" + (f"  ({redacted} timing lines redacted)" if redacted else ""))
+    print(f"\nrecorded: {target}" + (f"  ({redacted} timing lines redacted)" if redacted else "")
+          + (f"  ({scrubbed_paths} absolute paths scrubbed)" if scrubbed_paths else ""))
     return result.returncode
 
 

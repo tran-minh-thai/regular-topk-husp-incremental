@@ -100,4 +100,32 @@ final class GrowthScenarios {
         }
         return new SequenceDatabase(m);
     }
+
+    /**
+     * One round of new customers whose items DRIFT: this round's items are
+     * drawn from ids 1 + shift .. maxItem + shift. Items bought early stop
+     * appearing, so patterns built from them gain nothing while sequences keep
+     * being appended, and eventually lose regularity. A stationary generator
+     * never produces that, and the top-k threshold then almost never falls:
+     * measured over 2 000 rounds of 100-round chains with regularity
+     * thresholds of 20 to 59, it never did.
+     */
+    static SequenceDatabase growWithDrift(Random rnd, SequenceDatabase db, int maxItem, int shift) {
+        Map<String, QSequence> m = new LinkedHashMap<>(db.asMap());
+        int added = 1 + rnd.nextInt(3);
+        for (int a = 0; a < added; a++) {
+            String cid = "c" + (m.size() + 1);
+            int numElements = 1 + rnd.nextInt(2);
+            List<Element> elements = new ArrayList<>();
+            for (int e = 0; e < numElements; e++) {
+                List<ItemUtility> items = new ArrayList<>();
+                for (ItemUtility it : randomElement(rnd, e + 1, maxItem).getItems()) {
+                    items.add(new ItemUtility(it.getItemId() + shift, it.getQuantity(), it.getUnitProfit()));
+                }
+                elements.add(new Element(e + 1, items));
+            }
+            m.put(cid, new QSequence(cid, elements));
+        }
+        return new SequenceDatabase(m);
+    }
 }

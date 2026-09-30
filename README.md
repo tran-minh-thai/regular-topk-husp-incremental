@@ -35,7 +35,16 @@ utility** và **đều đặn**. Bản gia tăng cập nhật kết quả từ v
   xác**, không quét lại — chỉ hỏi lại độ đều đặn với cỡ cơ sở dữ liệu mới;
 - mẫu **bị chạm** được quét lại trên cơ sở dữ liệu đã lớn;
 - ứng viên **mới** chỉ tìm trong các mặt hàng mà lô cập nhật mang vào, nhưng
-  một khi tìm thấy nút mới thì **toàn bộ cây con dưới nó** được duyệt đầy đủ.
+  một khi tìm thấy nút mới thì **toàn bộ cây con dưới nó** được duyệt đầy đủ;
+- ngưỡng Top-k **có thể giảm** giữa hai vòng: một mẫu trong Top-k không xuất
+  hiện thêm lần nào sẽ có khoảng biên cuối giãn ra khi thêm chuỗi, có thể mất
+  tính đều đặn và rời Top-k. Vì vậy sàn cắt tỉa **không** lấy ngưỡng vòng
+  trước, mà lấy utility lớn thứ k' (mặc định k' = k) trong các nút đang theo
+  dõi còn đều đặn trên cơ sở dữ liệu mới — không bao giờ vượt ngưỡng thật;
+- mỗi nút (và gốc) ghi **cận lớn nhất của các con bị cắt theo cận utility**.
+  Khi sàn hạ xuống tới giá trị ấy, các con chưa theo dõi của nút được mở rộng
+  lại trên toàn bộ tập mặt hàng; nếu chưa tới thì giá trị được mang sang vòng
+  sau.
 
 Độ đều đặn được tính **lười** — tính lại tại thời điểm hỏi, không đóng băng —
 vì một mẫu có thể xấu đi chỉ do cơ sở dữ liệu dài thêm, dù nó không xuất hiện
@@ -89,7 +98,8 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │   │   ├── utility/              Pattern, SequenceUtility (utility, cận trên, PEU)
 │   │   ├── IrhuspMinerStatic     khai thác tĩnh + Expand
 │   │   ├── IrhuspMinerIncremental  cập nhật gia tăng
-│   │   ├── MiningResult          Top-k + ngưỡng cuối + cây sống sót
+│   │   ├── MiningResult          Top-k + ngưỡng cuối + cây sống sót + cận nhánh bị cắt
+│   │   ├── MinerWorkCounters     bộ đếm công việc, không phụ thuộc máy
 │   │   ├── CandidateNode, LdbPartition
 │   └── irhusprule/
 │       ├── SequentialRule        luật + bốn đại lượng đếm + bảy độ đo
@@ -130,13 +140,18 @@ Mọi script chuyển đổi phải xuất ra CSV đúng các cột sau trước
 customer_id,timestamp,item_id,quantity,unit_profit
 ```
 
+`unit_profit` phải **dương**. Cận trên utility dùng để cắt tỉa (TSU) coi phần
+utility còn lại bằng 0 là "không còn gì để mở rộng"; khi có mặt hàng đơn giá 0,
+cận ấy có thể nhỏ hơn utility của chính mẫu, và việc cắt tỉa — tĩnh lẫn gia
+tăng — không còn chính xác.
+
 ## `tools/`
 
 | công cụ | việc |
 |---|---|
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
-| `verify_rule_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất và đòi bộ kiểm phải đỏ ở từng ca |
-| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy |
+| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
+| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
 | `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 
 ```bash

@@ -82,6 +82,12 @@ def redact_timing(text):
     return "\n".join(kept) + ("\n" if text.endswith("\n") else ""), redacted
 
 
+def tree_state(root):
+    status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=root)
+    changed_files = len([line for line in status.stdout.splitlines() if line.strip()])
+    return "clean" if changed_files == 0 else f"MODIFIED ({changed_files} files)"
+
+
 def scrub_paths(text, root):
     """Replace the repository root, then the home directory, by placeholders.
 
@@ -125,13 +131,16 @@ def main():
     target_parent = pathlib.Path(args.into).resolve()
     machine_independent = bool(MACHINE_INDEPENDENT_TREES.intersection(target_parent.parts))
 
+    # The tree state that describes the code which ran is the state BEFORE the run. A command
+    # may legitimately write into the tree (a tool writing its own report), and reading the
+    # state afterwards would then call a clean run modified. The state after the run is kept
+    # too, when it differs, so a command that altered tracked sources is still visible.
+    tree_before = tree_state(root)
+    commit = first_line(["git", "rev-parse", "HEAD"], cwd=root)
     started = datetime.datetime.now()
     result = subprocess.run(command, capture_output=True, text=True)
     finished = datetime.datetime.now()
-
-    status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=root)
-    changed_files = len([line for line in status.stdout.splitlines() if line.strip()])
-    commit = first_line(["git", "rev-parse", "HEAD"], cwd=root)
+    tree_after = tree_state(root)
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         print(f"refusing to record: could not read HEAD of {root} ({commit})", file=sys.stderr)
         return 2
@@ -170,13 +179,15 @@ def main():
         "exit_code": result.returncode,
         "started_at": started.isoformat(timespec="seconds"),
         "git_commit": commit,
-        "git_tree": "clean" if changed_files == 0 else f"MODIFIED ({changed_files} files)",
+        "git_tree": tree_before,
         "platform": platform.platform(),
         "machine": platform.machine(),
         "python": platform.python_version(),
         "java": first_line(["java", "-version"]),
         "maven": first_line(["mvn", "-v"]),
     }
+    if tree_after != tree_before:
+        meta["git_tree_after_run"] = tree_after
     if not machine_independent:
         meta["finished_at"] = finished.isoformat(timespec="seconds")
     (target / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")

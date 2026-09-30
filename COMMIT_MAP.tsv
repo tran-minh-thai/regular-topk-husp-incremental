@@ -1,0 +1,33 @@
+# Commit hashes before and after the history rewrite of 2026-09-30.
+# The rewrite replaced absolute paths of the development machine inside 19
+# artifact files (run_meta.json, stdout.txt, report.json) by placeholders --
+# <repository root>, <repository root>/.., <home> -- and changed nothing else,
+# except one commit message wording. Artifacts keep the commit they recorded
+# at run time, which is the OLD hash: look it up in the first column.
+# Commits whose two hashes are equal were not rewritten.
+old_commit	new_commit	subject
+3a1b6893b661b9c03d10c188760e350533a71ecb	3a1b6893b661b9c03d10c188760e350533a71ecb	Set up the repository layout
+40e2a83919688d56f49a8129141f53e31ed823f3	40e2a83919688d56f49a8129141f53e31ed823f3	Add the dataset selection criteria and the chosen datasets
+a074d424505321a12fcff1fb876e13fdb051a740	4ad70003ae54065b199d1e61dd15f298efa07615	Add sequential pattern miner, rule generation and rule maintenance
+f43daf79acb0ccbeafff363b3a96755cbae74ebf	1b3925513e69e59acd8ef61a39b4c23d80747365	Record a test suite run made from a clean tree
+0ff55a0024e9db7bcec4b18003628a6c49d3ad7c	0253f666bae57fd61745ed0bcca2da6527fca2b1	Record the history rewrite and the run records it invalidated
+15b28d1ee55686e2767a965f6a1f13704b519740	4d076c7391336db4ddb035e77096247b543995fa	Remove references to documents that are not in this repository
+473b9f45d0c8b7216d9e3d7c3aca6adaaa37bc03	89d0693e8a304de2643e12c0c78613fd8ad51180	Reduce the repository to source code and dataset scripts
+9e87772a98adbfd43b7aa87c9e6d2686f143d688	c072591b99b86ba395b7867968b550faa47da9b8	Restore the experiment artifacts and the run instructions
+7c701f57995a8dd8ca2a29fc4c4e12e135f2e155	c9653b0389cc59d7a32836fe33c8f9b181cd62bb	Make artifact provenance checkable, and stop the recorder from lying
+25a8eae8f8ee9213c6fbb0688cf26e0bf99d5a83	c3ead04ef14b1764b89e42b66fd742b29145b935	Keep absolute paths of this machine out of run records
+1bb686fac37e69a8c43a3b857c9719e452ba9c76	e6ce2f74e97f5d23253de7b64c0d29ce4f745609	Add tests for a top-k threshold that drops between growth rounds
+e727561d2888d7a26a1b7a2033650f88112d2511	c4ba4d64a6a2c3399296baff4adc7c85e987590a	Record the suite before the fix: three expected failures
+8cec2e2cb41fba38256e69e9ad38cd0cae63d07f	32bead99169508c4f56cfc5e4afa33202810016a	Keep incremental mining exact when the top-k threshold falls
+1d01b5b57817d02b11d867ca71e656e33e8967e9	b987cc62919950a6dac7a519367998602c7bb103	Check that the miner tests reject faults in the threshold-drop handling
+8c22adce5858a7e8338abec06e9f9b45b212f6e6	2cf9061a022409ba59d375dcc4bf398b55e09f04	Record the tree state the command ran from, not the one it left
+ec0ec301ad08b74e90cf7f57ef674918619d7602	972e0fb84e0b87ce2fbfe81b13067923710732ee	Record the full suite after the threshold-drop fix
+10aa9504b5cd6a6fce1061a442c0bf39aff99053	25d99cdb6f1c8d93e01af1a6cc3886f004e45151	Record the pruning-buffer chains and their work counters
+8a6195b1c6ad4d764a9ec0181f979babb6d73b58	6288f9bf43b4c7aa0e52ac7cf18ff161368640a8	Record the miner fault injection: four of four caught
+72787eadde21f63cce1feafaa079ff4babd2852a	179c701c6564ac978f020b10c473bd394db01501	Record the rule fault injection after the engine moved
+8cb325bd91bd57def3744f760e3cb59c11dfccef	f901e1cf04f8e66c8a357cb31df978afc2fb8ae3	Record the source language check
+b59b879bdc474361b38dfb3323fde52a8a38edd5	2682c67f57f546cef036a3204ca27c05863aa298	Record the artifact provenance check
+de03fd30160489d8b1c34c3f354d60d7f0a35715	bf1ee2b850ac29824c2fa07fe84ac8991c528771	Report a clean tree as clean in fault-injection reports
+9327e8bb02928df0d757d5cd73b784a345e0ec55	784d0bd55f12aa907952bca85f506961c79a172e	Record the miner fault injection with a truthful tree state
+f5454ab09bbcef01cf82c29266dad41eace5aa83	a5f5adf9126f7ee7e927ad32d800b114c78651d0	Record the rule fault injection with a truthful tree state
+33d5ae36d3768f049b88a292203417beb381c24e	6db8a31564c2fac42f6bdacc98f20a27c136a949	Record the artifact provenance check

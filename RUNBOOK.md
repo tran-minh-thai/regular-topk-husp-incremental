@@ -127,6 +127,11 @@ Một lượt của nhánh chính xác (mọi nhánh trừ T2a) mà khác khai t
 vòng nào thì lượt ấy thoát mã 1 và **chiến dịch dừng**: báo ngay, kèm hồ sơ của
 lượt ấy (nó ghi vòng sai đầu tiên).
 
+Một lượt của nhánh gia tăng có vòng mà một mặt hàng chuyển từ không đều đặn sang
+đều đặn (cột `items_turned_regular` khác 0) thì thoát mã 5 và **chiến dịch dừng**:
+chỉ thêm chuỗi mới vào cuối thì không khoảng cách nào ngắn lại, nên vòng ấy nghĩa
+là mô hình tăng trưởng hoặc phần tính độ đều đặn sai ở đâu đó. Báo ngay.
+
 ## Cổng chi phí
 
 Trước mỗi kịch bản, xem ước tính:

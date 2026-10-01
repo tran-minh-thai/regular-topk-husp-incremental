@@ -35,11 +35,12 @@ SPMF = {
     "BIBLE": (21369, 36369, "BIBLE", None),
     "BMS1": (39601, 59601, "BMS1", None),
     "KOSARAK10K": (1000, 10000, "KOSARAK", 10000),
-    "C8T1S5I8N5K": (27133, 47133, "C8T1S5I8N5K", None),
+    # 47132: the file's last line is a lone "-2", a sequence without items (decision 2026-10-01).
+    "C8T1S5I8N5K": (27133, 47132, "C8T1S5I8N5K", None),
 }
 RETAIL = {
-    "ONLINE_RETAIL_II": sources.read_online_retail,
-    "COMPLETE_JOURNEY": sources.read_complete_journey,
+    "ONLINE_RETAIL_II": (sources.read_online_retail, f"{sources.ONLINE_RETAIL_UNIT} GBP"),
+    "COMPLETE_JOURNEY": (sources.read_complete_journey, f"{sources.COMPLETE_JOURNEY_UNIT} USD"),
 }
 HEADER = "customer_id,timestamp,item_id,quantity,unit_profit\n"
 
@@ -235,7 +236,8 @@ def main(argv=None):
                                  manifest_root=pathlib.Path(a.manifest_dir))
         return 0 if ok else 1
 
-    database, drops = RETAIL[a.dataset](a.source)
+    reader, money_unit = RETAIL[a.dataset]
+    database, drops = reader(a.source)
     weeks = protocols.weeks_with_events(database)
     last = weeks[-1]
     if a.profile:
@@ -255,7 +257,8 @@ def main(argv=None):
             print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
         return 0
     source = {"files": [{"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source)}],
-              "provenance": a.provenance, "full": write_full(a.dataset, database, out_root)}
+              "provenance": a.provenance, "unit_profit_unit": money_unit,
+              "full": write_full(a.dataset, database, out_root)}
     parts = protocols.split_by_week(database, a.w0)
     ok = emit_split(a.dataset, database, parts, "week", len(parts) - 1, None, out_root, source, drops, w0=a.w0,
                     manifest_root=pathlib.Path(a.manifest_dir))

@@ -150,8 +150,16 @@ class RetailAssemblyTest(unittest.TestCase):
         lines = [("c1", "i", (1,), 0, "A", 1), ("c1", "i", (1,), 0, "Z", 1)]
         database = sources._assemble(lines, drops, {"A": [1], "Z": [0.004]})
         self.assertEqual(database, [Sequence("c1", [Event(1, 0, ((1, 1, 100),))])])
-        self.assertEqual(drops["item whose median unit price rounds to 0 cents"], 1)
-        self.assertEqual(drops["line of an item whose median unit price rounds to 0 cents"], 1)
+        self.assertEqual(drops["item whose median unit price rounds to 0 money units"], 1)
+        self.assertEqual(drops["line of an item whose median unit price rounds to 0 money units"], 1)
+
+    def test_a_smaller_money_unit_keeps_an_item_cents_would_drop(self):
+        import decimal
+        drops = collections.Counter()
+        lines = [("c1", "i", (1,), 0, "A", 1), ("c1", "i", (1,), 0, "Z", 20000)]
+        database = sources._assemble(lines, drops, {"A": [1], "Z": [0.00207]}, decimal.Decimal("0.0001"))
+        self.assertEqual(database, [Sequence("c1", [Event(1, 0, ((1, 1, 10000), (2, 20000, 21)))])])
+        self.assertEqual(sum(drops.values()), 0)
 
     def test_cents_round_half_up(self):
         self.assertEqual([sources.cents(v) for v in ("0.125", "0.124", "2", "1.005")], [13, 12, 200, 101])

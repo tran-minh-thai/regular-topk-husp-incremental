@@ -13,9 +13,9 @@ Mã chỉ dùng thư viện chuẩn của Python, để chạy được trên m�
 |---|---|---|---|---|
 | SIGN, LEVIATHAN, FIFA, BIBLE, BMS1 | `huspm-datasets`, bản phát hành `v1.2.1-measured-quantity` | 230, 2834, 10450, 21369, 39601 chuỗi đầu tệp (cột OD.Num, Bảng 16 của Pre-HUSPM) | phần còn lại | so trực tiếp với Pre-HUSPM |
 | KOSARAK10K | như trên: 10.000 dòng chuỗi đầu của `KOSARAK_seq.txt` | 1000 | 9000 | cùng cỡ Kosarak10k của Pre-HUSPM (10.000 chuỗi, OD.Num 1000) |
-| C8T1S5I8N5K | như trên | 27.133 | 20.000 | sự kiện nhiều mặt hàng; như dự án 03 |
-| Online Retail II | UCI, `online_retail_II.xlsx` | các tuần đầu (tham số `--w0`) | mỗi tuần một lô | dữ liệu thật |
-| The Complete Journey | dunnhumby, `transaction_data.csv` | các tuần đầu (`--w0`) | mỗi tuần một lô | dữ liệu thật |
+| C8T1S5I8N5K | như trên; 47.132 chuỗi (dòng cuối tệp là `-2`, chuỗi rỗng, bị bỏ) | 27.133 | 19.999 | sự kiện nhiều mặt hàng; như dự án 03 |
+| Online Retail II | UCI, `online_retail_II.xlsx` | tuần 0..5 (`--w0 5`) | mỗi tuần một lô, 100 lô | dữ liệu thật |
+| The Complete Journey | dunnhumby, `transaction_data.csv` | tuần 0..11 (`--w0 11`) | mỗi tuần một lô, 91 lô | dữ liệu thật |
 
 Tệp nguồn SPMF được chọn theo **mã băm trong manifest của bản phát hành**, không theo tên tệp;
 số chuỗi lệch bảng trên thì công cụ dừng.
@@ -43,8 +43,11 @@ tổng phần tăng).
 - **The Complete Journey.** Bỏ dòng có số lượng hoặc giá trị bán ≤ 0. Sự kiện là một giỏ hàng;
   tuần là cột `WEEK_NO`.
 - Cả hai: mặt hàng lặp trong một sự kiện được cộng số lượng; lợi nhuận đơn vị của một mặt hàng là
-  **đơn giá trung vị, đổi sang xu** (làm tròn nửa lên). Mặt hàng có trung vị làm tròn thành 0 xu bị
-  bỏ, và manifest đếm số dòng mất theo đó. Mã mặt hàng được đánh số 1.. theo thứ tự mã gốc.
+  **đơn giá trung vị, đổi sang số nguyên đơn vị tiền** (làm tròn nửa lên): xu cho Online Retail II,
+  **một phần trăm xu** cho The Complete Journey — ở đó có sản phẩm bán theo số lượng hàng chục nghìn
+  với đơn giá trung vị chỉ khoảng 0,0021, và tính theo xu thì 27 sản phẩm thành 0 và mất khoảng 7,5%
+  giá trị bán. Manifest ghi đơn vị (`unit_profit_unit`); mặt hàng nào vẫn làm tròn thành 0 thì bị bỏ
+  và được đếm. Mã mặt hàng được đánh số 1.. theo thứ tự mã gốc.
   Thứ tự chuỗi là thứ tự khách hàng mua lần đầu; mốc thời gian của sự kiện là hạng của nó theo
   thời gian, nên hai hoá đơn cùng phút của một khách vẫn là hai sự kiện.
 - Lô t gồm mọi sự kiện của tuần W0 + t; tuần không có giao dịch vẫn là một lô, rỗng.

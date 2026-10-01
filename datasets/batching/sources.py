@@ -106,31 +106,32 @@ def read_spmf(seq_path, eui_path, limit=None):
 CENT = decimal.Decimal("0.01")
 
 
+def to_units(value, unit):
+    """A money amount as a whole number of `unit`s, rounding halves up."""
+    return int((decimal.Decimal(str(value)) / unit).quantize(decimal.Decimal(1), rounding=decimal.ROUND_HALF_UP))
+
+
 def cents(value):
-    """A money amount in whole cents, rounding halves up, refusing anything not positive."""
-    return int(decimal.Decimal(str(value)).quantize(CENT, rounding=decimal.ROUND_HALF_UP) * 100)
+    """A money amount in whole cents, rounding halves up."""
+    return to_units(value, CENT)
 
 
-def _median_cents(values):
-    return cents(statistics.median(decimal.Decimal(str(v)) for v in values))
-
-
-def _assemble(lines, drops, unit_prices):
+def _assemble(lines, drops, unit_prices, unit=CENT):
     """Turns kept lines into the model.
 
     lines: list of (customer, event key, sort key, week, item code, quantity)
     unit_prices: item code -> list of unit prices of the kept lines
 
     Items get ids 1.. in the order of their codes, so a rebuild gives the same ids. The unit
-    profit of an item is its median unit price in cents, the quantity of an item in an event is
+    profit of an item is its median unit price in whole `unit`s, the quantity of an item in an event is
     the sum over its lines. Events are ordered in time by their sort key; the sort key's rank
     becomes the timestamp, which keeps two events of one customer at the same minute distinct.
     """
     profit_cents = {}
     for code, prices in unit_prices.items():
-        value = _median_cents(prices)
+        value = to_units(statistics.median(decimal.Decimal(str(v)) for v in prices), unit)
         if value <= 0:
-            drops["item whose median unit price rounds to 0 cents"] += 1
+            drops["item whose median unit price rounds to 0 money units"] += 1
             continue
         profit_cents[code] = value
     item_id = {code: i + 1 for i, code in enumerate(sorted(profit_cents))}
@@ -138,7 +139,7 @@ def _assemble(lines, drops, unit_prices):
     events = {}
     for customer, event_key, sort_key, week, code, quantity in lines:
         if code not in item_id:
-            drops["line of an item whose median unit price rounds to 0 cents"] += 1
+            drops["line of an item whose median unit price rounds to 0 money units"] += 1
             continue
         key = (customer, event_key)
         if key not in events:
@@ -257,7 +258,15 @@ def read_online_retail(xlsx_path):
         week = (moment.date().toordinal() - monday) // 7
         lines.append((customer, invoice, (moment, invoice), week, code, quantity))
     drops["rows kept"] = len(lines)
-    return _assemble(lines, drops, unit_prices), dict(drops)
+    return _assemble(lines, drops, unit_prices, ONLINE_RETAIL_UNIT), dict(drops)
+
+
+# Money units of the unit profits. Cents for Online Retail II. For The Complete Journey a hundredth
+# of a cent: some products are sold by quantities in the tens of thousands at a fraction of a cent
+# per unit (median unit price down to about 0.0021), and in cents 27 products round to zero and
+# would be dropped, about 7.5% of the sales value.
+ONLINE_RETAIL_UNIT = CENT
+COMPLETE_JOURNEY_UNIT = decimal.Decimal("0.0001")
 
 
 def read_complete_journey(csv_path):
@@ -289,4 +298,4 @@ def read_complete_journey(csv_path):
             lines.append((row["household_key"], basket, sort_key, week, code, quantity))
             unit_prices[code].append(sales / quantity)
     drops["rows kept"] = len(lines)
-    return _assemble(lines, drops, unit_prices), dict(drops)
+    return _assemble(lines, drops, unit_prices, COMPLETE_JOURNEY_UNIT), dict(drops)

@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Check that the tests of the fast incremental miner REJECT wrong implementations.
+
+Each fault below is injected into the sources one at a time, the tests of the
+fast incremental miner and of the counters are run, and they must fail. The
+first six are the faults the work order names; the others guard the parts the
+order does not name but the argument rests on (the bound of a touched node,
+reading the unchanged sequences, the regularity filters, the floor) and the
+counters, which are quoted only once their tests have caught a wrong count.
+
+The engine -- landing checks, restoring the sources, the report -- is shared
+and lives in fault_injection.py.
+
+Usage, from the repository root (the directory holding pom.xml):
+    python3 tools/verify_fastincremental_tests_reject_faults.py [--report-dir DIR]
+"""
+
+import argparse
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fault_injection  # noqa: E402
+
+FC = "src/main/java/irhuspminer/fastcore"
+MINER = f"{FC}/FastIncrementalMiner.java"
+GDB = f"{FC}/GrowingDatabase.java"
+STATIC = f"{FC}/FastTopKMiner.java"
+TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
+                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest")
+
+INJECTIONS = [
+    # ----- the six faults of the work order -----
+    {
+        "name": "untouched-trailing-gap-not-updated",
+        "file": MINER,
+        "find": "        if (node.occ.reg(db.numSeq) > maxReg) {\n            stats.stepBCutByRegularity++;",
+        "replace": "        if (node.occ.reg(db.oldNumSeq) > maxReg) {\n            stats.stepBCutByRegularity++;",
+        "expected_matches": 1,
+        "what": "reads the regularity of tracked nodes against the previous number of sequences, so the "
+                "trailing gap of an untouched node does not widen",
+    },
+    {
+        "name": "touched-node-refreshed-on-new-sequences-only",
+        "file": MINER,
+        "find": "            int firstPos = projection.pos[start];\n            long ruNew = db.remUtils[firstPos];",
+        "replace": "            if (!db.isNew(s)) {\n                continue;\n            }\n"
+                   "            int firstPos = projection.pos[start];\n            long ruNew = db.remUtils[firstPos];",
+        "expected_matches": 1,
+        "what": "refreshes a touched node from the added sequences only, ignoring the extended ones",
+    },
+    {
+        "name": "swu-old-contribution-not-subtracted",
+        "file": GDB,
+        "find": "                swu[x] -= oldUtility;",
+        "replace": "                // old contribution not subtracted",
+        "expected_matches": 1,
+        "what": "adds the new version's utility to the sequence-weighted utility without taking the old off",
+    },
+    {
+        "name": "eucs-old-contribution-not-subtracted",
+        "file": GDB,
+        "find": "        if (oldEvents > 0) {\n            applyPairs(s, oldEvents, -oldUtility);\n        }",
+        "replace": "        // old pair contributions not subtracted",
+        "expected_matches": 1,
+        "what": "adds the new version's co-occurrences without taking the old ones off",
+    },
+    {
+        "name": "inverted-index-ignores-appended-events",
+        "file": GDB,
+        "find": "            if (!wasThere) {\n                OccurrenceList occ = itemOcc[x];",
+        "replace": "            if (!wasThere && oldEvents == 0) {\n                OccurrenceList occ = itemOcc[x];",
+        "expected_matches": 1,
+        "what": "updates the inverted index for added sequences only, not for items an extension brings in",
+    },
+    {
+        "name": "pair-regularity-from-the-previous-round",
+        "file": GDB,
+        "find": "        if (summary == null || summary[0] != itemVersion[lo] || summary[1] != itemVersion[hi]) {",
+        "replace": "        if (summary == null) {",
+        "expected_matches": 1,
+        "what": "keeps a pair's shared sequences as computed in an earlier round after a batch changed them",
+    },
+    {
+        "name": "look-ahead-bound-recorded",
+        "file": MINER,
+        "find": "                    stats.cutByBound++;\n                    record(node, peu[it]);",
+        "replace": "                    stats.cutByBound++;\n                    record(node, bound);",
+        "expected_matches": 1,
+        "what": "records the threshold-dependent look-ahead bound instead of PEU for a candidate it cut",
+    },
+    # ----- parts the argument rests on -----
+    {
+        "name": "old-remaining-utility-not-reduced",
+        "file": MINER,
+        "find": "                long ruOld = db.remUtils[firstPos] - db.appendedUtility(s);",
+        "replace": "                long ruOld = db.remUtils[firstPos];",
+        "expected_matches": 1,
+        "what": "takes off the old version's contribution with the new version's remaining utility",
+    },
+    {
+        "name": "unchanged-sequences-never-read",
+        "file": MINER,
+        "find": "        if (unchanged.length == 0) {\n            full = touchedPart;",
+        "replace": "        if (true) {\n            full = touchedPart;",
+        "expected_matches": 1,
+        "what": "evaluates a discovered candidate on the touched sequences only",
+    },
+    {
+        "name": "unread-bound-without-unchanged-utility",
+        "file": MINER,
+        "find": "                unread += db.seqUtility[s];",
+        "replace": "                unread += 0;",
+        "expected_matches": 1,
+        "what": "bounds a candidate over the unread sequences without counting their utility",
+    },
+    {
+        "name": "parent-occurrence-trailing-gap-one-too-long",
+        "file": MINER,
+        "find": "        return Math.max(worst, (long) n + 1 - previous);",
+        "replace": "        return Math.max(worst, (long) n + 2 - previous);",
+        "expected_matches": 1,
+        "what": "measures the trailing gap of the shared sequences one too long, cutting regular patterns",
+    },
+    {
+        "name": "floor-from-the-best-instead-of-the-k-prime-th",
+        "file": MINER,
+        "find": "        return regular.get(kPrime - 1);",
+        "replace": "        return regular.get(0);",
+        "expected_matches": 1,
+        "what": "takes the floor from the best tracked regular utility, above the k'-th",
+    },
+    {
+        "name": "reexpansion-needs-strictly-more",
+        "file": MINER,
+        "find": "            if (entry.getValue() >= cut()) {",
+        "replace": "            if (entry.getValue() > cut()) {",
+        "expected_matches": 1,
+        "what": "re-expands a parent only when its record is strictly above the cut, losing exact ties",
+    },
+    # ----- counters -----
+    {
+        "name": "counter-unchanged-visits-counted-as-touched",
+        "file": MINER,
+        "find": "        if (db.isLdb(s)) {\n            stats.ldbSequenceVisits++;",
+        "replace": "        if (true) {\n            stats.ldbSequenceVisits++;",
+        "expected_matches": 1,
+        "what": "counts every sequence visit as a visit to a touched sequence",
+    },
+    {
+        "name": "counter-step-a-projection-not-counted",
+        "file": MINER,
+        "find": "            countVisit(s);\n            if (stepA) {\n                stats.stepAVisits++;\n            }\n"
+                "            projectSequence(",
+        "replace": "            countVisit(s);\n            projectSequence(",
+        "expected_matches": 1,
+        "what": "does not count the visits step A makes while projecting touched nodes",
+    },
+    {
+        "name": "counter-discovery-not-counted",
+        "file": MINER,
+        "find": "                stats.discoveredInStepC += roundTree.size() - before;",
+        "replace": "                stats.discoveredInStepC += 0;",
+        "expected_matches": 1,
+        "what": "does not count the nodes discovered in step C",
+    },
+    {
+        "name": "static-counter-bound-visits-not-counted",
+        "file": STATIC,
+        "find": "            stats.sequenceVisits++;\n            int evBase = seqEvtStart[s];\n"
+                "            for (int j = start; j < i; j++) {\n                int p = plist.pos[j];\n"
+                "                if (p < 0) {",
+        "replace": "            int evBase = seqEvtStart[s];\n"
+                   "            for (int j = start; j < i; j++) {\n                int p = plist.pos[j];\n"
+                   "                if (p < 0) {",
+        "expected_matches": 1,
+        "what": "the static core does not count the visits made while bounding with PEU",
+    },
+]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-dir", default="results-invariant/fastincremental-fault-injection",
+                        help="directory the report is written under")
+    args = parser.parse_args()
+    return fault_injection.verify(INJECTIONS, TEST_SELECTOR, args.report_dir, __file__)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

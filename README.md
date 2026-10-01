@@ -64,6 +64,25 @@ và mọi lần cắt ghi dưới nút cha một cận **không phụ thuộc ng
 gia tăng sau dùng được. Mười sáu tổ hợp cờ đều phải trả về cùng Top-k với bộ
 đối chiếu.
 
+**Bản gia tăng nhanh.** `fastcore/FastIncrementalMiner` chạy đúng bốn bước của
+bản gia tăng định nghĩa trên bố trí của lõi nhanh, và giữ trạng thái qua các
+vòng: cơ sở dữ liệu tăng dần (`GrowingDatabase`: hàng của chuỗi ghi nối, mã mặt
+hàng dày đặc, chỉ mục ngược, SWU và giá trị đồng xuất hiện duy trì theo lô), cây
+theo dõi với utility, cận và danh sách xuất hiện của từng nút, và các bản ghi
+nhánh bị cắt. Mỗi bước chỉ đọc phần lập luận cần:
+
+- bước A đi xuống cây mang theo phép chiếu **trên chuỗi bị chạm**; nút có phép
+  chiếu rỗng thì cả cây con không bị chạm, không đọc gì; nút bị chạm được cập
+  nhật bằng hiệu số (bỏ đóng góp của bản cũ, cộng của bản mới — bản cũ là tiền
+  tố của bản mới nên đọc được từ cùng các hàng);
+- bước C chỉ đọc chuỗi không đổi khi chỉ mục ngược cho thấy có chuỗi chứa cả mẫu
+  cha lẫn mặt hàng mới, và cận tính không cần đọc chúng chưa đủ để cắt;
+- trước mọi phép chiếu, ứng viên bị cắt nếu tập chuỗi có thể chứa nó đã không
+  đều đặn: tập chuỗi chứa hai mặt hàng của nó, hoặc chứa nút cha và mặt hàng mới.
+
+Mọi lựa chọn trong `FastIncrementalMiner.Options` không làm đổi Top-k; điều đó
+được kiểm sau từng vòng.
+
 ### IRHUSP-Rule — `src/main/java/irhusprule/`
 
 Từ mỗi mẫu Top-k có từ hai itemset trở lên, tách tại mọi **vị trí tách** để
@@ -114,8 +133,10 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │   │   ├── IrhuspMinerIncremental  cập nhật gia tăng
 │   │   ├── MiningResult          Top-k + ngưỡng cuối + cây sống sót + cận nhánh bị cắt
 │   │   ├── MinerWorkCounters     bộ đếm công việc, không phụ thuộc máy
-│   │   ├── fastcore/             lõi tĩnh Top-k nhanh (FastTopKMiner, FastCoreConfig, FastCoreStatistics)
+│   │   ├── fastcore/             lõi Top-k nhanh: tĩnh (FastTopKMiner) và gia tăng (FastIncrementalMiner,
+│   │   │                         GrowingDatabase, IncrementalStatistics)
 │   │   ├── CandidateNode, LdbPartition
+│   ├── checks/                   công cụ đọc dữ liệu đã chia lô: so từng vòng với khai thác lại, thăm dò bộ lọc
 │   └── irhusprule/
 │       ├── SequentialRule        luật + bốn đại lượng đếm + bảy độ đo
 │       ├── IrhuspRuleMiner       sinh toàn bộ tập luật từ đầu
@@ -165,7 +186,7 @@ tăng — không còn chính xác.
 | công cụ | việc |
 |---|---|
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
-| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
+| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py`, `verify_fastincremental_tests_reject_faults.py`, `verify_dataset_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
 | `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
 | `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 

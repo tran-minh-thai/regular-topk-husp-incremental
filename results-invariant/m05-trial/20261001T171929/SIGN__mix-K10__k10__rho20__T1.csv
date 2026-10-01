@@ -1,0 +1,12 @@
+dataset,split,protocol,increments,k,k_prime,rho,arm,bound,eucs,round,status,sequences,batch_customers,topk_size,topk_full,theta_k,topk_digest,match_t1,true_drop_t1,sequence_visits,ldb_visits,ndb_visits,step_a_visits,projected_nodes,expanded_nodes,cut_by_bound,cut_by_regularity,cut_by_unread_bound,capped_records_withheld,cut_by_pair_regularity,cut_by_parent_occurrence,discovered_in_step_c,reexpanded_parents,reset_parents,created_in_step_d,records_carried,floor_drop,remined,tree_size,records
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,0,OK,230,230,10,yes,12508,c7b1becf94bfc74f,reference,na,114778,na,na,na,3066,141,12903,2925,na,na,na,na,na,na,na,na,na,na,na,141,132
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,1,OK,280,280,10,yes,15630,485042e3523c55a4,reference,no,239102,na,na,na,8723,211,25249,8513,na,na,na,na,na,na,na,na,na,na,na,210,201
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,2,OK,330,280,10,yes,20158,bbbe14a0442e2a49,reference,no,338306,na,na,na,11918,340,45150,11579,na,na,na,na,na,na,na,na,na,na,na,339,330
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,3,OK,380,280,10,yes,24766,fa2c531992252dfc,reference,no,458230,na,na,na,14409,456,64559,13954,na,na,na,na,na,na,na,na,na,na,na,455,446
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,4,OK,430,280,10,yes,28941,994e29079afd28df,reference,no,574455,na,na,na,15956,486,74304,15471,na,na,na,na,na,na,na,na,na,na,na,485,476
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,5,OK,480,280,10,yes,38159,f676e3d5b8caf196,reference,no,666934,na,na,na,14651,627,103263,14025,na,na,na,na,na,na,na,na,na,na,na,626,617
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,6,OK,530,280,10,yes,95555,c83ebef28c7c46b3,reference,no,750001,na,na,na,12936,670,121716,12267,na,na,na,na,na,na,na,na,na,na,na,669,660
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,7,OK,580,280,10,yes,126342,369e6596b91316b4,reference,no,755183,na,na,na,8585,758,143107,7828,na,na,na,na,na,na,na,na,na,na,na,757,748
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,8,OK,630,280,10,yes,148536,8cf00cee2cc3809a,reference,no,852874,na,na,na,10930,573,113004,10355,na,na,na,na,na,na,na,na,na,na,na,575,566
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,9,OK,680,280,10,yes,157268,bf963f961eff8aa5,reference,no,949799,na,na,na,11497,601,116929,10893,na,na,na,na,na,na,na,na,na,na,na,604,595
+SIGN,mix-K10,mix,10,10,10,20,T1,PEU,no,10,OK,730,280,10,yes,172626,fad3d433425aed4b,reference,no,1052175,na,na,na,12021,630,124568,11388,na,na,na,na,na,na,na,na,na,na,na,633,624

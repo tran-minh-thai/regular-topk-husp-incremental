@@ -1,0 +1,12 @@
+dataset,split,protocol,increments,k,k_prime,rho,arm,bound,eucs,round,status,sequences,batch_customers,topk_size,topk_full,theta_k,topk_digest,match_t1,true_drop_t1,sequence_visits,ldb_visits,ndb_visits,step_a_visits,projected_nodes,expanded_nodes,cut_by_bound,cut_by_regularity,cut_by_unread_bound,capped_records_withheld,cut_by_pair_regularity,cut_by_parent_occurrence,discovered_in_step_c,reexpanded_parents,reset_parents,created_in_step_d,records_carried,floor_drop,remined,tree_size,records
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,0,OK,730,730,10,yes,28277,aa360e98f139fa5f,yes,na,66324,66324,0,0,212,57,121,6304,0,0,1341,68,0,0,0,0,0,no,no,56,23
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,1,OK,730,730,10,yes,34628,be77710c1963d38f,yes,no,160568,160568,0,42716,207,17,274,8024,0,0,2112,44,17,0,0,0,23,no,no,73,51
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,2,OK,730,730,10,yes,37752,204ab80fd9980e60,yes,no,202385,202385,0,54223,260,24,446,10778,0,0,3093,76,24,0,0,0,51,no,no,97,76
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,3,OK,730,730,10,yes,44768,62e1ce0f186b6dc4,yes,no,267560,267560,0,68791,349,39,831,15236,0,0,5169,150,39,0,0,0,76,no,no,136,119
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,4,OK,730,730,10,yes,47730,ea0b17e114ce5f58,yes,no,355611,355611,0,95594,451,60,1326,22443,0,0,8170,238,60,0,0,0,119,no,no,196,183
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,5,OK,730,730,10,yes,54072,0a913c5e212d532e,yes,no,431626,431626,0,131420,532,49,2029,31202,0,0,10201,332,49,0,0,0,183,no,no,245,234
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,6,OK,730,730,10,yes,61601,e3eaba55e63c54eb,yes,no,554618,554618,0,159802,722,98,3394,46670,0,0,13761,543,98,0,0,0,234,no,no,343,332
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,7,OK,730,730,10,yes,66032,1ea560af58ce7b7f,yes,no,677331,677331,0,213982,860,58,4836,58579,0,0,15309,709,58,0,0,0,332,no,no,401,391
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,8,OK,730,730,10,yes,157529,bac2cf03d6467a9a,yes,no,714541,714541,0,245501,819,52,6991,67845,0,0,17676,832,52,0,0,0,391,no,no,453,448
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,9,OK,730,730,10,yes,171540,c05841df7413863c,yes,no,695298,695298,0,281780,603,49,10560,76782,0,0,19187,304,49,0,0,0,439,no,no,493,494
+SIGN,ext-K10,ext,10,10,10,20,T3,PEU,no,10,OK,730,728,10,yes,172626,fad3d433425aed4b,yes,no,900555,900474,81,309273,751,57,13190,91343,300,0,20093,369,57,0,0,0,494,no,no,550,551

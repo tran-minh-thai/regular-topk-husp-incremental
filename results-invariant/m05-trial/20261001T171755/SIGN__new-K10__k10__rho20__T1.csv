@@ -1,0 +1,12 @@
+dataset,split,protocol,increments,k,k_prime,rho,arm,bound,eucs,round,status,sequences,batch_customers,topk_size,topk_full,theta_k,topk_digest,match_t1,true_drop_t1,sequence_visits,ldb_visits,ndb_visits,step_a_visits,projected_nodes,expanded_nodes,cut_by_bound,cut_by_regularity,cut_by_unread_bound,capped_records_withheld,cut_by_pair_regularity,cut_by_parent_occurrence,discovered_in_step_c,reexpanded_parents,reset_parents,created_in_step_d,records_carried,floor_drop,remined,tree_size,records
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,0,OK,230,230,10,yes,69027,10fa6b454452ba98,reference,na,769892,na,na,na,8015,3374,519774,4637,na,na,na,na,na,na,na,na,na,na,na,3378,3369
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,1,OK,280,50,10,yes,81156,49c6360509236744,reference,no,889597,na,na,na,8583,3105,515882,5472,na,na,na,na,na,na,na,na,na,na,na,3111,3102
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,2,OK,330,50,10,yes,90414,dbca651524c84945,reference,no,941879,na,na,na,9054,2499,430771,6550,na,na,na,na,na,na,na,na,na,na,na,2504,2495
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,3,OK,380,50,10,yes,102990,d1358126a31894e6,reference,no,1001669,na,na,na,9038,2263,399973,6771,na,na,na,na,na,na,na,na,na,na,na,2267,2258
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,4,OK,430,50,10,yes,112117,f70277759519e3fc,reference,no,967919,na,na,na,10370,1545,276207,8818,na,na,na,na,na,na,na,na,na,na,na,1552,1543
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,5,OK,480,50,10,yes,122568,79c61461890cb168,reference,no,917757,na,na,na,9426,1220,220463,8200,na,na,na,na,na,na,na,na,na,na,na,1226,1217
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,6,OK,530,50,10,yes,134904,a6a8d505aa65f7e0,reference,no,920713,na,na,na,8859,1050,197995,7801,na,na,na,na,na,na,na,na,na,na,na,1058,1049
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,7,OK,580,50,10,yes,147378,67772ef1c38f2914,reference,no,945405,na,na,na,8819,967,185841,7842,na,na,na,na,na,na,na,na,na,na,na,977,968
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,8,OK,630,50,10,yes,152718,17aa426ec6da0a24,reference,no,968700,na,na,na,10779,686,135425,10087,na,na,na,na,na,na,na,na,na,na,na,692,683
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,9,OK,680,50,10,yes,158325,e1680e5b55d84dad,reference,no,1020560,na,na,na,12039,643,126104,11392,na,na,na,na,na,na,na,na,na,na,na,647,638
+SIGN,new-K10,new,10,10,10,20,T1,PEU,no,10,OK,730,50,10,yes,172626,fad3d433425aed4b,reference,no,1052175,na,na,na,12021,630,124568,11388,na,na,na,na,na,na,na,na,na,na,na,633,624

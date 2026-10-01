@@ -1,0 +1,5 @@
+split day-D19-c20: parts=101 sequences=6453 elements=28736 items=184365 -> identical
+split day-D19-c40: parts=101 sequences=12906 elements=53229 items=370631 -> identical
+split day-D19-c60: parts=101 sequences=19359 elements=76837 items=556909 -> identical
+split day-D19-c80: parts=101 sequences=25812 elements=99939 items=696704 -> identical
+split day-D19-c100: parts=101 sequences=32266 elements=119578 items=817741 -> identical

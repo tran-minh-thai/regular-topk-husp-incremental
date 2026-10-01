@@ -143,8 +143,8 @@ INJECTIONS = [
     {
         "name": "reexpansion-needs-strictly-more",
         "file": MINER,
-        "find": "            if (reset || entry.getValue() >= cut()) {",
-        "replace": "            if (reset || entry.getValue() > cut()) {",
+        "find": "        if (recordValue >= cut()) {",
+        "replace": "        if (recordValue > cut()) {",
         "expected_matches": 1,
         "what": "re-expands a parent only when its record is strictly above the cut, losing exact ties",
     },

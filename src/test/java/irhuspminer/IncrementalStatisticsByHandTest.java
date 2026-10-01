@@ -255,4 +255,31 @@ class IncrementalStatisticsByHandTest {
                 1, 2);
         assertEquals(0, m.statistics().expandedNodes(), "round 1 expands nothing");
     }
+
+    /**
+     * A candidate of step C that occurs in touched sequences only is bounded by its PEU like a candidate of a
+     * node being expanded. Regularity threshold 3, k = 1, a = 1, b = 2.
+     * <pre>
+     *   round 0: s1 (a 10); s2 (a 10)            top &lt;a&gt; = 20
+     *   round 1: s3 (a 10) (b 1) added            &lt;a&gt; = 30, the cut
+     * </pre>
+     * b occurs in s3 only (gap 3, trailing 1: regular). From the root, &lt;b&gt; has PEU 0 + 1 = 1; from &lt;a&gt;,
+     * &lt;a b&gt; has PEU 10 + 1 = 11. Neither occurs in an unchanged sequence, both are below 30: two cuts by the
+     * bound, no projection, nothing discovered, records 1 under the root and 11 under &lt;a&gt;.
+     */
+    @Test
+    void aStepCCandidateOnlyInTouchedSequencesIsCutByItsPeu() {
+        QSequence s1 = seq("s1", ev(1, 1, 10));
+        QSequence s2 = seq("s2", ev(1, 1, 10));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 3, 1, PEU, FastIncrementalMiner.Options.all());
+        m.update(db(s1, s2, seq("s3", ev(1, 1, 10), ev(2, 2, 1))));
+        assertEquals(List.of("[1]=30.0"), FastCoreTestSupport.ranked(m.result()), "round 1: top-k");
+        IncrementalStatistics st = m.statistics();
+        assertEquals(2, st.cutByBound(), "round 1: cuts by the bound");
+        assertEquals(0, st.projectedNodes(), "round 1: projections");
+        assertEquals(0, st.discoveredInStepC(), "round 1: discovered");
+        assertEquals(1.0, m.result().getPrunedMax().get(irhuspminer.utility.Pattern.empty()), 0.0, "record under the root");
+        assertEquals(11.0, m.result().getPrunedMax().get(new irhuspminer.utility.Pattern(List.of(List.of(1)))), 0.0,
+                "record under <a>");
+    }
 }

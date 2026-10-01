@@ -165,6 +165,14 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "skips a candidate whose parent's record no longer cuts, without re-expanding the parent",
     },
+    {
+        "name": "step-c-candidate-only-in-touched-sequences-not-bounded",
+        "file": MINER,
+        "find": "        if (unchanged.length == 0 && config.bound != FastCoreConfig.Bound.NONE && ldbBound < cut()) {",
+        "replace": "        if (false) {",
+        "expected_matches": 1,
+        "what": "builds the projection of every step C candidate occurring only in touched sequences, however low its PEU",
+    },
     # ----- the look-ahead record (min(PEU, c)) and its guard in step C -----
     {
         "name": "look-ahead-record-one-below-the-cut",

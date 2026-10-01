@@ -803,6 +803,14 @@ public final class FastIncrementalMiner {
         }
         // The unchanged sequences that can hold the child: they hold the node and the item.
         int[] unchanged = unchangedCandidates(t, x);
+        if (unchanged.length == 0 && config.bound != FastCoreConfig.Bound.NONE && ldbBound < cut()) {
+            // The child occurs in touched sequences only, so its bound over them is its PEU over the whole
+            // database: below the cut, it is cut and recorded exactly as a candidate of a node being expanded,
+            // without building its projection.
+            stats.cutByBound++;
+            record(t, ldbBound);
+            return;
+        }
         InstanceList touchedPart = null;
         boolean recordTooLoose = false;
         if (options.unchangedSequenceStrategies && unchanged.length > 0) {

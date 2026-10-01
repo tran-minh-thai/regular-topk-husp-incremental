@@ -1,0 +1,2 @@
+rho=30 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=466211 round0IrregularItems=2693/2733 scratchSamplesFinished=5/5
+rho=100 chain=DNF_TIME roundsRun=16 roundsNotFull=0 round0RegularityCuts=106802105 round0IrregularItems=2594/2733 scratchSamplesFinished=5/5

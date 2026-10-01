@@ -35,6 +35,9 @@ class ExperimentRunnerTest {
     @TempDir
     Path tmp;
 
+    /** The fraction used for arm T3-hybrid here: batches of these chains touch from about 5% to 30%. */
+    static final double HYBRID_THRESHOLD = 0.15;
+
     /** Random customers and append-only batches: new customers, and later events of existing ones. */
     static List<List<TransactionRecord>> randomParts(Random rnd, int increments, int maxItem) {
         List<List<TransactionRecord>> parts = new ArrayList<>();
@@ -98,6 +101,7 @@ class ExperimentRunnerTest {
         s.rho = rho;
         s.arm = arm;
         s.reference = reference;
+        s.hybridThreshold = arm == Arm.T3_HYBRID ? HYBRID_THRESHOLD : Double.NaN;
         s.reps = 2;
         s.invariantOut = tmp.resolve("inv-" + tag);
         s.timingOut = tmp.resolve("tim-" + tag);
@@ -162,6 +166,9 @@ class ExperimentRunnerTest {
                     if (r == 0) {
                         inc = new FastIncrementalMiner(db, k, rho, kPrime, config,
                                 new FastIncrementalMiner.Options(o[0], o[1], o[2], o[3], o[4]), update, 0L, 0L);
+                        if (arm == Arm.T3_HYBRID) {
+                            inc.setRemineAboveTouchedFraction(HYBRID_THRESHOLD);
+                        }
                     } else {
                         inc.update(db);
                     }

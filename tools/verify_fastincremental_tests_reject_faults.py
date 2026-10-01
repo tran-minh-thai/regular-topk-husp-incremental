@@ -214,6 +214,33 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "carries a record to the next round without the round of the look-ahead cap it rests on",
     },
+    # ----- the adaptive miner (T3-hybrid) -----
+    {
+        "name": "adaptive-threshold-ignored",
+        "file": MINER,
+        "find": "        if (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) {",
+        "replace": "        if (false) {",
+        "expected_matches": 1,
+        "what": "never mines a round from scratch, whatever fraction of the sequences the batch touches",
+    },
+    {
+        "name": "adaptive-fraction-against-the-previous-number-of-sequences",
+        "file": MINER,
+        "find": "(double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction",
+        "replace": "(double) db.ldbCount() / db.oldNumSeq > remineAboveTouchedFraction",
+        "expected_matches": 1,
+        "what": "divides the touched sequences by the number of sequences before the batch",
+    },
+    {
+        "name": "mining-from-scratch-without-rebuilding-records",
+        "file": MINER,
+        "find": "        expand(root, rootProjection(), false);\n        endRound(roundTree, roundRecords);\n    }\n\n"
+                "    private void checkDeadline() {",
+        "replace": "        expand(root, rootProjection(), false);\n        endRound(roundTree, new LinkedHashMap<>());\n    }\n\n"
+                   "    private void checkDeadline() {",
+        "expected_matches": 1,
+        "what": "mines a round from scratch but keeps no record of what it cut, for the rounds after",
+    },
     # ----- counters -----
     {
         "name": "counter-reset-not-counted",

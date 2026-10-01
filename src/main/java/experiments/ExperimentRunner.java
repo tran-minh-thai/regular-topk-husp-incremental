@@ -58,6 +58,7 @@ import java.util.Map;
  *
  * ExperimentRunner --split DIR --dataset NAME --k K --rho R --arm LABEL
  *     [--reference T1_FILE] [--reps N|auto] [--warmup-rounds N] [--timeout-seconds S]
+ *     [--hybrid-threshold FRACTION]   (arm T3-hybrid only, and required for it)
  *     [--invariant-out DIR] [--timing-out DIR | --no-timing]
  * </pre>
  * The output directories default to RUN_RECORD_DIR and RUN_TIMING_DIR, set by
@@ -75,7 +76,8 @@ public final class ExperimentRunner {
 
     /** The counters written for every arm, in column order; an arm without one writes "na". */
     static final List<String> COUNTERS = List.of(
-            "sequence_visits", "ldb_visits", "ndb_visits", "step_a_visits", "projected_nodes", "expanded_nodes",
+            "events", "touched_nodes", "sequence_visits", "ldb_visits", "ndb_visits", "step_a_visits", "projected_nodes",
+            "expanded_nodes",
             "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld",
             "cut_by_pair_regularity", "cut_by_parent_occurrence", "discovered_in_step_c", "reexpanded_parents",
             "reset_parents", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
@@ -87,7 +89,7 @@ public final class ExperimentRunner {
 
     static {
         List<String> h = new ArrayList<>(List.of(
-                "dataset", "split", "protocol", "increments", "k", "k_prime", "rho", "arm", "bound", "eucs",
+                "dataset", "split", "protocol", "increments", "k", "k_prime", "rho", "arm", "bound", "eucs", "hybrid_threshold",
                 "round", "status", "sequences", "batch_customers", "topk_size", "topk_full", "theta_k", "topk_digest",
                 "match_t1", "true_drop_t1"));
         h.addAll(COUNTERS);
@@ -101,13 +103,19 @@ public final class ExperimentRunner {
         final int k;
         final long rho;
         final Arm arm;
+        final double hybridThreshold;
 
         Cell(String dataset, String split, int k, long rho, Arm arm) {
+            this(dataset, split, k, rho, arm, Double.NaN);
+        }
+
+        Cell(String dataset, String split, int k, long rho, Arm arm, double hybridThreshold) {
             this.dataset = dataset;
             this.split = split;
             this.k = k;
             this.rho = rho;
             this.arm = arm;
+            this.hybridThreshold = hybridThreshold;
         }
 
         String protocol() {
@@ -187,6 +195,7 @@ public final class ExperimentRunner {
 
     static Map<String, String> incrementalCounters(IncrementalStatistics st) {
         Map<String, String> c = blankCounters();
+        c.put("touched_nodes", Long.toString(st.refreshedTouched()));
         c.put("sequence_visits", Long.toString(st.ldbSequenceVisits() + st.ndbSequenceVisits()));
         c.put("ldb_visits", Long.toString(st.ldbSequenceVisits()));
         c.put("ndb_visits", Long.toString(st.ndbSequenceVisits()));
@@ -226,6 +235,12 @@ public final class ExperimentRunner {
      */
     static List<RoundOutcome> runChain(Arm arm, BatchSource source, int k, long rho, long deadlineNanos,
                                        int lastRound, HeapSampler sampler) {
+        return runChain(arm, source, k, rho, deadlineNanos, lastRound, sampler, Double.NaN);
+    }
+
+    /** As above; hybridThreshold is the touched fraction above which arm T3-hybrid mines a round from scratch. */
+    static List<RoundOutcome> runChain(Arm arm, BatchSource source, int k, long rho, long deadlineNanos,
+                                       int lastRound, HeapSampler sampler, double hybridThreshold) {
         List<RoundOutcome> out = new ArrayList<>();
         int kPrime = arm.kPrime(k);
         FastIncrementalMiner incremental = null;
@@ -247,6 +262,9 @@ public final class ExperimentRunner {
                     if (r == 0) {
                         incremental = new FastIncrementalMiner(db, k, rho, kPrime, arm.config, arm.options, arm.update,
                                 deadlineNanos, 0L);
+                        if (arm == Arm.T3_HYBRID) {
+                            incremental.setRemineAboveTouchedFraction(hybridThreshold);
+                        }
                     } else {
                         incremental.update(db);
                     }
@@ -255,6 +273,7 @@ public final class ExperimentRunner {
                     o.ranked = ranked(incremental.topK());
                     o.counters = incrementalCounters(incremental.statistics());
                 }
+                o.counters.put("events", Long.toString(db.totalElements()));
                 o.status = OK;
             } catch (FastTopKMiner.TimeLimitExceeded | FastIncrementalMiner.TimeLimitExceeded e) {
                 o.nanos = System.nanoTime() - start;
@@ -360,6 +379,7 @@ public final class ExperimentRunner {
         f.add(cell.arm.label);
         f.add(cell.arm.config.bound.name());
         f.add(cell.arm.config.useEucs ? "yes" : "no");
+        f.add(Double.isNaN(cell.hybridThreshold) ? NA : Double.toString(cell.hybridThreshold));
         f.add(Integer.toString(o.round));
         f.add(o.status);
         f.add(Integer.toString(o.sequences));
@@ -403,6 +423,7 @@ public final class ExperimentRunner {
         boolean autoReps;
         int warmupRounds = 0;
         long timeoutSeconds = 0;
+        double hybridThreshold = Double.NaN;
         Path invariantOut;
         Path timingOut;
         boolean noTiming;
@@ -449,6 +470,9 @@ public final class ExperimentRunner {
         if (v.containsKey("timeout-seconds")) {
             s.timeoutSeconds = Long.parseLong(v.remove("timeout-seconds"));
         }
+        if (v.containsKey("hybrid-threshold")) {
+            s.hybridThreshold = Double.parseDouble(v.remove("hybrid-threshold"));
+        }
         String inv = v.containsKey("invariant-out") ? v.remove("invariant-out") : System.getenv("RUN_RECORD_DIR");
         String tim = v.containsKey("timing-out") ? v.remove("timing-out") : System.getenv("RUN_TIMING_DIR");
         if (!v.isEmpty()) {
@@ -468,6 +492,12 @@ public final class ExperimentRunner {
         if (s.arm != Arm.T1 && s.reference == null) {
             throw new IllegalArgumentException("arm " + s.arm.label + " needs --reference, the file mining from scratch "
                     + "(arm T1) wrote for the same cell");
+        }
+        if (s.arm == Arm.T3_HYBRID && !(s.hybridThreshold >= 0)) {
+            throw new IllegalArgumentException("arm " + s.arm.label + " needs --hybrid-threshold, a fraction at least 0");
+        }
+        if (s.arm != Arm.T3_HYBRID && !Double.isNaN(s.hybridThreshold)) {
+            throw new IllegalArgumentException("--hybrid-threshold applies to arm " + Arm.T3_HYBRID.label + " only");
         }
         if (s.reps < 1 || s.k < 1 || s.rho < 1) {
             throw new IllegalArgumentException("reps, k and rho must be positive");
@@ -492,7 +522,7 @@ public final class ExperimentRunner {
 
     /** Runs the settings on the source; returns the exit code. */
     static int run(Settings s, BatchSource source) throws IOException {
-        Cell cell = new Cell(s.dataset, s.split.getFileName().toString(), s.k, s.rho, s.arm);
+        Cell cell = new Cell(s.dataset, s.split.getFileName().toString(), s.k, s.rho, s.arm, s.hybridThreshold);
         int increments = source.increments();
         Map<Integer, ReferenceRound> reference = s.arm == Arm.T1 ? new HashMap<>() : readReference(s.reference, cell);
         Files.createDirectories(s.invariantOut);
@@ -511,14 +541,16 @@ public final class ExperimentRunner {
         try (HeapSampler sampler = new HeapSampler()) {
             if (s.warmupRounds > 0) {
                 long deadline = s.timeoutSeconds > 0 ? System.nanoTime() + s.timeoutSeconds * 1_000_000_000L : 0L;
-                runChain(s.arm, source, s.k, s.rho, deadline, Math.min(s.warmupRounds, increments), sampler);
+                runChain(s.arm, source, s.k, s.rho, deadline, Math.min(s.warmupRounds, increments), sampler,
+                        s.hybridThreshold);
             }
             int reps = s.reps;
             for (int rep = 1; rep <= reps; rep++) {
                 System.gc();
                 long baseline = sampler.usedBytes();
                 long deadline = s.timeoutSeconds > 0 ? System.nanoTime() + s.timeoutSeconds * 1_000_000_000L : 0L;
-                List<RoundOutcome> outcomes = runChain(s.arm, source, s.k, s.rho, deadline, increments, sampler);
+                List<RoundOutcome> outcomes = runChain(s.arm, source, s.k, s.rho, deadline, increments, sampler,
+                        s.hybridThreshold);
                 for (RoundOutcome o : outcomes) {
                     timing.append(timingRow(cell, rep, o, baseline)).append('\n');
                 }

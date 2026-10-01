@@ -282,4 +282,27 @@ class IncrementalStatisticsByHandTest {
         assertEquals(11.0, m.result().getPrunedMax().get(new irhuspminer.utility.Pattern(List.of(List.of(1)))), 0.0,
                 "record under <a>");
     }
+
+    /**
+     * The adaptive miner decides on the touched fraction of the GROWN database. Three sequences, then one more
+     * added: one touched sequence of four is 0.25, of the previous three would be 0.33. With 0.3 the round is
+     * updated; with 0.2 it is mined from scratch. Regularity threshold 3, k = 1, a = 1.
+     */
+    @Test
+    void theAdaptiveMinerComparesTheTouchedFractionOfTheGrownDatabase() {
+        QSequence s1 = seq("s1", ev(1, 1, 10));
+        QSequence s2 = seq("s2", ev(1, 1, 10));
+        QSequence s3 = seq("s3", ev(1, 1, 10));
+        SequenceDatabase grown = db(s1, s2, s3, seq("s4", ev(1, 1, 10)));
+        FastIncrementalMiner updates = new FastIncrementalMiner(db(s1, s2, s3), 1, 3, 1, PEU, FastIncrementalMiner.Options.all());
+        updates.setRemineAboveTouchedFraction(0.3);
+        updates.update(grown);
+        assertEquals(false, updates.statistics().remined(), "0.25 is not above 0.3: updated");
+        FastIncrementalMiner remines = new FastIncrementalMiner(db(s1, s2, s3), 1, 3, 1, PEU, FastIncrementalMiner.Options.all());
+        remines.setRemineAboveTouchedFraction(0.2);
+        remines.update(grown);
+        assertEquals(true, remines.statistics().remined(), "0.25 is above 0.2: mined from scratch");
+        assertEquals(List.of("[1]=40.0"), FastCoreTestSupport.ranked(remines.result()), "top-k after mining from scratch");
+        assertEquals(List.of("[1]=40.0"), FastCoreTestSupport.ranked(updates.result()), "top-k after the update");
+    }
 }

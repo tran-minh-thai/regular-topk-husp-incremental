@@ -36,6 +36,9 @@ public enum Arm {
     /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
     T3_LOOKAHEAD("T3-lookahead", Kind.INCREMENTAL, new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** T3 that mines from scratch any round whose batch touches more than a set fraction of the sequences. */
+    T3_HYBRID("T3-hybrid", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     T3_KPRIME_1_5K("T3-kprime-1.5k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.5, true),
     T3_KPRIME_2K("T3-kprime-2k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),

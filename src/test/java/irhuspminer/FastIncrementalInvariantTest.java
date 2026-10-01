@@ -51,6 +51,7 @@ class FastIncrementalInvariantTest {
     void invariantHoldsAndTheReferenceIsMatchedAfterEveryRound() {
         int covered = 0;
         int coveredUnderLookAhead = 0;
+        int adaptiveRoundsMinedFromScratch = 0;
         int rounds = 0;
         int referenceComparisons = 0;
         for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
@@ -67,6 +68,11 @@ class FastIncrementalInvariantTest {
                 FastCoreConfig config = configs.get(rnd.nextInt(configs.size()));
                 FastIncrementalMiner.Options opts = FastIncrementalDifferentialTest.options().get(rnd.nextInt(8));
                 FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
+                if (t % 4 == 3) {
+                    // Every fourth chain is adaptive: rounds mined from scratch must leave records that cover
+                    // what they cut, as updated rounds do.
+                    miner.setRemineAboveTouchedFraction(0.2);
+                }
                 MiningResult reference = new IrhuspMinerStatic(db, k, maxReg, kPrime).mineFull();
                 String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
                         + config + ", " + opts;
@@ -80,6 +86,7 @@ class FastIncrementalInvariantTest {
                 for (int round = 1; round <= 5; round++) {
                     SequenceDatabase grown = GrowthScenarios.grow(rnd, db, maxItem, protocol);
                     miner.update(grown);
+                    adaptiveRoundsMinedFromScratch += miner.statistics().remined() ? 1 : 0;
                     reference = new IrhuspMinerIncremental(db, grown, k, maxReg, kPrime).mine(reference);
                     String where = setup + ", round " + round;
                     int c = new Checker(grown, maxReg).check(miner.result(), where);
@@ -95,7 +102,9 @@ class FastIncrementalInvariantTest {
         }
         System.out.println("fast incremental invariant: results=" + rounds + " referenceComparisons="
                 + referenceComparisons + " missingExtensionsCoveredByRecord=" + covered
-                + " ofWhichUnderTheLookAheadBound=" + coveredUnderLookAhead);
+                + " ofWhichUnderTheLookAheadBound=" + coveredUnderLookAhead
+                + " adaptiveRoundsMinedFromScratch=" + adaptiveRoundsMinedFromScratch);
+        assertTrue(adaptiveRoundsMinedFromScratch > 0, "no adaptive round was mined from scratch, so its records were not checked");
         assertTrue(covered > 0, "no missing extension relied on a record, so records were not tested");
         // Under the look-ahead bound a record may be capped at the cut; such records must be met too.
         assertTrue(coveredUnderLookAhead > 0, "no missing extension relied on a record under the look-ahead bound");

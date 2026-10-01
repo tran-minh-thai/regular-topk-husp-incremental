@@ -201,6 +201,7 @@ public final class FastIncrementalMiner {
     private final FastCoreConfig config;
     private final Options options;
     private final Update updateRule;
+    private double remineAboveTouchedFraction = Double.POSITIVE_INFINITY;
     private final long deadlineNanos;
     private final long maxExpansions;
     private int deadlineCountdown;
@@ -328,6 +329,20 @@ public final class FastIncrementalMiner {
         firstRound();
     }
 
+    /**
+     * Makes the miner adaptive: a round whose batch touches more than the given fraction of the grown
+     * database's sequences (|touched| / n, n counted after the batch) is not updated but mined from scratch
+     * with the search of the first round, which also rebuilds the tree and the records for the rounds after.
+     * Both ways are exact, so the top-k does not depend on the fraction; it only decides which way a round
+     * takes. The default, positive infinity, never mines from scratch.
+     */
+    public void setRemineAboveTouchedFraction(double fraction) {
+        if (Double.isNaN(fraction) || fraction < 0) {
+            throw new IllegalArgumentException("the fraction must be a number at least 0, got " + fraction);
+        }
+        this.remineAboveTouchedFraction = fraction;
+    }
+
     /** Counts of the last round. */
     public IncrementalStatistics statistics() {
         return stats;
@@ -450,6 +465,11 @@ public final class FastIncrementalMiner {
     public void update(SequenceDatabase grown) {
         db.applyRound(grown);
         noteRegularityGains();
+        if (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) {
+            beginRound();
+            remineFromScratch();
+            return;
+        }
         beginRound();
         Map<Node, Long> priorRecords = records;
         Map<Node, Integer> priorCapped = cappedSince;

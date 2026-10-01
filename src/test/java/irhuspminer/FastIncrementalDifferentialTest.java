@@ -322,4 +322,44 @@ class FastIncrementalDifferentialTest {
         assertTrue(remined > 0, "re-mining never happened, so it was not tested");
         assertTrue(previousThresholdWrong > 0, "keeping the previous threshold was never wrong, so measuring it says nothing");
     }
+
+    /**
+     * The adaptive miner: a round whose batch touches more than a fraction of the sequences is mined from
+     * scratch, the others updated. Every round must match mining from scratch, and both ways must be taken.
+     */
+    @Test
+    void theAdaptiveMinerMatchesMiningFromScratchOnBothWays() {
+        int remined = 0;
+        int updated = 0;
+        for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
+            Random rnd = new Random(20261007L + protocol.ordinal());
+            for (int t = 0; t < 120; t++) {
+                SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(6), MAX_ITEM);
+                int k = 1 + rnd.nextInt(5);
+                long maxReg = 2 + rnd.nextInt(4);
+                FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
+                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, config, opts);
+                double fraction = 0.1 + 0.4 * rnd.nextDouble();
+                miner.setRemineAboveTouchedFraction(fraction);
+                String setup = protocol + ", trial " + t + ", k=" + k + ", maxReg=" + maxReg + ", fraction=" + fraction
+                        + ", " + config + ", " + opts;
+                for (int round = 1; round <= 8; round++) {
+                    SequenceDatabase grown = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
+                    miner.update(grown);
+                    assertEquals(FastCoreTestSupport.ranked(new FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull()),
+                            FastCoreTestSupport.ranked(miner.result()), setup + ", round " + round);
+                    if (miner.statistics().remined()) {
+                        remined++;
+                    } else {
+                        updated++;
+                    }
+                    db = grown;
+                }
+            }
+        }
+        System.out.println("adaptive miner: roundsMinedFromScratch=" + remined + " roundsUpdated=" + updated);
+        assertTrue(remined > 0, "no round was mined from scratch");
+        assertTrue(updated > 0, "no round was updated");
+    }
 }

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261001T074915",
+  "note": "M02 criterion 4: build every split a second time into another root and compare every part's sha256 and size with the recorded manifests",
+  "command": [
+    "sh",
+    "-c",
+    "export PYTHONDONTWRITEBYTECODE=1; set -e; for d in SIGN LEVIATHAN FIFA BIBLE BMS1 KOSARAK10K; do python3 datasets/build_batches.py spmf --dataset $d --source-dir '<home>/My Drive/Researching/Project_HUSPM/03-HUSPM-Adapt-Prelarge/code/datasets' --release-manifest '<home>/My Drive/Researching/Project_HUSPM/03-HUSPM-Adapt-Prelarge/code/datasets/MANIFEST.sha256' --release v1.2.1-measured-quantity --out '<home>/data-local/regular-topk-husp-incremental/rerun/splits' --manifest-dir '<home>/data-local/regular-topk-husp-incremental/rerun/manifests' --k 10 20 50 100; done; python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source '<home>/My Drive/Researching/Project_HUSPM/11_Next_Basket_Recommendation/HAU-CL Code/datasets/online-retail-ii/online_retail_II.xlsx' --w0 5 --out '<home>/data-local/regular-topk-husp-incremental/rerun/splits' --manifest-dir '<home>/data-local/regular-topk-husp-incremental/rerun/manifests' --provenance 'UCI Machine Learning Repository, dataset 502, https://archive.ics.uci.edu/dataset/502/online+retail+ii; archive downloaded 2026-08-19 by the group (date and file checksum recorded beside the copy)'; python3 datasets/build_batches.py retail --dataset COMPLETE_JOURNEY --source '<home>/My Drive/Researching/Project_HUSPM/11_Next_Basket_Recommendation/HAU-CL Code/datasets/dunnhumby/transaction_data.csv' --w0 2 --out '<home>/data-local/regular-topk-husp-incremental/rerun/splits' --manifest-dir '<home>/data-local/regular-topk-husp-incremental/rerun/manifests' --provenance 'dunnhumby The Complete Journey, https://www.dunnhumby.com/source-files/ (registration required); download date not recorded; file checksum recorded by the group when obtained'; python3 datasets/compare_manifests.py datasets/manifests '<home>/data-local/regular-topk-husp-incremental/rerun/manifests'"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 11,
+  "exit_code": 0,
+  "started_at": "2026-10-01T07:49:15",
+  "git_commit": "352ff0db20a6efbd43e11b71502cb53c10277973",
+  "git_tree": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

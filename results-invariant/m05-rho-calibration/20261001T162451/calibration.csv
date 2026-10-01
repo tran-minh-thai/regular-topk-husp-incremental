@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+BIBLE,new-K100,100,10,200,OK,101,0,-1,10,0,565291,10829,10851,5,5
+BIBLE,new-K100,100,10,500,OK,101,0,-1,10,0,1403254,10772,10851,5,5
+BIBLE,new-K100,100,10,1000,OK,101,0,-1,10,0,2311415,10681,10851,5,5
+BIBLE,new-K100,100,10,2000,OK,101,0,-1,10,0,2922745,10465,10851,5,5
+BIBLE,new-K100,100,10,5000,OK,101,0,-1,10,0,2725282,9681,10851,5,5

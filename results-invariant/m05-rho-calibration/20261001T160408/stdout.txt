@@ -1,0 +1,4 @@
+rho=200 chain=DNF_TIME roundsRun=7 roundsNotFull=0 round0RegularityCuts=237916408 round0IrregularItems=2508/2733 scratchSamplesFinished=0/5
+rho=500 SKIPPED: a smaller threshold already ran past both limits
+rho=1000 SKIPPED: a smaller threshold already ran past both limits
+rho=2000 SKIPPED: a smaller threshold already ran past both limits

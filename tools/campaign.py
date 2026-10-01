@@ -277,6 +277,11 @@ def run(args):
             print(f"MISSING SPLIT {split}: stopping")
             return 2
         for arm in arms:
+            if head_commit() != commit:
+                print(f"STOP: the commit changed during the campaign (started at {commit[:7]}, now "
+                      f"{head_commit()[:7]}); runs of one campaign must share one commit, so the files they compare with "
+                      f"are found. Run the rest from a checkout that does not move.")
+                return 2
             name = cell_file(dataset, split, k, rho, arm)
             if existing(args.invariant_into, name, commit) and not args.force:
                 print(f"SKIP {name}: already recorded at this commit")

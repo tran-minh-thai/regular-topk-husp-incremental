@@ -86,15 +86,19 @@ def read_spmf(seq_path, eui_path, limit=None):
                 chunk = chunk.replace("-2", "").strip()
                 if not chunk:
                     continue
-                items = []
+                quantities = {}
                 for token in chunk.split():
                     open_at = token.index("[")
                     item = int(token[:open_at])
                     quantity = int(token[open_at + 1:token.index("]")])
                     if item not in profit:
                         raise ValueError(f"{customer}: item {item} has no unit profit in {eui_path}")
-                    items.append((item, quantity, profit[item]))
-                items.sort()
+                    if item in quantities:
+                        # An invoice listing one item on several lines (ONLINE_RETAIL_II_ALL). The item's
+                        # quantities are summed: one unit profit per item, so the event's utility is unchanged.
+                        drops["repeated item in an event, quantities summed"] += 1
+                    quantities[item] = quantities.get(item, 0) + quantity
+                items = sorted((item, q, profit[item]) for item, q in quantities.items())
                 _check_event(customer, items)
                 events.append(Event(len(events) + 1, None, tuple(items)))
             database.append(Sequence(customer, events))

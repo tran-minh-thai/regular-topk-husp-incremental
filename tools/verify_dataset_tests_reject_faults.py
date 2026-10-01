@@ -36,6 +36,22 @@ EXPORT = "datasets/export_numbers.py"
 
 INJECTIONS = [
     {
+        "name": "repeated-item-keeps-the-last-quantity",
+        "file": SOURCES,
+        "find": "                    quantities[item] = quantities.get(item, 0) + quantity",
+        "replace": "                    quantities[item] = quantity",
+        "expected_matches": 1,
+        "what": "keeps only the last line's quantity of an item repeated in one event, losing utility",
+    },
+    {
+        "name": "repeated-item-not-counted",
+        "file": SOURCES,
+        "find": '                        drops["repeated item in an event, quantities summed"] += 1',
+        "replace": "                        pass",
+        "expected_matches": 1,
+        "what": "merges repeated items without counting them in the build's drops",
+    },
+    {
         "name": "days-sorted-as-text",
         "file": SOURCES,
         "find": "        trips = sorted(by_customer[customer], key=lambda t: t[0])",

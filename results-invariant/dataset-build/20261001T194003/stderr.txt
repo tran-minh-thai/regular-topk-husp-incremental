@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<repository root>/datasets/build_batches.py", line 16, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<repository root>/datasets/batching/build.py", line 266, in main
+    database, drops = sources.read_spmf(seq, eui, limit)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<repository root>/datasets/batching/sources.py", line 98, in read_spmf
+    _check_event(customer, items)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<repository root>/datasets/batching/sources.py", line 46, in _check_event
+    raise ValueError(f"{customer}: an event repeats an item: {ids}")
+ValueError: S1: an event repeats an item: [4578, 12645, 27853, 27853, 27853, 27853, 27853, 27853, 27853, 27853, 27853, 27853, 28000, 35519, 37684]

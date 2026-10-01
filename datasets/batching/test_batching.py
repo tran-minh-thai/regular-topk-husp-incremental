@@ -97,6 +97,21 @@ class SpmfReaderTest(unittest.TestCase):
         ])
         self.assertEqual(drops, {"empty sequence line": 1})
 
+    def test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            seq = os.path.join(d, "x_seq.txt")
+            eui = os.path.join(d, "x_eui.txt")
+            with open(seq, "w") as f:
+                f.write("2[1] 1[2] 2[3] 2[1] -1 2[5] -1 -2\n")
+            with open(eui, "w") as f:
+                f.write("1:5\n2:3\n")
+            database, drops = sources.read_spmf(seq, eui)
+        # Event 1: item 2 three times, 1 + 3 + 1 = 5; utility 2*5 + 5*3 = 25 as on the lines. Event 2 untouched.
+        self.assertEqual(database, [Sequence("S1", [Event(1, None, ((1, 2, 5), (2, 5, 3))),
+                                                    Event(2, None, ((2, 5, 3),))])])
+        self.assertEqual(drops, {"repeated item in an event, quantities summed": 2})
+
     def test_a_limit_reads_only_the_first_sequence_lines(self):
         import tempfile, os
         with tempfile.TemporaryDirectory() as d:

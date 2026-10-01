@@ -1,0 +1,5 @@
+java sources scanned: 78
+markdown scanned: 0
+files scanned: 78
+files with findings: 0
+findings: 0

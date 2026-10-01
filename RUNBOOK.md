@@ -118,7 +118,7 @@ lượt ấy (nó ghi vòng sai đầu tiên).
 Trước mỗi kịch bản, xem ước tính:
 
 ```bash
-python3 tools/campaign.py estimate results-invariant/m05-rho-calibration ĐƯỜNG_DẪN_HỒ_SƠ_THỜI_GIAN_HIỆU_CHỈNH
+python3 tools/campaign.py estimate results-invariant/m05-rho-calibration ĐƯỜNG_DẪN_HỒ_SƠ_THỜI_GIAN_HIỆU_CHỈNH --trial-timing ĐƯỜNG_DẪN_HỒ_SƠ_THỜI_GIAN_CHẠY_THỬ
 ```
 
 Ước tính dựng từ thời gian **đo trên máy phát triển** khi hiệu chỉnh ρ, theo mô
@@ -128,6 +128,13 @@ Sau lượt thật đầu tiên trên máy đo, đối chiếu thời gian đo �
 đúng ô ấy để biết hệ số máy, rồi ước tính lại các kịch bản còn lại.
 
 ## Sau khi chạy
+
+Kiểm độ phủ trước khi commit: mọi lượt kịch bản sinh ra phải có hồ sơ, mỗi tệp đủ vòng 0..K và đủ cột, tệp thời gian đi
+cặp đủ số lần lặp. Lệnh thoát khác 0 nếu thiếu.
+
+```bash
+python3 tools/campaign.py status KB1 --invariant-into results-invariant/m05-campaign --timing-into results/m05-campaign
+```
 
 ```bash
 git add results results-invariant

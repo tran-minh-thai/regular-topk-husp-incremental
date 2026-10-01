@@ -1,0 +1,9 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+ONLINE_RETAIL_II_ALL,new-K100,100,10,30,OK,101,97,4,0,3,91027,8459,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,50,OK,101,20,81,5,11,629570,8348,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,70,OK,101,0,-1,10,8,3491349,8110,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,100,OK,101,0,-1,10,4,53300608,7695,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,150,DNF_MEMORY,0,0,-1,0,0,-1,6866,8478,4,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,200,DNF_MEMORY,0,0,-1,0,0,-1,5888,8478,4,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,300,DNF_TIME,0,0,-1,0,0,-1,2067,8478,0,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,500,SKIPPED,,,,,,,,,,

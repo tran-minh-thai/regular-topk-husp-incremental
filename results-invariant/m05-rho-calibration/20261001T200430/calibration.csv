@@ -1,0 +1,4 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+ONLINE_RETAIL_II_ALL,new-K100,100,10,60,OK,101,0,-1,10,9,1291624,8258,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,80,OK,101,0,-1,10,6,6026722,7985,8478,5,5
+ONLINE_RETAIL_II_ALL,new-K100,100,10,120,OK,101,0,-1,10,4,209750328,7466,8478,5,5

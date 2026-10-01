@@ -1,0 +1,8 @@
+rho=30 chain=OK roundsRun=101 roundsNotFull=97 round0RegularityCuts=91027 round0IrregularItems=8459/8478 scratchSamplesFinished=5/5
+rho=50 chain=OK roundsRun=101 roundsNotFull=20 round0RegularityCuts=629570 round0IrregularItems=8348/8478 scratchSamplesFinished=5/5
+rho=70 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=3491349 round0IrregularItems=8110/8478 scratchSamplesFinished=5/5
+rho=100 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=53300608 round0IrregularItems=7695/8478 scratchSamplesFinished=5/5
+rho=150 chain=DNF_MEMORY roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=6866/8478 scratchSamplesFinished=4/5
+rho=200 chain=DNF_MEMORY roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=5888/8478 scratchSamplesFinished=4/5
+rho=300 chain=DNF_TIME roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=2067/8478 scratchSamplesFinished=0/5
+rho=500 SKIPPED: a smaller threshold already ran past both limits

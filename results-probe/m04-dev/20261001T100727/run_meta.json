@@ -1,0 +1,26 @@
+{
+  "run_id": "20261001T100727",
+  "note": "regression case for a record equal to the cut (uncommitted test)",
+  "command": [
+    "mvn",
+    "-o",
+    "-q",
+    "test",
+    "-Dtest=FastIncrementalDifferentialTest#aRecordEqualToTheCutIsReexpanded",
+    "-DfailIfNoTests=false"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-01T10:07:27",
+  "git_commit": "df8daa83f90388eea08bf9c11aa28b81b8d4b1bc",
+  "git_tree": "MODIFIED (2 files)",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

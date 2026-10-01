@@ -1,0 +1,1 @@
+FOUND seed=2120 round=2 k=2 maxReg=5 config=EUCS=true bound=NONE regularityPruning=true opts=unchangedSequenceStrategies=false pairRegularity=false parentOccurrence=true scratch=[[5]=5.0, [1][5]=4.0] incremental=[[5]=5.0, [2]=4.0]

@@ -165,6 +165,39 @@ class FastIncrementalDifferentialTest {
         tally.require("fast incremental ties");
     }
 
+    /**
+     * A chain in which a pruned-branch record equals the cut exactly, and the
+     * subtree it covers holds a pattern whose utility equals it and which
+     * ranks before the k-th pattern held: the re-expansion must happen on
+     * equality. Found by searching tie-heavy chains with the re-expansion
+     * test made strict (seed 2120 of that search, its round 2: the pattern
+     * [1][5] worth 4 ranks before [2] worth 4); random chains rarely meet
+     * this, so it is kept as a fixed case.
+     */
+    @Test
+    void aRecordEqualToTheCutIsReexpanded() {
+        Random rnd = new Random(2120);
+        int maxItem = 2 + rnd.nextInt(4);
+        SequenceDatabase db = FastCoreTestSupport.tieHeavyDatabase(rnd, 3 + rnd.nextInt(5), maxItem);
+        int k = 1 + rnd.nextInt(3);
+        long maxReg = 2 + rnd.nextInt(4);
+        FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+        FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+        FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, config, opts);
+        long reexpanded = 0;
+        for (int round = 1; round <= 2; round++) {
+            SequenceDatabase grown = growWithUnitUtilities(rnd, db, maxItem);
+            miner.update(grown);
+            reexpanded += miner.statistics().reexpandedParents();
+            assertEquals(FastCoreTestSupport.ranked(new FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull()),
+                    FastCoreTestSupport.ranked(miner.result()), "round " + round);
+            db = grown;
+        }
+        assertEquals("[[5]=5.0, [1][5]=4.0]", FastCoreTestSupport.ranked(miner.result()).toString(),
+                "the case this test was built for is no longer the one generated");
+        assertTrue(reexpanded > 0, "no re-expansion happened, so the case does not test it");
+    }
+
     /** One growth round of extensions and new customers in which every unit is worth 1. */
     static SequenceDatabase growWithUnitUtilities(Random rnd, SequenceDatabase db, int maxItem) {
         Map<String, QSequence> m = new LinkedHashMap<>(db.asMap());

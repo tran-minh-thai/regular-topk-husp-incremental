@@ -1,0 +1,30 @@
+{
+  "run_id": "20261001T201425",
+  "note": "Java split check of the new-sequence splits of ONLINE_RETAIL_II_ALL, TAFENG and TAFENG_C20..C80",
+  "command": [
+    "sh",
+    "-c",
+    "set -e; for d in ONLINE_RETAIL_II_ALL TAFENG TAFENG_C20 TAFENG_C40 TAFENG_C60 TAFENG_C80; do java -Xmx6g -cp target/classes preprocessing.SplitCheck <home>/data-local/regular-topk-husp-incremental/splits/$d/full.csv <home>/data-local/regular-topk-husp-incremental/splits/$d/new-K100; done"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 2,
+  "exit_code": 0,
+  "started_at": "2026-10-01T20:14:25",
+  "git_commit": "4a18a6a03337a129382fe0bffbcba950af6d2814",
+  "git_tree": "clean",
+  "compiled_classes_sha256": "22a6529a77c3a1cb40d22f96cfcc1d58ef44b96434ee09e25732e94f7d76443d",
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

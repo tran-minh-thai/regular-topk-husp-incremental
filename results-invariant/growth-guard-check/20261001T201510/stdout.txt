@@ -1,0 +1,10 @@
+split SIGN/ext-K100:
+Exception in thread "main" java.lang.IllegalArgumentException: part 1 extends the sequence of customer S1, which an earlier part already holds; an increment may only append new sequences
+split SIGN/mix-K100:
+Exception in thread "main" java.lang.IllegalArgumentException: part 1 extends the sequence of customer S1, which an earlier part already holds; an increment may only append new sequences
+split ONLINE_RETAIL_II/week-W5:
+Exception in thread "main" java.lang.IllegalArgumentException: part 1 extends the sequence of customer 12471, which an earlier part already holds; an increment may only append new sequences
+split TAFENG-calendar-splits/day-D19:
+Exception in thread "main" java.lang.IllegalArgumentException: part 1 extends the sequence of customer S42, which an earlier part already holds; an increment may only append new sequences
+split SIGN/new-K100:
+cell: X__new-K100__k10__rho20__T1.csv increments=100 roundsRun=101 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=1 warmupRounds=0

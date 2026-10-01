@@ -16,6 +16,7 @@ Mã chỉ dùng thư viện chuẩn của Python, để chạy được trên m�
 | C8T1S5I8N5K | như trên; 47.132 chuỗi (dòng cuối tệp là `-2`, chuỗi rỗng, bị bỏ) | 27.133 | 19.999 | sự kiện nhiều mặt hàng; như dự án 03 |
 | Online Retail II | UCI, `online_retail_II.xlsx` | tuần 0..5 (`--w0 5`) | mỗi tuần một lô, 100 lô | dữ liệu thật |
 | The Complete Journey | dunnhumby, `transaction_data.csv` | tuần 0..11 (`--w0 11`) | mỗi tuần một lô, 91 lô | dữ liệu thật |
+| Ta-Feng | bản phát hành nhóm `hausp-ub-v2-tafeng` (tệp của dự án 02), nguyên tệp; ngày lấy từ `ta_feng_all_months_merged.csv` | ngày 0..19 (`--w0 19`) | mỗi ngày một lô, 100 lô | dữ liệu thật, utility đo được |
 
 Tệp nguồn SPMF được chọn theo **mã băm trong manifest của bản phát hành**, không theo tên tệp;
 số chuỗi lệch bảng trên thì công cụ dừng.
@@ -52,6 +53,19 @@ tổng phần tăng).
   thời gian, nên hai hoá đơn cùng phút của một khách vẫn là hai sự kiện.
 - Lô t gồm mọi sự kiện của tuần W0 + t; tuần không có giao dịch vẫn là một lô, rỗng.
 
+## Ta-Feng: dùng nguyên tệp của bản phát hành, chỉ lấy thêm ngày
+
+Chuỗi, mặt hàng, số lượng và lợi nhuận đơn vị đọc **nguyên** từ `tafeng/TAFENG_seq.txt` và
+`tafeng/TAFENG_eui.txt` của bản phát hành `hausp-ub-v2-tafeng` (chọn theo mã băm trong manifest
+của bản phát hành), tức đúng bộ Ta-Feng dự án 02 đã dùng: mỗi chuỗi là cả lịch sử một khách, mỗi
+sự kiện là một khách trong một ngày, lợi nhuận đơn vị là trung vị SALES_PRICE/AMOUNT (NT$, số
+nguyên, ít nhất 1). Tệp phát hành không có ngày, nên tệp gốc chỉ dùng để **lấy ngày** của từng
+sự kiện, và chỉ sau khi áp đúng quy tắc dựng của bản phát hành lên tệp gốc cho lại **từng byte**
+cả hai tệp phát hành; lệch một byte thì công cụ dừng.
+
+Mã chuỗi là `S<số dòng trong tệp phát hành>`, để tra ngược được. Thứ tự chuỗi là thứ tự mua lần
+đầu (ngày, rồi số dòng). Ngày 0 là 2000-11-01; lô t gồm mọi sự kiện của ngày 19 + t.
+
 ## Chạy
 
 ```bash
@@ -60,6 +74,9 @@ python3 datasets/build_batches.py spmf --dataset SIGN --source-dir DIR \
     --out ~/data-local/regular-topk-husp-incremental/splits --k 10 20 50 100
 python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --profile
 python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --w0 5 \
+    --out ~/data-local/regular-topk-husp-incremental/splits --provenance "…"
+python3 datasets/build_batches.py tafeng --release-dir DIR --release-manifest MANIFEST.sha256 \
+    --release hausp-ub-v2-tafeng --source ta_feng_all_months_merged.csv --w0 19 \
     --out ~/data-local/regular-topk-husp-incremental/splits --provenance "…"
 java -cp target/classes preprocessing.SplitCheck OUT/SIGN/full.csv OUT/SIGN/new-K100
 ```

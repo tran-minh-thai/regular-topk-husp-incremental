@@ -32,6 +32,8 @@ import subprocess
 
 TIMING_SUFFIX = re.compile(r",?\s*Time elapsed:.*$")
 FAILING_TEST = re.compile(r"^\[ERROR\]\s+([A-Za-z0-9_$]+)\.([A-Za-z0-9_]+)[:(]")
+# Python unittest: "FAIL: test_name (package.module.Class.test_name)".
+FAILING_UNITTEST = re.compile(r"^(?:FAIL|ERROR): ([A-Za-z0-9_]+) \(([A-Za-z0-9_.]+?)\.[A-Za-z0-9_]+\)")
 
 
 def sha256(path):
@@ -59,6 +61,9 @@ def failing_tests(log):
         match = FAILING_TEST.match(line.strip())
         if match:
             names.add(f"{match.group(1)}.{match.group(2)}")
+        match = FAILING_UNITTEST.match(line.strip())
+        if match:
+            names.add(f"{match.group(2).rsplit('.', 1)[-1]}.{match.group(1)}")
     return sorted(names)
 
 
@@ -84,8 +89,16 @@ def tree_state():
     return "clean" if changed == 0 else f"MODIFIED ({changed} files)"
 
 
-def verify(injections, selector, report_dir, tool_path):
-    """Runs every injection; returns the process exit code the caller should use."""
+def verify(injections, selector, report_dir, tool_path, runner=None):
+    """Runs every injection; returns the process exit code the caller should use.
+
+    runner, when given, replaces the Maven run: a function of no argument returning
+    (exit code, output). The Python dataset tests use it.
+    """
+    if runner is not None:
+        run_tests = lambda _selector: runner()  # noqa: E731
+    else:
+        run_tests = globals()["run_tests"]
     if not pathlib.Path("pom.xml").exists():
         print("run this from the repository root (no pom.xml here)")
         return 2
@@ -128,6 +141,7 @@ def verify(injections, selector, report_dir, tool_path):
                 "failing_test_lines": [
                     scrub_paths(TIMING_SUFFIX.sub("", line.strip())) for line in log.splitlines()
                     if "Tests run" in line or "FAILURE" in line or "ERROR]" in line
+                    or line.startswith(("FAIL:", "ERROR:", "FAILED", "Ran "))
                 ][:12],
             })
         finally:

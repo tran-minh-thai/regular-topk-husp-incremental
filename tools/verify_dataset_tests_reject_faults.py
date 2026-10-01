@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Check that the dataset unit tests REJECT wrong versions of the Ta-Feng reader.
+
+The faults are the ways the reader could go wrong without anything looking
+wrong: the days of a customer sorted as text (11/10 before 11/9), the
+byte-for-byte comparison with the released files skipped, the release's
+"profit at least 1" rule dropped, the release order kept instead of the order
+of first purchase, and the day numbers counted from the wrong origin. Each is
+injected into datasets/batching/sources.py in turn and the unit tests must fail.
+
+The engine -- landing checks, restoring the sources, the report -- is the one
+the Java suites use (fault_injection.py), with the Python tests as runner.
+
+Usage, from the repository root:
+    python3 tools/verify_dataset_tests_reject_faults.py [--report-dir DIR]
+"""
+
+import argparse
+import os
+import pathlib
+import subprocess
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fault_injection  # noqa: E402
+
+SOURCES = "datasets/batching/sources.py"
+
+INJECTIONS = [
+    {
+        "name": "days-sorted-as-text",
+        "file": SOURCES,
+        "find": "        trips = sorted(by_customer[customer], key=lambda t: t[0])",
+        "replace": "        trips = sorted(by_customer[customer], key=lambda t: f'{t[0].month}/{t[0].day}/{t[0].year}')",
+        "expected_matches": 1,
+        "what": "orders a customer's days by their text as the log writes it, so 11/10 comes before 11/9",
+    },
+    {
+        "name": "release-bytes-not-compared",
+        "file": SOURCES,
+        "find": '        if pathlib.Path(path).read_bytes() != text.encode("utf-8"):',
+        "replace": "        if False:",
+        "expected_matches": 1,
+        "what": "trusts the log's days without checking that the log rebuilds the released files",
+    },
+    {
+        "name": "zero-profit-not-raised",
+        "file": SOURCES,
+        "find": "    profit = {code: max(1, value) for code, value in rounded.items()}",
+        "replace": "    profit = {code: max(0, value) for code, value in rounded.items()}",
+        "expected_matches": 1,
+        "what": "drops the release's rule that a profit is at least 1",
+    },
+    {
+        "name": "release-order-kept",
+        "file": SOURCES,
+        "find": "    keyed.sort(key=lambda k: (k[0], k[1]))",
+        "replace": "    pass",
+        "expected_matches": 1,
+        "what": "keeps the release's sequence order instead of the order of first purchase",
+    },
+    {
+        "name": "day-origin-shifted",
+        "file": SOURCES,
+        "find": "            keyed.append(((date - first).days, line, event.items))",
+        "replace": "            keyed.append(((date - first).days + 1, line, event.items))",
+        "expected_matches": 1,
+        "what": "counts days from the day before the first date of the log",
+    },
+]
+
+
+def run_unit_tests():
+    process = subprocess.run([sys.executable, "-m", "unittest", "batching.test_batching", "-v"],
+                             cwd="datasets", capture_output=True, text=True,
+                             env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+    return process.returncode, process.stdout + process.stderr
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-dir", default="results-invariant/dataset-fault-injection",
+                        help="directory the report is written under")
+    args = parser.parse_args()
+    return fault_injection.verify(INJECTIONS, "datasets: python3 -m unittest batching.test_batching",
+                                  args.report_dir, __file__, runner=run_unit_tests)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

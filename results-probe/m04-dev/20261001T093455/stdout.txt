@@ -1,0 +1,31 @@
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=23 reexpandedParents=76 discoveredInStepC=185
+fast incremental EXTEND_ONLY: rounds=1080 trueDrops=0 reexpandedParents=11
+fast incremental NEW_CUSTOMERS_ONLY: rounds=1080 trueDrops=110 reexpandedParents=117 discoveredInStepC=32
+fast incremental MIXED: rounds=1080 trueDrops=134 reexpandedParents=112 discoveredInStepC=659
+fast incremental invariant: results=720 referenceComparisons=720 missingExtensionsCoveredByRecord=1799
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+growing database: compactions=7
+fast core ties: comparisons=2400 databasesWithATieAtTheKthPlace=60
+fast core random: comparisons=2400
+fast core as first round: incrementalRounds=1500
+pruning-buffer protocol=EXTEND_ONLY kPrimeFactor=3.0 rounds=1500 mismatches=0 thresholdDropRounds=0 reexpandedParents=0 tsuEvaluations=151384 nodesExpanded=20759 ldbSequenceScans=502403 ndbSequenceScans=1083607 treeSizeSum=26265 prunedMaxEntriesSum=15945
+pruning-buffer protocol=NEW_CUSTOMERS_ONLY kPrimeFactor=3.0 rounds=1500 mismatches=0 thresholdDropRounds=167 reexpandedParents=398 tsuEvaluations=17690 nodesExpanded=3674 ldbSequenceScans=90431 ndbSequenceScans=368805 treeSizeSum=3557 prunedMaxEntriesSum=956
+pruning-buffer protocol=MIXED kPrimeFactor=3.0 rounds=1500 mismatches=0 thresholdDropRounds=192 reexpandedParents=409 tsuEvaluations=55085 nodesExpanded=7109 ldbSequenceScans=509529 ndbSequenceScans=787753 treeSizeSum=5881 prunedMaxEntriesSum=2296
+pruning-buffer protocol=EXTEND_ONLY kPrimeFactor=2.0 rounds=1500 mismatches=0 thresholdDropRounds=0 reexpandedParents=0 tsuEvaluations=135951 nodesExpanded=18649 ldbSequenceScans=442627 ndbSequenceScans=960691 treeSizeSum=22717 prunedMaxEntriesSum=16252
+pruning-buffer protocol=NEW_CUSTOMERS_ONLY kPrimeFactor=2.0 rounds=1500 mismatches=0 thresholdDropRounds=202 reexpandedParents=420 tsuEvaluations=17776 nodesExpanded=3686 ldbSequenceScans=86518 ndbSequenceScans=354936 treeSizeSum=3443 prunedMaxEntriesSum=1546
+pruning-buffer protocol=MIXED kPrimeFactor=2.0 rounds=1500 mismatches=0 thresholdDropRounds=224 reexpandedParents=450 tsuEvaluations=54054 nodesExpanded=6971 ldbSequenceScans=479230 ndbSequenceScans=747347 treeSizeSum=5590 prunedMaxEntriesSum=3177
+pruning-buffer protocol=EXTEND_ONLY kPrimeFactor=1.5 rounds=1500 mismatches=0 thresholdDropRounds=0 reexpandedParents=0 tsuEvaluations=129640 nodesExpanded=17782 ldbSequenceScans=419358 ndbSequenceScans=910163 treeSizeSum=21283 prunedMaxEntriesSum=16397
+pruning-buffer protocol=NEW_CUSTOMERS_ONLY kPrimeFactor=1.5 rounds=1500 mismatches=0 thresholdDropRounds=221 reexpandedParents=429 tsuEvaluations=17745 nodesExpanded=3676 ldbSequenceScans=84217 ndbSequenceScans=352047 treeSizeSum=3368 prunedMaxEntriesSum=1885
+pruning-buffer protocol=MIXED kPrimeFactor=1.5 rounds=1500 mismatches=0 thresholdDropRounds=255 reexpandedParents=460 tsuEvaluations=53523 nodesExpanded=6903 ldbSequenceScans=461402 ndbSequenceScans=725245 treeSizeSum=5458 prunedMaxEntriesSum=3662
+pruning-buffer protocol=EXTEND_ONLY kPrimeFactor=1.0 rounds=1500 mismatches=0 thresholdDropRounds=0 reexpandedParents=0 tsuEvaluations=114960 nodesExpanded=15793 ldbSequenceScans=367401 ndbSequenceScans=800218 treeSizeSum=18201 prunedMaxEntriesSum=15860
+pruning-buffer protocol=NEW_CUSTOMERS_ONLY kPrimeFactor=1.0 rounds=1500 mismatches=0 thresholdDropRounds=252 reexpandedParents=388 tsuEvaluations=17318 nodesExpanded=3591 ldbSequenceScans=76805 ndbSequenceScans=321619 treeSizeSum=3157 prunedMaxEntriesSum=2597
+pruning-buffer protocol=MIXED kPrimeFactor=1.0 rounds=1500 mismatches=0 thresholdDropRounds=248 reexpandedParents=339 tsuEvaluations=50611 nodesExpanded=6547 ldbSequenceScans=409321 ndbSequenceScans=648217 treeSizeSum=5120 prunedMaxEntriesSum=4553
+fast core invariant: results=960 missingExtensionsCoveredByRecord=3412 cutsByEucs=4552 cutsBySwu=50 cutsByBound=4471 cutsByNodeCondition=2814
+paper sample: comparisons=4080
+pruned-branch invariant protocol=MIXED kPrimeFactor=2.0 results=720 missingExtensionsCoveredByRecord=542
+pruned-branch invariant protocol=EXTEND_ONLY kPrimeFactor=1.0 results=720 missingExtensionsCoveredByRecord=8238
+pruned-branch invariant protocol=MIXED kPrimeFactor=1.0 results=720 missingExtensionsCoveredByRecord=711
+pruned-branch invariant protocol=NEW_CUSTOMERS_ONLY kPrimeFactor=1.0 results=720 missingExtensionsCoveredByRecord=577
+long chains roundsPerShift=25 rounds=2000 mismatches=0 trueThresholdDrops=34 reexpandedParents=73 maxCarriedRecords=19
+long chains roundsPerShift=10 rounds=2000 mismatches=0 trueThresholdDrops=35 reexpandedParents=72 maxCarriedRecords=16

@@ -1,0 +1,30 @@
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: after the last round: old event count of 0 ==> expected: <0> but was: <24>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at irhuspminer.fastcore.GrowingDatabaseTest.checkAgainstDefinitions(GrowingDatabaseTest.java:195)
+	at irhuspminer.fastcore.GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything(GrowingDatabaseTest.java:289)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[ERROR] Failures: 
+[ERROR]   GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything:289->checkAgainstDefinitions:195 after the last round: old event count of 0 ==> expected: <0> but was: <24>
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.
+[ERROR] 
+[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

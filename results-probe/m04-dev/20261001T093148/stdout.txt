@@ -1,0 +1,4 @@
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=35 reexpandedParents=76 discoveredInStepC=185
+fast incremental EXTEND_ONLY: rounds=1080 trueDrops=120 reexpandedParents=11
+fast incremental NEW_CUSTOMERS_ONLY: rounds=1080 trueDrops=230 reexpandedParents=117 discoveredInStepC=32
+fast incremental MIXED: rounds=1080 trueDrops=254 reexpandedParents=112 discoveredInStepC=659

@@ -1,0 +1,3 @@
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+growing database: compactions=7

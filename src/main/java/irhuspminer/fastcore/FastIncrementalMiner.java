@@ -1,0 +1,1303 @@
+package irhuspminer.fastcore;
+
+import irhuspminer.CandidateNode;
+import irhuspminer.MiningResult;
+import irhuspminer.regularity.RegularityTracker;
+import irhuspminer.utility.Pattern;
+import preprocessing.model.SequenceDatabase;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
+
+/**
+ * Incremental top-k mining of regular high-utility sequential patterns on the
+ * data layout of the fast core: the drop-aware update of the definition-based
+ * incremental miner (irhuspminer.IrhuspMinerIncremental), whose four steps
+ * and correctness argument it keeps, with every step reading as few
+ * sequences as that argument allows.
+ *
+ * <p>The miner holds its state from round to round: the database
+ * ({@link GrowingDatabase}), the tracked tree with each node's utility, bound
+ * and occurrence list, and the pruned-branch records. The first round mines
+ * the initial database statically with the same search; every later round
+ * takes the grown database and updates.
+ *
+ * <p>What makes each step read only what it must:
+ * <ul>
+ *   <li>Step A (refresh). The tree is walked from the root carrying the
+ *       projection over the TOUCHED sequences only. A tracked node whose
+ *       projection over them is empty is untouched, and so is its whole
+ *       subtree; nothing below it is read. A touched node's utility and
+ *       bound are updated by what changed: the old version of an extended
+ *       sequence is a prefix of the new one, so its contribution is read off
+ *       the same projection rows cut at the old end, and is replaced by the
+ *       new one. Its new occurrences are inserted into its occurrence list.
+ *       An untouched node keeps everything; only the trailing gap of its
+ *       regularity changes, and that is read against the new number of
+ *       sequences.</li>
+ *   <li>Step C (discovery). A new child of a touched node is touched, so its
+ *       item follows the node in a touched sequence and is found from the
+ *       node's touched projection. Its occurrences in the unchanged
+ *       sequences lie among the sequences holding both the node and the
+ *       item, read off the occurrence list and the inverted index without
+ *       reading any sequence. When there is none, the touched sequences say
+ *       everything. Otherwise the child is first bounded without reading
+ *       them, by its bound over the touched sequences plus the utility of
+ *       those unchanged sequences, and only read when that bound is not
+ *       enough to cut it.</li>
+ *   <li>Before any projection is built, a candidate is cut for irregularity
+ *       when the sequences that could hold it are already irregular: those
+ *       holding two of its items (pair regularity), or those holding its
+ *       parent and its new item (parent-occurrence regularity). Both rest on
+ *       one fact: regularity is the largest gap between consecutive points
+ *       of {0} u positions u {n + 1}, and removing points cannot shrink a
+ *       gap, so a pattern occurring in a subset of a set of sequences is at
+ *       least as irregular as that set.</li>
+ * </ul>
+ *
+ * <p>What the correctness argument needs and this class keeps:
+ * <ul>
+ *   <li>pruned-branch records hold bounds that do not depend on the
+ *       threshold (never the look-ahead bound), so an untouched child cut
+ *       under a higher threshold is still covered when the threshold
+ *       falls;</li>
+ *   <li>cutting uses max(floor, admission threshold), admission uses the
+ *       admission threshold of THIS round, which starts at zero;</li>
+ *   <li>nothing is recorded for a cut on regularity or for an extension that
+ *       occurs nowhere;</li>
+ *   <li>the regularity threshold is fixed for the life of the miner.</li>
+ * </ul>
+ * Regularity pruning is therefore always on: the update rests on it.
+ */
+public final class FastIncrementalMiner {
+
+    /** Switches for the parts whose effect is measured; none of them changes the reported top-k. */
+    public static final class Options {
+        public final boolean unchangedSequenceStrategies;
+        public final boolean pairRegularityFilter;
+        public final boolean parentOccurrenceFilter;
+
+        public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter) {
+            this.unchangedSequenceStrategies = unchangedSequenceStrategies;
+            this.pairRegularityFilter = pairRegularityFilter;
+            this.parentOccurrenceFilter = parentOccurrenceFilter;
+        }
+
+        public static Options all() {
+            return new Options(true, true, true);
+        }
+
+        public static Options none() {
+            return new Options(false, false, false);
+        }
+
+        @Override
+        public String toString() {
+            return "unchangedSequenceStrategies=" + unchangedSequenceStrategies + " pairRegularity=" + pairRegularityFilter
+                    + " parentOccurrence=" + parentOccurrenceFilter;
+        }
+    }
+
+    /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
+    static final class Node {
+        final Pattern pattern;
+        final int[][] itemsets; // dense ids
+        final int item;         // dense id of the last item, -1 at the root
+        final boolean iExt;
+        long u;
+        long bound;
+        final OccurrenceList occ;
+        Map<Integer, Node> kids = new HashMap<>();
+        Map<Integer, Node> priorKids = new HashMap<>();
+
+        Node(Pattern pattern, int[][] itemsets, int item, boolean iExt, long u, long bound, OccurrenceList occ) {
+            this.pattern = pattern;
+            this.itemsets = itemsets;
+            this.item = item;
+            this.iExt = iExt;
+            this.u = u;
+            this.bound = bound;
+            this.occ = occ;
+        }
+
+        boolean isRoot() {
+            return item < 0;
+        }
+    }
+
+    private static int code(int item, boolean iExt) {
+        return item * 2 + (iExt ? 1 : 0);
+    }
+
+    private static final Comparator<Node> RANKING =
+            Comparator.comparingLong((Node n) -> n.u).reversed().thenComparing(n -> n.pattern);
+
+    private final int k;
+    private final int kPrime;
+    private final long maxReg;
+    private final FastCoreConfig config;
+    private final Options options;
+    private final GrowingDatabase db;
+
+    private final Node root = new Node(Pattern.empty(), new int[0][], -1, false, 0, 0, null);
+    private Map<Pattern, Node> tree = new LinkedHashMap<>();
+    private Map<Node, Long> records = new LinkedHashMap<>();
+    private long pruningThreshold;
+    private List<Node> topK = new ArrayList<>();
+    private IncrementalStatistics stats = new IncrementalStatistics();
+
+    // ----- state of the round in progress -----
+    private PriorityQueue<Node> heap;
+    private long theta;
+    private long floor;
+
+    // ----- buffers reused across recursion levels, sized by the number of items -----
+    private int bufferItems;
+    private long[] seqPeuI;
+    private long[] seqPeuS;
+    private long[] seqLaI;
+    private long[] seqLaS;
+    private int[] seqVisitI;
+    private int[] seqVisitS;
+    private int[] seqActI;
+    private int[] seqActS;
+    private int seqNumI;
+    private int seqNumS;
+    private long[] gPeuI;
+    private long[] gPeuS;
+    private long[] gLaI;
+    private long[] gLaS;
+    private int[] gMarkI;
+    private int[] gMarkS;
+    private int[] gActI;
+    private int[] gActS;
+    private int gNumI;
+    private int gNumS;
+    private long[] evtMaxUtil = new long[16];
+    private int[] evtMaxPos = new int[16];
+    private int laMode;
+    private long laThreshold;
+    private int laLastItem;
+    private static final int LA_SWU = 1;
+    private static final int LA_ALLOWED_SWU = 2;
+    private static final int LA_NEIGHBOURS = 3;
+
+    public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, FastCoreConfig config) {
+        this(initial, k, maxReg, k, config, Options.all());
+    }
+
+    public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
+                                Options options) {
+        if (k <= 0) {
+            throw new IllegalArgumentException("k must be positive");
+        }
+        if (kPrime < k) {
+            throw new IllegalArgumentException("k' must be at least k, got k=" + k + " k'=" + kPrime);
+        }
+        if (!config.useRegularityPruning) {
+            throw new IllegalArgumentException("the incremental update rests on regularity pruning; "
+                    + "it cannot be switched off here");
+        }
+        this.k = k;
+        this.kPrime = kPrime;
+        this.maxReg = maxReg;
+        this.config = config;
+        this.options = options;
+        this.db = new GrowingDatabase(initial);
+        firstRound();
+    }
+
+    /** Counts of the last round. */
+    public IncrementalStatistics statistics() {
+        return stats;
+    }
+
+    /** The top-k of the last round, in ranking order. */
+    public List<CandidateNode> topK() {
+        List<CandidateNode> out = new ArrayList<>();
+        for (Node n : topK) {
+            out.add(new CandidateNode(n.pattern, n.bound, n.u, tracker(n.occ)));
+        }
+        return out;
+    }
+
+    /**
+     * The full state after the last round, in the form the other miners
+     * hand over: the top-k, the thresholds, the tracked tree and the
+     * pruned-branch records. Built on demand; the miner keeps its own copy.
+     */
+    public MiningResult result() {
+        List<CandidateNode> top = topK();
+        double thetaFinal = top.size() == k ? top.get(k - 1).getUSD() : 0.0;
+        Map<Pattern, CandidateNode> treeOut = new LinkedHashMap<>();
+        for (Node n : tree.values()) {
+            treeOut.put(n.pattern, new CandidateNode(n.pattern, n.bound, n.u, tracker(n.occ)));
+        }
+        Map<Pattern, Double> recordsOut = new LinkedHashMap<>();
+        for (Map.Entry<Node, Long> e : records.entrySet()) {
+            recordsOut.put(e.getKey().pattern, (double) e.getValue());
+        }
+        return new MiningResult(top, thetaFinal, pruningThreshold, maxReg, treeOut, recordsOut);
+    }
+
+    private static RegularityTracker tracker(OccurrenceList occ) {
+        RegularityTracker t = new RegularityTracker();
+        for (int i = 0; i < occ.size(); i++) {
+            t.insertOccurrence(occ.get(i));
+        }
+        return t;
+    }
+
+    // ============================ ROUNDS ============================
+
+    private void beginRound() {
+        stats = new IncrementalStatistics();
+        stats.ldbSequences = db.ldbCount();
+        stats.ndbSequences = db.numSeq - db.ldbCount();
+        heap = new PriorityQueue<>(RANKING.reversed());
+        theta = 0;
+        ensureBuffers();
+    }
+
+    private void endRound(Map<Pattern, Node> newTree, Map<Node, Long> newRecords) {
+        List<Node> held = new ArrayList<>(heap);
+        held.sort(RANKING);
+        topK = new ArrayList<>(held.subList(0, Math.min(k, held.size())));
+        pruningThreshold = heap.size() == kPrime ? theta : 0;
+        tree = newTree;
+        records = newRecords;
+        stats.treeSize = tree.size();
+        stats.records = records.size();
+    }
+
+    private Map<Pattern, Node> roundTree;
+    private Map<Node, Long> roundRecords;
+
+    private void firstRound() {
+        beginRound();
+        roundTree = new LinkedHashMap<>();
+        roundRecords = new LinkedHashMap<>();
+        floor = 0;
+        expand(root, rootProjection(), false);
+        endRound(roundTree, roundRecords);
+    }
+
+    /**
+     * One growth round: the database becomes the grown version (customers
+     * keep their order, new ones come at the end, every old sequence is a
+     * prefix of its new version), and the top-k, tree and records are
+     * updated to it.
+     */
+    public void update(SequenceDatabase grown) {
+        db.applyRound(grown);
+        beginRound();
+        Map<Node, Long> priorRecords = records;
+        Map<Pattern, Node> priorTree = tree;
+        for (Node n : priorTree.values()) {
+            n.priorKids = n.kids;
+            n.kids = new HashMap<>();
+        }
+        root.priorKids = root.kids;
+        root.kids = new HashMap<>();
+        roundTree = new LinkedHashMap<>();
+        roundRecords = new LinkedHashMap<>();
+
+        // --- Step A: refresh the touched nodes from the touched sequences, take the floor ---
+        Map<Node, InstanceList> touched = new LinkedHashMap<>();
+        InstanceList rootLdb = new InstanceList(db.ldbCount());
+        for (int i = 0; i < db.ldbCount(); i++) {
+            rootLdb.add(db.ldbAt(i), -1, 0L);
+        }
+        refreshBelow(root, rootLdb, touched);
+        stats.refreshedTouched = touched.size();
+        stats.refreshedUntouched = priorTree.size() - touched.size();
+        floor = safeFloor(priorTree.values());
+        stats.thresholdDrop = floor < pruningThreshold;
+
+        // --- Step B: keep, cut and record the tracked nodes, parents before children ---
+        List<Node> frontier = new ArrayList<>();
+        for (Node child : sortedKids(root.priorKids)) {
+            keepOrCut(child, root, touched, frontier);
+        }
+
+        // --- Step C: discover new candidates from the root and from the touched nodes kept ---
+        discover(root, rootLdb);
+        for (Node t : frontier) {
+            discover(t, touched.get(t));
+        }
+
+        // --- Step D: re-expand the parents whose record reaches the cut, carry the others ---
+        for (Map.Entry<Node, Long> entry : priorRecords.entrySet()) {
+            Node parent = entry.getKey();
+            if (!parent.isRoot() && roundTree.get(parent.pattern) != parent) {
+                continue; // the parent left the tree: its own cut covers its subtree (see the definition-based miner)
+            }
+            if (entry.getValue() >= cut()) {
+                stats.reexpandedParents++;
+                long before = roundTree.size();
+                expand(parent, fullProjection(parent), true);
+                stats.createdInStepD += roundTree.size() - before;
+            } else {
+                stats.recordsCarried++;
+                roundRecords.merge(parent, entry.getValue(), Math::max);
+            }
+        }
+        endRound(roundTree, roundRecords);
+    }
+
+    private long cut() {
+        return Math.max(floor, theta);
+    }
+
+    private static List<Node> sortedKids(Map<Integer, Node> kids) {
+        List<Node> list = new ArrayList<>(kids.values());
+        list.sort(Comparator.comparing(n -> n.pattern));
+        return list;
+    }
+
+    /** The k'-th largest utility among the tracked nodes regular on the grown database, or zero. */
+    private long safeFloor(Iterable<Node> nodes) {
+        List<Long> regular = new ArrayList<>();
+        for (Node n : nodes) {
+            if (n.occ.reg(db.numSeq) <= maxReg) {
+                regular.add(n.u);
+            }
+        }
+        if (regular.size() < kPrime) {
+            return 0;
+        }
+        regular.sort(Comparator.reverseOrder());
+        return regular.get(kPrime - 1);
+    }
+
+    // ============================ STEP A ============================
+
+    /**
+     * Walks the tracked children of a node that the batch touched (or of the
+     * root), carrying the projection over the touched sequences. Only the
+     * children whose item follows the node in a touched sequence can be
+     * touched; the others are not even projected.
+     */
+    private void refreshBelow(Node t, InstanceList ldbProjection, Map<Node, InstanceList> touched) {
+        if (t.priorKids.isEmpty()) {
+            return;
+        }
+        computeBoundsPeu(ldbProjection, true);
+        List<Node> touchedKids = new ArrayList<>();
+        for (Node child : sortedKids(t.priorKids)) {
+            boolean present = child.iExt ? gMarkI[child.item] != -1 : gMarkS[child.item] != -1;
+            if (present) {
+                touchedKids.add(child); // the others are untouched, and so are their whole subtrees
+            }
+        }
+        resetGlobalAccumulators();
+        for (Node child : touchedKids) {
+            InstanceList projection = project(ldbProjection, child.item, child.iExt, true);
+            if (projection.size == 0) {
+                continue;
+            }
+            refreshNode(child, projection);
+            touched.put(child, projection);
+            refreshBelow(child, projection, touched);
+        }
+    }
+
+    /**
+     * Replaces, in a touched node, the contribution of every touched
+     * sequence: an added sequence contributes for the first time; an extended
+     * one loses what its old version contributed and gains what its new one
+     * does. The old version's contribution is read off the same rows cut at
+     * the old end: the best prefix utility of an instance ending in the old
+     * part depends only on earlier events, and the utility remaining after a
+     * position of the old part is the new one minus what was appended.
+     */
+    private void refreshNode(Node node, InstanceList projection) {
+        int i = 0;
+        while (i < projection.size) {
+            int s = projection.sid[i];
+            int start = i;
+            long newMax = 0;
+            long oldMax = -1;
+            int oldEnd = db.isNew(s) ? -1 : db.oldPosEnd(s);
+            while (i < projection.size && projection.sid[i] == s) {
+                newMax = Math.max(newMax, projection.pref[i]);
+                if (projection.pos[i] < oldEnd) {
+                    oldMax = Math.max(oldMax, projection.pref[i]);
+                }
+                i++;
+            }
+            int firstPos = projection.pos[start];
+            long ruNew = db.remUtils[firstPos];
+            node.u += newMax;
+            node.bound += newMax + ruNew;
+            if (oldMax >= 0) {
+                long ruOld = db.remUtils[firstPos] - db.appendedUtility(s);
+                node.u -= oldMax;
+                node.bound -= oldMax + ruOld;
+            } else if (node.occ.isEmpty() || node.occ.last() < s + 1) {
+                node.occ.append(s + 1);
+            } else {
+                node.occ.insert(s + 1);
+            }
+        }
+    }
+
+    // ============================ STEP B ============================
+
+    private void keepOrCut(Node node, Node parent, Map<Node, InstanceList> touched, List<Node> frontier) {
+        if (node.bound < cut()) {
+            stats.stepBCutByBound++;
+            record(parent, node.bound);
+            return;
+        }
+        if (node.occ.reg(db.numSeq) > maxReg) {
+            stats.stepBCutByRegularity++;
+            return;
+        }
+        attach(node, parent);
+        admit(node);
+        if (touched.containsKey(node)) {
+            frontier.add(node);
+        }
+        for (Node child : sortedKids(node.priorKids)) {
+            keepOrCut(child, node, touched, frontier);
+        }
+    }
+
+    private void attach(Node node, Node parent) {
+        roundTree.put(node.pattern, node);
+        parent.kids.put(code(node.item, node.iExt), node);
+    }
+
+    // ============================ STEP C ============================
+
+    /**
+     * New candidates below a touched node kept in the tree, or below the
+     * root: one-step extensions by an item that follows the node in a touched
+     * sequence, not tracked before. Each is evaluated exactly on the grown
+     * database, reading the unchanged sequences only when needed; one that
+     * survives is tracked and its subtree traversed in full.
+     */
+    private void discover(Node t, InstanceList ldbProjection) {
+        if (ldbProjection == null || ldbProjection.size == 0) {
+            return;
+        }
+        computeBoundsPeu(ldbProjection, false);
+        int[] itemsI = sortedActive(gActI, gNumI);
+        int[] itemsS = sortedActive(gActS, gNumS);
+        long[] ldbPeuI = new long[itemsI.length];
+        long[] ldbPeuS = new long[itemsS.length];
+        for (int j = 0; j < itemsI.length; j++) {
+            ldbPeuI[j] = gPeuI[itemsI[j]];
+        }
+        for (int j = 0; j < itemsS.length; j++) {
+            ldbPeuS[j] = gPeuS[itemsS[j]];
+        }
+        resetGlobalAccumulators();
+        for (int pass = 0; pass < 2; pass++) {
+            boolean iExt = pass == 0;
+            int[] its = iExt ? itemsI : itemsS;
+            long[] ldbPeu = iExt ? ldbPeuI : ldbPeuS;
+            for (int j = 0; j < its.length; j++) {
+                int x = its[j];
+                int c = code(x, iExt);
+                if (t.priorKids.containsKey(c) || t.kids.containsKey(c)) {
+                    continue; // tracked before: handled in step B
+                }
+                long before = roundTree.size();
+                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j]);
+                stats.discoveredInStepC += roundTree.size() - before;
+            }
+        }
+    }
+
+    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound) {
+        if (!passesItemAndPairFilters(t, x, iExt)) {
+            return;
+        }
+        // The unchanged sequences that can hold the child: they hold the node and the item.
+        int[] unchanged = unchangedCandidates(t, x);
+        if (options.unchangedSequenceStrategies && unchanged.length > 0) {
+            long unread = ldbBound;
+            for (int s : unchanged) {
+                unread += db.seqUtility[s];
+            }
+            if (unread < cut()) {
+                stats.cutByUnreadBound++;
+                record(t, unread);
+                return;
+            }
+        }
+        if (!passesParentOccurrenceFilter(t, x)) {
+            return;
+        }
+        InstanceList touchedPart = project(ldbProjection, x, iExt, false);
+        InstanceList full;
+        if (unchanged.length == 0) {
+            full = touchedPart;
+        } else {
+            int[][] childItemsets = extendItemsets(t.itemsets, x, iExt);
+            InstanceList unchangedPart = new InstanceList(unchanged.length);
+            for (int s : unchanged) {
+                countVisit(s);
+                matchInto(childItemsets, s, unchangedPart);
+            }
+            full = merge(touchedPart, unchangedPart);
+        }
+        stats.projectedNodes++;
+        acceptProjected(full, x, iExt, t);
+    }
+
+    /**
+     * The unchanged sequences holding both the node and the item. Without
+     * the strategies, every unchanged sequence holding the node is read, as
+     * the definition-based miner reads the whole projection of the node.
+     */
+    private int[] unchangedCandidates(Node t, int x) {
+        OccurrenceList itemList = db.itemOcc[x];
+        int[] out = new int[16];
+        int n = 0;
+        if (t.isRoot()) {
+            OccurrenceList from = options.unchangedSequenceStrategies ? itemList : null;
+            int count = from == null ? db.numSeq : from.size();
+            for (int i = 0; i < count; i++) {
+                int s = from == null ? i : from.get(i) - 1;
+                if (!db.isLdb(s)) {
+                    if (n == out.length) {
+                        out = Arrays.copyOf(out, n * 2);
+                    }
+                    out[n++] = s;
+                }
+            }
+            return Arrays.copyOf(out, n);
+        }
+        OccurrenceList nodeList = t.occ;
+        int i = 0;
+        int j = 0;
+        while (i < nodeList.size()) {
+            int a = nodeList.get(i);
+            boolean keep;
+            if (options.unchangedSequenceStrategies) {
+                while (j < itemList.size() && itemList.get(j) < a) {
+                    j++;
+                }
+                keep = j < itemList.size() && itemList.get(j) == a;
+            } else {
+                keep = true;
+            }
+            if (keep && !db.isLdb(a - 1)) {
+                if (n == out.length) {
+                    out = Arrays.copyOf(out, n * 2);
+                }
+                out[n++] = a - 1;
+            }
+            i++;
+        }
+        return Arrays.copyOf(out, n);
+    }
+
+    /** The two projections hold different sequences; the result follows sequence order. */
+    private static InstanceList merge(InstanceList a, InstanceList b) {
+        InstanceList out = new InstanceList(a.size + b.size);
+        int i = 0;
+        int j = 0;
+        while (i < a.size || j < b.size) {
+            boolean takeA = j >= b.size || (i < a.size && a.sid[i] < b.sid[j]);
+            if (takeA) {
+                out.add(a.sid[i], a.pos[i], a.pref[i]);
+                i++;
+            } else {
+                out.add(b.sid[j], b.pos[j], b.pref[j]);
+                j++;
+            }
+        }
+        return out;
+    }
+
+    // ============================ STEP D ============================
+
+    /** The projection of a tracked node (or the root) over the grown database, found by matching. */
+    private InstanceList fullProjection(Node node) {
+        if (node.isRoot()) {
+            return rootProjection();
+        }
+        InstanceList out = new InstanceList(node.occ.size());
+        for (int i = 0; i < node.occ.size(); i++) {
+            int s = node.occ.get(i) - 1;
+            countVisit(s);
+            matchInto(node.itemsets, s, out);
+        }
+        return out;
+    }
+
+    private InstanceList rootProjection() {
+        InstanceList out = new InstanceList(db.numSeq);
+        for (int s = 0; s < db.numSeq; s++) {
+            out.add(s, -1, 0L);
+        }
+        return out;
+    }
+
+    /**
+     * All instances of a pattern in sequence s, one per end event with the
+     * best prefix utility among the instances ending there, by dynamic
+     * programming over the events -- the rows a projection built step by step
+     * from the root would hold.
+     */
+    private void matchInto(int[][] itemsets, int s, InstanceList out) {
+        int evBase = db.seqEvtStart[s];
+        int nEvents = db.seqEvtCount[s];
+        long[] best = new long[nEvents];
+        long[] next = new long[nEvents];
+        Arrays.fill(best, -1L);
+        for (int i = 0; i < itemsets.length; i++) {
+            long running = -1L; // best value of the previous itemset over the events before e
+            for (int e = 0; e < nEvents; e++) {
+                long here = itemsetUtility(itemsets[i], evBase + e);
+                long prefix = i == 0 ? 0L : running;
+                next[e] = (here >= 0 && prefix >= 0) ? prefix + here : -1L;
+                if (i > 0 && best[e] > running) {
+                    running = best[e];
+                }
+            }
+            long[] tmp = best;
+            best = next;
+            next = tmp;
+        }
+        int[] last = itemsets[itemsets.length - 1];
+        int lastItem = last[last.length - 1];
+        for (int e = 0; e < nEvents; e++) {
+            if (best[e] >= 0) {
+                int from = db.evtPosStart[evBase + e];
+                int to = db.evtPosStart[evBase + e + 1];
+                for (int q = from; q < to; q++) {
+                    if (db.items[q] == lastItem) {
+                        out.add(s, q, best[e]);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Utility of the itemset in one event, or -1 when the event does not hold all of it. */
+    private long itemsetUtility(int[] itemset, int event) {
+        int from = db.evtPosStart[event];
+        int to = db.evtPosStart[event + 1];
+        long sum = 0;
+        for (int x : itemset) {
+            boolean found = false;
+            for (int q = from; q < to; q++) {
+                if (db.items[q] == x) {
+                    sum += db.utils[q];
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return -1L;
+            }
+        }
+        return sum;
+    }
+
+    private static int[][] extendItemsets(int[][] itemsets, int x, boolean iExt) {
+        if (iExt) {
+            int[][] out = Arrays.copyOf(itemsets, itemsets.length);
+            int[] last = itemsets[itemsets.length - 1];
+            int[] grown = Arrays.copyOf(last, last.length + 1);
+            grown[last.length] = x;
+            out[itemsets.length - 1] = grown;
+            return out;
+        }
+        int[][] out = Arrays.copyOf(itemsets, itemsets.length + 1);
+        out[itemsets.length] = new int[]{x};
+        return out;
+    }
+
+    // ============================ SEARCH ============================
+
+    private void admit(Node node) {
+        if (node.u >= theta) {
+            heap.add(node);
+            while (heap.size() > kPrime) {
+                heap.poll();
+            }
+            if (heap.size() == kPrime) {
+                theta = heap.peek().u;
+            }
+        }
+    }
+
+    /**
+     * Records a cut under a node with a bound that does not depend on the
+     * threshold. Nothing is recorded under a node that is not tracked, and a
+     * zero bound is not recorded: with positive utilities it means the
+     * extension occurs nowhere.
+     */
+    private void record(Node parent, long bound) {
+        if (bound > 0 && (parent.isRoot() || roundTree.get(parent.pattern) == parent)) {
+            roundRecords.merge(parent, bound, Math::max);
+        }
+    }
+
+    private void countVisit(int s) {
+        if (db.isLdb(s)) {
+            stats.ldbSequenceVisits++;
+        } else {
+            stats.ndbSequenceVisits++;
+        }
+    }
+
+    /**
+     * Bounds every candidate extension of the node over its projection, cuts
+     * what cannot reach the cut, and builds and accepts the rest. With
+     * skipTracked, extensions already tracked this round are left alone
+     * (re-expansion of a node whose record reached the cut).
+     */
+    private void expand(Node node, InstanceList projected, boolean skipTracked) {
+        if (projected.size == 0) {
+            return;
+        }
+        boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
+        if (lookAhead) {
+            laThreshold = cut();
+            laLastItem = node.item;
+            if (config.bound == FastCoreConfig.Bound.TSU) {
+                laMode = LA_SWU;
+            } else if (config.useEucs && node.item >= 0) {
+                laMode = LA_NEIGHBOURS;
+            } else {
+                laMode = LA_ALLOWED_SWU;
+            }
+            computeBoundsLookAhead(projected);
+        } else {
+            computeBoundsPeu(projected, false);
+        }
+        int[] candidatesI = collectCandidates(node, true, skipTracked);
+        int[] candidatesS = collectCandidates(node, false, skipTracked);
+        resetGlobalAccumulators();
+        for (int it : candidatesI) {
+            processExtension(projected, it, true, node);
+        }
+        for (int it : candidatesS) {
+            processExtension(projected, it, false, node);
+        }
+    }
+
+    private boolean inLookAhead(int it) {
+        switch (laMode) {
+            case LA_SWU:
+                return db.swu[it] >= laThreshold;
+            case LA_ALLOWED_SWU:
+                return db.itemRegular(it, maxReg) && db.swu[it] >= laThreshold;
+            case LA_NEIGHBOURS:
+                return db.itemRegular(it, maxReg)
+                        && Math.max(db.pairSame(laLastItem, it), db.pairLater(laLastItem, it)) >= laThreshold;
+            default:
+                throw new IllegalStateException("no look-ahead mode set");
+        }
+    }
+
+    private void computeBoundsPeu(InstanceList plist, boolean stepA) {
+        int i = 0;
+        while (i < plist.size) {
+            int s = plist.sid[i];
+            int start = i;
+            long maxPref = plist.pref[i];
+            while (i < plist.size && plist.sid[i] == s) {
+                maxPref = Math.max(maxPref, plist.pref[i]);
+                i++;
+            }
+            countVisit(s);
+            if (stepA) {
+                stats.stepAVisits++;
+            }
+            int evBase = db.seqEvtStart[s];
+            for (int j = start; j < i; j++) {
+                int p = plist.pos[j];
+                if (p < 0) {
+                    continue;
+                }
+                int evEnd = db.evtPosStart[evBase + db.posEvent[p] + 1];
+                for (int q = p + 1; q < evEnd; q++) {
+                    touchI(s, db.items[q], maxPref + db.utils[q] + db.remUtils[q], 0);
+                }
+            }
+            int pMin = plist.pos[start];
+            int from = (pMin < 0) ? db.seqPosStart[s] : db.evtPosStart[evBase + db.posEvent[pMin] + 1];
+            for (int q = from; q < db.seqPosEnd[s]; q++) {
+                touchS(s, db.items[q], maxPref + db.utils[q] + db.remUtils[q], 0);
+            }
+            flushSequence();
+        }
+    }
+
+    private void computeBoundsLookAhead(InstanceList plist) {
+        int i = 0;
+        while (i < plist.size) {
+            int s = plist.sid[i];
+            int start = i;
+            while (i < plist.size && plist.sid[i] == s) {
+                i++;
+            }
+            countVisit(s);
+            int evBase = db.seqEvtStart[s];
+            int seqEnd = db.seqPosEnd[s];
+            for (int j = start; j < i; j++) {
+                int p = plist.pos[j];
+                long pref = plist.pref[j];
+                long lar = 0;
+                int sFrom = (p < 0) ? db.seqPosStart[s] : db.evtPosStart[evBase + db.posEvent[p] + 1];
+                for (int q = seqEnd - 1; q >= sFrom; q--) {
+                    int it = db.items[q];
+                    touchS(s, it, pref + db.utils[q] + db.remUtils[q], pref + db.utils[q] + lar);
+                    if (inLookAhead(it)) {
+                        lar += db.utils[q];
+                    }
+                }
+                if (p >= 0) {
+                    for (int q = sFrom - 1; q > p; q--) {
+                        int it = db.items[q];
+                        touchI(s, it, pref + db.utils[q] + db.remUtils[q], pref + db.utils[q] + lar);
+                        if (inLookAhead(it)) {
+                            lar += db.utils[q];
+                        }
+                    }
+                }
+            }
+            flushSequence();
+        }
+    }
+
+    private void touchI(int s, int it, long peu, long la) {
+        if (seqVisitI[it] != s) {
+            seqVisitI[it] = s;
+            seqActI[seqNumI++] = it;
+            seqPeuI[it] = peu;
+            seqLaI[it] = la;
+        } else {
+            seqPeuI[it] = Math.max(seqPeuI[it], peu);
+            seqLaI[it] = Math.max(seqLaI[it], la);
+        }
+    }
+
+    private void touchS(int s, int it, long peu, long la) {
+        if (seqVisitS[it] != s) {
+            seqVisitS[it] = s;
+            seqActS[seqNumS++] = it;
+            seqPeuS[it] = peu;
+            seqLaS[it] = la;
+        } else {
+            seqPeuS[it] = Math.max(seqPeuS[it], peu);
+            seqLaS[it] = Math.max(seqLaS[it], la);
+        }
+    }
+
+    private void flushSequence() {
+        for (int j = 0; j < seqNumI; j++) {
+            int it = seqActI[j];
+            if (gMarkI[it] == -1) {
+                gMarkI[it] = 1;
+                gActI[gNumI++] = it;
+            }
+            gPeuI[it] += seqPeuI[it];
+            gLaI[it] += seqLaI[it];
+            seqVisitI[it] = -1;
+        }
+        seqNumI = 0;
+        for (int j = 0; j < seqNumS; j++) {
+            int it = seqActS[j];
+            if (gMarkS[it] == -1) {
+                gMarkS[it] = 1;
+                gActS[gNumS++] = it;
+            }
+            gPeuS[it] += seqPeuS[it];
+            gLaS[it] += seqLaS[it];
+            seqVisitS[it] = -1;
+        }
+        seqNumS = 0;
+    }
+
+    private void resetGlobalAccumulators() {
+        for (int j = 0; j < gNumI; j++) {
+            int it = gActI[j];
+            gPeuI[it] = 0;
+            gLaI[it] = 0;
+            gMarkI[it] = -1;
+        }
+        gNumI = 0;
+        for (int j = 0; j < gNumS; j++) {
+            int it = gActS[j];
+            gPeuS[it] = 0;
+            gLaS[it] = 0;
+            gMarkS[it] = -1;
+        }
+        gNumS = 0;
+    }
+
+    /** Active candidate items in increasing original id, so runs are reproducible. */
+    private int[] sortedActive(int[] act, int count) {
+        long[] keys = new long[count];
+        for (int j = 0; j < count; j++) {
+            keys[j] = ((long) db.orig(act[j]) << 32) | act[j];
+        }
+        Arrays.sort(keys);
+        int[] out = new int[count];
+        for (int j = 0; j < count; j++) {
+            out[j] = (int) keys[j];
+        }
+        return out;
+    }
+
+    /**
+     * The candidates surviving the item filters, the co-occurrence values
+     * and the bound against the cut now. Every cut on utility is recorded
+     * under the node with a bound that does not depend on the threshold.
+     */
+    private int[] collectCandidates(Node node, boolean iExt, boolean skipTracked) {
+        long[] peu = iExt ? gPeuI : gPeuS;
+        long[] la = iExt ? gLaI : gLaS;
+        int[] sorted = iExt ? sortedActive(gActI, gNumI) : sortedActive(gActS, gNumS);
+        List<Integer> out = new ArrayList<>();
+        for (int it : sorted) {
+            if (skipTracked && node.kids.containsKey(code(it, iExt))) {
+                continue;
+            }
+            if (!passesItemAndPairFilters(node, it, iExt)) {
+                continue;
+            }
+            if (config.bound != FastCoreConfig.Bound.NONE) {
+                boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
+                long bound = lookAhead ? la[it] : peu[it];
+                if (bound < cut()) {
+                    stats.cutByBound++;
+                    record(node, peu[it]);
+                    continue;
+                }
+            }
+            out.add(it);
+        }
+        int[] result = new int[out.size()];
+        for (int j = 0; j < result.length; j++) {
+            result[j] = out.get(j);
+        }
+        return result;
+    }
+
+    /**
+     * The checks made on a candidate before anything is read: the item is
+     * regular on its own; the pairs it forms with the node's items are
+     * regular; its sequence-weighted utility and its co-occurrence value with
+     * the node's last item reach the cut. Cuts on utility are recorded with
+     * those values, which do not depend on the threshold.
+     */
+    private boolean passesItemAndPairFilters(Node node, int it, boolean iExt) {
+        if (!db.itemRegular(it, maxReg)) {
+            stats.cutByRegularity++;
+            return false;
+        }
+        if (options.pairRegularityFilter) {
+            for (int[] itemset : node.itemsets) {
+                for (int y : itemset) {
+                    if (db.pairReg(y, it) > maxReg) {
+                        stats.cutByPairRegularity++;
+                        return false;
+                    }
+                }
+            }
+        }
+        if (config.usesItemFilter() && db.swu[it] < cut()) {
+            stats.cutBySwu++;
+            record(node, db.swu[it]);
+            return false;
+        }
+        if (config.useEucs && node.item >= 0) {
+            long value = iExt ? db.pairSame(node.item, it) : db.pairLater(node.item, it);
+            if (value < cut()) {
+                stats.cutByEucs++;
+                record(node, value);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The sequences that can hold the node extended by the item are those
+     * holding the node and holding the item; when they are already irregular,
+     * so is the extension.
+     */
+    private boolean passesParentOccurrenceFilter(Node node, int it) {
+        if (!options.parentOccurrenceFilter || node.isRoot()) {
+            return true;
+        }
+        if (intersectionRegularity(node.occ, db.itemOcc[it], db.numSeq, maxReg) > maxReg) {
+            stats.cutByParentOccurrence++;
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Regularity of the set of positions held by both lists, against n
+     * sequences; Long.MAX_VALUE when the lists share no position. The walk
+     * stops as soon as a gap exceeds stopAbove, returning that gap: the value
+     * is then only known to exceed stopAbove, which is all a filter needs.
+     */
+    static long intersectionRegularity(OccurrenceList a, OccurrenceList b, int n, long stopAbove) {
+        int i = 0;
+        int j = 0;
+        long previous = 0; // the virtual point 0
+        long worst = 0;
+        boolean any = false;
+        while (i < a.size() && j < b.size()) {
+            int x = a.get(i);
+            int y = b.get(j);
+            if (x < y) {
+                i++;
+            } else if (y < x) {
+                j++;
+            } else {
+                worst = Math.max(worst, x - previous);
+                if (worst > stopAbove) {
+                    return worst;
+                }
+                previous = x;
+                any = true;
+                i++;
+                j++;
+            }
+        }
+        if (!any) {
+            return Long.MAX_VALUE;
+        }
+        return Math.max(worst, (long) n + 1 - previous);
+    }
+
+    /** Projected database: three parallel primitive arrays that double when full. */
+    static final class InstanceList {
+        int[] sid;
+        int[] pos;
+        long[] pref;
+        int size;
+
+        InstanceList(int cap) {
+            cap = Math.max(cap, 16);
+            sid = new int[cap];
+            pos = new int[cap];
+            pref = new long[cap];
+        }
+
+        void add(int s, int p, long u) {
+            if (size == sid.length) {
+                int n = size << 1;
+                sid = Arrays.copyOf(sid, n);
+                pos = Arrays.copyOf(pos, n);
+                pref = Arrays.copyOf(pref, n);
+            }
+            sid[size] = s;
+            pos[size] = p;
+            pref[size] = u;
+            size++;
+        }
+    }
+
+    /**
+     * The projection of the node extended by one item, one instance per end
+     * event with the largest prefix utility, stopping early once a gap
+     * already exceeds the regularity threshold (only when the projection
+     * covers the whole database).
+     */
+    private InstanceList project(InstanceList parent, int candidate, boolean isIExt, boolean stepA) {
+        InstanceList next = new InstanceList(64);
+        int i = 0;
+        while (i < parent.size) {
+            int s = parent.sid[i];
+            int start = i;
+            while (i < parent.size && parent.sid[i] == s) {
+                i++;
+            }
+            int end = i;
+            countVisit(s);
+            if (stepA) {
+                stats.stepAVisits++;
+            }
+            projectSequence(parent, start, end, s, candidate, isIExt, next);
+        }
+        return next;
+    }
+
+    private void projectSequence(InstanceList parent, int start, int end, int s, int candidate, boolean isIExt,
+                                 InstanceList next) {
+        int evBase = db.seqEvtStart[s];
+        int nEvents = db.seqEvtCount[s];
+        if (nEvents > evtMaxUtil.length) {
+            evtMaxUtil = new long[nEvents * 2];
+            evtMaxPos = new int[nEvents * 2];
+        }
+        for (int e = 0; e < nEvents; e++) {
+            evtMaxUtil[e] = -1L;
+        }
+        for (int j = start; j < end; j++) {
+            int p = parent.pos[j];
+            long pref = parent.pref[j];
+            int from;
+            int to;
+            if (isIExt) {
+                if (p < 0) {
+                    continue;
+                }
+                from = p + 1;
+                to = db.evtPosStart[evBase + db.posEvent[p] + 1];
+            } else {
+                from = (p < 0) ? db.seqPosStart[s] : db.evtPosStart[evBase + db.posEvent[p] + 1];
+                to = db.seqPosEnd[s];
+            }
+            for (int q = from; q < to; q++) {
+                if (db.items[q] == candidate) {
+                    long nu = pref + db.utils[q];
+                    int e = db.posEvent[q];
+                    if (nu > evtMaxUtil[e]) {
+                        evtMaxUtil[e] = nu;
+                        evtMaxPos[e] = q;
+                    }
+                    if (isIExt) {
+                        break;
+                    }
+                    q = db.evtPosStart[evBase + e + 1] - 1; // one match per event
+                }
+            }
+        }
+        for (int e = 0; e < nEvents; e++) {
+            if (evtMaxUtil[e] >= 0) {
+                next.add(s, evtMaxPos[e], evtMaxUtil[e]);
+            }
+        }
+    }
+
+    /** Builds the projection of the node extended by one candidate over the whole database, then accepts it. */
+    private void processExtension(InstanceList parent, int candidate, boolean isIExt, Node parentNode) {
+        if (!passesParentOccurrenceFilter(parentNode, candidate)) {
+            return;
+        }
+        stats.projectedNodes++;
+        InstanceList next = new InstanceList(64);
+        int lastSid = -1;
+        int i = 0;
+        while (i < parent.size) {
+            int s = parent.sid[i];
+            int start = i;
+            while (i < parent.size && parent.sid[i] == s) {
+                i++;
+            }
+            // The candidate's next occurrence, if any, is in s or later.
+            int gap = (lastSid == -1) ? (s + 1) : (s - lastSid);
+            if (gap > maxReg) {
+                stats.cutByRegularity++;
+                return;
+            }
+            countVisit(s);
+            int before = next.size;
+            projectSequence(parent, start, i, s, candidate, isIExt, next);
+            if (next.size > before) {
+                lastSid = s;
+            }
+        }
+        acceptProjected(next, candidate, isIExt, parentNode);
+    }
+
+    /**
+     * Turns a full projection into a decision: occurs nowhere (nothing), not
+     * regular (nothing recorded), below the cut on its node condition
+     * (tracked, its children covered by a record under it), or tracked and
+     * expanded.
+     */
+    private void acceptProjected(InstanceList next, int candidate, boolean isIExt, Node parentNode) {
+        if (next.size == 0) {
+            return;
+        }
+        long totalUtil = 0;
+        long totalRu = 0;
+        OccurrenceList occ = new OccurrenceList();
+        int i = 0;
+        while (i < next.size) {
+            int s = next.sid[i];
+            int firstPos = next.pos[i];
+            long maxUtil = 0;
+            while (i < next.size && next.sid[i] == s) {
+                maxUtil = Math.max(maxUtil, next.pref[i]);
+                i++;
+            }
+            totalUtil += maxUtil;
+            totalRu += db.remUtils[firstPos];
+            occ.append(s + 1);
+        }
+        if (occ.reg(db.numSeq) > maxReg) {
+            stats.cutByRegularity++;
+            return;
+        }
+        int orig = db.orig(candidate);
+        Pattern childPattern = extendPattern(parentNode.pattern, orig, isIExt);
+        int[][] childItemsets = extendItemsets(parentNode.itemsets, candidate, isIExt);
+        long nodeBound = totalUtil + totalRu;
+        Node child = new Node(childPattern, childItemsets, candidate, isIExt, totalUtil, nodeBound, occ);
+        attach(child, parentNode);
+        admit(child);
+        if (nodeBound < cut()) {
+            stats.cutByNodeCondition++;
+            record(child, nodeBound); // covers every child of this node
+            return;
+        }
+        expand(child, next, false);
+    }
+
+    private static Pattern extendPattern(Pattern parent, int item, boolean iExt) {
+        List<List<Integer>> itemsets = new ArrayList<>(parent.itemsets());
+        if (iExt) {
+            List<Integer> last = new ArrayList<>(itemsets.get(itemsets.size() - 1));
+            last.add(item);
+            itemsets.set(itemsets.size() - 1, last);
+        } else {
+            List<Integer> single = new ArrayList<>();
+            single.add(item);
+            itemsets.add(single);
+        }
+        return new Pattern(itemsets);
+    }
+
+    private void ensureBuffers() {
+        int n = db.numItems;
+        if (n <= bufferItems) {
+            return;
+        }
+        int c = Math.max(n, bufferItems * 2);
+        seqPeuI = new long[c];
+        seqPeuS = new long[c];
+        seqLaI = new long[c];
+        seqLaS = new long[c];
+        seqVisitI = new int[c];
+        Arrays.fill(seqVisitI, -1);
+        seqVisitS = new int[c];
+        Arrays.fill(seqVisitS, -1);
+        seqActI = new int[c];
+        seqActS = new int[c];
+        gPeuI = new long[c];
+        gPeuS = new long[c];
+        gLaI = new long[c];
+        gLaS = new long[c];
+        gMarkI = new int[c];
+        Arrays.fill(gMarkI, -1);
+        gMarkS = new int[c];
+        Arrays.fill(gMarkS, -1);
+        gActI = new int[c];
+        gActS = new int[c];
+        bufferItems = c;
+    }
+}

@@ -1,0 +1,4 @@
+STOP C8T1S5I8N5K: 47132 sequences, the ticket's table says 47133 (dropped while reading: {'empty sequence line': 1})
+c8_exit=2
+ok ONLINE_RETAIL_II week-W5: 100 increments, part 0 = 1018 sequences, 1684 events -> datasets/manifests/ONLINE_RETAIL_II/week-W5.json
+ok COMPLETE_JOURNEY week-W2: 100 increments, part 0 = 216 sequences, 458 events -> datasets/manifests/COMPLETE_JOURNEY/week-W2.json

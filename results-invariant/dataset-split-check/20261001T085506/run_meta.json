@@ -1,0 +1,23 @@
+{
+  "run_id": "20261001T085506",
+  "note": "Java SplitCheck of the relabelled Complete Journey split",
+  "command": [
+    "sh",
+    "-c",
+    "O=\"$HOME/data-local/regular-topk-husp-incremental/splits/COMPLETE_JOURNEY\"; java -Xmx8g -cp target/classes preprocessing.SplitCheck \"$O/full.csv\" \"$O/week-W11\""
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-01T08:55:06",
+  "git_commit": "f43edb358bafd59a77bc91cf9ed24e51186f3ec1",
+  "git_tree": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

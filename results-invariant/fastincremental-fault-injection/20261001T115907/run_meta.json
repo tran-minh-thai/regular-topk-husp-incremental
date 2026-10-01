@@ -1,0 +1,24 @@
+{
+  "run_id": "20261001T115907",
+  "note": "fast incremental fault injection, injections re-pointed at the record reset",
+  "command": [
+    "python3",
+    "tools/verify_fastincremental_tests_reject_faults.py"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 1,
+  "started_at": "2026-10-01T11:59:07",
+  "git_commit": "51d7ad6c75a0ae4c68b95e6df5070513fab57e32",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "MODIFIED (1 files)"
+}

@@ -19,6 +19,8 @@ and is what the build checks every split against.
   week         the retail data: part 0 holds every event of weeks
                0..w0, increment t every event of week w0 + t. A week
                without events is an empty increment, never merged away.
+  day          the same with days (Ta-Feng, whose event field `week`
+               holds the day number).
 
 Head and tail of a sequence of L events: the head is its first
 max(1, ceil(L/2)) events; tail event j (counting from 0) of a tail of m
@@ -29,6 +31,8 @@ is spread as evenly as K allows.
 from .sources import Sequence
 
 PROTOCOLS = ("new", "ext", "mix")
+# Calendar protocols and the letter of their label: week-W5 is weeks 0..5 initial, day-D19 days 0..19.
+PERIODS = {"week": "W", "day": "D"}
 
 
 def _head_length(n_events):
@@ -94,7 +98,10 @@ def _heads_and_tails(sequences, k, parts):
 
 
 def split_by_week(database, w0):
-    """Part 0 holds weeks 0..w0, increment t holds week w0 + t, up to the last week with events."""
+    """Part 0 holds periods 0..w0, increment t holds period w0 + t, up to the last period with events.
+
+    The period is the event field `week`: a week for the retail data, a day for Ta-Feng.
+    """
     last = max(e.week for s in database for e in s.events)
     if not 0 <= w0 < last:
         raise ValueError(f"w0 must lie in 0..{last - 1}, got {w0}")

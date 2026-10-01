@@ -165,5 +165,69 @@ class RetailAssemblyTest(unittest.TestCase):
         self.assertEqual([sources.cents(v) for v in ("0.125", "0.124", "2", "1.005")], [13, 12, 200, 101])
 
 
+class TafengTest(unittest.TestCase):
+    """A six-line log, with the released files and the database written out by hand."""
+
+    LOG = ('\ufeff"TRANSACTION_DT","CUSTOMER_ID","AGE_GROUP","PIN_CODE","PRODUCT_SUBCLASS","PRODUCT_ID","AMOUNT","ASSET","SALES_PRICE"\n'
+           '"11/10/2000","B","x","x","x","200","1","0","10"\n'
+           '"11/1/2000","B","x","x","x","100","2","0","6"\n'
+           '"11/1/2000","B","x","x","x","100","1","0","3"\n'
+           '"11/3/2000","A","x","x","x","100","1","0","5"\n'
+           '"11/3/2000","A","x","x","x","300","4","0","1"\n'
+           '"12/1/2000","A","x","x","x","200","1","0","12"\n'
+           '"11/9/2000","B","x","x","x","300","1","0","0"\n')
+    # Item ids by product code: 100 -> 1, 200 -> 2, 300 -> 3. Unit prices: 100 [3, 3, 5] median 3;
+    # 200 [10, 12] median 11; 300 [0.25, 0] median 0.125, rounds to 0, raised to 1.
+    # Lines by customer code: A then B. B's days in date order are 11/1, 11/9, 11/10 -- string
+    # order would put 11/10 first.
+    SEQ = "1[1] 3[4] -1 2[1] -1 -2\n1[3] -1 3[1] -1 2[1] -1 -2\n"
+    EUI = "# itemID:profit, measured unit price (SALES_PRICE / AMOUNT, median per item)\n1:3\n2:11\n3:1\n"
+
+    def files(self, d, seq=None, eui=None):
+        import os
+        paths = [os.path.join(d, n) for n in ("log.csv", "TAFENG_seq.txt", "TAFENG_eui.txt")]
+        for path, text in zip(paths, (self.LOG, seq or self.SEQ, eui or self.EUI)):
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+        return paths
+
+    def test_the_release_is_read_with_the_day_of_every_event(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            log, seq, eui = self.files(d)
+            database, drops = sources.read_tafeng(seq, eui, log)
+        # Days from 11/1: A 2 and 30, B 0, 8, 9. Ranks by (day, line): B0, A2, B8, B9, A30.
+        self.assertEqual(database, [
+            Sequence("S2", [Event(1, 0, ((1, 3, 3),)), Event(3, 8, ((3, 1, 1),)), Event(4, 9, ((2, 1, 11),))]),
+            Sequence("S1", [Event(2, 2, ((1, 1, 3), (3, 4, 1))), Event(5, 30, ((2, 1, 11),))]),
+        ])
+        self.assertEqual(drops["items whose rounded median unit price is 0, given profit 1 by the release"], 1)
+        self.assertEqual(drops["day 0"], "2000-11-01")
+
+    def test_a_release_that_the_log_does_not_rebuild_is_refused(self):
+        import tempfile
+        string_order = "1[1] 3[4] -1 2[1] -1 -2\n1[3] -1 2[1] -1 3[1] -1 -2\n"
+        other_profit = self.EUI.replace("2:11", "2:10")
+        for name, seq, eui in (("days in string order", string_order, None), ("another profit", None, other_profit)):
+            with tempfile.TemporaryDirectory() as d:
+                log, seq_path, eui_path = self.files(d, seq, eui)
+                with self.assertRaises(ValueError, msg=name):
+                    sources.read_tafeng(seq_path, eui_path, log)
+
+    def test_days_go_to_their_increment(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            log, seq, eui = self.files(d)
+            database, _ = sources.read_tafeng(seq, eui, log)
+        parts = protocols.split_by_week(database, 2)  # days 0..2 initial, days 3..30 increments
+        self.assertEqual(len(parts), 29)
+        self.assertEqual(layout(parts)[0], ["S2:1", "S1:2"])
+        self.assertEqual((layout(parts)[6], layout(parts)[7], layout(parts)[28]), (["S2:3"], ["S2:4"], ["S1:5"]))
+        self.assertEqual(build.check(database, parts, "day", 28, None, w0=2)[0], [])
+        wrong = [list(p) for p in parts]
+        wrong[6].append(wrong[7].pop())  # day 9 delivered as day 8
+        self.assertTrue(build.check(database, wrong, "day", 28, None, w0=2)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@
         --release v1.2.1-measured-quantity --out ROOT [--protocols new ext mix] [--k 10 20 50 100]
     python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --out ROOT \\
         [--w0 N | --profile]
+    python3 datasets/build_batches.py tafeng --release-dir DIR --release-manifest FILE \\
+        --release hausp-ub-v2-tafeng --source ta_feng_all_months_merged.csv --out ROOT [--w0 N | --profile]
 
 Data goes under ROOT (outside the repository: it is large); manifests go to datasets/manifests/ in
 the repository, and name every file relative to ROOT. Nothing is written for a split whose
@@ -132,11 +134,11 @@ def check(database, parts, protocol, k, initial, w0=None):
             failures.append(f"G-new blocks are uneven or extend sequences: {min(block)}..{max(block)}")
     if protocol == "ext" and any(s["new_sequences"] for s in sizes[1:]):
         failures.append("a G-ext increment adds a sequence")
-    if protocol == "week":
+    if protocol in protocols.PERIODS:
         for t, rows in enumerate(parts):
             bad = [e.week for _, e in rows if (e.week > w0 if t == 0 else e.week != w0 + t)]
             if bad:
-                failures.append(f"part {t} holds events of weeks {sorted(set(bad))[:5]}")
+                failures.append(f"part {t} holds events of {protocol}s {sorted(set(bad))[:5]}")
     for rows in parts:
         if any(q <= 0 or p <= 0 for _, e in rows for _, q, p in e.items):
             failures.append("a utility is not positive")
@@ -151,7 +153,7 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
         for f in failures:
             print(f"FAILED {name} {protocol} K={k}: {f}")
         return False
-    label = f"week-W{w0}" if protocol == "week" else f"{protocol}-K{k}"
+    label = f"{protocol}-{protocols.PERIODS[protocol]}{w0}" if protocol in protocols.PERIODS else f"{protocol}-K{k}"
     files = []
     for size in sizes:
         rel = pathlib.PurePosixPath(name, label, f"part-{size['part']:03d}.csv")
@@ -164,8 +166,8 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
         "filters_and_drops": drops,
         "protocol": protocol,
         "increments": len(parts) - 1,
-        "initial": ({"weeks": f"0..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
-                    if protocol == "week" else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
+        "initial": ({f"{protocol}s": f"0..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
+                    if protocol in protocols.PERIODS else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
         "totals": {"sequences": len(database), "events": sum(len(s.events) for s in database),
                    "utility": sum(s_["utility"] for s_ in sizes)},
         "parts": sizes,
@@ -211,6 +213,18 @@ def main(argv=None):
     g = r.add_mutually_exclusive_group(required=True)
     g.add_argument("--w0", type=int)
     g.add_argument("--profile", action="store_true")
+    t = sub.add_parser("tafeng", help="Ta-Feng from the group's release, split by day")
+    t.add_argument("--release-dir", required=True, help="directory holding tafeng/TAFENG_seq.txt and _eui.txt")
+    t.add_argument("--release-manifest", required=True)
+    t.add_argument("--release", required=True)
+    t.add_argument("--source", required=True, help="ta_feng_all_months_merged.csv, for the dates only")
+    t.add_argument("--provenance", default="", help="where the log was obtained, recorded verbatim")
+    t.add_argument("--out", required=True)
+    t.add_argument("--manifest-dir", default=str(MANIFEST_ROOT),
+                   help="where manifests go; the repository's datasets/manifests unless re-building to compare")
+    h = t.add_mutually_exclusive_group(required=True)
+    h.add_argument("--w0", type=int, help="the last day of the initial part")
+    h.add_argument("--profile", action="store_true")
     a = parser.parse_args(argv)
     out_root = pathlib.Path(a.out).expanduser().resolve()
 
@@ -236,31 +250,45 @@ def main(argv=None):
                                  manifest_root=pathlib.Path(a.manifest_dir))
         return 0 if ok else 1
 
-    reader, money_unit = RETAIL[a.dataset]
-    database, drops = reader(a.source)
-    weeks = protocols.weeks_with_events(database)
-    last = weeks[-1]
+    if a.kind == "tafeng":
+        name, period = "TAFENG", "day"
+        seq, seq_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_seq.txt")
+        eui, eui_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_eui.txt")
+        database, drops = sources.read_tafeng(seq, eui, a.source)
+        source_files = {"release": a.release,
+                        "files": [{"name": "tafeng/TAFENG_seq.txt", "sha256": seq_digest},
+                                  {"name": "tafeng/TAFENG_eui.txt", "sha256": eui_digest}],
+                        "dates_from": {"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source),
+                                       "provenance": a.provenance},
+                        "byte_identity": "the release's rules applied to the log give back both released files",
+                        "unit_profit_unit": sources.TAFENG_UNIT}
+    else:
+        name, period = a.dataset, "week"
+        reader, money_unit = RETAIL[a.dataset]
+        database, drops = reader(a.source)
+        source_files = {"files": [{"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source)}],
+                        "provenance": a.provenance, "unit_profit_unit": money_unit}
+    periods = protocols.weeks_with_events(database)
+    last = periods[-1]
     if a.profile:
         lengths = sorted(len(s.events) for s in database)
         events = sum(lengths)
-        print(f"{a.dataset}: sequences={len(database)} events={events} rows={sum(len(e.items) for s in database for e in s.events)} "
+        print(f"{name}: sequences={len(database)} events={events} rows={sum(len(e.items) for s in database for e in s.events)} "
               f"items={len({i for s in database for e in s.events for i, _, _ in e.items})} "
               f"events/sequence mean={events / len(database):.2f} median={lengths[len(lengths) // 2]} max={lengths[-1]}")
-        print(f"weeks 0..{last}: {len(weeks)} with events, {last + 1 - len(weeks)} without")
+        print(f"{period}s 0..{last}: {len(periods)} with events, {last + 1 - len(periods)} without")
         print("drops: " + json.dumps(drops))
         first = collections.Counter(s.events[0].week for s in database)
-        events_by_week = collections.Counter(e.week for s in database for e in s.events)
+        events_by_period = collections.Counter(e.week for s in database for e in s.events)
         print("w0  increments  initial_sequences  initial_events")
-        for w0 in range(0, min(last, 12)):
+        for w0 in range(0, min(last, 25 if period == "day" else 12)):
             seqs = sum(v for w, v in first.items() if w <= w0)
-            evs = sum(v for w, v in events_by_week.items() if w <= w0)
+            evs = sum(v for w, v in events_by_period.items() if w <= w0)
             print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
         return 0
-    source = {"files": [{"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source)}],
-              "provenance": a.provenance, "unit_profit_unit": money_unit,
-              "full": write_full(a.dataset, database, out_root)}
+    source = dict(source_files, full=write_full(name, database, out_root))
     parts = protocols.split_by_week(database, a.w0)
-    ok = emit_split(a.dataset, database, parts, "week", len(parts) - 1, None, out_root, source, drops, w0=a.w0,
+    ok = emit_split(name, database, parts, period, len(parts) - 1, None, out_root, source, drops, w0=a.w0,
                     manifest_root=pathlib.Path(a.manifest_dir))
     return 0 if ok else 1
 

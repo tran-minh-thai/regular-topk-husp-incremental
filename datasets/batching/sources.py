@@ -4,7 +4,8 @@ The model is what every growth protocol splits:
 
     Database = list of Sequence, in sequence order
     Sequence = (customer id, list of Event, in time order)
-    Event    = (timestamp, week or None, tuple of (item, quantity, unit profit))
+    Event    = (timestamp, week: the calendar period -- a week, or a day for Ta-Feng -- or None,
+                tuple of (item, quantity, unit profit))
 
 with the items of an event sorted by id and never repeated, quantities and
 unit profits strictly positive whole numbers. The miners refuse anything
@@ -18,6 +19,7 @@ database would receive them.
 
 import collections
 import csv
+import datetime
 import decimal
 import hashlib
 import pathlib
@@ -299,3 +301,101 @@ def read_complete_journey(csv_path):
             unit_prices[code].append(sales / quantity)
     drops["rows kept"] = len(lines)
     return _assemble(lines, drops, unit_prices, COMPLETE_JOURNEY_UNIT), dict(drops)
+
+
+# ----------------------------------------------------------------------------------------------
+# Ta-Feng: the group's released files, used as they are, with the day of every event recovered
+# from the public transaction log so that the increments can follow the calendar.
+# ----------------------------------------------------------------------------------------------
+
+TAFENG_COLUMNS = ("CUSTOMER_ID", "TRANSACTION_DT", "PRODUCT_ID", "AMOUNT", "SALES_PRICE")
+TAFENG_UNIT = "1 NT$ (median of SALES_PRICE/AMOUNT, Python round(), at least 1; rule of the release)"
+
+
+def _tafeng_date(text):
+    month, day, year = (int(x) for x in text.split("/"))
+    return datetime.date(year, month, day)
+
+
+def render_tafeng_release(raw_csv):
+    """The two release files as the release's own build writes them from the log, and the day of every event.
+
+    The rules are those of the release (scripts/build_tafeng.py of the incremental-hausp-mining
+    repository): a sequence is a customer, in the order of the customer codes; an event is one
+    customer on one day, in date order; item ids are 1.. in the order of the product codes; the
+    quantity of an item in an event is the sum of its AMOUNT; its profit is the median of
+    SALES_PRICE/AMOUNT over all its lines, rounded by Python's round() and at least 1.
+
+    Returns (seq_text, eui_text, days, raised) where days[i] lists the dates of the events of
+    sequence line i + 1, and raised counts the items whose rounded median is 0 and became 1.
+    """
+    baskets = collections.defaultdict(collections.Counter)
+    unit_prices = collections.defaultdict(list)
+    with open(raw_csv, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in TAFENG_COLUMNS if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{raw_csv}: missing columns {missing}; found {reader.fieldnames}")
+        for line, row in enumerate(reader, start=2):
+            amount = int(float(row["AMOUNT"]))
+            price = float(row["SALES_PRICE"])
+            if amount <= 0 or price < 0:
+                raise ValueError(f"{raw_csv} line {line}: AMOUNT={row['AMOUNT']} SALES_PRICE={row['SALES_PRICE']}; "
+                                 "the release build refuses such rows, so its files cannot come from this log")
+            customer, day, product = (row[c].strip() for c in ("CUSTOMER_ID", "TRANSACTION_DT", "PRODUCT_ID"))
+            baskets[(customer, day)][product] += amount
+            unit_prices[product].append(price / amount)
+    ids = {code: i for i, code in enumerate(sorted(unit_prices), start=1)}
+    rounded = {code: int(round(statistics.median(v))) for code, v in unit_prices.items()}
+    profit = {code: max(1, value) for code, value in rounded.items()}
+    by_customer = collections.defaultdict(list)
+    for (customer, day), items in baskets.items():
+        by_customer[customer].append((_tafeng_date(day), items))
+    seq_lines = []
+    days = []
+    for customer in sorted(by_customer):
+        trips = sorted(by_customer[customer], key=lambda t: t[0])
+        seq_lines.append(" -1 ".join(" ".join(f"{ids[c]}[{items[c]}]" for c in sorted(items, key=ids.get))
+                                     for _, items in trips) + " -1 -2\n")
+        days.append([d for d, _ in trips])
+    eui = ["# itemID:profit, measured unit price (SALES_PRICE / AMOUNT, median per item)\n"]
+    eui += [f"{ids[c]}:{profit[c]}\n" for c in sorted(ids, key=ids.get)]
+    raised = sum(1 for v in rounded.values() if v < 1)
+    return "".join(seq_lines), "".join(eui), days, raised
+
+
+def read_tafeng(seq_path, eui_path, raw_csv):
+    """Ta-Feng from the released files, one event per customer and day; the week field holds the day number.
+
+    The sequences, items, quantities and profits are read from the released files and nothing
+    else. The log only supplies the date of each event, and it is trusted to do so only after the
+    release's rules, applied to the log, give back both released files byte for byte; otherwise
+    the line-to-customer and event-to-day correspondence would be a guess, and this refuses.
+
+    Day 0 is the first date of the log. Sequence order is the order of first purchase (day, then
+    release line), as for the other retail data; the customer id is S<release line>, so every
+    sequence can be found in the released file. The timestamp of an event is its rank by (day,
+    release line).
+    """
+    seq_text, eui_text, days, raised = render_tafeng_release(raw_csv)
+    for name, path, text in (("sequence", seq_path, seq_text), ("profit", eui_path, eui_text)):
+        if pathlib.Path(path).read_bytes() != text.encode("utf-8"):
+            raise ValueError(f"the {name} file rebuilt from {raw_csv} differs from the released {path}; "
+                             "the day of an event cannot be recovered")
+    release, drops = read_spmf(seq_path, eui_path)
+    if drops or len(release) != len(days):
+        raise ValueError(f"{len(release)} released sequences, {len(days)} customers in the log, drops {drops}")
+    first = min(d for ds in days for d in ds)
+    keyed = []
+    for line, (sequence, dates) in enumerate(zip(release, days), start=1):
+        if sequence.customer != f"S{line}" or len(sequence.events) != len(dates):
+            raise ValueError(f"release line {line}: {len(sequence.events)} events, {len(dates)} days in the log")
+        for event, date in zip(sequence.events, dates):
+            keyed.append(((date - first).days, line, event.items))
+    keyed.sort(key=lambda k: (k[0], k[1]))
+    by_customer = {}
+    for rank, (day, line, items) in enumerate(keyed, start=1):
+        by_customer.setdefault(f"S{line}", []).append(Event(rank, day, items))
+    drops = {"items whose rounded median unit price is 0, given profit 1 by the release": raised,
+             "day 0": first.isoformat()}
+    return [Sequence(c, evs) for c, evs in by_customer.items()], drops

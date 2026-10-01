@@ -132,4 +132,46 @@ class LookAheadRecordTest {
         assertEquals(List.of("[2][3][4]=207.0"), FastCoreTestSupport.ranked(miner.result()), "incremental");
         assertEquals(1, miner.statistics().cappedRecordsWithheld(), "records withheld in step C");
     }
+
+    /**
+     * The database of the previous test with one round in between: s3 is
+     * extended by (b 6), which touches only &lt;b&gt; (now 5 + 6 = 11, the cut).
+     * The record 10 under &lt;a&gt; is below 11 and is carried to the next round,
+     * and it must keep the round of its cap: the round after is the previous
+     * test's round 1 (s2 extended by (y 1), s5 = (b 50) added; &lt;b&gt; = 61),
+     * where the record has to be withheld again for &lt;a x y&gt; = 207 to be found.
+     */
+    @Test
+    void aCappedRecordCarriedThroughARoundKeepsTheRoundOfItsCap() {
+        SequenceDatabase round0 = db(
+                seq("s1", ev(1, 1, 5), ev(2, 2, 1), ev(3, 3, 1), ev(4, 4, 100)),
+                seq("s2", ev(1, 2, 1), ev(2, 3, 1)),
+                seq("s3", ev(1, 1, 5)),
+                seq("s4", ev(1, 2, 1), ev(2, 3, 1), ev(3, 4, 100)));
+        FastIncrementalMiner miner = new FastIncrementalMiner(round0, 1, 2, 1, LOOK_AHEAD,
+                FastIncrementalMiner.Options.all());
+
+        SequenceDatabase round1 = db(
+                seq("s1", ev(1, 1, 5), ev(2, 2, 1), ev(3, 3, 1), ev(4, 4, 100)),
+                seq("s2", ev(1, 2, 1), ev(2, 3, 1)),
+                seq("s3", ev(1, 1, 5), ev(2, 1, 6)),
+                seq("s4", ev(1, 2, 1), ev(2, 3, 1), ev(3, 4, 100)));
+        miner.update(round1);
+        assertEquals(List.of("[1]=11.0"), FastCoreTestSupport.ranked(miner.result()), "round 1");
+        assertEquals(1, miner.statistics().recordsCarried(), "round 1: the record under <a> is carried");
+        assertEquals(10.0, miner.result().getPrunedMax().get(single(2)), 0.0, "round 1: record under <a>");
+
+        SequenceDatabase round2 = db(
+                seq("s1", ev(1, 1, 5), ev(2, 2, 1), ev(3, 3, 1), ev(4, 4, 100)),
+                seq("s2", ev(1, 2, 1), ev(2, 3, 1), ev(3, 4, 1)),
+                seq("s3", ev(1, 1, 5), ev(2, 1, 6)),
+                seq("s4", ev(1, 2, 1), ev(2, 3, 1), ev(3, 4, 100)),
+                seq("s5", ev(1, 1, 50)));
+        miner.update(round2);
+        assertEquals(List.of("[2][3][4]=207.0"),
+                FastCoreTestSupport.ranked(new FastTopKMiner(round2, 1, 2, FastCoreConfig.baseline()).mineFull()),
+                "round 2, mining from scratch");
+        assertEquals(List.of("[2][3][4]=207.0"), FastCoreTestSupport.ranked(miner.result()), "round 2, incremental");
+        assertEquals(1, miner.statistics().cappedRecordsWithheld(), "round 2: records withheld in step C");
+    }
 }

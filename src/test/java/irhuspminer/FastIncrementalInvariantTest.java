@@ -41,13 +41,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * The same chains are also compared, round by round, with the
  * definition-based incremental miner, which shares no code with this one.
  * The number of missing extensions relying on a record is required to be
- * positive, so the record part cannot pass by never being met.
+ * positive, so the record part cannot pass by never being met, and so is
+ * the number among chains under the look-ahead bound, whose records may be
+ * capped at the cut.
  */
 class FastIncrementalInvariantTest {
 
     @Test
     void invariantHoldsAndTheReferenceIsMatchedAfterEveryRound() {
         int covered = 0;
+        int coveredUnderLookAhead = 0;
         int rounds = 0;
         int referenceComparisons = 0;
         for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
@@ -67,7 +70,10 @@ class FastIncrementalInvariantTest {
                 MiningResult reference = new IrhuspMinerStatic(db, k, maxReg, kPrime).mineFull();
                 String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
                         + config + ", " + opts;
-                covered += new Checker(db, maxReg).check(miner.result(), setup + ", round 0");
+                boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU;
+                int c0 = new Checker(db, maxReg).check(miner.result(), setup + ", round 0");
+                covered += c0;
+                coveredUnderLookAhead += lookAhead ? c0 : 0;
                 assertEquals(FastCoreTestSupport.ranked(reference), FastCoreTestSupport.ranked(miner.result()), setup);
                 rounds++;
                 referenceComparisons++;
@@ -76,7 +82,9 @@ class FastIncrementalInvariantTest {
                     miner.update(grown);
                     reference = new IrhuspMinerIncremental(db, grown, k, maxReg, kPrime).mine(reference);
                     String where = setup + ", round " + round;
-                    covered += new Checker(grown, maxReg).check(miner.result(), where);
+                    int c = new Checker(grown, maxReg).check(miner.result(), where);
+                    covered += c;
+                    coveredUnderLookAhead += lookAhead ? c : 0;
                     assertEquals(FastCoreTestSupport.ranked(reference), FastCoreTestSupport.ranked(miner.result()),
                             where + ": against the definition-based incremental miner");
                     rounds++;
@@ -86,8 +94,11 @@ class FastIncrementalInvariantTest {
             }
         }
         System.out.println("fast incremental invariant: results=" + rounds + " referenceComparisons="
-                + referenceComparisons + " missingExtensionsCoveredByRecord=" + covered);
+                + referenceComparisons + " missingExtensionsCoveredByRecord=" + covered
+                + " ofWhichUnderTheLookAheadBound=" + coveredUnderLookAhead);
         assertTrue(covered > 0, "no missing extension relied on a record, so records were not tested");
+        // Under the look-ahead bound a record may be capped at the cut; such records must be met too.
+        assertTrue(coveredUnderLookAhead > 0, "no missing extension relied on a record under the look-ahead bound");
     }
 
     /** Recomputes everything from the definitions, by enumeration over the given database. */

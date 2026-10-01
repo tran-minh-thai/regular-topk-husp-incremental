@@ -27,7 +27,7 @@ MINER = f"{FC}/FastIncrementalMiner.java"
 GDB = f"{FC}/GrowingDatabase.java"
 STATIC = f"{FC}/FastTopKMiner.java"
 TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
-                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest")
+                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest")
 
 INJECTIONS = [
     # ----- the six faults of the work order -----
@@ -163,6 +163,47 @@ INJECTIONS = [
         "replace": "            return;",
         "expected_matches": 1,
         "what": "skips a candidate whose parent's record no longer cuts, without re-expanding the parent",
+    },
+    # ----- the look-ahead record (min(PEU, c)) and its guard in step C -----
+    {
+        "name": "look-ahead-record-one-below-the-cut",
+        "file": MINER,
+        "find": "                        record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "replace": "                        record(node, laThreshold - 1, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "expected_matches": 1,
+        "what": "records c - 1 instead of min(PEU, c) for a candidate the look-ahead bound cut at cut c",
+    },
+    {
+        "name": "look-ahead-record-is-the-cut-for-a-peu-cut",
+        "file": MINER,
+        "find": "                    if (lookAhead && laThreshold < peu[it]) {",
+        "replace": "                    if (lookAhead) {",
+        "expected_matches": 1,
+        "what": "records the cut c also for a candidate whose PEU is already below c",
+    },
+    {
+        "name": "look-ahead-bound-recorded-as-the-cap",
+        "file": MINER,
+        "find": "                        record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "replace": "                        record(node, bound, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "expected_matches": 1,
+        "what": "records the look-ahead bound itself, which depends on the threshold, instead of min(PEU, c)",
+    },
+    {
+        "name": "capped-record-used-after-an-item-turned-regular",
+        "file": MINER,
+        "find": "priorCappedRound != NOT_CAPPED && priorCappedRound < lastRegularityGain) {",
+        "replace": "priorCappedRound != NOT_CAPPED && false) {",
+        "expected_matches": 1,
+        "what": "bounds the unchanged sequences in step C by a record capped at the cut after an item turned regular",
+    },
+    {
+        "name": "capped-round-lost-when-a-record-is-carried",
+        "file": MINER,
+        "find": "                record(parent, entry.getValue(), priorCapped.getOrDefault(parent, NOT_CAPPED));",
+        "replace": "                record(parent, entry.getValue(), NOT_CAPPED);",
+        "expected_matches": 1,
+        "what": "carries a record to the next round without the round of the look-ahead cap it rests on",
     },
     # ----- counters -----
     {

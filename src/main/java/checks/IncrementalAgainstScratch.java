@@ -92,9 +92,10 @@ public final class IncrementalAgainstScratch {
             IncrementalStatistics st = miner.statistics();
             boolean drop = scratch.getThetaFinal() < previous;
             System.out.printf("round=%d sequences=%d theta=%d match=%s trueDrop=%s floorBelowPrevious=%s reexpanded=%d "
-                            + "discovered=%d touched=%d untouched=%d ldbVisits=%d ndbVisits=%d stepAVisits=%d tree=%d records=%d%n",
+                            + "resetWithoutRecord=%d discovered=%d touched=%d untouched=%d ldbVisits=%d ndbVisits=%d stepAVisits=%d tree=%d "
+                            + "records=%d%n",
                     round, db.size(), (long) scratch.getThetaFinal(), expected.equals(actual), drop, st.thresholdDrop(),
-                    st.reexpandedParents(), st.discoveredInStepC(), st.refreshedTouched(), st.refreshedUntouched(),
+                    st.reexpandedParents(), st.resetParentsWithoutRecord(), st.discoveredInStepC(), st.refreshedTouched(), st.refreshedUntouched(),
                     st.ldbSequenceVisits(), st.ndbSequenceVisits(), st.stepAVisits(), st.treeSize(), st.records());
             if (!expected.equals(actual)) {
                 System.out.println("MISMATCH at round " + round + " of " + dir + " with k=" + k + " k'=" + kPrime

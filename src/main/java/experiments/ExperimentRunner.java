@@ -83,7 +83,7 @@ public final class ExperimentRunner {
             "expanded_nodes",
             "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld", "items_turned_regular",
             "cut_by_pair_regularity", "cut_by_parent_occurrence", "discovered_in_step_c", "reexpanded_parents",
-            "reset_parents", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
+            "reset_parents", "reset_parents_without_record", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
 
     static final List<String> INVARIANT_HEADER;
     static final List<String> TIMING_HEADER = List.of(
@@ -215,6 +215,7 @@ public final class ExperimentRunner {
         c.put("discovered_in_step_c", Long.toString(st.discoveredInStepC()));
         c.put("reexpanded_parents", Long.toString(st.reexpandedParents()));
         c.put("reset_parents", Long.toString(st.resetParents()));
+        c.put("reset_parents_without_record", Long.toString(st.resetParentsWithoutRecord()));
         c.put("created_in_step_d", Long.toString(st.createdInStepD()));
         c.put("records_carried", Long.toString(st.recordsCarried()));
         c.put("floor_drop", st.thresholdDrop() ? "yes" : "no");

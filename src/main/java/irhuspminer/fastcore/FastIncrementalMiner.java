@@ -541,6 +541,7 @@ public final class FastIncrementalMiner {
         for (Node parent : resetParents) {
             if (!priorRecords.containsKey(parent)) {
                 stats.resetParents++;
+                stats.resetParentsWithoutRecord++;
                 stats.reexpandedParents++;
                 long before = roundTree.size();
                 expand(parent, fullProjection(parent), true);

@@ -38,7 +38,8 @@ package irhuspminer.fastcore;
  *   <li>{@link #discoveredInStepC()}: nodes that entered the tree during
  *       step C; {@link #reexpandedParents()} parents re-expanded in step D,
  *       of which {@link #resetParents()} because step C found their record
- *       too loose to cut a candidate
+ *       too loose to cut a candidate ({@link #resetParentsWithoutRecord()}
+ *       of them held no record from the previous round)
  *       and {@link #createdInStepD()} nodes that entered the tree then;
  *       {@link #recordsCarried()} pruned-branch records carried to the next
  *       round without re-expansion.</li>
@@ -76,6 +77,7 @@ public final class IncrementalStatistics {
     long discoveredInStepC;
     long reexpandedParents;
     long resetParents;
+    long resetParentsWithoutRecord;
     long createdInStepD;
     long recordsCarried;
     boolean thresholdDrop;
@@ -107,6 +109,7 @@ public final class IncrementalStatistics {
     public long discoveredInStepC() { return discoveredInStepC; }
     public long reexpandedParents() { return reexpandedParents; }
     public long resetParents() { return resetParents; }
+    public long resetParentsWithoutRecord() { return resetParentsWithoutRecord; }
     public long createdInStepD() { return createdInStepD; }
     public long recordsCarried() { return recordsCarried; }
     public boolean thresholdDrop() { return thresholdDrop; }
@@ -123,7 +126,7 @@ public final class IncrementalStatistics {
                 + " cutEucs=" + cutByEucs + " cutPairReg=" + cutByPairRegularity + " cutParentOcc=" + cutByParentOccurrence
                 + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cappedWithheld=" + cappedRecordsWithheld + " turnedRegular=" + itemsTurnedRegular + " cutReg=" + cutByRegularity
                 + " cutNode=" + cutByNodeCondition + " bCutBound=" + stepBCutByBound + " bCutReg=" + stepBCutByRegularity
-                + " discoveredC=" + discoveredInStepC + " reexpandedD=" + reexpandedParents + " resetD=" + resetParents + " createdD=" + createdInStepD
+                + " discoveredC=" + discoveredInStepC + " reexpandedD=" + reexpandedParents + " resetD=" + resetParents + " resetNoRecordD=" + resetParentsWithoutRecord + " createdD=" + createdInStepD
                 + " carried=" + recordsCarried + " drop=" + thresholdDrop + " remined=" + remined + " tree=" + treeSize + " records=" + records;
     }
 }

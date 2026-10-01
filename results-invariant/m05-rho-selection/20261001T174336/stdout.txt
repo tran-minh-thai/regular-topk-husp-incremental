@@ -1,0 +1,84 @@
+BIBLE (new-K100, K=100):
+  rho=   200: PASS -- passes; irregular items in the initial part 10829/10851; k-th utility falls 0; scratch chain estimate 81.7 s [record 20261001T162451]
+  rho=   500: PASS -- passes; irregular items in the initial part 10772/10851; k-th utility falls 0; scratch chain estimate 150.3 s [record 20261001T162451]
+  rho=  1000: PASS -- passes; irregular items in the initial part 10681/10851; k-th utility falls 0; scratch chain estimate 201.6 s [record 20261001T162451]
+  rho=  2000: PASS -- passes; irregular items in the initial part 10465/10851; k-th utility falls 0; scratch chain estimate 283.6 s [record 20261001T162451]
+  rho=  5000: PASS -- passes; irregular items in the initial part 9681/10851; k-th utility falls 0; scratch chain estimate 472.8 s [record 20261001T162451]
+  levels: [200, 1000, 5000]
+BMS1 (new-K100, K=100):
+  rho=   500: PASS -- passes; irregular items in the initial part 374/388; k-th utility falls 2; scratch chain estimate 5.9 s [record 20261001T151016]
+  rho=  1000: PASS -- passes; irregular items in the initial part 335/388; k-th utility falls 1; scratch chain estimate 8.9 s [record 20261001T151016]
+  rho=  2000: PASS -- passes; irregular items in the initial part 271/388; k-th utility falls 0; scratch chain estimate 14.1 s [record 20261001T151016]
+  rho=  5000: PASS -- passes; irregular items in the initial part 192/388; k-th utility falls 0; scratch chain estimate 28.5 s [record 20261001T151016]
+  rho= 10000: fail -- drop-aware chain DNF_MEMORY; irregular items in the initial part 96/388; k-th utility falls 0; scratch chain estimate n/a [record 20261001T151016]
+  levels: [500, 2000, 5000]
+C8T1S5I8N5K (new-K100, K=100):
+  rho=   500: fail -- top-k not full in 101 rounds; irregular items in the initial part 64053/64054; k-th utility falls 0; scratch chain estimate 62.8 s [record 20261001T150443]
+  rho=  1000: fail -- top-k not full in 101 rounds; irregular items in the initial part 64053/64054; k-th utility falls 0; scratch chain estimate 135.6 s [record 20261001T150443]
+  rho=  2000: PASS -- passes; irregular items in the initial part 63959/64054; k-th utility falls 0; scratch chain estimate 409.9 s [record 20261001T150443]
+  rho=  3000: PASS -- passes; irregular items in the initial part 62742/64054; k-th utility falls 0; scratch chain estimate 908.1 s [record 20261001T155930]
+  rho=  5000: PASS -- passes; irregular items in the initial part 55812/64054; k-th utility falls 0; scratch chain estimate 2668.6 s [record 20261001T150443]
+  rho= 10000: fail -- mining from scratch estimated 3773 s over the chain; irregular items in the initial part 32163/64054; k-th utility falls 0; scratch chain estimate 3772.7 s [record 20261001T155930]
+  levels: [2000, 3000, 5000]
+COMPLETE_JOURNEY (week-W11, K=91):
+  rho=    20: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 22054/22055; k-th utility falls 0; scratch chain estimate n/a [record 20261001T152836]
+  rho=    30: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 22054/22055; k-th utility falls 0; scratch chain estimate n/a [record 20261001T162936]
+  rho=    50: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=    50: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=   100: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=   100: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=   200: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=   500: skipped by the calibration (a smaller threshold ran past both limits)
+  levels: []  ONLY 0 LEVEL(S)
+FIFA (new-K100, K=100):
+  rho=    20: PASS -- passes; irregular items in the initial part 2711/2733; k-th utility falls 5; scratch chain estimate 13.8 s [record 20261001T162501]
+  rho=    30: PASS -- passes; irregular items in the initial part 2693/2733; k-th utility falls 0; scratch chain estimate 89.3 s [record 20261001T164718]
+  rho=    50: PASS -- passes; irregular items in the initial part 2683/2733; k-th utility falls 1; scratch chain estimate 586.0 s [record 20261001T162501]
+  rho=   100: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 2594/2733; k-th utility falls 0; scratch chain estimate 7304.8 s [record 20261001T164718]
+  rho=   200: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 2508/2733; k-th utility falls 0; scratch chain estimate n/a [record 20261001T160408]
+  rho=   500: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=  1000: skipped by the calibration (a smaller threshold ran past both limits)
+  rho=  2000: skipped by the calibration (a smaller threshold ran past both limits)
+  levels: [20, 30, 50]
+KOSARAK10K (new-K100, K=100):
+  rho=    50: fail -- top-k not full in 90 rounds; irregular items in the initial part 3254/3259; k-th utility falls 1; scratch chain estimate 3.5 s [record 20261001T152734]
+  rho=   100: PASS -- passes; irregular items in the initial part 3246/3259; k-th utility falls 3; scratch chain estimate 3.8 s [record 20261001T152734]
+  rho=   200: PASS -- passes; irregular items in the initial part 3214/3259; k-th utility falls 2; scratch chain estimate 5.1 s [record 20261001T152734]
+  rho=   300: PASS -- passes; irregular items in the initial part 3133/3259; k-th utility falls 1; scratch chain estimate 9.5 s [record 20261001T160736]
+  rho=   500: fail -- drop-aware chain DNF_MEMORY; irregular items in the initial part 2721/3259; k-th utility falls 0; scratch chain estimate n/a [record 20261001T152734]
+  rho=  1000: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 0/3259; k-th utility falls 0; scratch chain estimate n/a [record 20261001T152734]
+  rho=  2000: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 0/3259; k-th utility falls 0; scratch chain estimate n/a [record 20261001T152734]
+  levels: [100, 200, 300]
+LEVIATHAN (new-K100, K=100):
+  rho=    20: fail -- top-k not full in 32 rounds; irregular items in the initial part 6323/6328; k-th utility falls 2; scratch chain estimate 8.3 s [record 20261001T151555]
+  rho=    30: PASS -- passes; irregular items in the initial part 6317/6328; k-th utility falls 1; scratch chain estimate 8.3 s [record 20261001T151555]
+  rho=    40: PASS -- passes; irregular items in the initial part 6312/6328; k-th utility falls 0; scratch chain estimate 12.8 s [record 20261001T151555]
+  rho=    50: PASS -- passes; irregular items in the initial part 6301/6328; k-th utility falls 0; scratch chain estimate 24.5 s [record 20261001T150204]
+  rho=   100: PASS -- passes; irregular items in the initial part 6271/6328; k-th utility falls 0; scratch chain estimate 84.9 s [record 20261001T150204]
+  rho=   200: PASS -- passes; irregular items in the initial part 6216/6328; k-th utility falls 0; scratch chain estimate 227.1 s [record 20261001T150204]
+  rho=   500: PASS -- passes; irregular items in the initial part 5995/6328; k-th utility falls 0; scratch chain estimate 357.6 s [record 20261001T150204]
+  rho=  1000: PASS -- passes; irregular items in the initial part 5356/6328; k-th utility falls 0; scratch chain estimate 321.0 s [record 20261001T150204]
+  levels: [30, 200, 1000]
+ONLINE_RETAIL_II (week-W5, K=100):
+  rho=    50: fail -- top-k not full in 95 rounds; irregular items in the initial part 2790/2801; k-th utility falls 2; scratch chain estimate 117.0 s [record 20261001T150120]
+  rho=    70: PASS -- passes; irregular items in the initial part 2760/2801; k-th utility falls 22; scratch chain estimate 268.7 s [record 20261001T160357]
+  rho=   100: PASS -- passes; irregular items in the initial part 2686/2801; k-th utility falls 21; scratch chain estimate 1012.0 s [record 20261001T150120]
+  rho=   150: PASS -- passes; irregular items in the initial part 2471/2801; k-th utility falls 23; scratch chain estimate 3003.6 s [record 20261001T160357]
+  rho=   200: fail -- a sample of mining from scratch did not finish; irregular items in the initial part 2226/2801; k-th utility falls 25; scratch chain estimate n/a [record 20261001T150120]
+  rho=   500: fail -- drop-aware chain DNF_TIME; irregular items in the initial part 1046/2801; k-th utility falls 7; scratch chain estimate n/a [record 20261001T150120]
+  rho=  1000: skipped by the calibration (a smaller threshold ran past both limits)
+  levels: [70, 100, 150]
+SIGN (new-K100, K=100):
+  rho=     5: fail -- top-k not full in 101 rounds; irregular items in the initial part 223/230; k-th utility falls 0; scratch chain estimate 1.0 s [record 20261001T150114]
+  rho=    10: PASS -- passes; irregular items in the initial part 180/230; k-th utility falls 5; scratch chain estimate 2.2 s [record 20261001T150114]
+  rho=    20: PASS -- passes; irregular items in the initial part 150/230; k-th utility falls 0; scratch chain estimate 10.3 s [record 20261001T150114]
+  rho=    50: PASS -- passes; irregular items in the initial part 115/230; k-th utility falls 0; scratch chain estimate 49.2 s [record 20261001T150114]
+  rho=   100: PASS -- passes; irregular items in the initial part 60/230; k-th utility falls 0; scratch chain estimate 77.3 s [record 20261001T150114]
+  levels: [10, 20, 100]
+TAFENG (day-D19, K=100):
+  rho=   200: fail -- top-k not full in 101 rounds; irregular items in the initial part 15468/15469; k-th utility falls 0; scratch chain estimate 54.4 s [record 20261001T155736]
+  rho=   500: PASS -- passes; irregular items in the initial part 15414/15469; k-th utility falls 16; scratch chain estimate 111.3 s [record 20261001T155736]
+  rho=  1000: PASS -- passes; irregular items in the initial part 15181/15469; k-th utility falls 10; scratch chain estimate 303.3 s [record 20261001T155736]
+  rho=  2000: PASS -- passes; irregular items in the initial part 14283/15469; k-th utility falls 9; scratch chain estimate 404.8 s [record 20261001T155736]
+  rho=  5000: PASS -- passes; irregular items in the initial part 9866/15469; k-th utility falls 4; scratch chain estimate 733.1 s [record 20261001T155736]
+  levels: [500, 2000, 5000]

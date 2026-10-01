@@ -38,7 +38,7 @@ class ExperimentRunnerTest {
     /** The fraction used for arm T3-hybrid here: batches of these chains touch from about 5% to 30%. */
     static final double HYBRID_THRESHOLD = 0.15;
 
-    /** Random customers and append-only batches: new customers, and later events of existing ones. */
+    /** Random customers and append-only batches: every increment appends one to three new sequences. */
     static List<List<TransactionRecord>> randomParts(Random rnd, int increments, int maxItem) {
         List<List<TransactionRecord>> parts = new ArrayList<>();
         Map<String, Long> lastTime = new LinkedHashMap<>();
@@ -50,24 +50,12 @@ class ExperimentRunnerTest {
             addEvents(rnd, initial, id, lastTime, 1 + rnd.nextInt(3), maxItem);
         }
         parts.add(initial);
-        List<String> customers = new ArrayList<>(lastTime.keySet());
         for (int r = 1; r <= increments; r++) {
             List<TransactionRecord> part = new ArrayList<>();
-            int added = rnd.nextInt(3);
+            int added = 1 + rnd.nextInt(3);
             for (int a = 0; a < added; a++) {
                 String id = "c" + nextCustomer++;
-                addEvents(rnd, part, id, lastTime, 1 + rnd.nextInt(2), maxItem);
-                customers.add(id);
-            }
-            int extended = rnd.nextInt(2);
-            for (int e = 0; e < extended; e++) {
-                String id = customers.get(rnd.nextInt(customers.size()));
-                addEvents(rnd, part, id, lastTime, 1, maxItem);
-            }
-            if (part.isEmpty()) {
-                String id = "c" + nextCustomer++;
-                addEvents(rnd, part, id, lastTime, 1, maxItem);
-                customers.add(id);
+                addEvents(rnd, part, id, lastTime, 1 + rnd.nextInt(3), maxItem);
             }
             parts.add(part);
         }

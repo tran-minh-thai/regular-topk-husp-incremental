@@ -62,14 +62,32 @@ public interface BatchSource {
         return ofParts(parts);
     }
 
-    /** A source over parts already in memory. */
+    /**
+     * A source over parts already in memory.
+     *
+     * The database grows only by appending new sequences: a customer of increment t must not hold a
+     * transaction in any earlier part. A split that extends an earlier sequence is refused, naming the
+     * first such customer, because regularity is measured between sequences and an extended sequence
+     * is outside the model every arm is built for.
+     */
     static BatchSource ofParts(List<List<TransactionRecord>> parts) {
         int[] customers = new int[parts.size()];
+        Set<String> earlier = new HashSet<>();
         for (int i = 0; i < parts.size(); i++) {
             Set<String> ids = new HashSet<>();
             for (TransactionRecord r : parts.get(i)) {
                 ids.add(r.getCustomerId());
             }
+            if (i > 0) {
+                for (TransactionRecord r : parts.get(i)) {
+                    if (earlier.contains(r.getCustomerId())) {
+                        throw new IllegalArgumentException("part " + i + " extends the sequence of customer "
+                                + r.getCustomerId() + ", which an earlier part already holds; an increment"
+                                + " may only append new sequences");
+                    }
+                }
+            }
+            earlier.addAll(ids);
             customers[i] = ids.size();
         }
         return new BatchSource() {

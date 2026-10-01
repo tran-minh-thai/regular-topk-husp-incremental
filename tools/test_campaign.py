@@ -61,6 +61,46 @@ class ThresholdRule(unittest.TestCase):
         self.assertEqual([], campaign.choose_levels([]))
 
 
+class SelectRho(unittest.TestCase):
+
+    def write_record(self, tree, timing, run_id, dataset, split, rho):
+        import csv, pathlib
+        (pathlib.Path(tree) / run_id).mkdir(parents=True)
+        (pathlib.Path(timing) / run_id).mkdir(parents=True)
+        head = ["dataset", "split", "increments", "rho", "chain_status", "rounds_not_full", "round0_irregular_items",
+                "round0_items", "k_th_utility_falls"]
+        with open(pathlib.Path(tree) / run_id / "calibration.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(head)
+            w.writerow([dataset, split, 4, rho, "OK", 0, 1, 5, 0])
+        with open(pathlib.Path(timing) / run_id / "calibration-timing.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["rho", "what", "round", "ms", "status"])
+            w.writerow([rho, "drop_aware_chain", "", 10, "OK"])
+            for r in (0, 4):
+                w.writerow([rho, "scratch_round", r, 10, "OK"])
+
+    def test_records_of_one_dataset_on_two_splits_are_refused(self):
+        import tempfile, types
+        with tempfile.TemporaryDirectory() as d:
+            tree, timing = d + "/inv", d + "/tim"
+            self.write_record(tree, timing, "20260101T000001", "R", "day-D19", 100)
+            self.write_record(tree, timing, "20260101T000002", "R", "new-K100", 200)
+            self.write_record(tree, timing, "20260101T000003", "A", "new-K100", 10)
+            with self.assertRaises(SystemExit) as e:
+                campaign.select_rho(types.SimpleNamespace(tree=tree, timing_dir=timing, write=False))
+            self.assertIn("R: day-D19, new-K100", str(e.exception))
+            self.assertNotIn("A:", str(e.exception))
+
+    def test_records_of_one_split_are_selected(self):
+        import tempfile, types
+        with tempfile.TemporaryDirectory() as d:
+            tree, timing = d + "/inv", d + "/tim"
+            self.write_record(tree, timing, "20260101T000001", "R", "new-K100", 100)
+            self.write_record(tree, timing, "20260101T000002", "R", "new-K100", 200)
+            self.assertEqual(0, campaign.select_rho(types.SimpleNamespace(tree=tree, timing_dir=timing, write=False)))
+
+
 class Cells(unittest.TestCase):
 
     CAMPAIGN = {

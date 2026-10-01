@@ -36,56 +36,51 @@
     },
     "ONLINE_RETAIL_II": {
       "kind": "real",
-      "split": "ONLINE_RETAIL_II/week-W5"
+      "split": "ONLINE_RETAIL_II/week-W5",
+      "excluded": "built here from UCI and split by week, so every increment extends the sequences of returning customers; replaced by ONLINE_RETAIL_II_ALL, the group's release, split by new sequences (decision 2026-10-01)"
+    },
+    "ONLINE_RETAIL_II_ALL": {
+      "kind": "spmf",
+      "split": "ONLINE_RETAIL_II_ALL/{protocol}-K{K}"
     },
     "COMPLETE_JOURNEY": {
       "kind": "real",
       "split": "COMPLETE_JOURNEY/week-W11",
-      "excluded": "no regularity threshold gives a full top-10 in every round within the limits: 20 leaves it not full in 27 of 92 rounds; at 30 the drop-aware chain ran past 1800 s at round 77 and mining from scratch took 509 s at round 68 and over 600 s at round 91 (development machine); excluded after M05"
+      "excluded": "no regularity threshold gives a full top-10 in every round within the limits: 20 leaves it not full in 27 of 92 rounds; at 30 the drop-aware chain ran past 1800 s at round 77 and mining from scratch took 509 s at round 68 and over 600 s at round 91 (development machine); excluded after M05; its week split also extends the sequences of returning customers, outside the growth model (2026-10-01)"
     },
     "TAFENG": {
-      "kind": "real",
-      "split": "TAFENG/day-D19"
+      "kind": "spmf",
+      "split": "TAFENG/{protocol}-K{K}"
     },
     "TAFENG_C20": {
-      "kind": "real",
-      "split": "TAFENG/day-D19-c20",
-      "rho_fixed": [
-        400
-      ],
-      "rho_rule": "round(2000 x 6453 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
+      "kind": "spmf",
+      "split": "TAFENG_C20/{protocol}-K{K}",
+      "rho_fixed": [],
+      "rho_rule": "round(middle level of TAFENG x 6453 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C40": {
-      "kind": "real",
-      "split": "TAFENG/day-D19-c40",
-      "rho_fixed": [
-        800
-      ],
-      "rho_rule": "round(2000 x 12906 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
+      "kind": "spmf",
+      "split": "TAFENG_C40/{protocol}-K{K}",
+      "rho_fixed": [],
+      "rho_rule": "round(middle level of TAFENG x 12906 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C60": {
-      "kind": "real",
-      "split": "TAFENG/day-D19-c60",
-      "rho_fixed": [
-        1200
-      ],
-      "rho_rule": "round(2000 x 19359 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
+      "kind": "spmf",
+      "split": "TAFENG_C60/{protocol}-K{K}",
+      "rho_fixed": [],
+      "rho_rule": "round(middle level of TAFENG x 19359 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C80": {
-      "kind": "real",
-      "split": "TAFENG/day-D19-c80",
-      "rho_fixed": [
-        1600
-      ],
-      "rho_rule": "round(2000 x 25812 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
+      "kind": "spmf",
+      "split": "TAFENG_C80/{protocol}-K{K}",
+      "rho_fixed": [],
+      "rho_rule": "round(middle level of TAFENG x 25812 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C100": {
-      "kind": "real",
-      "split": "TAFENG/day-D19-c100",
-      "rho_fixed": [
-        2000
-      ],
-      "rho_rule": "round(2000 x 32266 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
+      "kind": "spmf",
+      "split": "TAFENG/{protocol}-K{K}",
+      "rho_fixed": [],
+      "rho_rule": "round(middle level of TAFENG x 32266 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
     }
   },
   "rho_levels": {
@@ -118,12 +113,6 @@
       "records": [
         "20261001T150443",
         "20261001T155930"
-      ]
-    },
-    "COMPLETE_JOURNEY": {
-      "levels": [],
-      "records": [
-        "20261001T152836"
       ]
     },
     "FIFA": {
@@ -160,17 +149,6 @@
         "20261001T151555"
       ]
     },
-    "ONLINE_RETAIL_II": {
-      "levels": [
-        70,
-        100,
-        150
-      ],
-      "records": [
-        "20261001T150120",
-        "20261001T160357"
-      ]
-    },
     "SIGN": {
       "levels": [
         10,
@@ -180,26 +158,16 @@
       "records": [
         "20261001T150114"
       ]
-    },
-    "TAFENG": {
-      "levels": [
-        500,
-        2000,
-        5000
-      ],
-      "records": [
-        "20261001T155736"
-      ]
     }
   },
   "scenarios": {
     "KB1": {
       "datasets": [
-        "ONLINE_RETAIL_II",
+        "ONLINE_RETAIL_II_ALL",
         "TAFENG"
       ],
       "protocols": [
-        "time"
+        "new"
       ],
       "K": [
         100
@@ -226,9 +194,7 @@
         "C8T1S5I8N5K"
       ],
       "protocols": [
-        "new",
-        "ext",
-        "mix"
+        "new"
       ],
       "K": [
         10,
@@ -252,11 +218,10 @@
         "BMS1",
         "KOSARAK10K",
         "TAFENG",
-        "ONLINE_RETAIL_II"
+        "ONLINE_RETAIL_II_ALL"
       ],
       "protocols": [
-        "new",
-        "time"
+        "new"
       ],
       "K": [
         100
@@ -272,12 +237,7 @@
       "arms": [
         "T1",
         "T3"
-      ],
-      "rho_override": {
-        "ONLINE_RETAIL_II": [
-          70
-        ]
-      }
+      ]
     },
     "KB4": {
       "datasets": [
@@ -288,12 +248,11 @@
         "BMS1",
         "KOSARAK10K",
         "C8T1S5I8N5K",
-        "ONLINE_RETAIL_II",
+        "ONLINE_RETAIL_II_ALL",
         "TAFENG"
       ],
       "protocols": [
-        "new",
-        "time"
+        "new"
       ],
       "K": [
         100
@@ -314,9 +273,7 @@
         "TAFENG_C20"
       ],
       "protocols": [
-        "new",
-        "mix",
-        "time"
+        "new"
       ],
       "K": [
         100
@@ -349,7 +306,7 @@
         "TAFENG_C100"
       ],
       "protocols": [
-        "time"
+        "new"
       ],
       "K": [
         100

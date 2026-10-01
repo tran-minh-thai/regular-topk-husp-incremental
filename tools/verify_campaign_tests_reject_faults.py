@@ -22,6 +22,14 @@ CAMPAIGN = "tools/campaign.py"
 
 INJECTIONS = [
     {
+        "name": "calibrations-of-several-splits-mixed",
+        "file": CAMPAIGN,
+        "find": "             if len({r[\"split\"] for r in items}) > 1}",
+        "replace": "             if False}",
+        "expected_matches": 1,
+        "what": "selects thresholds for a dataset from records of different splits together",
+    },
+    {
         "name": "trapezoid-without-the-end-rounds",
         "file": CAMPAIGN,
         "find": "    return total + (points[0][1] + points[-1][1]) / 2.0",

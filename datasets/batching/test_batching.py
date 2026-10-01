@@ -111,6 +111,22 @@ class SpmfReaderTest(unittest.TestCase):
         self.assertEqual(database[1].events[0].items, ((2, 1, 3),))
 
 
+class RealDatabaseTableTest(unittest.TestCase):
+
+    def test_the_real_databases_leave_round_remainders_of_new_sequences(self):
+        self.assertEqual(build.SPMF["TAFENG"], (22266, 32266, "tafeng/TAFENG", None))
+        self.assertEqual(build.SPMF["ONLINE_RETAIL_II_ALL"], (383, 4383, "ONLINE_RETAIL_II_ALL", None))
+
+    def test_ta_feng_subsets_are_first_lines_growing_by_one_hundred_increments_of_p(self):
+        # n = floor(32266 * P / 100): 6453, 12906, 19359, 25812; remainder 100 * P.
+        for percent, n in ((20, 6453), (40, 12906), (60, 19359), (80, 25812)):
+            initial, total, stem, limit = build.SPMF[f"TAFENG_C{percent}"]
+            self.assertEqual((total, limit, stem), (n, n, "tafeng/TAFENG"))
+            self.assertEqual(total - initial, 100 * percent)
+            parts = protocols.split(db([1] * total), "new", 100, initial)
+            self.assertEqual({len(p) for p in parts[1:]}, {percent})
+
+
 class WeeklySplitTest(unittest.TestCase):
 
     def test_weeks_go_to_their_increment_and_empty_weeks_stay(self):

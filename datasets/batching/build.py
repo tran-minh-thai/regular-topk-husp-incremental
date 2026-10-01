@@ -39,7 +39,18 @@ SPMF = {
     "KOSARAK10K": (1000, 10000, "KOSARAK", 10000),
     # 47132: the file's last line is a lone "-2", a sequence without items (decision 2026-10-01).
     "C8T1S5I8N5K": (27133, 47132, "C8T1S5I8N5K", None),
+    # The real databases, used as the group released them, one sequence per customer and one itemset
+    # per invoice or shopping day, in file order. The initial part leaves a round remainder of new
+    # sequences: 4000 for ONLINE_RETAIL_II_ALL (release v1.2.1-measured-quantity), 10000 for TAFENG
+    # (release hausp-ub-v2-tafeng) (decision 2026-10-01).
+    "ONLINE_RETAIL_II_ALL": (383, 4383, "ONLINE_RETAIL_II_ALL", None),
+    "TAFENG": (22266, 32266, "tafeng/TAFENG", None),
 }
+# Ta-Feng by size: the first n sequence lines of the release, n = floor(32266 * P / 100), with a
+# remainder of 100 * P new sequences, so that every subset grows by 100 increments of P sequences.
+for _percent in (20, 40, 60, 80):
+    _n = 32266 * _percent // 100
+    SPMF[f"TAFENG_C{_percent}"] = (_n - 100 * _percent, _n, "tafeng/TAFENG", _n)
 RETAIL = {
     "ONLINE_RETAIL_II": (sources.read_online_retail, f"{sources.ONLINE_RETAIL_UNIT} GBP"),
     "COMPLETE_JOURNEY": (sources.read_complete_journey, f"{sources.COMPLETE_JOURNEY_UNIT} USD"),
@@ -214,7 +225,9 @@ def main(argv=None):
     p.add_argument("--release-manifest", required=True)
     p.add_argument("--release", required=True)
     p.add_argument("--out", required=True)
-    p.add_argument("--protocols", nargs="+", default=list(protocols.PROTOCOLS), choices=protocols.PROTOCOLS)
+    # Only protocol new keeps the growth model (new sequences appended); ext and mix extend sequences and
+    # are kept for the record of earlier builds only. The experiment runner refuses their splits.
+    p.add_argument("--protocols", nargs="+", default=["new"], choices=protocols.PROTOCOLS)
     p.add_argument("--k", nargs="+", type=int, default=[100])
     p.add_argument("--manifest-dir", default=str(MANIFEST_ROOT),
                    help="where manifests go; the repository's datasets/manifests unless re-building to compare")

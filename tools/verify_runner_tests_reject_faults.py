@@ -2,7 +2,8 @@
 """Check that the tests of the experiment runner REJECT wrong implementations.
 
 Each fault below is injected into the runner one at a time, the runner's
-tests are run, and they must fail. The first four are the faults the work
+tests are run, and they must fail. The first two are the refusal of a split
+that extends an earlier sequence; the next four are the faults the work
 order names (a row written under the wrong arm, the top-k compared as a set,
 round 0 left out, the loading of a batch timed); the others are other ways an
 arm's rows could come from something other than the arm.
@@ -23,9 +24,26 @@ import fault_injection  # noqa: E402
 
 RUNNER = "src/main/java/experiments/ExperimentRunner.java"
 ARMS = "src/main/java/experiments/Arm.java"
-TEST_SELECTOR = "ExperimentRunnerTest"
+SOURCE = "src/main/java/experiments/BatchSource.java"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest"
 
 INJECTIONS = [
+    {
+        "name": "increment-extending-a-sequence-accepted",
+        "file": SOURCE,
+        "find": "                    if (earlier.contains(r.getCustomerId())) {",
+        "replace": "                    if (false) {",
+        "expected_matches": 1,
+        "what": "accepts a split whose increment extends a sequence of an earlier part",
+    },
+    {
+        "name": "only-the-initial-part-counts-as-earlier",
+        "file": SOURCE,
+        "find": "            earlier.addAll(ids);",
+        "replace": "            if (i == 0) earlier.addAll(ids);",
+        "expected_matches": 1,
+        "what": "refuses extensions of the initial part only, not of a sequence an earlier increment added",
+    },
     {
         "name": "row-written-under-another-arm",
         "file": RUNNER,

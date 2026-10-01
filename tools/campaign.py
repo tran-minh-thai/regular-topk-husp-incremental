@@ -142,6 +142,13 @@ def select_rho(args):
     by_dataset = {}
     for row in rows:
         by_dataset.setdefault(row["dataset"], []).append(row)
+    mixed = {d: sorted({r["split"] for r in items}) for d, items in by_dataset.items()
+             if len({r["split"] for r in items}) > 1}
+    if mixed:
+        # Thresholds calibrated on different splits of one dataset are not one calibration: choosing among
+        # them would mix databases. Retire the superseded records to another tree first.
+        sys.exit("refusing: calibration records of one dataset on several splits: "
+                 + "; ".join(f"{d}: {', '.join(s)}" for d, s in sorted(mixed.items())))
     chosen = {}
     for dataset, items in sorted(by_dataset.items()):
         print(f"{dataset} ({items[0]['split']}, K={items[0]['increments']}):")

@@ -8,6 +8,7 @@
    }
   ],
   "provenance": "UCI Machine Learning Repository, dataset 502, https://archive.ics.uci.edu/dataset/502/online+retail+ii; archive downloaded 2026-08-19 by the group (date and file checksum recorded beside the copy)",
+  "unit_profit_unit": "0.01 GBP",
   "full": {
    "file": "ONLINE_RETAIL_II/full.csv",
    "bytes": 17364675,
@@ -1150,6 +1151,6 @@
    "sha256": "fe5dd9105e6e55e2ddf5af985970a6aa48be1f6f2beb3838d5f471cfa8975a8e"
   }
  ],
- "tool_sha256": "9c0caf039d15c079aee1f22fe059bf6a927dbec19c5d774f6b37e434724faa0c",
+ "tool_sha256": "d6d5b6df939a79aef20f3b773f85c4077303276a40c37d9355f75281b092cc87",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

@@ -1,0 +1,161 @@
+{
+ "dataset": "C8T1S5I8N5K",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "C8T1S5I8N5K_seq.txt",
+    "sha256": "37f8dd5ab5c00d191c8bb54eccab34367d8811c1306ac63d9ce9fe302f7063d9"
+   },
+   {
+    "name": "C8T1S5I8N5K_eui.txt",
+    "sha256": "81c960709e7663d44bf2e0c79afecd76c6409b045415a0f82443b2ee8f46b5b6"
+   }
+  ],
+  "sequence_lines_read": "all",
+  "full": {
+   "file": "C8T1S5I8N5K/full.csv",
+   "bytes": 18790693,
+   "sha256": "77f509c1e9b124624b6d7e76f72c7d30c66e5c75147525b035bb44cba2a8b609"
+  }
+ },
+ "filters_and_drops": {
+  "empty sequence line": 1
+ },
+ "protocol": "mix",
+ "increments": 10,
+ "initial": {
+  "sequences": 27133,
+  "events": 39367
+ },
+ "totals": {
+  "sequences": 47132,
+  "events": 111324,
+  "utility": 47416411
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 27133,
+   "extended_sequences": 0,
+   "events": 39367,
+   "rows": 314749,
+   "utility": 16760638,
+   "file": "C8T1S5I8N5K/mix-K10/part-000.csv",
+   "bytes": 6610692,
+   "sha256": "1177f55c68bb005b0be0daf219af45767aef158d917c395a473180e9256021a3"
+  },
+  {
+   "part": 1,
+   "new_sequences": 2000,
+   "extended_sequences": 20079,
+   "events": 24860,
+   "rows": 197978,
+   "utility": 10704415,
+   "file": "C8T1S5I8N5K/mix-K10/part-001.csv",
+   "bytes": 4175080,
+   "sha256": "80c64381365ad44d8f6313df1a1adfa177af83e8c6652764ed65175c29a44b5d"
+  },
+  {
+   "part": 2,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4649,
+   "rows": 36926,
+   "utility": 1948026,
+   "file": "C8T1S5I8N5K/mix-K10/part-002.csv",
+   "bytes": 790672,
+   "sha256": "57b94c0c4ad926bdd5c71402f7ab4eaafd8387541c1cc2d5c0d6e8c6ac8d8852"
+  },
+  {
+   "part": 3,
+   "new_sequences": 2000,
+   "extended_sequences": 13,
+   "events": 4734,
+   "rows": 37891,
+   "utility": 2044328,
+   "file": "C8T1S5I8N5K/mix-K10/part-003.csv",
+   "bytes": 811412,
+   "sha256": "e4b3fd014c0a258c401161278ede357d9d9f50bac3178817bd5eaa3258b44280"
+  },
+  {
+   "part": 4,
+   "new_sequences": 2000,
+   "extended_sequences": 338,
+   "events": 5053,
+   "rows": 40070,
+   "utility": 2140995,
+   "file": "C8T1S5I8N5K/mix-K10/part-004.csv",
+   "bytes": 856919,
+   "sha256": "544ce4125f289d1a9d9609a39306a189af7c4fe53a63046cc2c8f1b8f7c60f60"
+  },
+  {
+   "part": 5,
+   "new_sequences": 2000,
+   "extended_sequences": 1,
+   "events": 4737,
+   "rows": 37909,
+   "utility": 2022392,
+   "file": "C8T1S5I8N5K/mix-K10/part-005.csv",
+   "bytes": 811948,
+   "sha256": "4e5ed977fc32049eedaabaed2418ef5bb8b67f9deec4e05ff7c803a687ba814f"
+  },
+  {
+   "part": 6,
+   "new_sequences": 2000,
+   "extended_sequences": 4047,
+   "events": 8708,
+   "rows": 68820,
+   "utility": 3627050,
+   "file": "C8T1S5I8N5K/mix-K10/part-006.csv",
+   "bytes": 1459847,
+   "sha256": "0df82548af38c7c0e1c480a0d96a05f7baaf2e38a119beb7f5480a25498b6a7c"
+  },
+  {
+   "part": 7,
+   "new_sequences": 2000,
+   "extended_sequences": 339,
+   "events": 5074,
+   "rows": 40182,
+   "utility": 2155018,
+   "file": "C8T1S5I8N5K/mix-K10/part-007.csv",
+   "bytes": 859120,
+   "sha256": "50946248c25eef8158c5109a2dc182ea1185e5b7dd1acf6cee06290594ae160f"
+  },
+  {
+   "part": 8,
+   "new_sequences": 2000,
+   "extended_sequences": 12,
+   "events": 4800,
+   "rows": 38167,
+   "utility": 2043618,
+   "file": "C8T1S5I8N5K/mix-K10/part-008.csv",
+   "bytes": 817346,
+   "sha256": "bc9471f7d65ccc7a2c083c9a3894e4090e453013eec07b23c2d744e2d5ac6865"
+  },
+  {
+   "part": 9,
+   "new_sequences": 2000,
+   "extended_sequences": 1,
+   "events": 4657,
+   "rows": 37193,
+   "utility": 1988524,
+   "file": "C8T1S5I8N5K/mix-K10/part-009.csv",
+   "bytes": 796277,
+   "sha256": "b41152eca84a1cef2e5c67012e6fcdf43b0b0be48b4282a8d5262c9de2d62ecd"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1999,
+   "extended_sequences": 0,
+   "events": 4685,
+   "rows": 37447,
+   "utility": 1981407,
+   "file": "C8T1S5I8N5K/mix-K10/part-010.csv",
+   "bytes": 801890,
+   "sha256": "32a4c70f408b9df8e48dd5c286a18ad68a2abdf9064516978cd92e447d795794"
+  }
+ ],
+ "tool_sha256": "d6d5b6df939a79aef20f3b773f85c4077303276a40c37d9355f75281b092cc87",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

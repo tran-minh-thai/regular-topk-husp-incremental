@@ -1,0 +1,161 @@
+{
+ "dataset": "C8T1S5I8N5K",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "C8T1S5I8N5K_seq.txt",
+    "sha256": "37f8dd5ab5c00d191c8bb54eccab34367d8811c1306ac63d9ce9fe302f7063d9"
+   },
+   {
+    "name": "C8T1S5I8N5K_eui.txt",
+    "sha256": "81c960709e7663d44bf2e0c79afecd76c6409b045415a0f82443b2ee8f46b5b6"
+   }
+  ],
+  "sequence_lines_read": "all",
+  "full": {
+   "file": "C8T1S5I8N5K/full.csv",
+   "bytes": 18790693,
+   "sha256": "77f509c1e9b124624b6d7e76f72c7d30c66e5c75147525b035bb44cba2a8b609"
+  }
+ },
+ "filters_and_drops": {
+  "empty sequence line": 1
+ },
+ "protocol": "new",
+ "increments": 10,
+ "initial": {
+  "sequences": 27133,
+  "events": 64197
+ },
+ "totals": {
+  "sequences": 47132,
+  "events": 111324,
+  "utility": 47416411
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 27133,
+   "extended_sequences": 0,
+   "events": 64197,
+   "rows": 512351,
+   "utility": 27378519,
+   "file": "C8T1S5I8N5K/new-K10/part-000.csv",
+   "bytes": 10761802,
+   "sha256": "c9cc25fa0d9d49fe7fff89ef96aab7e2880d5014bb627aca1e296f3144ea360a"
+  },
+  {
+   "part": 1,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4781,
+   "rows": 38018,
+   "utility": 2057753,
+   "file": "C8T1S5I8N5K/new-K10/part-001.csv",
+   "bytes": 814226,
+   "sha256": "136d6b1b29d967b8ecadf48659141fdd52103b9c164dd586898defe9a5f90847"
+  },
+  {
+   "part": 2,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4649,
+   "rows": 36926,
+   "utility": 1948026,
+   "file": "C8T1S5I8N5K/new-K10/part-002.csv",
+   "bytes": 790672,
+   "sha256": "57b94c0c4ad926bdd5c71402f7ab4eaafd8387541c1cc2d5c0d6e8c6ac8d8852"
+  },
+  {
+   "part": 3,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4721,
+   "rows": 37800,
+   "utility": 2039690,
+   "file": "C8T1S5I8N5K/new-K10/part-003.csv",
+   "bytes": 809492,
+   "sha256": "ebaa0248da45c181762e89ae7026f091732010939bb31502eb8b3fe562d071db"
+  },
+  {
+   "part": 4,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4715,
+   "rows": 37342,
+   "utility": 2000441,
+   "file": "C8T1S5I8N5K/new-K10/part-004.csv",
+   "bytes": 799611,
+   "sha256": "7c33816ce503bff2024528cdda6e2d1d2968f5f4a55f3c70078286a42a864852"
+  },
+  {
+   "part": 5,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4736,
+   "rows": 37903,
+   "utility": 2022174,
+   "file": "C8T1S5I8N5K/new-K10/part-005.csv",
+   "bytes": 811820,
+   "sha256": "f775827db6bfd18acbd3ee86dcaf1807967b8d74992b267206442ba8d4dda737"
+  },
+  {
+   "part": 6,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4661,
+   "rows": 36860,
+   "utility": 1951658,
+   "file": "C8T1S5I8N5K/new-K10/part-006.csv",
+   "bytes": 789000,
+   "sha256": "c5054d73b31ad4258c4e8c340b0624c955971619761d5679934fbf877a6b26d8"
+  },
+  {
+   "part": 7,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4735,
+   "rows": 37434,
+   "utility": 2011984,
+   "file": "C8T1S5I8N5K/new-K10/part-007.csv",
+   "bytes": 801399,
+   "sha256": "2e7853388306051cf420c9712c365d81a7c3d552b9f6ea0d4af1d01908ea18bc"
+  },
+  {
+   "part": 8,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4788,
+   "rows": 38072,
+   "utility": 2036983,
+   "file": "C8T1S5I8N5K/new-K10/part-008.csv",
+   "bytes": 815329,
+   "sha256": "22298944be90aba053a59cf4a13261661056f1f3017d1ff42cadb80584f54422"
+  },
+  {
+   "part": 9,
+   "new_sequences": 2000,
+   "extended_sequences": 0,
+   "events": 4656,
+   "rows": 37179,
+   "utility": 1987776,
+   "file": "C8T1S5I8N5K/new-K10/part-009.csv",
+   "bytes": 795962,
+   "sha256": "8946620b68c4744fd4839ece2f5c42b712ec215db08e02ab87a4d746d3618c26"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1999,
+   "extended_sequences": 0,
+   "events": 4685,
+   "rows": 37447,
+   "utility": 1981407,
+   "file": "C8T1S5I8N5K/new-K10/part-010.csv",
+   "bytes": 801890,
+   "sha256": "32a4c70f408b9df8e48dd5c286a18ad68a2abdf9064516978cd92e447d795794"
+  }
+ ],
+ "tool_sha256": "d6d5b6df939a79aef20f3b773f85c4077303276a40c37d9355f75281b092cc87",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

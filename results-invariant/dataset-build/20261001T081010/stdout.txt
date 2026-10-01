@@ -1,0 +1,14 @@
+ok C8T1S5I8N5K new-K10: 10 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K10.json
+ok C8T1S5I8N5K new-K20: 20 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K20.json
+ok C8T1S5I8N5K new-K50: 50 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K50.json
+ok C8T1S5I8N5K new-K100: 100 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K100.json
+ok C8T1S5I8N5K ext-K10: 10 increments, part 0 = 47132 sequences, 68293 events -> C8T1S5I8N5K/ext-K10.json
+ok C8T1S5I8N5K ext-K20: 20 increments, part 0 = 47132 sequences, 68293 events -> C8T1S5I8N5K/ext-K20.json
+ok C8T1S5I8N5K ext-K50: 50 increments, part 0 = 47132 sequences, 68293 events -> C8T1S5I8N5K/ext-K50.json
+ok C8T1S5I8N5K ext-K100: 100 increments, part 0 = 47132 sequences, 68293 events -> C8T1S5I8N5K/ext-K100.json
+ok C8T1S5I8N5K mix-K10: 10 increments, part 0 = 27133 sequences, 39367 events -> C8T1S5I8N5K/mix-K10.json
+ok C8T1S5I8N5K mix-K20: 20 increments, part 0 = 27133 sequences, 39367 events -> C8T1S5I8N5K/mix-K20.json
+ok C8T1S5I8N5K mix-K50: 50 increments, part 0 = 27133 sequences, 39367 events -> C8T1S5I8N5K/mix-K50.json
+ok C8T1S5I8N5K mix-K100: 100 increments, part 0 = 27133 sequences, 39367 events -> C8T1S5I8N5K/mix-K100.json
+ok ONLINE_RETAIL_II week-W5: 100 increments, part 0 = 1018 sequences, 1684 events -> ONLINE_RETAIL_II/week-W5.json
+ok COMPLETE_JOURNEY week-W11: 91 increments, part 0 = 1413 sequences, 9718 events -> COMPLETE_JOURNEY/week-W11.json

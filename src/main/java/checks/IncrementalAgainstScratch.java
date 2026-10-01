@@ -26,7 +26,9 @@ import java.util.List;
  * round matched but the drop-aware part was not exercised, so the run does
  * not count as evidence for it.
  *
- * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline]]]
+ * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead]]]
+ * full: look-ahead bound with co-occurrence values; baseline: PEU, no co-occurrence values;
+ * lookahead: look-ahead bound, no co-occurrence values.
  * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences (default 7).
  */
 public final class IncrementalAgainstScratch {
@@ -42,9 +44,23 @@ public final class IncrementalAgainstScratch {
         return out;
     }
 
+    /** The named configuration; an unknown name is refused rather than read as the default. */
+    static FastCoreConfig configNamed(String name) {
+        switch (name) {
+            case "full":
+                return FastCoreConfig.full();
+            case "baseline":
+                return FastCoreConfig.baseline();
+            case "lookahead":
+                return new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true);
+            default:
+                throw new IllegalArgumentException("unknown configuration '" + name + "'; expected full, baseline or lookahead");
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length < 3) {
-            System.err.println("usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline]]]");
+            System.err.println("usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead]]]");
             System.exit(2);
         }
         Path dir = Paths.get(args[0]);
@@ -52,7 +68,7 @@ public final class IncrementalAgainstScratch {
         long maxReg = Long.parseLong(args[2]);
         int kPrime = args.length > 3 ? Integer.parseInt(args[3]) : k;
         int mask = args.length > 4 ? Integer.parseInt(args[4]) : 7;
-        FastCoreConfig config = args.length > 5 && args[5].equals("baseline") ? FastCoreConfig.baseline() : FastCoreConfig.full();
+        FastCoreConfig config = configNamed(args.length > 5 ? args[5] : "full");
         FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0);
 
         SplitReplay replay = new SplitReplay(dir);

@@ -1,0 +1,6 @@
+inputs read: 16
+data-numbers.json is up to date
+current file: exit 0
+inputs read: 16
+numbers-fault.json is stale; inputs changed since it was written: none (the tool changed)
+changed copy: exit 1

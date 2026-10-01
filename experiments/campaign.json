@@ -55,32 +55,42 @@
     "TAFENG_C20": {
       "kind": "spmf",
       "split": "TAFENG_C20/{protocol}-K{K}",
-      "rho_fixed": [],
-      "rho_rule": "round(middle level of TAFENG x 6453 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
+      "rho_fixed": [
+        200
+      ],
+      "rho_rule": "round(1000 x 6453 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C40": {
       "kind": "spmf",
       "split": "TAFENG_C40/{protocol}-K{K}",
-      "rho_fixed": [],
-      "rho_rule": "round(middle level of TAFENG x 12906 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
+      "rho_fixed": [
+        400
+      ],
+      "rho_rule": "round(1000 x 12906 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C60": {
       "kind": "spmf",
       "split": "TAFENG_C60/{protocol}-K{K}",
-      "rho_fixed": [],
-      "rho_rule": "round(middle level of TAFENG x 19359 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
+      "rho_fixed": [
+        600
+      ],
+      "rho_rule": "round(1000 x 19359 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C80": {
       "kind": "spmf",
       "split": "TAFENG_C80/{protocol}-K{K}",
-      "rho_fixed": [],
-      "rho_rule": "round(middle level of TAFENG x 25812 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
+      "rho_fixed": [
+        800
+      ],
+      "rho_rule": "round(1000 x 25812 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C100": {
       "kind": "spmf",
       "split": "TAFENG/{protocol}-K{K}",
-      "rho_fixed": [],
-      "rho_rule": "round(middle level of TAFENG x 32266 / 32266): the middle level of the full Ta-Feng scaled to this subset's sequences (decision after M05)"
+      "rho_fixed": [
+        1000
+      ],
+      "rho_rule": "round(1000 x 32266 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     }
   },
   "rho_levels": {
@@ -149,6 +159,17 @@
         "20261001T151555"
       ]
     },
+    "ONLINE_RETAIL_II_ALL": {
+      "levels": [
+        60,
+        80,
+        120
+      ],
+      "records": [
+        "20261001T194102",
+        "20261001T200430"
+      ]
+    },
     "SIGN": {
       "levels": [
         10,
@@ -157,6 +178,16 @@
       ],
       "records": [
         "20261001T150114"
+      ]
+    },
+    "TAFENG": {
+      "levels": [
+        200,
+        1000,
+        10000
+      ],
+      "records": [
+        "20261001T194059"
       ]
     }
   },

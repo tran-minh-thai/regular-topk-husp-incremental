@@ -12,11 +12,16 @@
     "sha256": "825c657677a4805bb92a7f018822406ab3b5c5fdc7965c4ed33e8662a84243dc"
    }
   ],
-  "sequence_lines_read": "the first 25812",
+  "codes_and_days_from": {
+   "name": "ta_feng_all_months_merged.csv",
+   "sha256": "1d575e5d0b7207d7706d22ca56c7535886fff8175ca5537a310333a4ab7a7b67",
+   "provenance": "Kaggle mirror chiranjivdas09/ta-feng-grocery-dataset (CC0), file ta_feng_all_months_merged.csv"
+  },
+  "byte_identity": "the release's rules applied to the log give back both released files",
   "full": {
    "file": "TAFENG_C80/full.csv",
-   "bytes": 13457211,
-   "sha256": "4046e8eff16df2ad53f9bfd77f8fd4f820d8416b7928fab01085ffad824a2225"
+   "bytes": 12653807,
+   "sha256": "58430483e8ce86826091861738417bdb8ce79f7e45b8e469a3d5dc85237b71b1"
   }
  },
  "filters_and_drops": {},
@@ -24,1126 +29,1165 @@
  "increments": 100,
  "initial": {
   "sequences": 17812,
-  "events": 71185
+  "events": 70954
  },
  "totals": {
   "sequences": 25812,
-  "events": 99939,
-  "utility": 90187956
+  "events": 95862,
+  "utility": 86286724,
+  "distinct_items": 23145
+ },
+ "subset": {
+  "percent": 80,
+  "sequences": 25812,
+  "of": 32266,
+  "rule": "the first 25812 customers ordered by the SHA-256 hex digest of their customer code, kept in the line order of the release; sequences as in TAFENG",
+  "order_file": {
+   "file": "TAFENG/customer-order.csv",
+   "bytes": 2784973,
+   "sha256": "5f53226379a82f2b5376a355ad46358129f616d69de5bc3f01b33c0b2d96ded2"
+  }
+ },
+ "days": {
+  "initial": [
+   0,
+   119
+  ],
+  "last_increment": [
+   7,
+   119
+  ],
+  "first_lines_initial": [
+   0,
+   119
+  ],
+  "first_lines_last_increment": [
+   0,
+   119
+  ],
+  "whole_initial": [
+   0,
+   119
+  ],
+  "whole_last_increment": [
+   7,
+   119
+  ],
+  "day_0": "2000-11-01"
  },
  "parts": [
   {
    "part": 0,
    "new_sequences": 17812,
    "extended_sequences": 0,
-   "events": 71185,
-   "rows": 518212,
-   "utility": 66459665,
+   "events": 70954,
+   "rows": 500082,
+   "utility": 64878801,
    "file": "TAFENG_C80/new-K100/part-000.csv",
-   "bytes": 9928605,
-   "sha256": "65d452c2d4354c755857e36a142a22a6656cb661f8642a946bf570efd4a12265"
+   "bytes": 9635572,
+   "sha256": "02fbf54670d0e6b7623faa0a44c08b3146a6362647c53e45971c7eeb0b444b8a"
   },
   {
    "part": 1,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 327,
-   "rows": 2528,
-   "utility": 351953,
+   "events": 228,
+   "rows": 1611,
+   "utility": 195311,
    "file": "TAFENG_C80/new-K100/part-001.csv",
-   "bytes": 50044,
-   "sha256": "0154474175d7ca8e2881b33b0e7ba57341245f863b044c6a22513ae2999100ca"
+   "bytes": 31851,
+   "sha256": "d5e5dc328b3a3e6ac79bb5fc4bbc7c36db706c17543e150b32ddac4c512b6db6"
   },
   {
    "part": 2,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 308,
-   "rows": 2682,
-   "utility": 325213,
+   "events": 280,
+   "rows": 1705,
+   "utility": 254149,
    "file": "TAFENG_C80/new-K100/part-002.csv",
-   "bytes": 53098,
-   "sha256": "9f8d64f53519b9ec99ed40aff3e8d74b7b0263e6cb808703c707ccf69fac642d"
+   "bytes": 33621,
+   "sha256": "56937fc04141eb700d077f0392ca16a66675a7339dfdf7c8c2ff8b910f95e4f0"
   },
   {
    "part": 3,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 261,
-   "rows": 1930,
-   "utility": 256905,
+   "events": 306,
+   "rows": 1524,
+   "utility": 202246,
    "file": "TAFENG_C80/new-K100/part-003.csv",
-   "bytes": 38106,
-   "sha256": "a59af3e5bc27d272f346a12a744a334257a3e6aea2019313cffb4fbc4c19076d"
+   "bytes": 30118,
+   "sha256": "ceaea8c34c960502b92cc4bfaf9b447d8fc778d0edf7caced05efc3bd865fae0"
   },
   {
    "part": 4,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 331,
-   "rows": 2010,
-   "utility": 267638,
+   "events": 275,
+   "rows": 1668,
+   "utility": 183295,
    "file": "TAFENG_C80/new-K100/part-004.csv",
-   "bytes": 39895,
-   "sha256": "546fa1e4b8006c490a3a2f889232a662f44e39bd4b4a1faa2d75f6f6ac08f978"
+   "bytes": 33002,
+   "sha256": "8a5e90fcad6009988dff92e68c1d9f13470a21c509218fc649824aab16b2b18f"
   },
   {
    "part": 5,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 297,
-   "rows": 2187,
-   "utility": 301640,
+   "events": 193,
+   "rows": 1020,
+   "utility": 147872,
    "file": "TAFENG_C80/new-K100/part-005.csv",
-   "bytes": 43280,
-   "sha256": "c537aee64d666bed689d1ec517dfb6676e19c3f62d153a96d1cebeed6ac69e1b"
+   "bytes": 20146,
+   "sha256": "094ead2ce750d69a2ca0719136aa5dc60ca45f2cd22521944834d592b083a2b4"
   },
   {
    "part": 6,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 257,
-   "rows": 1723,
-   "utility": 238749,
+   "events": 269,
+   "rows": 1531,
+   "utility": 202118,
    "file": "TAFENG_C80/new-K100/part-006.csv",
-   "bytes": 34134,
-   "sha256": "d32430040ac4f3077cd2f72321b91361570b3348ffce08e5a971a0037600939f"
+   "bytes": 30323,
+   "sha256": "4f0e13611345a66992e1657e654dd76eddc27604e0841bb2cd7751910b6b2b3d"
   },
   {
    "part": 7,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 226,
-   "rows": 2020,
-   "utility": 255185,
+   "events": 306,
+   "rows": 1490,
+   "utility": 150545,
    "file": "TAFENG_C80/new-K100/part-007.csv",
-   "bytes": 39763,
-   "sha256": "83f91bc2569754b59ecbe2c80bfb5de95268ad476e83d75adee7571bf653839e"
+   "bytes": 29429,
+   "sha256": "20bce0b18463f1a7e109cb5480d8cc5fc44837b5cf35adf0f1e7b3c2c40b69d3"
   },
   {
    "part": 8,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 294,
-   "rows": 2086,
-   "utility": 260550,
+   "events": 240,
+   "rows": 1605,
+   "utility": 210552,
    "file": "TAFENG_C80/new-K100/part-008.csv",
-   "bytes": 41276,
-   "sha256": "6a3ffea109d2eae9ff288529e29ce0cd80255bf6b15bbdf70dfa5f1a0c0bbb33"
+   "bytes": 31535,
+   "sha256": "77c296b52e9b60e039e0af46843c6c073729ed48831b5c7d40aefd32a2a8ad37"
   },
   {
    "part": 9,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 402,
-   "rows": 2511,
-   "utility": 279440,
+   "events": 199,
+   "rows": 1298,
+   "utility": 164334,
    "file": "TAFENG_C80/new-K100/part-009.csv",
-   "bytes": 49853,
-   "sha256": "4a32c3a4062e3930ca56851b7922601e9171054f70eb0e06e185f0fd04a2e22f"
+   "bytes": 25517,
+   "sha256": "8a403160963c69f21efb39511c25a145b14aa7a8e4f182fcf9d557fc43405f2a"
   },
   {
    "part": 10,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 246,
-   "rows": 1412,
-   "utility": 200176,
+   "events": 234,
+   "rows": 1174,
+   "utility": 165574,
    "file": "TAFENG_C80/new-K100/part-010.csv",
-   "bytes": 27914,
-   "sha256": "80cda99e7c9adc80f9bc96ebe481da1d2093e312e59af56f02a9a934ceb3c88e"
+   "bytes": 23200,
+   "sha256": "0c7892b5cf43095801bc44d0af8850531701d21455ffc9e1bf594663d857decc"
   },
   {
    "part": 11,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 344,
-   "rows": 2285,
-   "utility": 250952,
+   "events": 224,
+   "rows": 1714,
+   "utility": 208347,
    "file": "TAFENG_C80/new-K100/part-011.csv",
-   "bytes": 45114,
-   "sha256": "d5c55df907f587cd3f44f280ae54c26b41403ca4386be8bb183a87505d3a50ce"
+   "bytes": 33663,
+   "sha256": "645083424a5863086cb329730ca6069f4a141ed97aa936c484234a7c31639b54"
   },
   {
    "part": 12,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 238,
-   "rows": 1328,
-   "utility": 175378,
+   "events": 206,
+   "rows": 1419,
+   "utility": 203775,
    "file": "TAFENG_C80/new-K100/part-012.csv",
-   "bytes": 26253,
-   "sha256": "fc874c6210498329cb258192121f6e9cfbc0b67763d4f7de91efa958ea7b1b1a"
+   "bytes": 27989,
+   "sha256": "7264a720017606f2e0002617e246f2aefc6c5c0bc728d6b756348f932f803355"
   },
   {
    "part": 13,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 240,
-   "rows": 1527,
-   "utility": 197365,
+   "events": 221,
+   "rows": 1425,
+   "utility": 204122,
    "file": "TAFENG_C80/new-K100/part-013.csv",
-   "bytes": 30061,
-   "sha256": "6ea2f079ac8cfe962fc44ff4b2ce2354c89f967291db5eeed42139e4b23c4dbf"
+   "bytes": 28222,
+   "sha256": "5b524b853bbf8feb686d4d63b982683f6227a1c033a69402289b873b59fe0ffe"
   },
   {
    "part": 14,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 285,
-   "rows": 1941,
-   "utility": 270580,
+   "events": 197,
+   "rows": 1204,
+   "utility": 158912,
    "file": "TAFENG_C80/new-K100/part-014.csv",
-   "bytes": 38560,
-   "sha256": "c0ad06f14aade6c9c4b4f3ef846fd757777419c06c2ce55f8a83904cea792239"
+   "bytes": 23794,
+   "sha256": "2a3dfeb918c18c8b07f1862bb47cda9b5fbf69137a4ce2fd7a452ed51dacd8d6"
   },
   {
    "part": 15,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 298,
-   "rows": 1928,
-   "utility": 251032,
+   "events": 260,
+   "rows": 1459,
+   "utility": 210240,
    "file": "TAFENG_C80/new-K100/part-015.csv",
-   "bytes": 38025,
-   "sha256": "e72d5d0acb61d379cf956b7205e91f6135564d97a00ec9650f6617f3ab7c6d3b"
+   "bytes": 28755,
+   "sha256": "b641db3ad93c194a28b9e8e285d961cc8e03916725e744e40c46e78c64174b04"
   },
   {
    "part": 16,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 314,
-   "rows": 1749,
-   "utility": 216416,
+   "events": 258,
+   "rows": 1578,
+   "utility": 213500,
    "file": "TAFENG_C80/new-K100/part-016.csv",
-   "bytes": 34586,
-   "sha256": "91376a50f013894521b8c46e7e4979125dafe5e11ed5d2588f7e62bd551fdb06"
+   "bytes": 31273,
+   "sha256": "8a179811851bc0db177bd5bd4c622c6ea5d219a8fec5835050efce22efe970e4"
   },
   {
    "part": 17,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 288,
-   "rows": 2358,
-   "utility": 306172,
+   "events": 226,
+   "rows": 1543,
+   "utility": 189219,
    "file": "TAFENG_C80/new-K100/part-017.csv",
-   "bytes": 46969,
-   "sha256": "6dd11cf7a678761905313feaffdd0616eee08e0d05283a3f6acab2dec0758fa8"
+   "bytes": 30374,
+   "sha256": "2e945db5ff0738c3c8053794b3f209b36f758d149da4cb695274ab42b28b173b"
   },
   {
    "part": 18,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 310,
-   "rows": 1859,
-   "utility": 245272,
+   "events": 228,
+   "rows": 1387,
+   "utility": 178510,
    "file": "TAFENG_C80/new-K100/part-018.csv",
-   "bytes": 36847,
-   "sha256": "f4a094e39ebe03677c36940d9214f94628c634f86223128cce83a55364d7306b"
+   "bytes": 27364,
+   "sha256": "98d3da7a6ceff3f1141f1638e0415144ffa5eb174cbb9f0295bbfaabad49d80e"
   },
   {
    "part": 19,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 294,
-   "rows": 2218,
-   "utility": 301549,
+   "events": 261,
+   "rows": 1497,
+   "utility": 174728,
    "file": "TAFENG_C80/new-K100/part-019.csv",
-   "bytes": 43941,
-   "sha256": "b3f4b11942bde042191700864a52d44a2824020ade234026427d3c145c24b481"
+   "bytes": 29453,
+   "sha256": "93e9d88ca058c1c132b75e0ecb11f9e58157203da88b272834575c0443b96b76"
   },
   {
    "part": 20,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 229,
-   "rows": 1066,
-   "utility": 136484,
+   "events": 194,
+   "rows": 1160,
+   "utility": 159628,
    "file": "TAFENG_C80/new-K100/part-020.csv",
-   "bytes": 21011,
-   "sha256": "0514f5f3345aa5c686db3f3976408bada72348ec742cf6910e34903e254262eb"
+   "bytes": 22824,
+   "sha256": "6b9cafc459440c28d0ba34ad7e4af53cbdc2859496cd0c5cc9e3deb46e754659"
   },
   {
    "part": 21,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 198,
-   "rows": 1595,
-   "utility": 194813,
+   "events": 267,
+   "rows": 1830,
+   "utility": 258408,
    "file": "TAFENG_C80/new-K100/part-021.csv",
-   "bytes": 31453,
-   "sha256": "4e3195e626f06ac73da48d3cd5848095decc3eecfe534f11e70bb675863eee54"
+   "bytes": 36307,
+   "sha256": "f88c5576167ef346e88c31b475ab76d1e70451dd2b30c402f12c704acc28f4f6"
   },
   {
    "part": 22,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 280,
-   "rows": 1614,
-   "utility": 287739,
+   "events": 240,
+   "rows": 1469,
+   "utility": 195873,
    "file": "TAFENG_C80/new-K100/part-022.csv",
-   "bytes": 31967,
-   "sha256": "5bfb261c483cecf7498843bf3f000c998daf60754b30215f81b8bef21922691f"
+   "bytes": 29024,
+   "sha256": "2b4a2c5a7492e787c0d181e72bb2e6b4eac6c40053139839563fec8ec34c2e14"
   },
   {
    "part": 23,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 241,
-   "rows": 1410,
-   "utility": 165262,
+   "events": 295,
+   "rows": 1880,
+   "utility": 299781,
    "file": "TAFENG_C80/new-K100/part-023.csv",
-   "bytes": 27794,
-   "sha256": "d0ecb4a5b631925a852878b5ff1d6f8328be7178964a3bbf222f2aa7a6192ed1"
+   "bytes": 37365,
+   "sha256": "28115e9740ce629d3c69b8b2ad108b1fbc6265046dffeb9d16c88dfaede5f1eb"
   },
   {
    "part": 24,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 231,
-   "rows": 1614,
-   "utility": 211798,
+   "events": 309,
+   "rows": 2102,
+   "utility": 252624,
    "file": "TAFENG_C80/new-K100/part-024.csv",
-   "bytes": 31865,
-   "sha256": "dc21fa544136532b42f0e582d482943160d71c155e509f509b860b61cb88a92e"
+   "bytes": 41488,
+   "sha256": "58334a3c068e3f028537475f0ff0f552efc729de215ecabcf5c83b2124aeb338"
   },
   {
    "part": 25,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 223,
-   "rows": 1572,
-   "utility": 209320,
+   "events": 342,
+   "rows": 2225,
+   "utility": 272946,
    "file": "TAFENG_C80/new-K100/part-025.csv",
-   "bytes": 30970,
-   "sha256": "08e771ed8d8f55d40ed8e1b3097c8d552754758d1dd90eb749f5b7ba145e2247"
+   "bytes": 44207,
+   "sha256": "c6518c01638f22506f0f369fd36740afb0521cfcb87a90a8956a3180c2c98312"
   },
   {
    "part": 26,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 218,
-   "rows": 1457,
-   "utility": 164976,
+   "events": 277,
+   "rows": 1814,
+   "utility": 218434,
    "file": "TAFENG_C80/new-K100/part-026.csv",
-   "bytes": 28810,
-   "sha256": "9f2b6922c7eed155a4eb1367dd565888f11f4c695e371b7f497597bff2b67807"
+   "bytes": 35847,
+   "sha256": "8617f52ebb37d58cb6234159bf56adeb05ebc6b710bb37393cd2d960a95b5539"
   },
   {
    "part": 27,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 242,
-   "rows": 1546,
-   "utility": 245219,
+   "events": 250,
+   "rows": 1537,
+   "utility": 203871,
    "file": "TAFENG_C80/new-K100/part-027.csv",
-   "bytes": 30541,
-   "sha256": "288afce8e2fb0ddd282e5f306f76fb1650013749c4a39a44b1f96e1346b6ef9a"
+   "bytes": 30261,
+   "sha256": "1f7e398bdf6186221512d7ef68f40faa61f1116516f7d4d4091689bb86f08c65"
   },
   {
    "part": 28,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 286,
-   "rows": 1992,
-   "utility": 264300,
+   "events": 237,
+   "rows": 1364,
+   "utility": 180590,
    "file": "TAFENG_C80/new-K100/part-028.csv",
-   "bytes": 39352,
-   "sha256": "3ad4470ad1cc5d3358ee932bbb5e9a18470c450103bdf15f514be7e8c179a44f"
+   "bytes": 26919,
+   "sha256": "82bcb89446aee21fbb4c8e1a93637ea751c9e97badfcadcd20338d2ec012d855"
   },
   {
    "part": 29,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 285,
-   "rows": 1744,
-   "utility": 223794,
+   "events": 365,
+   "rows": 2157,
+   "utility": 264970,
    "file": "TAFENG_C80/new-K100/part-029.csv",
-   "bytes": 34401,
-   "sha256": "c9e0233cdfbb295935b5cea6f3ee8cda21364e2c97aa2b86825091853efcd915"
+   "bytes": 42657,
+   "sha256": "9db40ffd701bfb751331c797b65cbd18d38ee72c74904130e6de70aa81ba0590"
   },
   {
    "part": 30,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 246,
-   "rows": 1795,
-   "utility": 213419,
+   "events": 268,
+   "rows": 1323,
+   "utility": 169917,
    "file": "TAFENG_C80/new-K100/part-030.csv",
-   "bytes": 35423,
-   "sha256": "8a4c110baaebdf522769a109e42fcff8f20f7cdcf0bbdaac551297e78dd01c5f"
+   "bytes": 26049,
+   "sha256": "d050f7204fbf2ec171e3caec231cc2c9bb6259da61102fe797611cbe4b60caa2"
   },
   {
    "part": 31,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 259,
-   "rows": 1850,
-   "utility": 250820,
+   "events": 284,
+   "rows": 1611,
+   "utility": 227894,
    "file": "TAFENG_C80/new-K100/part-031.csv",
-   "bytes": 36428,
-   "sha256": "ec37a9932acc443796e8489e422f8782a82be4cefbb18f1ffcfe2bd7a4543f5c"
+   "bytes": 31696,
+   "sha256": "de6394f2ecc33760e9dec0884359751c28957b5dbf5e243f80b7a604d559387f"
   },
   {
    "part": 32,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 257,
-   "rows": 1871,
-   "utility": 238270,
+   "events": 204,
+   "rows": 1130,
+   "utility": 142871,
    "file": "TAFENG_C80/new-K100/part-032.csv",
-   "bytes": 36945,
-   "sha256": "dc19cf865aaee4363e23279589db44bce241bb5e61a47c3c8ab7776b2f569092"
+   "bytes": 22208,
+   "sha256": "6e437d765a6145f279c44d28ec467a9926d6fa7df3ace1c831a5fa531cc3ca1f"
   },
   {
    "part": 33,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 271,
-   "rows": 1728,
-   "utility": 373139,
+   "events": 310,
+   "rows": 1795,
+   "utility": 229794,
    "file": "TAFENG_C80/new-K100/part-033.csv",
-   "bytes": 34125,
-   "sha256": "330793b1b14f15b935aa6dbc27019dbc53cd011a505136c9a21c68dfc749b2f0"
+   "bytes": 35525,
+   "sha256": "838b34c092606a9c0f31aefce3b3cf85106ccfe1497366eaba62087683837d9e"
   },
   {
    "part": 34,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 286,
-   "rows": 1967,
-   "utility": 240431,
+   "events": 319,
+   "rows": 1665,
+   "utility": 206922,
    "file": "TAFENG_C80/new-K100/part-034.csv",
-   "bytes": 38788,
-   "sha256": "5e0ebc02eba73121c18e8331aef8cdbbf30bccadac132a00140171121d3112c1"
+   "bytes": 32900,
+   "sha256": "b3aae2e415d0caf6febea85dee200088fb377bd92d17a9c98f33d2bf81e76b06"
   },
   {
    "part": 35,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 274,
-   "rows": 1820,
-   "utility": 232622,
+   "events": 215,
+   "rows": 1431,
+   "utility": 182661,
    "file": "TAFENG_C80/new-K100/part-035.csv",
-   "bytes": 35983,
-   "sha256": "532d6606e6d75269f3af2f4d5819bca6ef26245e13732897b2a5fad52dec76bc"
+   "bytes": 28219,
+   "sha256": "bbf68bac2e3a8e3d0c8fd5aad488b0ef7cc1068823c26a1e84d3a6860ceb020a"
   },
   {
    "part": 36,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 226,
-   "rows": 1285,
-   "utility": 179427,
+   "events": 252,
+   "rows": 1577,
+   "utility": 207621,
    "file": "TAFENG_C80/new-K100/part-036.csv",
-   "bytes": 25417,
-   "sha256": "65655cc31e9b5cb58971ce99d55356222b392990198f217b68168bac79a25884"
+   "bytes": 31189,
+   "sha256": "903134c6248a344558fd74c35100607c1611d0baceb7f92bfae2cd940d11383e"
   },
   {
    "part": 37,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 294,
-   "rows": 1719,
-   "utility": 207800,
+   "events": 258,
+   "rows": 1472,
+   "utility": 217362,
    "file": "TAFENG_C80/new-K100/part-037.csv",
-   "bytes": 33892,
-   "sha256": "c9a1663e8573c973659e9b8a8425dcf0dc1847998bfbd4e2b74ea0e7de1f284c"
+   "bytes": 29195,
+   "sha256": "e5e422f16617a5f5177514685a684c31a31df25981ae4aa0757cb204afec082b"
   },
   {
    "part": 38,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 248,
-   "rows": 1562,
-   "utility": 177325,
+   "events": 264,
+   "rows": 1534,
+   "utility": 182910,
    "file": "TAFENG_C80/new-K100/part-038.csv",
-   "bytes": 30764,
-   "sha256": "e254d1403792460f0b0ab3948e7ef3842e465e56f043623d0ac2ef6167619398"
+   "bytes": 30275,
+   "sha256": "2a11f67b323ce287f4a5b4cc36d72c25d6c132bf12eeaafa6a2db1ecbbf3ff30"
   },
   {
    "part": 39,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 224,
-   "rows": 1833,
-   "utility": 252435,
+   "events": 278,
+   "rows": 1849,
+   "utility": 233517,
    "file": "TAFENG_C80/new-K100/part-039.csv",
-   "bytes": 36211,
-   "sha256": "2b7b46616337df9f7ff080cbb20565828565fb29867d6dbc79a6c0f5cf3d0046"
+   "bytes": 36587,
+   "sha256": "ab9e60a83b05725f67d64e3b4c9541071943bedb42c354543c6e6defca5b739f"
   },
   {
    "part": 40,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 198,
-   "rows": 1617,
-   "utility": 213079,
+   "events": 190,
+   "rows": 1430,
+   "utility": 194712,
    "file": "TAFENG_C80/new-K100/part-040.csv",
-   "bytes": 31836,
-   "sha256": "9ed2670cef22888d5fa6d4ef8a0721bcf782383e8122f6f9bfbd0347d7a4dab1"
+   "bytes": 28116,
+   "sha256": "ca67c3755788c6d3cac9f39739e1ebe48d3c9e234a555b0620b78588516cc0eb"
   },
   {
    "part": 41,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 237,
-   "rows": 1395,
-   "utility": 177150,
+   "events": 284,
+   "rows": 1809,
+   "utility": 225779,
    "file": "TAFENG_C80/new-K100/part-041.csv",
-   "bytes": 27509,
-   "sha256": "9838192645bf69983400aeba84cd6842fb6dbcdd7f9a2b8afc4bd46a416e501c"
+   "bytes": 35892,
+   "sha256": "2dd911a9fc947fe289e9cd64e626950a8ef4dcff43d687d0c15bb1574f881369"
   },
   {
    "part": 42,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 236,
-   "rows": 1707,
-   "utility": 204840,
+   "events": 295,
+   "rows": 2013,
+   "utility": 261555,
    "file": "TAFENG_C80/new-K100/part-042.csv",
-   "bytes": 33690,
-   "sha256": "a24bb9f7bbe513aeea4ca42744c7abeaf3f89e89e48943c69388eb0992da1271"
+   "bytes": 39723,
+   "sha256": "7b3de0bbf6fbf59c71071b42db8e833d6e8c852382271be30cf9377cc69cd7cd"
   },
   {
    "part": 43,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 350,
-   "rows": 2114,
-   "utility": 284039,
+   "events": 182,
+   "rows": 1076,
+   "utility": 181870,
    "file": "TAFENG_C80/new-K100/part-043.csv",
-   "bytes": 42122,
-   "sha256": "b0f665e49ad5660fd4ecffb28e05f6962c6188a495470ee541bcdb7714627fb5"
+   "bytes": 21248,
+   "sha256": "4d2bebc16f40d50a87e9297f6b9570efb278ce61e75ae9b8ec84890cbb865e8d"
   },
   {
    "part": 44,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 460,
-   "rows": 2096,
-   "utility": 307229,
+   "events": 322,
+   "rows": 2115,
+   "utility": 244205,
    "file": "TAFENG_C80/new-K100/part-044.csv",
-   "bytes": 41853,
-   "sha256": "b4d4475989df4d6e53fa43186e9c98ae631b51db808ebb86753891b2e16907b2"
+   "bytes": 41680,
+   "sha256": "0b6578dda0e117c77f5fef57c957a6e8cb7cc9c437c838c47c8b11abbf78d188"
   },
   {
    "part": 45,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 1705,
-   "rows": 7246,
-   "utility": 870020,
+   "events": 215,
+   "rows": 1324,
+   "utility": 154248,
    "file": "TAFENG_C80/new-K100/part-045.csv",
-   "bytes": 147097,
-   "sha256": "ffc45a1e703e044cd3c7d9e1233b9da862681f4331fbb2c20c310aa912b0d040"
+   "bytes": 26041,
+   "sha256": "195d713d6639d428f8eaa4eaecd9240df9c599e696efd68540bd8c92741b063d"
   },
   {
    "part": 46,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 980,
-   "rows": 4797,
-   "utility": 744201,
+   "events": 239,
+   "rows": 1487,
+   "utility": 186170,
    "file": "TAFENG_C80/new-K100/part-046.csv",
-   "bytes": 97273,
-   "sha256": "bbf259b962b1597be391eaefc4f6f1e51aa6ef70dec8f02f912216024e88a87b"
+   "bytes": 29364,
+   "sha256": "cd4a565d2ae40897c00ef9c80bd19df722d24a40365b689031205d27a27f4b41"
   },
   {
    "part": 47,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 234,
-   "rows": 1523,
-   "utility": 413555,
+   "events": 274,
+   "rows": 2027,
+   "utility": 263760,
    "file": "TAFENG_C80/new-K100/part-047.csv",
-   "bytes": 30059,
-   "sha256": "87be104bb9d8a6238addcdc782bb87ea9350ccf20f4fbc3cc0f8ef0fbc022954"
+   "bytes": 39970,
+   "sha256": "9b18cf60aa734378ac05f5b5503498f5b260232662e59a7b6e49ba306f1b28a5"
   },
   {
    "part": 48,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 258,
-   "rows": 1959,
-   "utility": 263034,
+   "events": 228,
+   "rows": 1402,
+   "utility": 196395,
    "file": "TAFENG_C80/new-K100/part-048.csv",
-   "bytes": 38604,
-   "sha256": "2c8ed6e1e1f372933dec5b43de88415250b4a4731836a2627a1cf4e0ac75d5b4"
+   "bytes": 27605,
+   "sha256": "5bbc243d6b83aacc0104c25bae5597cfdc1d7f7a266fe0172e94982d482ce11b"
   },
   {
    "part": 49,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 309,
-   "rows": 1939,
-   "utility": 260720,
+   "events": 273,
+   "rows": 1644,
+   "utility": 224306,
    "file": "TAFENG_C80/new-K100/part-049.csv",
-   "bytes": 38261,
-   "sha256": "36148951bd9bacdee315f05d346765abf5fdac7cf3e23a398deb6cf9a558e863"
+   "bytes": 32682,
+   "sha256": "380f67d8679d1e0ac414a1f03c75704a07831fe15729261e987da87c386b1093"
   },
   {
    "part": 50,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 228,
-   "rows": 1628,
-   "utility": 212137,
+   "events": 270,
+   "rows": 1773,
+   "utility": 247378,
    "file": "TAFENG_C80/new-K100/part-050.csv",
-   "bytes": 32106,
-   "sha256": "175b9c08d511ea32a87450108fb2867428ff4942e092a50b37f180946b5d3802"
+   "bytes": 35167,
+   "sha256": "b482a6fe27999b43e0d3219a63c4d064eb733528c0fd38b5ef782903e5fee890"
   },
   {
    "part": 51,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 206,
-   "rows": 1557,
-   "utility": 184000,
+   "events": 288,
+   "rows": 1718,
+   "utility": 219886,
    "file": "TAFENG_C80/new-K100/part-051.csv",
-   "bytes": 30778,
-   "sha256": "c26ce41467a8721213d3cdb83478f3eb6f4330df68f34b9856f6861caafa948a"
+   "bytes": 34032,
+   "sha256": "119b9c0089f64c05dbb59c91c2104a8a601221d34121388ec05a51741f3754cc"
   },
   {
    "part": 52,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 278,
-   "rows": 2109,
-   "utility": 277738,
+   "events": 326,
+   "rows": 2131,
+   "utility": 254939,
    "file": "TAFENG_C80/new-K100/part-052.csv",
-   "bytes": 41594,
-   "sha256": "bb44ddbabf53050b5b74d0bd8cecbd6887e5241fbef729880c8ab6a3f6ceb419"
+   "bytes": 42008,
+   "sha256": "0fdd7211a5b5d634b56bdbc5c9dbe7fd1fa696c4ddb7febdcf4852d2091bad13"
   },
   {
    "part": 53,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 342,
-   "rows": 1998,
-   "utility": 274985,
+   "events": 336,
+   "rows": 1879,
+   "utility": 238412,
    "file": "TAFENG_C80/new-K100/part-053.csv",
-   "bytes": 39506,
-   "sha256": "87f9d8e5b4d32986ed7009eb62aeb0e544d8c82a6ee57d30fbe2366280f27e9a"
+   "bytes": 37196,
+   "sha256": "4ba6f0aaf345a5344863057fcf169177ce91a41f0ea5a2b4aff1dc0440c95303"
   },
   {
    "part": 54,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 267,
-   "rows": 1552,
-   "utility": 227372,
+   "events": 218,
+   "rows": 1460,
+   "utility": 176666,
    "file": "TAFENG_C80/new-K100/part-054.csv",
-   "bytes": 30652,
-   "sha256": "58205400b2ea18256350e5bf606fcfc26dddc77356247d94c12380fc59b1b897"
+   "bytes": 28806,
+   "sha256": "df274184ad71d0f014083e2a40b176b88233f1d6237520ab95a771e7fc423823"
   },
   {
    "part": 55,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 298,
-   "rows": 1796,
-   "utility": 254122,
+   "events": 263,
+   "rows": 1591,
+   "utility": 193388,
    "file": "TAFENG_C80/new-K100/part-055.csv",
-   "bytes": 35558,
-   "sha256": "4c0925382bbb14e8d3ef5938ced0dcfe415ea380c9ff568790c7506bffc99741"
+   "bytes": 31338,
+   "sha256": "64b7e20326fdf57bda0f6d8ef044fe0f717dc79ed3c628deb1f6c7fe54706c66"
   },
   {
    "part": 56,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 217,
-   "rows": 1368,
-   "utility": 179939,
+   "events": 295,
+   "rows": 1440,
+   "utility": 167796,
    "file": "TAFENG_C80/new-K100/part-056.csv",
-   "bytes": 26960,
-   "sha256": "2ce28a28b2633b114414e9b069bef808a1cddac283939872245093b40eba7eac"
+   "bytes": 28488,
+   "sha256": "2127427b720b6998a38dd1311fd207e92f5435eb753b18a6ce1713761197955e"
   },
   {
    "part": 57,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 254,
-   "rows": 1738,
-   "utility": 225857,
+   "events": 265,
+   "rows": 1887,
+   "utility": 229727,
    "file": "TAFENG_C80/new-K100/part-057.csv",
-   "bytes": 34348,
-   "sha256": "0ef657b74ef1dca348f4735e601a9019416366efbf81a2627bd93d3af94afc18"
+   "bytes": 37196,
+   "sha256": "a0a97f938e534b875d7adb65381f6803c46caf805b2c113b3a9e85e314b1fbad"
   },
   {
    "part": 58,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 266,
-   "rows": 1516,
-   "utility": 214222,
+   "events": 269,
+   "rows": 1573,
+   "utility": 202029,
    "file": "TAFENG_C80/new-K100/part-058.csv",
-   "bytes": 29937,
-   "sha256": "cd5aca2926abc302dc966747e26b581bcdfa5730156d864512ea784bf791d0e0"
+   "bytes": 31193,
+   "sha256": "928cb94ab5497296faf276a3bdd824308e271d53235203785532b4b54ab6466b"
   },
   {
    "part": 59,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 288,
-   "rows": 1403,
-   "utility": 178406,
+   "events": 236,
+   "rows": 1547,
+   "utility": 189598,
    "file": "TAFENG_C80/new-K100/part-059.csv",
-   "bytes": 27690,
-   "sha256": "d2a065b5cee482eab70b1d6c34316b54ffb02a20c7b5f5af9a2e7c4fd3f84c97"
+   "bytes": 30390,
+   "sha256": "233731a758c243dd5124899a9780b5b10ae7eafc3d3365e62b26e19ede2d4d04"
   },
   {
    "part": 60,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 262,
-   "rows": 1495,
-   "utility": 186254,
+   "events": 327,
+   "rows": 2046,
+   "utility": 272469,
    "file": "TAFENG_C80/new-K100/part-060.csv",
-   "bytes": 29623,
-   "sha256": "971761aae33f1cda467d93b77445df7b3f7018103a9a0c5d5ddbcd49be4f83fc"
+   "bytes": 40451,
+   "sha256": "fd2359496d5370237ef1f0d58e47693c7fc518d2e515ec1e46a1e4eb249218b3"
   },
   {
    "part": 61,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 221,
-   "rows": 1227,
-   "utility": 147552,
+   "events": 243,
+   "rows": 1478,
+   "utility": 191624,
    "file": "TAFENG_C80/new-K100/part-061.csv",
-   "bytes": 24138,
-   "sha256": "5c4881aa951097638df0d2cce47b90c05fe10dab8d69c8cf06c93e475d3f7580"
+   "bytes": 29165,
+   "sha256": "0f40be1aff60c367b178cbd18d0bf22c6f057bfb03e4b80545e2ad21f1c7cf74"
   },
   {
    "part": 62,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 243,
-   "rows": 1194,
-   "utility": 171230,
+   "events": 364,
+   "rows": 2421,
+   "utility": 314404,
    "file": "TAFENG_C80/new-K100/part-062.csv",
-   "bytes": 23655,
-   "sha256": "1fef6146ff79a8063c63b8eba3da7cfbe26ef08982a268b512a084e704364555"
+   "bytes": 48018,
+   "sha256": "f900c366937d09a520e48df474a8323fc6b4252f5b28c46712cc81593816312f"
   },
   {
    "part": 63,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 279,
-   "rows": 1515,
-   "utility": 206171,
+   "events": 237,
+   "rows": 1639,
+   "utility": 202552,
    "file": "TAFENG_C80/new-K100/part-063.csv",
-   "bytes": 30021,
-   "sha256": "cb9cac7bbeaeefeb7f4ae69cacb07c314404b5db3a3fc588cd8d22127c7fedd6"
+   "bytes": 32408,
+   "sha256": "4550fabd10e47091793292ce3dd13f1a1b1159a960b5c4e55f854eec2f771967"
   },
   {
    "part": 64,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 324,
-   "rows": 1524,
-   "utility": 161084,
+   "events": 268,
+   "rows": 1540,
+   "utility": 262582,
    "file": "TAFENG_C80/new-K100/part-064.csv",
-   "bytes": 30126,
-   "sha256": "b9042ce2ad71adf2515ccd928680dc9c351a8ed448b9e96ef1d9f374847fb4f8"
+   "bytes": 30333,
+   "sha256": "5a6da2672914ac2f02c329598567f5f9358c70ed25944943907af2e58254b7b0"
   },
   {
    "part": 65,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 212,
-   "rows": 1366,
-   "utility": 191074,
+   "events": 318,
+   "rows": 1750,
+   "utility": 245503,
    "file": "TAFENG_C80/new-K100/part-065.csv",
-   "bytes": 26858,
-   "sha256": "5f2d15e004b68e46b28fdf363199ab708cde08c6aaa96b50d326bfb48810562b"
+   "bytes": 34657,
+   "sha256": "aebaece1d29ca280538b9c77876a1c69f952d86f3a428d1271a723c76009667f"
   },
   {
    "part": 66,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 228,
-   "rows": 1482,
-   "utility": 184406,
+   "events": 395,
+   "rows": 1868,
+   "utility": 255540,
    "file": "TAFENG_C80/new-K100/part-066.csv",
-   "bytes": 29154,
-   "sha256": "062bc26223693e6c703060fc495cc88377a22249b478a2ebda5816c0a16506e9"
+   "bytes": 37190,
+   "sha256": "b7a2b9d37df4bac8e806b143a651c068c108f886a0b5ff2f3560b6b93ee50296"
   },
   {
    "part": 67,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 215,
-   "rows": 1250,
-   "utility": 159958,
+   "events": 247,
+   "rows": 1190,
+   "utility": 130155,
    "file": "TAFENG_C80/new-K100/part-067.csv",
-   "bytes": 24634,
-   "sha256": "9fd740c33ba2fd19c6f8572a4bd8a7a01b179a96454f3757333f102302920113"
+   "bytes": 23455,
+   "sha256": "19f6f9392ac2487941a66a619f780d209360639dba52227f21bf5eb004d5ed9c"
   },
   {
    "part": 68,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 213,
-   "rows": 1344,
-   "utility": 181645,
+   "events": 375,
+   "rows": 3434,
+   "utility": 503253,
    "file": "TAFENG_C80/new-K100/part-068.csv",
-   "bytes": 26451,
-   "sha256": "22a2323842fe6069278e08e30a61ac46fe6fdc1416712b8247f4a71124d781ad"
+   "bytes": 69942,
+   "sha256": "813e37f768af6ba14c1d5ca5037abeb6d73ead48093b32558adced410e416794"
   },
   {
    "part": 69,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 209,
-   "rows": 1468,
-   "utility": 177384,
+   "events": 299,
+   "rows": 1470,
+   "utility": 207121,
    "file": "TAFENG_C80/new-K100/part-069.csv",
-   "bytes": 28817,
-   "sha256": "26a5d25cc00c192441ddc2646e5cbeee32f6d86dac9e78a76229e38dbd7a54d0"
+   "bytes": 29051,
+   "sha256": "ca9459488e2bcb72029e5b93d3aa98c8e204d4177298dd2e71a723200578f591"
   },
   {
    "part": 70,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 195,
-   "rows": 1443,
-   "utility": 202525,
+   "events": 239,
+   "rows": 1458,
+   "utility": 182688,
    "file": "TAFENG_C80/new-K100/part-070.csv",
-   "bytes": 28454,
-   "sha256": "13a1a94326a12efdb01a72a142aab7f2c7c7b5ea6d79cf488a3afbc05ad00338"
+   "bytes": 28772,
+   "sha256": "16f448ded29b15fb24ccf3c958064d72a5b752666a8557058f68c87ba38444c7"
   },
   {
    "part": 71,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 231,
-   "rows": 1554,
-   "utility": 227013,
+   "events": 270,
+   "rows": 1502,
+   "utility": 232277,
    "file": "TAFENG_C80/new-K100/part-071.csv",
-   "bytes": 30730,
-   "sha256": "d74a7528514c8e54911e31b34fb7caceceace62d84a7e63a6e616511c3951f47"
+   "bytes": 29734,
+   "sha256": "68e6ef486ad34db16c6966634b3984eb586380fb9deff984ff7b1e98d4b560e5"
   },
   {
    "part": 72,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 201,
-   "rows": 1113,
-   "utility": 130021,
+   "events": 311,
+   "rows": 1877,
+   "utility": 317754,
    "file": "TAFENG_C80/new-K100/part-072.csv",
-   "bytes": 21968,
-   "sha256": "56c14449f5ec7b94ea6142e0844c37d43d299874567d8d8ea464697e3e79a601"
+   "bytes": 37124,
+   "sha256": "20743e6cf8c6a8b57e77504b9d75bdad791e4bc757176f538dd4fea7b28f4dcd"
   },
   {
    "part": 73,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 240,
-   "rows": 1580,
-   "utility": 200476,
+   "events": 264,
+   "rows": 1640,
+   "utility": 189448,
    "file": "TAFENG_C80/new-K100/part-073.csv",
-   "bytes": 31134,
-   "sha256": "76d80824f9c5405fd5544507127d8c6b9fdd3b0b4e1d0a910676297701fe2f63"
+   "bytes": 32262,
+   "sha256": "2a80aa820b0b7dbe016b19c5e8b57028d52d8f06656be2c09d1fa91a966ce17d"
   },
   {
    "part": 74,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 246,
-   "rows": 1376,
-   "utility": 201930,
+   "events": 240,
+   "rows": 1221,
+   "utility": 345905,
    "file": "TAFENG_C80/new-K100/part-074.csv",
-   "bytes": 27106,
-   "sha256": "ac0cc40f328aeec8acc5bb8f0549ddde05499d9522be6703d568b16f10af528d"
+   "bytes": 24118,
+   "sha256": "958c67ee65edc7537b3b83e67872d772d58ea364ef07c0175212a820d3afbf82"
   },
   {
    "part": 75,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 231,
-   "rows": 1607,
-   "utility": 205601,
+   "events": 277,
+   "rows": 1361,
+   "utility": 858215,
    "file": "TAFENG_C80/new-K100/part-075.csv",
-   "bytes": 31770,
-   "sha256": "94d21c93bdde2e12ca9de1755e49e1a8c484150de548b5cb7d9bad3a599fbadf"
+   "bytes": 27017,
+   "sha256": "a84aaab0d61853e731aff912500aa000a7fe97dc983792412dcd809519dcf21f"
   },
   {
    "part": 76,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 275,
-   "rows": 1638,
-   "utility": 207605,
+   "events": 342,
+   "rows": 2089,
+   "utility": 326132,
    "file": "TAFENG_C80/new-K100/part-076.csv",
-   "bytes": 32326,
-   "sha256": "ca28a333db04a0a0bc912be6870be7f7db958af17d52067000b6099593aaee17"
+   "bytes": 41429,
+   "sha256": "053c24f9803504ac55b2e5c493b1bee2f838819090ee90f2382aa3bcd2a4fe4b"
   },
   {
    "part": 77,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 206,
-   "rows": 1190,
-   "utility": 141896,
+   "events": 237,
+   "rows": 1528,
+   "utility": 331104,
    "file": "TAFENG_C80/new-K100/part-077.csv",
-   "bytes": 23511,
-   "sha256": "84d7ec469ec9a03e3a0f17d93d43036b27871fae2f793948f74a5d9b1eb421fe"
+   "bytes": 30081,
+   "sha256": "276f62c77e45038ac43e7cd66c1ef3fdeca5d481acd9224b1a0fa35e5268ee3e"
   },
   {
    "part": 78,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 228,
-   "rows": 1385,
-   "utility": 175664,
+   "events": 245,
+   "rows": 1290,
+   "utility": 273345,
    "file": "TAFENG_C80/new-K100/part-078.csv",
-   "bytes": 27316,
-   "sha256": "c24e15818ce0648b54ff1670ef02eec3e99db503fb199c2453cf694d1c7fb586"
+   "bytes": 25441,
+   "sha256": "1035a9456fd2a7357af9090b2795cd8066d35c22496a1c779d4f05478bc763d5"
   },
   {
    "part": 79,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 260,
-   "rows": 1683,
-   "utility": 200979,
+   "events": 298,
+   "rows": 1706,
+   "utility": 325123,
    "file": "TAFENG_C80/new-K100/part-079.csv",
-   "bytes": 33126,
-   "sha256": "96b927da9d8bf0bdfcd56b08b4c1127c89b66df284b699cace6784d18c69f73a"
+   "bytes": 33808,
+   "sha256": "cc12d16b80dcb5a9cbdf13d8a86fe8dd6962131b4855da9f5fe821cc6e20780c"
   },
   {
    "part": 80,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 207,
-   "rows": 1277,
-   "utility": 165974,
+   "events": 226,
+   "rows": 1423,
+   "utility": 181767,
    "file": "TAFENG_C80/new-K100/part-080.csv",
-   "bytes": 25076,
-   "sha256": "d2f41262ce50e6b46deb2b7e36515f0792e454b22ce3849935e802c45d645c73"
+   "bytes": 28081,
+   "sha256": "92a96e7116de8712201581a343f3749fb05a24e1214d34ab245afd1b8c5a0a5d"
   },
   {
    "part": 81,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 249,
-   "rows": 1644,
-   "utility": 215784,
+   "events": 240,
+   "rows": 1493,
+   "utility": 179747,
    "file": "TAFENG_C80/new-K100/part-081.csv",
-   "bytes": 32589,
-   "sha256": "cbe3a0c09c351c620b5b8ab67e01870aa71e357a0b747898b70bea1d08d59a80"
+   "bytes": 29417,
+   "sha256": "48841b87dfd20c71d9b1153f4380fcc20b3160caf5ee14abe7836c3ab6d83e76"
   },
   {
    "part": 82,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 220,
-   "rows": 1666,
-   "utility": 232814,
+   "events": 241,
+   "rows": 1363,
+   "utility": 148727,
    "file": "TAFENG_C80/new-K100/part-082.csv",
-   "bytes": 32870,
-   "sha256": "b2d4335dcdc83bae76e13e7d50360942d8e25b2d093daf252123fbe54c9c2118"
+   "bytes": 26803,
+   "sha256": "06526fb06fe7c1a92dd8c7347c5bd982ba2789ed1508ad9b330a4986ba5e3652"
   },
   {
    "part": 83,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 287,
-   "rows": 1681,
-   "utility": 226714,
+   "events": 273,
+   "rows": 1606,
+   "utility": 187932,
    "file": "TAFENG_C80/new-K100/part-083.csv",
-   "bytes": 33264,
-   "sha256": "930cd584f28a4d19a354a8c6b3738a24774c450746cda9542631115c33065ce7"
+   "bytes": 31648,
+   "sha256": "63d8fe4a9d89a61da5ee6eb7987e37b30b53880c0884ae4bcbeaaee9e0388d9b"
   },
   {
    "part": 84,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 303,
-   "rows": 2013,
-   "utility": 325043,
+   "events": 244,
+   "rows": 1383,
+   "utility": 177031,
    "file": "TAFENG_C80/new-K100/part-084.csv",
-   "bytes": 39999,
-   "sha256": "0a6ad2e4b3f9a6144471668f13db1526dd6dce82546a748f6114c39c71bd5846"
+   "bytes": 27212,
+   "sha256": "a0733faeb83c92e395cd5b3c27ad1dbd06c6cce5506ff0e8e25da7fdc129e40e"
   },
   {
    "part": 85,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 311,
-   "rows": 2083,
-   "utility": 249300,
+   "events": 237,
+   "rows": 1686,
+   "utility": 208677,
    "file": "TAFENG_C80/new-K100/part-085.csv",
-   "bytes": 41209,
-   "sha256": "77464a17e86eae0daa264bdc7a25f9a1450d1df955fc071ed2e4cc94c1480108"
+   "bytes": 33236,
+   "sha256": "965fdadf359c2b6b8527f3a01531a3f836b00ab888c6747ae48bb87daa1ce34f"
   },
   {
    "part": 86,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 439,
-   "rows": 2632,
-   "utility": 314597,
+   "events": 243,
+   "rows": 1489,
+   "utility": 182065,
    "file": "TAFENG_C80/new-K100/part-086.csv",
-   "bytes": 52460,
-   "sha256": "69274ef6f38e02c900a2ce9408f0bef41d224a0103101f19ab92d80e78c4a6bb"
+   "bytes": 29412,
+   "sha256": "27dfddcb8df99a393a753a14a4cd51005ad75cccb96d911fb6006b22d0184ace"
   },
   {
    "part": 87,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 273,
-   "rows": 2021,
-   "utility": 259721,
+   "events": 224,
+   "rows": 1467,
+   "utility": 309754,
    "file": "TAFENG_C80/new-K100/part-087.csv",
-   "bytes": 39849,
-   "sha256": "613b1842740f4ef728b5e32401cce6b8bb350c1f92bfef140d0eb36d7d0f6ec0"
+   "bytes": 29228,
+   "sha256": "8b7ef97ea00081ea1f1ed13f46fb62b5a5c8bc464535f0a54890b50e4922e6e5"
   },
   {
    "part": 88,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 316,
-   "rows": 1906,
-   "utility": 239182,
+   "events": 187,
+   "rows": 1008,
+   "utility": 151930,
    "file": "TAFENG_C80/new-K100/part-088.csv",
-   "bytes": 37820,
-   "sha256": "5952872c216d45562979c512ffb2222d6bceee3341b13d0a853cbe52c53c2741"
+   "bytes": 19933,
+   "sha256": "002650378553925167f79419f54ddc764300649dfc928e48ad6ac6abaf13b747"
   },
   {
    "part": 89,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 316,
-   "rows": 1973,
-   "utility": 264334,
+   "events": 182,
+   "rows": 1066,
+   "utility": 151113,
    "file": "TAFENG_C80/new-K100/part-089.csv",
-   "bytes": 39078,
-   "sha256": "54240bd7918384042a0a70f5ecf937c442dd8daa5ac56599ec2805635e6d184b"
+   "bytes": 21021,
+   "sha256": "4318cef09edf241610c9049deaf0b0f63299743d1682b3c9e75f1eaf9fb3b831"
   },
   {
    "part": 90,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 249,
-   "rows": 1607,
-   "utility": 209182,
+   "events": 155,
+   "rows": 1073,
+   "utility": 161732,
    "file": "TAFENG_C80/new-K100/part-090.csv",
-   "bytes": 31751,
-   "sha256": "96b635ae800d5fb6bf1347096290b6ae3de2a68a980d927d05d98ff66de42119"
+   "bytes": 21131,
+   "sha256": "1990a9c6c4c482d46e01bc84e60ead63bf8541333bf30bde6ded925e636acd42"
   },
   {
    "part": 91,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 297,
-   "rows": 1972,
-   "utility": 243192,
+   "events": 171,
+   "rows": 1067,
+   "utility": 141597,
    "file": "TAFENG_C80/new-K100/part-091.csv",
-   "bytes": 38978,
-   "sha256": "578b38effeb4d600d52c45894cc0af2e9967cc7575bb49b115809c52e8efded8"
+   "bytes": 21060,
+   "sha256": "0b8d36b50063439f58b73c5d99813c3c475d025aacea4fea6d2feb02ab8e46f6"
   },
   {
    "part": 92,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 326,
-   "rows": 1447,
-   "utility": 184911,
+   "events": 140,
+   "rows": 924,
+   "utility": 119395,
    "file": "TAFENG_C80/new-K100/part-092.csv",
-   "bytes": 28546,
-   "sha256": "6c658da60f8c62718a458a88bce8c2e3029ebfa5dfe6bb916352f016bace1d43"
+   "bytes": 18230,
+   "sha256": "7da40e3251e1bcc4668994831255381c7f8bb82cafa281a81eac7060319efa96"
   },
   {
    "part": 93,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 258,
-   "rows": 1495,
-   "utility": 185887,
+   "events": 140,
+   "rows": 727,
+   "utility": 102338,
    "file": "TAFENG_C80/new-K100/part-093.csv",
-   "bytes": 29390,
-   "sha256": "ba56826af19152b70f5ab11ec1eb0650ce5b2c4421ce57c51034807e723e2692"
+   "bytes": 14371,
+   "sha256": "79104ea2b3871b0192c67783f1e3af7db349dac8608799d6775710dbb71a52bd"
   },
   {
    "part": 94,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 261,
-   "rows": 1398,
-   "utility": 219371,
+   "events": 170,
+   "rows": 854,
+   "utility": 95450,
    "file": "TAFENG_C80/new-K100/part-094.csv",
-   "bytes": 27579,
-   "sha256": "1683deba0d4dd2d80f3319f4b6fb1bc23014fd0463dfd93907bd349d25e43878"
+   "bytes": 16805,
+   "sha256": "78370e6af9c13e98951f5c9dabc21165c5f430c0355d0b695a43564532aa5c70"
   },
   {
    "part": 95,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 243,
-   "rows": 1216,
-   "utility": 159792,
+   "events": 155,
+   "rows": 921,
+   "utility": 109684,
    "file": "TAFENG_C80/new-K100/part-095.csv",
-   "bytes": 24007,
-   "sha256": "c21f1635937cd392e683a625bf666a11e565b5fa6642ac640c82e7cb5df58626"
+   "bytes": 18179,
+   "sha256": "1b4e4561597c5139c72331a98197bbfbac351d611455c09b7ed699c9901ba25f"
   },
   {
    "part": 96,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 253,
-   "rows": 1533,
-   "utility": 205043,
+   "events": 124,
+   "rows": 1158,
+   "utility": 177670,
    "file": "TAFENG_C80/new-K100/part-096.csv",
-   "bytes": 30294,
-   "sha256": "bb40437ce42d67bae83126a51d1383af81fccfa64d90d9ed06fc3cacca6787e1"
+   "bytes": 22852,
+   "sha256": "22cb6d52d330dce4d980aae88c6a9d3474a668f08a686166926bc7c316a62c28"
   },
   {
    "part": 97,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 357,
-   "rows": 1888,
-   "utility": 216879,
+   "events": 121,
+   "rows": 805,
+   "utility": 121535,
    "file": "TAFENG_C80/new-K100/part-097.csv",
-   "bytes": 37326,
-   "sha256": "ceb270096def825d2937a71bde47257f96de46bb341eae1858f2f69ecd721eb9"
+   "bytes": 15937,
+   "sha256": "148bca2846db18836e5b8877e6081184de70a1cd81fdbd491fcc8e862cc4a35e"
   },
   {
    "part": 98,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 215,
-   "rows": 1383,
-   "utility": 176828,
+   "events": 119,
+   "rows": 903,
+   "utility": 100268,
    "file": "TAFENG_C80/new-K100/part-098.csv",
-   "bytes": 27229,
-   "sha256": "b619f6d4c025c3fe347faccea31eced9cab1684bc75b776b306bb3b555511977"
+   "bytes": 17762,
+   "sha256": "0cf16c9f86e11f533e65d492e490a41f3d4a24972ed4a14ea3bd0714eb93bc0f"
   },
   {
    "part": 99,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 224,
-   "rows": 1406,
-   "utility": 185683,
+   "events": 99,
+   "rows": 773,
+   "utility": 102649,
    "file": "TAFENG_C80/new-K100/part-099.csv",
-   "bytes": 27735,
-   "sha256": "946871aff4250e6f9b0909cf043c700e39438f68b45a6d14b45ffa565f9e0e0c"
+   "bytes": 15241,
+   "sha256": "da8a1fb22b5e085dedcf8e8465f549033ac21b311ccbda5a389f957f1cf6a8b1"
   },
   {
    "part": 100,
    "new_sequences": 80,
    "extended_sequences": 0,
-   "events": 242,
-   "rows": 1437,
-   "utility": 199389,
+   "events": 114,
+   "rows": 1144,
+   "utility": 150906,
    "file": "TAFENG_C80/new-K100/part-100.csv",
-   "bytes": 28447,
-   "sha256": "e7cfdda081a5388dedeb29a5b363f546de1068400ee075d7210ba86815e17107"
+   "bytes": 22814,
+   "sha256": "16ae79e87ba41389e9cf3872f7a0ce25f1be18da5679935f92005c0f01f7876e"
   }
  ],
- "tool_sha256": "bfad38f5c7df75dfdef9e96342aa9ea2d58335ee8764fa77b664c4cd146e1683",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

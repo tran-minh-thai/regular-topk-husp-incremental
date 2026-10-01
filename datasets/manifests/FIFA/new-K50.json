@@ -12,6 +12,7 @@
     "sha256": "a1d1548817fd1c3002712bb23734a92388914aa0cdb769faf517ecf6d102f5a0"
    }
   ],
+  "sequence_lines_read": "all",
   "full": {
    "file": "FIFA/full.csv",
    "bytes": 12906526,
@@ -28,7 +29,8 @@
  "totals": {
   "sequences": 20450,
   "events": 741092,
-  "utility": 42781841
+  "utility": 42781841,
+  "distinct_items": 2990
  },
  "parts": [
   {
@@ -593,6 +595,6 @@
    "sha256": "e47a8b50eb9d6e53a1a6568795121b5e574da716b54ab49d89c343f05e276e27"
   }
  ],
- "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

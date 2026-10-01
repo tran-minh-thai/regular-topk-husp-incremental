@@ -12,6 +12,7 @@
     "sha256": "3c0d3431278443225ce0cb9d7501f3268f92726dc17becb27fccecd0eb39f53a"
    }
   ],
+  "sequence_lines_read": "all",
   "full": {
    "file": "SIGN/full.csv",
    "bytes": 586398,
@@ -28,7 +29,8 @@
  "totals": {
   "sequences": 730,
   "events": 37958,
-  "utility": 1796483
+  "utility": 1796483,
+  "distinct_items": 267
  },
  "parts": [
   {
@@ -153,6 +155,6 @@
    "sha256": "9e66e719a399eea8ff22092e6f186d851c369c67390cf8498a235f2e2a107d51"
   }
  ],
- "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

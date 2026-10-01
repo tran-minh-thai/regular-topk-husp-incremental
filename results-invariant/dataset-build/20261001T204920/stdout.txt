@@ -1,0 +1,39 @@
+ok SIGN new-K10: 10 increments, part 0 = 230 sequences, 11961 events -> SIGN/new-K10.json
+ok SIGN new-K20: 20 increments, part 0 = 230 sequences, 11961 events -> SIGN/new-K20.json
+ok SIGN new-K50: 50 increments, part 0 = 230 sequences, 11961 events -> SIGN/new-K50.json
+ok SIGN new-K100: 100 increments, part 0 = 230 sequences, 11961 events -> SIGN/new-K100.json
+ok LEVIATHAN new-K10: 10 increments, part 0 = 2834 sequences, 95410 events -> LEVIATHAN/new-K10.json
+ok LEVIATHAN new-K20: 20 increments, part 0 = 2834 sequences, 95410 events -> LEVIATHAN/new-K20.json
+ok LEVIATHAN new-K50: 50 increments, part 0 = 2834 sequences, 95410 events -> LEVIATHAN/new-K50.json
+ok LEVIATHAN new-K100: 100 increments, part 0 = 2834 sequences, 95410 events -> LEVIATHAN/new-K100.json
+ok FIFA new-K10: 10 increments, part 0 = 10450 sequences, 383081 events -> FIFA/new-K10.json
+ok FIFA new-K20: 20 increments, part 0 = 10450 sequences, 383081 events -> FIFA/new-K20.json
+ok FIFA new-K50: 50 increments, part 0 = 10450 sequences, 383081 events -> FIFA/new-K50.json
+ok FIFA new-K100: 100 increments, part 0 = 10450 sequences, 383081 events -> FIFA/new-K100.json
+ok BIBLE new-K10: 10 increments, part 0 = 21369 sequences, 459575 events -> BIBLE/new-K10.json
+ok BIBLE new-K20: 20 increments, part 0 = 21369 sequences, 459575 events -> BIBLE/new-K20.json
+ok BIBLE new-K50: 50 increments, part 0 = 21369 sequences, 459575 events -> BIBLE/new-K50.json
+ok BIBLE new-K100: 100 increments, part 0 = 21369 sequences, 459575 events -> BIBLE/new-K100.json
+ok BMS1 new-K10: 10 increments, part 0 = 39601 sequences, 95986 events -> BMS1/new-K10.json
+ok BMS1 new-K20: 20 increments, part 0 = 39601 sequences, 95986 events -> BMS1/new-K20.json
+ok BMS1 new-K50: 50 increments, part 0 = 39601 sequences, 95986 events -> BMS1/new-K50.json
+ok BMS1 new-K100: 100 increments, part 0 = 39601 sequences, 95986 events -> BMS1/new-K100.json
+ok KOSARAK10K new-K10: 10 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K10.json
+ok KOSARAK10K new-K20: 20 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K20.json
+ok KOSARAK10K new-K50: 50 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K50.json
+ok KOSARAK10K new-K100: 100 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K100.json
+ok C8T1S5I8N5K new-K10: 10 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K10.json
+ok C8T1S5I8N5K new-K20: 20 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K20.json
+ok C8T1S5I8N5K new-K50: 50 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K50.json
+ok C8T1S5I8N5K new-K100: 100 increments, part 0 = 27133 sequences, 64197 events -> C8T1S5I8N5K/new-K100.json
+ok ONLINE_RETAIL_II_ALL new-K100: 100 increments, part 0 = 383 sequences, 2051 events -> ONLINE_RETAIL_II_ALL/new-K100.json
+ok TAFENG new-K100: 100 increments, part 0 = 22266 sequences, 88476 events -> TAFENG/new-K100.json
+TAFENG new-K100 days: initial [0, 119], last increment [7, 119]
+ok TAFENG_C20 new-K100: 100 increments, part 0 = 4453 sequences, 17828 events -> TAFENG_C20/new-K100.json
+  TAFENG_C20 days: initial [0, 119], last increment [109, 119]
+ok TAFENG_C40 new-K100: 100 increments, part 0 = 8906 sequences, 36038 events -> TAFENG_C40/new-K100.json
+  TAFENG_C40 days: initial [0, 119], last increment [7, 119]
+ok TAFENG_C60 new-K100: 100 increments, part 0 = 13359 sequences, 53320 events -> TAFENG_C60/new-K100.json
+  TAFENG_C60 days: initial [0, 119], last increment [7, 119]
+ok TAFENG_C80 new-K100: 100 increments, part 0 = 17812 sequences, 70954 events -> TAFENG_C80/new-K100.json
+  TAFENG_C80 days: initial [0, 119], last increment [7, 119]

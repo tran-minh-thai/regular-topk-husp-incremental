@@ -12,6 +12,7 @@
     "sha256": "a201bbd2f27a280645796fdd4869a5e049dbb9cb4529b2c2d5ee8bdd34bb9d47"
    }
   ],
+  "sequence_lines_read": "all",
   "full": {
    "file": "LEVIATHAN/full.csv",
    "bytes": 3348201,
@@ -28,7 +29,8 @@
  "totals": {
   "sequences": 5834,
   "events": 197251,
-  "utility": 10502159
+  "utility": 10502159,
+  "distinct_items": 9025
  },
  "parts": [
   {
@@ -263,6 +265,6 @@
    "sha256": "5a78fa25946a5151bace3b78a368fe973812086805d322c1ba262adfe77e4f02"
   }
  ],
- "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

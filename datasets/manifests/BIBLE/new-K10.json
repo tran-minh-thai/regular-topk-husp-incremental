@@ -12,6 +12,7 @@
     "sha256": "d7b2f5e8cc21b2b080a8a366c723f4c34515035b58a84683ab79194ae48a9377"
    }
   ],
+  "sequence_lines_read": "all",
   "full": {
    "file": "BIBLE/full.csv",
    "bytes": 14030938,
@@ -28,7 +29,8 @@
  "totals": {
   "sequences": 36369,
   "events": 787066,
-  "utility": 35550162
+  "utility": 35550162,
+  "distinct_items": 13905
  },
  "parts": [
   {
@@ -153,6 +155,6 @@
    "sha256": "78af96c29b9ab7ce2e5c990cf8633d4f794cf66e9704e40746b4c71271c3e739"
   }
  ],
- "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

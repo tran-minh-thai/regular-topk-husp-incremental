@@ -12,6 +12,7 @@
     "sha256": "0cdffb346b1d2e58debe0cadefd97f2b612302a2058bdc86b3669c5ddcacbab2"
    }
   ],
+  "sequence_lines_read": "all",
   "full": {
    "file": "BMS1/full.csv",
    "bytes": 2918865,
@@ -28,7 +29,8 @@
  "totals": {
   "sequences": 59601,
   "events": 149638,
-  "utility": 7229030
+  "utility": 7229030,
+  "distinct_items": 497
  },
  "parts": [
   {
@@ -263,6 +265,6 @@
    "sha256": "664562830118fc6a234d2449e23c9e2396225e2e0fb9050850a12f02d89e20ad"
   }
  ],
- "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

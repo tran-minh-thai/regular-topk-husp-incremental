@@ -1,0 +1,24 @@
+{
+  "run_id": "20261001T115623",
+  "note": "full test suite with the record reset",
+  "command": [
+    "mvn",
+    "-o",
+    "test"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 29,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-01T11:56:23",
+  "git_commit": "065802cd0980991d7bd07f38a33c211649c7b7db",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

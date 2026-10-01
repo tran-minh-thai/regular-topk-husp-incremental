@@ -1,0 +1,185 @@
+{
+  "generated_at": "20261001T163049",
+  "tool": "tools/verify_campaign_tests_reject_faults.py",
+  "tool_sha256": "1ae3006baa2999e2293fd360fa0a55d7044082798921c81b784a0e19c00f5dab",
+  "engine_sha256": "5a6ca42dd6d3006c37b4466329a7162fbf01d7000d175d73e0596c807c6e68cf",
+  "git_commit": "0e3fb21218a80e580aace9b5be9c02d5c033dba7",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_campaign",
+  "injections_attempted": 11,
+  "injections_caught": 11,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "trapezoid-without-the-end-rounds",
+      "file": "tools/campaign.py",
+      "what": "sums the trapezoids only, counting K rounds instead of K + 1",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ScratchChainEstimate.test_constant_time_sums_over_every_round",
+        "ScratchChainEstimate.test_linear_time_is_exact"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_constant_time_sums_over_every_round (test_campaign.ScratchChainEstimate.test_constant_time_sums_over_every_round)",
+        "FAIL: test_linear_time_is_exact (test_campaign.ScratchChainEstimate.test_linear_time_is_exact)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "estimate-from-unfinished-samples",
+      "file": "tools/campaign.py",
+      "what": "estimates the chain from samples that ran out of time",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ScratchChainEstimate.test_a_sample_that_did_not_finish_gives_no_estimate"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_sample_that_did_not_finish_gives_no_estimate (test_campaign.ScratchChainEstimate.test_a_sample_that_did_not_finish_gives_no_estimate)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "full-top-k-not-required",
+      "file": "tools/campaign.py",
+      "what": "lets a threshold pass whose top-k is not full in some round",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_each_condition_fails_on_its_own"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_condition_fails_on_its_own (test_campaign.ThresholdRule.test_each_condition_fails_on_its_own)",
+        "Ran 17 tests in 0.007s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "budget-exceeded-by-one-allowed",
+      "file": "tools/campaign.py",
+      "what": "lets a threshold pass whose estimated chain is over the budget",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_each_condition_fails_on_its_own"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_condition_fails_on_its_own (test_campaign.ThresholdRule.test_each_condition_fails_on_its_own)",
+        "Ran 17 tests in 0.005s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "middle-level-by-arithmetic-mean",
+      "file": "tools/campaign.py",
+      "what": "takes the middle level nearest the arithmetic mean of the ends",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean (test_campaign.ThresholdRule.test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean)",
+        "Ran 17 tests in 0.004s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "dataset-without-thresholds-skipped-silently",
+      "file": "tools/campaign.py",
+      "what": "leaves out a dataset that has no thresholds without saying so",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_a_dataset_without_thresholds_is_reported"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_dataset_without_thresholds_is_reported (test_campaign.Cells.test_a_dataset_without_thresholds_is_reported)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "mining-from-scratch-not-first",
+      "file": "tools/campaign.py",
+      "what": "runs the arms in the scenario's order, so an arm can run before the file it is compared with",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_mining_from_scratch_runs_first"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_mining_from_scratch_runs_first (test_campaign.Cells.test_mining_from_scratch_runs_first)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "repetitions-boundary-moved",
+      "file": "tools/campaign.py",
+      "what": "gives 3 repetitions to a run of exactly 120 s",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_repetitions_follow_the_run_book"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_repetitions_follow_the_run_book (test_campaign.Cells.test_repetitions_follow_the_run_book)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-accepts-rounds-not-starting-at-zero",
+      "file": "tools/campaign.py",
+      "what": "accepts a run whose rows lack round 0, as long as the last round is K",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_round_zero_missing"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_round_zero_missing (test_campaign.RecordedFiles.test_round_zero_missing)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-ignores-empty-fields",
+      "file": "tools/campaign.py",
+      "what": "accepts a row with an empty field",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_an_empty_field"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_empty_field (test_campaign.RecordedFiles.test_an_empty_field)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-accepts-a-missing-timing-file",
+      "file": "tools/campaign.py",
+      "what": "accepts a run whose paired timing file is missing",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_no_paired_timing_file"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_no_paired_timing_file (test_campaign.RecordedFiles.test_no_paired_timing_file)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

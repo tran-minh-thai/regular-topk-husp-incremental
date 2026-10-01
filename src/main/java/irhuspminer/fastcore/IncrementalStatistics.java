@@ -18,7 +18,9 @@ package irhuspminer.fastcore;
  *       bounding the candidates of a node, building a projection, or
  *       matching a pattern. {@link #stepAVisits()} is the part of the
  *       touched-sequence visits made in step A.</li>
- *   <li>{@link #projectedNodes()}: candidates whose projection was built.</li>
+ *   <li>{@link #projectedNodes()}: candidates whose projection was built;
+ *       {@link #expandedNodes()}: nodes (the root included) whose candidate
+ *       extensions were bounded.</li>
  *   <li>Cuts, one count per mechanism: sequence-weighted utility,
  *       co-occurrence (EUCS), pair regularity, parent-occurrence regularity
  *       (both before the projection), the candidate bound, the bound that
@@ -47,6 +49,7 @@ public final class IncrementalStatistics {
     long ndbSequenceVisits;
     long stepAVisits;
     long projectedNodes;
+    long expandedNodes;
     long cutBySwu;
     long cutByEucs;
     long cutByPairRegularity;
@@ -73,6 +76,7 @@ public final class IncrementalStatistics {
     public long ndbSequenceVisits() { return ndbSequenceVisits; }
     public long stepAVisits() { return stepAVisits; }
     public long projectedNodes() { return projectedNodes; }
+    public long expandedNodes() { return expandedNodes; }
     public long cutBySwu() { return cutBySwu; }
     public long cutByEucs() { return cutByEucs; }
     public long cutByPairRegularity() { return cutByPairRegularity; }
@@ -95,7 +99,8 @@ public final class IncrementalStatistics {
     public String toString() {
         return "ldb=" + ldbSequences + " ndb=" + ndbSequences + " touched=" + refreshedTouched
                 + " untouched=" + refreshedUntouched + " ldbVisits=" + ldbSequenceVisits + " ndbVisits=" + ndbSequenceVisits
-                + " stepAVisits=" + stepAVisits + " projected=" + projectedNodes + " cutSwu=" + cutBySwu
+                + " stepAVisits=" + stepAVisits + " projected=" + projectedNodes + " expanded=" + expandedNodes
+                + " cutSwu=" + cutBySwu
                 + " cutEucs=" + cutByEucs + " cutPairReg=" + cutByPairRegularity + " cutParentOcc=" + cutByParentOccurrence
                 + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cutReg=" + cutByRegularity
                 + " cutNode=" + cutByNodeCondition + " bCutBound=" + stepBCutByBound + " bCutReg=" + stepBCutByRegularity

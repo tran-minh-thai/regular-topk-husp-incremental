@@ -104,16 +104,19 @@ class IncrementalStatisticsByHandTest {
         SequenceDatabase d = db(seq("S1", ev(1, 1, 1), ev(2, 2, 1)), seq("S2", ev(1, 1, 1)), seq("S3", ev(1, 2, 1)));
         FastIncrementalMiner none = new FastIncrementalMiner(d, 5, 2, 5, PEU, FastIncrementalMiner.Options.none());
         assertEquals("[[1]=2.0, [2]=2.0]", top(none));
+        assertEquals(3, none.statistics().expandedNodes(), "expanded: the root, a, b");
         assertRound(none.statistics(), "no filter", 3, 0, 0, 0, 15, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
                 false, 2, 0);
         FastIncrementalMiner pair = new FastIncrementalMiner(d, 5, 2, 5, PEU,
                 new FastIncrementalMiner.Options(true, true, false));
         assertEquals("[[1]=2.0, [2]=2.0]", top(pair));
+        assertEquals(3, pair.statistics().expandedNodes(), "expanded: the root, a, b");
         assertRound(pair.statistics(), "pair filter", 3, 0, 0, 0, 13, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                 false, 2, 0);
         FastIncrementalMiner parent = new FastIncrementalMiner(d, 5, 2, 5, PEU,
                 new FastIncrementalMiner.Options(true, false, true));
         assertEquals("[[1]=2.0, [2]=2.0]", top(parent));
+        assertEquals(3, parent.statistics().expandedNodes(), "expanded: the root, a, b");
         assertRound(parent.statistics(), "parent filter", 3, 0, 0, 0, 13, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                 0, false, 2, 0);
     }
@@ -151,14 +154,17 @@ class IncrementalStatisticsByHandTest {
         assertEquals("[[2]=5.0]", top(m));
         assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, false,
                 4, 2);
+        assertEquals(4, m.statistics().expandedNodes(), "round 0 expanded: the root, a, ab, b");
         m.update(db(s1, s2, s3));
         assertEquals("[[2]=5.0]", top(m));
         assertRound(m.statistics(), "round 1", 1, 2, 1, 3, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, false,
                 1, 2);
+        assertEquals(0, m.statistics().expandedNodes(), "round 1 expands nothing");
         m.update(db(s1, s2, s3, s4));
         assertEquals("[[3]=2.0]", top(m));
         assertRound(m.statistics(), "round 2", 1, 3, 0, 1, 4, 8, 1, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 0, 1, 1, 0, true,
                 1, 0);
+        assertEquals(2, m.statistics().expandedNodes(), "round 2 expanded: the root (step D), c");
     }
 
     /**
@@ -183,10 +189,12 @@ class IncrementalStatisticsByHandTest {
         assertEquals("[[1]=6.0]", top(m));
         assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, false,
                 4, 3);
+        assertEquals(3, m.statistics().expandedNodes(), "round 0 expanded: the root, a, ab");
         m.update(db(s1, s2, seq("S3", ev(1, 1, 1), ev(2, 3, 5))));
         assertEquals("[[1][3]=8.0]", top(m));
         assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 8, 2, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 1, false,
                 2, 2);
+        assertEquals(1, m.statistics().expandedNodes(), "round 1 expanded: ac");
     }
 
     /**
@@ -204,5 +212,6 @@ class IncrementalStatisticsByHandTest {
         assertEquals("[[1]=7.0]", top(m));
         assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 6, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, false,
                 1, 2);
+        assertEquals(0, m.statistics().expandedNodes(), "round 1 expands nothing");
     }
 }

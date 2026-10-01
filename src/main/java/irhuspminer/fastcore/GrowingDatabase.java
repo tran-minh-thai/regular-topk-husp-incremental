@@ -111,7 +111,15 @@ final class GrowingDatabase {
     /** Number of times the abandoned rows were reclaimed, over the life of the database. */
     int compactions;
 
+    /** Whether the co-occurrence values are maintained; they grow with the square of the items per sequence. */
+    final boolean maintainPairs;
+
     GrowingDatabase(SequenceDatabase initial) {
+        this(initial, true);
+    }
+
+    GrowingDatabase(SequenceDatabase initial, boolean maintainPairs) {
+        this.maintainPairs = maintainPairs;
         applyRound(initial);
     }
 
@@ -172,11 +180,19 @@ final class GrowingDatabase {
     }
 
     long pairSame(int a, int b) {
+        requirePairs();
         return pairSameEvent.get(a < b ? LongLongMap.pack(a, b) : LongLongMap.pack(b, a));
     }
 
     long pairLater(int earlier, int later) {
+        requirePairs();
         return pairLaterEvent.get(LongLongMap.pack(earlier, later));
+    }
+
+    private void requirePairs() {
+        if (!maintainPairs) {
+            throw new IllegalStateException("co-occurrence values are not maintained by this database");
+        }
     }
 
     /**
@@ -436,6 +452,9 @@ final class GrowingDatabase {
                 }
                 itemVersion[x] = round;
             }
+        }
+        if (!maintainPairs) {
+            return;
         }
         if (oldEvents > 0) {
             applyPairs(s, oldEvents, -oldUtility);

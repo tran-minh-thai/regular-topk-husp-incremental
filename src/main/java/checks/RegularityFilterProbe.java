@@ -23,7 +23,17 @@ import java.util.List;
  * A probe, not an experiment: the limit makes what is counted depend on the
  * machine.
  *
- * Usage: RegularityFilterProbe FULL_CSV k maxReg secondsLimit
+ * With a fifth argument, every run also stops after that many node
+ * expansions. The filters only cut, before the projection, candidates the
+ * projection would cut for irregularity anyway, so the nodes expanded and the
+ * order they are expanded in are the same in all four runs; stopped at the
+ * same number of expansions, the runs are at the same point of the search,
+ * and the difference in projections built is the projections the filters
+ * saved. The expansions reached are printed, so this is checked, not
+ * assumed. Counts of a run stopped by the work limit do not depend on the
+ * machine; counts of a run stopped by the time limit do.
+ *
+ * Usage: RegularityFilterProbe FULL_CSV k maxReg secondsLimit [maxExpansions]
  */
 public final class RegularityFilterProbe {
 
@@ -31,16 +41,17 @@ public final class RegularityFilterProbe {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 4) {
-            System.err.println("usage: RegularityFilterProbe FULL_CSV k maxReg secondsLimit");
+        if (args.length != 4 && args.length != 5) {
+            System.err.println("usage: RegularityFilterProbe FULL_CSV k maxReg secondsLimit [maxExpansions]");
             System.exit(2);
         }
         SequenceDatabase db = SequenceBuilder.build(TransactionReader.read(Paths.get(args[0])));
         int k = Integer.parseInt(args[1]);
         long maxReg = Long.parseLong(args[2]);
         long seconds = Long.parseLong(args[3]);
-        System.out.printf("database=%s sequences=%d k=%d maxReg=%d limitSeconds=%d config=[%s]%n",
-                Paths.get(args[0]).getFileName(), db.size(), k, maxReg, seconds, FastCoreConfig.full());
+        long maxExpansions = args.length == 5 ? Long.parseLong(args[4]) : 0L;
+        System.out.printf("database=%s sequences=%d k=%d maxReg=%d limitSeconds=%d maxExpansions=%d config=[%s]%n",
+                Paths.get(args[0]).getFileName(), db.size(), k, maxReg, seconds, maxExpansions, FastCoreConfig.full());
         List<String> first = null;
         boolean disagree = false;
         String[] names = {"no filter", "pair regularity", "parent occurrences", "both"};
@@ -51,17 +62,20 @@ public final class RegularityFilterProbe {
             String status;
             List<String> top = null;
             try {
-                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, FastCoreConfig.full(), options, deadline);
+                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, FastCoreConfig.full(), options,
+                        deadline, maxExpansions);
                 st = miner.statistics();
                 status = "done";
                 top = IncrementalAgainstScratch.ranked(miner.topK());
             } catch (FastIncrementalMiner.TimeLimitExceeded e) {
                 st = e.statistics();
-                status = "STOPPED at the limit (counts are lower bounds)";
+                status = maxExpansions != 0 && st.expandedNodes() >= maxExpansions
+                        ? "STOPPED at the work limit"
+                        : "STOPPED at the time limit (counts are lower bounds)";
             }
-            System.out.printf("%s: status=%s projected=%d cutPairRegularity=%d cutParentOccurrence=%d cutRegularity=%d "
+            System.out.printf("%s: status=%s expanded=%d projected=%d cutPairRegularity=%d cutParentOccurrence=%d cutRegularity=%d "
                             + "cutBound=%d cutEucs=%d cutSwu=%d cutNode=%d tree=%d%n",
-                    names[variant], status, st.projectedNodes(), st.cutByPairRegularity(), st.cutByParentOccurrence(),
+                    names[variant], status, st.expandedNodes(), st.projectedNodes(), st.cutByPairRegularity(), st.cutByParentOccurrence(),
                     st.cutByRegularity(), st.cutByBound(), st.cutByEucs(), st.cutBySwu(), st.cutByNodeCondition(),
                     st.treeSize());
             if (top != null) {

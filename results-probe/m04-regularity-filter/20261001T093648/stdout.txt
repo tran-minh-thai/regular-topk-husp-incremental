@@ -1,0 +1,5 @@
+database=full.csv sequences=5861 k=10 maxReg=1000 limitSeconds=300 config=[EUCS=true bound=LA_PEU regularityPruning=true]
+no filter: status=STOPPED at the limit (counts are lower bounds) projected=8815420 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=11929349 cutBound=5177678 cutEucs=557967 cutSwu=90 cutNode=1 tree=0
+pair regularity: status=STOPPED at the limit (counts are lower bounds) projected=7397673 cutPairRegularity=50916459 cutParentOccurrence=0 cutRegularity=19101829 cutBound=3417375 cutEucs=33118 cutSwu=0 cutNode=1 tree=0
+parent occurrences: status=STOPPED at the limit (counts are lower bounds) projected=1528213 cutPairRegularity=0 cutParentOccurrence=176016243 cutRegularity=53449280 cutBound=160546844 cutEucs=4272149 cutSwu=90 cutNode=1 tree=0
+both: status=STOPPED at the limit (counts are lower bounds) projected=1186616 cutPairRegularity=182364735 cutParentOccurrence=40922069 cutRegularity=38360184 cutBound=26946289 cutEucs=45184 cutSwu=0 cutNode=1 tree=0

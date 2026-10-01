@@ -144,6 +144,7 @@ public final class FastIncrementalMiner {
     private final FastCoreConfig config;
     private final Options options;
     private final long deadlineNanos;
+    private final long maxExpansions;
     private int deadlineCountdown;
     private final GrowingDatabase db;
 
@@ -199,7 +200,7 @@ public final class FastIncrementalMiner {
         this(initial, k, maxReg, kPrime, config, options, 0L);
     }
 
-    /** Thrown when a round passes the time limit given to the miner; the statistics so far stay readable. */
+    /** Thrown when a round passes the time or work limit given to the miner; the statistics so far stay readable. */
     public static final class TimeLimitExceeded extends RuntimeException {
         private final transient IncrementalStatistics statistics;
 
@@ -222,6 +223,18 @@ public final class FastIncrementalMiner {
      */
     public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
                                 Options options, long deadlineNanos) {
+        this(initial, k, maxReg, kPrime, config, options, deadlineNanos, 0L);
+    }
+
+    /**
+     * As the seven-argument form, with a work limit as well: a round stops
+     * with {@link TimeLimitExceeded} once it has expanded maxExpansions nodes;
+     * zero means no limit. Unlike a time limit, this stops every run at the
+     * same point of a deterministic search, so counts of runs that differ
+     * only in what they cut before a projection can be compared.
+     */
+    public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
+                                Options options, long deadlineNanos, long maxExpansions) {
         if (k <= 0) {
             throw new IllegalArgumentException("k must be positive");
         }
@@ -238,7 +251,8 @@ public final class FastIncrementalMiner {
         this.config = config;
         this.options = options;
         this.deadlineNanos = deadlineNanos;
-        this.db = new GrowingDatabase(initial);
+        this.maxExpansions = maxExpansions;
+        this.db = new GrowingDatabase(initial, config.useEucs);
         firstRound();
     }
 
@@ -804,6 +818,10 @@ public final class FastIncrementalMiner {
             return;
         }
         checkDeadline();
+        if (maxExpansions != 0 && stats.expandedNodes >= maxExpansions) {
+            throw new TimeLimitExceeded(stats);
+        }
+        stats.expandedNodes++;
         boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
         if (lookAhead) {
             laThreshold = cut();

@@ -40,7 +40,8 @@
     },
     "COMPLETE_JOURNEY": {
       "kind": "real",
-      "split": "COMPLETE_JOURNEY/week-W11"
+      "split": "COMPLETE_JOURNEY/week-W11",
+      "excluded": "no regularity threshold gives a full top-10 in every round within the limits: 20 leaves it not full in 27 of 92 rounds; at 30 the drop-aware chain ran past 1800 s at round 77 and mining from scratch took 509 s at round 68 and over 600 s at round 91 (development machine); excluded after M05"
     },
     "TAFENG": {
       "kind": "real",
@@ -49,27 +50,42 @@
     "TAFENG_C20": {
       "kind": "real",
       "split": "TAFENG/day-D19-c20",
-      "rho_from": "TAFENG"
+      "rho_fixed": [
+        400
+      ],
+      "rho_rule": "round(2000 x 6453 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C40": {
       "kind": "real",
       "split": "TAFENG/day-D19-c40",
-      "rho_from": "TAFENG"
+      "rho_fixed": [
+        800
+      ],
+      "rho_rule": "round(2000 x 12906 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C60": {
       "kind": "real",
       "split": "TAFENG/day-D19-c60",
-      "rho_from": "TAFENG"
+      "rho_fixed": [
+        1200
+      ],
+      "rho_rule": "round(2000 x 19359 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C80": {
       "kind": "real",
       "split": "TAFENG/day-D19-c80",
-      "rho_from": "TAFENG"
+      "rho_fixed": [
+        1600
+      ],
+      "rho_rule": "round(2000 x 25812 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     },
     "TAFENG_C100": {
       "kind": "real",
       "split": "TAFENG/day-D19-c100",
-      "rho_from": "TAFENG"
+      "rho_fixed": [
+        2000
+      ],
+      "rho_rule": "round(2000 x 32266 / 32266): the middle level of the full Ta-Feng, scaled to this subset's sequences (decision after M05)"
     }
   },
   "rho_levels": {
@@ -180,7 +196,6 @@
     "KB1": {
       "datasets": [
         "ONLINE_RETAIL_II",
-        "COMPLETE_JOURNEY",
         "TAFENG"
       ],
       "protocols": [
@@ -196,7 +211,9 @@
       "arms": [
         "T1",
         "T3",
-        "T2a"
+        "T3-hybrid",
+        "T2a",
+        "T2b"
       ]
     },
     "KB2": {
@@ -226,21 +243,18 @@
       "rho": "mid",
       "arms": [
         "T1",
-        "T3"
+        "T3",
+        "T3-hybrid"
       ]
     },
     "KB3": {
       "datasets": [
         "SIGN",
         "LEVIATHAN",
-        "FIFA",
-        "BIBLE",
         "BMS1",
         "KOSARAK10K",
-        "C8T1S5I8N5K",
-        "ONLINE_RETAIL_II",
-        "COMPLETE_JOURNEY",
-        "TAFENG"
+        "TAFENG",
+        "ONLINE_RETAIL_II"
       ],
       "protocols": [
         "new",
@@ -259,8 +273,14 @@
       "rho": "all",
       "arms": [
         "T1",
-        "T3"
-      ]
+        "T3",
+        "T3-hybrid"
+      ],
+      "rho_override": {
+        "ONLINE_RETAIL_II": [
+          70
+        ]
+      }
     },
     "KB4": {
       "datasets": [
@@ -272,7 +292,6 @@
         "KOSARAK10K",
         "C8T1S5I8N5K",
         "ONLINE_RETAIL_II",
-        "COMPLETE_JOURNEY",
         "TAFENG"
       ],
       "protocols": [
@@ -288,7 +307,8 @@
       "rho": "mid",
       "arms": [
         "T1",
-        "T3"
+        "T3",
+        "T3-hybrid"
       ]
     },
     "KB5": {
@@ -321,7 +341,8 @@
         "T3-lookahead",
         "T3-kprime-1.5k",
         "T3-kprime-2k",
-        "T1-EUCS"
+        "T1-EUCS",
+        "T3-hybrid"
       ]
     },
     "KB6": {
@@ -347,5 +368,6 @@
         "T3"
       ]
     }
-  }
+  },
+  "hybrid_threshold": null
 }

@@ -109,6 +109,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "accepts a run whose paired timing file is missing",
     },
+    {
+        "name": "scenario-threshold-override-ignored",
+        "file": CAMPAIGN,
+        "find": "        levels = override if override else levels_of(campaign, dataset, spec[\"rho\"])",
+        "replace": "        levels = levels_of(campaign, dataset, spec[\"rho\"])",
+        "expected_matches": 1,
+        "what": "runs every calibrated threshold of a dataset whose scenario names its own",
+    },
+    {
+        "name": "excluded-dataset-planned",
+        "file": CAMPAIGN,
+        "find": "        if d.get(\"excluded\"):",
+        "replace": "        if False:",
+        "expected_matches": 1,
+        "what": "plans runs on a dataset excluded from the experiments",
+    },
 ]
 
 

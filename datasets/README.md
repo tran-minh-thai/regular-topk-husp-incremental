@@ -118,4 +118,5 @@ cũ. Phía bài đọc tệp này bằng công cụ của mình (`paper/tools/`)
 | KOSARAK đầy đủ (990.002 chuỗi) | quá lớn; chủ nhiệm chốt dùng 10.000 chuỗi đầu (KOSARAK10K), cùng cỡ thực nghiệm của Pre-HUSPM |
 | Olist Brazilian E-Commerce | tỉ lệ khách mua lại khoảng 3%, không đủ lần lặp để đo độ đều đặn |
 | Instacart | không có giá, không tính được utility nếu không ghép bảng giá ngoài |
+| The Complete Journey (đã dựng, `week-W11`, 91 lô) | **loại khỏi thực nghiệm (quyết định sau M05).** Không ngưỡng đều đặn nào cho Top-10 đầy ở mọi vòng trong giới hạn chạy: ρ = 20 để Top-10 không đầy ở 27/92 vòng; ρ = 30 thì cập nhật gia tăng vượt 1800 s ở vòng 77 và khai thác lại mất 509 s ở vòng 68, quá 600 s ở vòng 91 (máy phát triển; `results-invariant/m05-rho-calibration/`). Manifest và cách dựng giữ nguyên |
 | Online Retail II dựng theo dòng hoá đơn hay theo khách × tháng (dự án 03) | dự án 03 đo: với ngưỡng cố định không có ngưỡng nào vừa chạy xong vừa cho mẫu; ở đây dựng lại theo hoá đơn và cả lịch sử khách hàng, rủi ro mật độ vẫn còn và phải đo lại bằng Top-k |

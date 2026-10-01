@@ -99,6 +99,27 @@ class Cells(unittest.TestCase):
         self.assertEqual(1, len(problems))
         self.assertIn("M", problems[0])
 
+    def test_fixed_levels_overrides_and_exclusions(self):
+        c = dict(self.CAMPAIGN)
+        c["datasets"] = dict(self.CAMPAIGN["datasets"], R20={"kind": "real", "split": "R/day-D1-c20", "rho_fixed": [80]},
+                             X={"kind": "real", "split": "X/w", "excluded": "measured reason"})
+        c["scenarios"] = {
+            "F": {"datasets": ["R20"], "protocols": ["time"], "K": [100], "k": [10], "rho": "mid", "arms": ["T1"]},
+            "O": {"datasets": ["R", "A"], "protocols": ["new", "time"], "K": [100], "k": [10], "rho": "all",
+                  "rho_override": {"R": [100]}, "arms": ["T1"]},
+            "E": {"datasets": ["X", "R"], "protocols": ["time"], "K": [100], "k": [10], "rho": "mid", "arms": ["T1"]},
+        }
+        cells, problems = campaign.cells(c, "F")
+        self.assertEqual([("R20", "R/day-D1-c20", 10, 80)], cells)
+        cells, _ = campaign.cells(c, "O")
+        # R: only the override 100; A: all three levels.
+        self.assertEqual([("R", "R/day-D1", 10, 100)], [x for x in cells if x[0] == "R"])
+        self.assertEqual([10, 20, 50], [x[3] for x in cells if x[0] == "A"])
+        cells, problems = campaign.cells(c, "E")
+        self.assertEqual(1, len(problems))
+        self.assertIn("excluded", problems[0])
+        self.assertEqual([("R", "R/day-D1", 10, 200)], cells)
+
     def test_a_substituted_dataset_takes_the_scenario_over(self):
         # The scenario S on A alone: protocols new and mix (time does not apply), 2 values of K, 2 of k, level 20.
         cells, problems = campaign.cells(self.CAMPAIGN, "S", substitute="A")

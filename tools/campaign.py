@@ -174,6 +174,14 @@ def select_rho(args):
 # ----------------------------------------------------------------------------------------------------
 
 def levels_of(campaign, dataset, which):
+    fixed = campaign["datasets"][dataset].get("rho_fixed")
+    if fixed:
+        levels = fixed
+        if which == "all":
+            return levels
+        if which == "mid":
+            return [levels[len(levels) // 2]]
+        sys.exit(f"refusing: unknown threshold choice '{which}'")
     source = campaign["datasets"][dataset].get("rho_from", dataset)
     entry = campaign["rho_levels"].get(source)
     if not entry or not entry["levels"]:
@@ -202,7 +210,11 @@ def cells(campaign, scenario, datasets_filter=None, k_filter=None, substitute=No
         if datasets_filter and dataset not in datasets_filter:
             continue
         d = campaign["datasets"][dataset]
-        levels = levels_of(campaign, dataset, spec["rho"])
+        if d.get("excluded"):
+            problems.append(f"{dataset}: excluded from the experiments ({d['excluded']})")
+            continue
+        override = spec.get("rho_override", {}).get(dataset)
+        levels = override if override else levels_of(campaign, dataset, spec["rho"])
         if levels is None:
             problems.append(f"{dataset}: no calibrated thresholds in campaign.json")
             continue
@@ -297,6 +309,11 @@ def run(args):
                        "--split", str(split_dir), "--dataset", dataset, "--k", str(k), "--rho", str(rho),
                        "--arm", arm, "--reps", str(reps), "--warmup-rounds", str(warmup),
                        "--timeout-seconds", str(timeout)]
+            if arm == "T3-hybrid":
+                if campaign.get("hybrid_threshold") is None:
+                    print("STOP: campaign.json has no hybrid_threshold; it is fixed from the cost model before a campaign")
+                    return 2
+                command += ["--hybrid-threshold", str(campaign["hybrid_threshold"])]
             if arm != "T1":
                 references = existing(args.invariant_into, cell_file(dataset, split, k, rho, "T1"), commit)
                 if not references:

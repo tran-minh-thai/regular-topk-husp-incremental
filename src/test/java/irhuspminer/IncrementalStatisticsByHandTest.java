@@ -1,0 +1,208 @@
+package irhuspminer;
+
+import irhuspminer.fastcore.FastCoreConfig;
+import irhuspminer.fastcore.FastIncrementalMiner;
+import irhuspminer.fastcore.IncrementalStatistics;
+import org.junit.jupiter.api.Test;
+import preprocessing.model.Element;
+import preprocessing.model.QSequence;
+import preprocessing.model.SequenceDatabase;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/**
+ * The counters of the fast incremental miner, against values derived by hand
+ * round by round on tiny databases. The derivations are written out so a
+ * reader can redo them; a counter is fit to be quoted once it has one.
+ *
+ * Items a = 1, b = 2, c = 3; each unit bought once, so a utility is the
+ * profit. Regularity threshold 2; PEU bound without the item filter, unless
+ * said otherwise. "Visit n" numbers the sequence visits of the round.
+ */
+class IncrementalStatisticsByHandTest {
+
+    private static final FastCoreConfig PEU = new FastCoreConfig(false, FastCoreConfig.Bound.PEU, true);
+
+    private static Element ev(long ts, int... itemProfit) {
+        int[] spec = new int[itemProfit.length / 2 * 3];
+        for (int i = 0, j = 0; i < itemProfit.length; i += 2, j += 3) {
+            spec[j] = itemProfit[i];
+            spec[j + 1] = 1;
+            spec[j + 2] = itemProfit[i + 1];
+        }
+        return GrowthScenarios.element(ts, spec);
+    }
+
+    private static QSequence seq(String id, Element... elements) {
+        return new QSequence(id, List.of(elements));
+    }
+
+    private static SequenceDatabase db(QSequence... seqs) {
+        Map<String, QSequence> m = new LinkedHashMap<>();
+        for (QSequence s : seqs) {
+            m.put(s.getCustomerId(), s);
+        }
+        return new SequenceDatabase(m);
+    }
+
+    /** Asserts every counter; arguments in the order of IncrementalStatistics. */
+    private static void assertRound(IncrementalStatistics st, String round,
+                                    long ldb, long ndb, long touched, long untouched,
+                                    long ldbVisits, long ndbVisits, long stepAVisits, long projected,
+                                    long swu, long eucs, long pair, long parent, long bound, long unread,
+                                    long regularity, long node, long stepBBound, long stepBRegularity,
+                                    long discovered, long reexpanded, long createdD, long carried,
+                                    boolean drop, long tree, long records) {
+        assertEquals(ldb, st.ldbSequences(), round + ": touched sequences");
+        assertEquals(ndb, st.ndbSequences(), round + ": unchanged sequences");
+        assertEquals(touched, st.refreshedTouched(), round + ": touched nodes refreshed");
+        assertEquals(untouched, st.refreshedUntouched(), round + ": untouched nodes kept");
+        assertEquals(ldbVisits, st.ldbSequenceVisits(), round + ": touched-sequence visits");
+        assertEquals(ndbVisits, st.ndbSequenceVisits(), round + ": unchanged-sequence visits");
+        assertEquals(stepAVisits, st.stepAVisits(), round + ": step A visits");
+        assertEquals(projected, st.projectedNodes(), round + ": projected nodes");
+        assertEquals(swu, st.cutBySwu(), round + ": cuts by sequence-weighted utility");
+        assertEquals(eucs, st.cutByEucs(), round + ": cuts by co-occurrence");
+        assertEquals(pair, st.cutByPairRegularity(), round + ": cuts by pair regularity");
+        assertEquals(parent, st.cutByParentOccurrence(), round + ": cuts by parent occurrences");
+        assertEquals(bound, st.cutByBound(), round + ": cuts by bound");
+        assertEquals(unread, st.cutByUnreadBound(), round + ": cuts by the bound over unread sequences");
+        assertEquals(regularity, st.cutByRegularity(), round + ": cuts by regularity");
+        assertEquals(node, st.cutByNodeCondition(), round + ": cuts by node condition");
+        assertEquals(stepBBound, st.stepBCutByBound(), round + ": step B cuts by bound");
+        assertEquals(stepBRegularity, st.stepBCutByRegularity(), round + ": step B cuts by regularity");
+        assertEquals(discovered, st.discoveredInStepC(), round + ": discovered in step C");
+        assertEquals(reexpanded, st.reexpandedParents(), round + ": parents re-expanded in step D");
+        assertEquals(createdD, st.createdInStepD(), round + ": nodes created in step D");
+        assertEquals(carried, st.recordsCarried(), round + ": records carried");
+        assertEquals(drop, st.thresholdDrop(), round + ": floor below the previous pruning threshold");
+        assertEquals(tree, st.treeSize(), round + ": tree size");
+        assertEquals(records, st.records(), round + ": records");
+    }
+
+    private static String top(FastIncrementalMiner m) {
+        return FastCoreTestSupport.ranked(m.result()).toString();
+    }
+
+    /**
+     * S1 = (a:1)(b:1), S2 = (a:1), S3 = (b:1); k = 5, one static round. Items a {1,2} and b {1,3} are regular,
+     * but the only sequence holding both is S1, whose last gap is 3 + 1 - 1 = 3: the pair and the parent's
+     * occurrences shared with b are irregular.
+     *
+     * Without filters: root bounds (visits 1-3); a projected (1, visits 4-6), u 2; its bounds (visits 7, 8);
+     *   ab projected (2, visits 9, 10), occurs only in S1: cut by regularity (1); b projected (3, visits 11-13),
+     *   u 2; its bounds (visits 14, 15). 15 visits.
+     * Pair filter: ab is cut before its projection (pair 1): 2 projected, 13 visits.
+     * Parent-occurrence filter: ab is cut before its projection (parent 1): 2 projected, 13 visits.
+     */
+    @Test
+    void regularityFiltersBeforeProjection() {
+        SequenceDatabase d = db(seq("S1", ev(1, 1, 1), ev(2, 2, 1)), seq("S2", ev(1, 1, 1)), seq("S3", ev(1, 2, 1)));
+        FastIncrementalMiner none = new FastIncrementalMiner(d, 5, 2, 5, PEU, FastIncrementalMiner.Options.none());
+        assertEquals("[[1]=2.0, [2]=2.0]", top(none));
+        assertRound(none.statistics(), "no filter", 3, 0, 0, 0, 15, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+                false, 2, 0);
+        FastIncrementalMiner pair = new FastIncrementalMiner(d, 5, 2, 5, PEU,
+                new FastIncrementalMiner.Options(true, true, false));
+        assertEquals("[[1]=2.0, [2]=2.0]", top(pair));
+        assertRound(pair.statistics(), "pair filter", 3, 0, 0, 0, 13, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                false, 2, 0);
+        FastIncrementalMiner parent = new FastIncrementalMiner(d, 5, 2, 5, PEU,
+                new FastIncrementalMiner.Options(true, false, true));
+        assertEquals("[[1]=2.0, [2]=2.0]", top(parent));
+        assertRound(parent.statistics(), "parent filter", 3, 0, 0, 0, 13, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                0, false, 2, 0);
+    }
+
+    /**
+     * k = 1, all options.
+     *
+     * Round 0: S1 = (a:2)(b:2), S2 = (b:3)(c:1); both sequences are new, so every visit is to a touched sequence.
+     *   Root bounds (1, 2): a 4, b 6, c 1. a (projected 1, visits 3, 4): u 2, node bound 4, threshold 2; its bounds
+     *   (5): b 4; ab (projected 2, visit 6): u 4, bound 4, threshold 4; its bounds (7). b (projected 3, visits 8, 9):
+     *   u 5, bound 6, threshold 5; its bounds (10, 11): c 4 below 5, cut by bound, recorded under b. c (projected 4,
+     *   visits 12, 13): u 1, bound 1: node condition, recorded under c. Tree {a, ab, b, c}, records {b, c}.
+     *
+     * Round 1: S3 = (c:1) is added; n = 3. Step A: root bounds over S3 (visit 1, step A): c only, so of the root's
+     *   tracked children only c is touched: projected over S3 (visit 2, step A), u 2, bound 2, occurrences {2, 3}.
+     *   Touched 1, untouched 3. Floor: regular on n = 3 are b (u 5) and c (u 2); floor 5, not below the previous 5.
+     *   Step B: a (bound 4) cut, b kept, c (bound 2) cut; both recorded under the root (4). Step C: root bounds over
+     *   S3 (visit 3): only c, already tracked. Step D: the record under b (4) is below 5, carried; c left the tree.
+     *   Tree {b}, records {root, b}.
+     *
+     * Round 2: S4 = (a:1) is added; n = 4. Step A: root bounds over S4 (visit 1): a only; no tracked child touched.
+     *   Floor: b's last gap is now 4 + 1 - 2 = 3, nothing regular, floor 0 below 5: a drop. Step B: b cut on
+     *   regularity. Step C: root bounds over S4 (visit 2); a is irregular on its own ({1, 4}): cut (1). Step D: the
+     *   root's record 4 reaches 0: re-expanded over the whole database: bounds over S1, S2, S3 (unchanged visits 1-3)
+     *   and S4 (visit 3); a and b irregular (cuts 2, 3); c projected (1; unchanged 4-6, touched 4), u 2,
+     *   occurrences {2, 3}, regular: created in step D; its bounds (unchanged 7, 8). Tree {c}, no record.
+     */
+    @Test
+    void touchedNodesCutsDropAndReexpansion() {
+        QSequence s1 = seq("S1", ev(1, 1, 2), ev(2, 2, 2));
+        QSequence s2 = seq("S2", ev(1, 2, 3), ev(2, 3, 1));
+        QSequence s3 = seq("S3", ev(1, 3, 1));
+        QSequence s4 = seq("S4", ev(1, 1, 1));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        assertEquals("[[2]=5.0]", top(m));
+        assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, false,
+                4, 2);
+        m.update(db(s1, s2, s3));
+        assertEquals("[[2]=5.0]", top(m));
+        assertRound(m.statistics(), "round 1", 1, 2, 1, 3, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, false,
+                1, 2);
+        m.update(db(s1, s2, s3, s4));
+        assertEquals("[[3]=2.0]", top(m));
+        assertRound(m.statistics(), "round 2", 1, 3, 0, 1, 4, 8, 1, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 0, 1, 1, 0, true,
+                1, 0);
+    }
+
+    /**
+     * k = 1, all options. Round 0: S1 = (a:5)(b:1), S2 = (a:1)(c:1). Root bounds (1, 2); a (projected 1, visits 3, 4):
+     *   u 6, bound 8, threshold 6; its bounds (5, 6): b 6, c 2 below 6 (cut by bound, recorded under a); ab
+     *   (projected 2, visits 7, 8): u 6, bound 6; its bounds (9). b (projected 3, visits 10, 11) and c (projected 4,
+     *   visits 12, 13): u 1, node condition, recorded. Tree {a, ab, b, c}, records {a, b, c}.
+     *
+     * Round 1, S3 = (a:1)(c:5): step A touches a and c (visits 1-4: root bounds, a projected, a's bounds, c
+     *   projected); a: u 7, bound 14, occurrences {1,2,3}; c: u 6, bound 6. Floor: a 7 and c 6 regular, floor 7.
+     *   Step B keeps a (frontier) and cuts ab (6, recorded under a), b and c (recorded under the root). Step C: root
+     *   bounds over S3 (visit 5), a and c tracked before; a's bounds over S3 (visit 6): c, 6. The unchanged
+     *   sequences holding a and c: S2. Bound without reading it: 6 + 2 = 8, not below 7. Its projection over S3
+     *   (visit 7) and S2 matched (unchanged visit 1): ac u 8, regular {2, 3}: discovered, threshold 8; its bounds
+     *   (unchanged 2, touched 8). Step D: a's record 2 below 8, carried. Tree {a, ac}, records {a, root}.
+     */
+    @Test
+    void discoveryReadsAnUnchangedSequence() {
+        QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
+        QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        assertEquals("[[1]=6.0]", top(m));
+        assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, false,
+                4, 3);
+        m.update(db(s1, s2, seq("S3", ev(1, 1, 1), ev(2, 3, 5))));
+        assertEquals("[[1][3]=8.0]", top(m));
+        assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 8, 2, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 1, false,
+                2, 2);
+    }
+
+    /**
+     * As above, but S3 = (a:1)(c:1). Step A as before (visits 1-4); a: u 7, bound 10; c: u 2, bound 2. Floor 7.
+     * Step B as before. Step C: root bounds (visit 5); a's bounds over S3 (visit 6): c, 2. Bound without reading
+     * S2: 2 + 2 = 4, below 7: cut (1), recorded under a, and S2 is never read. Step D: a's record carried.
+     * Tree {a}, records {a, root}.
+     */
+    @Test
+    void anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate() {
+        QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
+        QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        m.update(db(s1, s2, seq("S3", ev(1, 1, 1), ev(2, 3, 1))));
+        assertEquals("[[1]=7.0]", top(m));
+        assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 6, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, false,
+                1, 2);
+    }
+}

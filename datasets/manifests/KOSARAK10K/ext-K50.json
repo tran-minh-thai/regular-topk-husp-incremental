@@ -1,0 +1,599 @@
+{
+ "dataset": "KOSARAK10K",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "KOSARAK_seq.txt",
+    "sha256": "5694d65a18c347120891d0549a5ab8599dc17826d970b3c95ef00096ef83019e"
+   },
+   {
+    "name": "KOSARAK_eui.txt",
+    "sha256": "176c4036de190047cedc669af4a4450231c77f3fdc4004c7077f56f0cd8a0413"
+   }
+  ],
+  "sequence_lines_read": "the first 10000",
+  "full": {
+   "file": "KOSARAK10K/full.csv",
+   "bytes": 1380857,
+   "sha256": "05250f6701b7d2ff9df41377121cbfc6c803f7142967407a4cc65a34117a85b5"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "ext",
+ "increments": 50,
+ "initial": {
+  "sequences": 10000,
+  "events": 43382
+ },
+ "totals": {
+  "sequences": 10000,
+  "events": 81407,
+  "utility": 3975957
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 10000,
+   "extended_sequences": 0,
+   "events": 43382,
+   "rows": 43382,
+   "utility": 1854657,
+   "file": "KOSARAK10K/ext-K50/part-000.csv",
+   "bytes": 716936,
+   "sha256": "6dbebd834057998b49d4a87c11468491477b74bd8599d5e3ef22cb64eae1e986"
+  },
+  {
+   "part": 1,
+   "new_sequences": 0,
+   "extended_sequences": 8437,
+   "events": 8573,
+   "rows": 8573,
+   "utility": 404932,
+   "file": "KOSARAK10K/ext-K50/part-001.csv",
+   "bytes": 137582,
+   "sha256": "b8b5775164a986d12953e7cf87e6325efc32f74929e29ed3fcda84ff0fdcb812"
+  },
+  {
+   "part": 2,
+   "new_sequences": 0,
+   "extended_sequences": 246,
+   "events": 312,
+   "rows": 312,
+   "utility": 18616,
+   "file": "KOSARAK10K/ext-K50/part-002.csv",
+   "bytes": 5757,
+   "sha256": "520f495c3f9589e00e9edac09a260483e4be39062c7a43011a801116f14db140"
+  },
+  {
+   "part": 3,
+   "new_sequences": 0,
+   "extended_sequences": 333,
+   "events": 412,
+   "rows": 412,
+   "utility": 24976,
+   "file": "KOSARAK10K/ext-K50/part-003.csv",
+   "bytes": 7587,
+   "sha256": "716ce42b4894beffe7fdba32ac5d28b08cc38bd1034b159612ccba68d64a2d30"
+  },
+  {
+   "part": 4,
+   "new_sequences": 0,
+   "extended_sequences": 378,
+   "events": 452,
+   "rows": 452,
+   "utility": 25271,
+   "file": "KOSARAK10K/ext-K50/part-004.csv",
+   "bytes": 8268,
+   "sha256": "f00c73abf5294661e9424ba8353d0652d499b3aa7378912ddfed6f3339c9811d"
+  },
+  {
+   "part": 5,
+   "new_sequences": 0,
+   "extended_sequences": 361,
+   "events": 433,
+   "rows": 433,
+   "utility": 23663,
+   "file": "KOSARAK10K/ext-K50/part-005.csv",
+   "bytes": 7941,
+   "sha256": "6279d2727a55325f166495301a9576b01ceb86616a11b5251f8260c470c07361"
+  },
+  {
+   "part": 6,
+   "new_sequences": 0,
+   "extended_sequences": 496,
+   "events": 569,
+   "rows": 569,
+   "utility": 32638,
+   "file": "KOSARAK10K/ext-K50/part-006.csv",
+   "bytes": 10396,
+   "sha256": "fa7f5bb333ce6a26efe6b6a909b47b85fcaf6593cc51f02e001ec0c65743ca49"
+  },
+  {
+   "part": 7,
+   "new_sequences": 0,
+   "extended_sequences": 420,
+   "events": 503,
+   "rows": 503,
+   "utility": 29815,
+   "file": "KOSARAK10K/ext-K50/part-007.csv",
+   "bytes": 9203,
+   "sha256": "cd3de9855f0572034df9f4e61e1c6b4283ead1f3c59468b2769c387533e6cfe6"
+  },
+  {
+   "part": 8,
+   "new_sequences": 0,
+   "extended_sequences": 477,
+   "events": 546,
+   "rows": 546,
+   "utility": 35213,
+   "file": "KOSARAK10K/ext-K50/part-008.csv",
+   "bytes": 9851,
+   "sha256": "8bc139623e642a85421097222dc62b03a668d96c580dde587a904437fc818756"
+  },
+  {
+   "part": 9,
+   "new_sequences": 0,
+   "extended_sequences": 530,
+   "events": 605,
+   "rows": 605,
+   "utility": 38222,
+   "file": "KOSARAK10K/ext-K50/part-009.csv",
+   "bytes": 10802,
+   "sha256": "a0653b95986156a0e7cad1eeb64467a833c028b06c2e3865d83a2faa93185189"
+  },
+  {
+   "part": 10,
+   "new_sequences": 0,
+   "extended_sequences": 316,
+   "events": 388,
+   "rows": 388,
+   "utility": 20970,
+   "file": "KOSARAK10K/ext-K50/part-010.csv",
+   "bytes": 7113,
+   "sha256": "6d886825f5d4c03540ae84b7c4d633d61e802fae13f9424208fea542ee60dc51"
+  },
+  {
+   "part": 11,
+   "new_sequences": 0,
+   "extended_sequences": 707,
+   "events": 786,
+   "rows": 786,
+   "utility": 45949,
+   "file": "KOSARAK10K/ext-K50/part-011.csv",
+   "bytes": 13987,
+   "sha256": "623183997e40aea1016dca031d227d993649c74e8e8f780e9696fa079c8c8dd8"
+  },
+  {
+   "part": 12,
+   "new_sequences": 0,
+   "extended_sequences": 432,
+   "events": 506,
+   "rows": 506,
+   "utility": 28104,
+   "file": "KOSARAK10K/ext-K50/part-012.csv",
+   "bytes": 9232,
+   "sha256": "0b92f0d2d667edf8a4bf5299dbffa1012d745484068d8ff0a31d0c5c7565dbee"
+  },
+  {
+   "part": 13,
+   "new_sequences": 0,
+   "extended_sequences": 844,
+   "events": 921,
+   "rows": 921,
+   "utility": 58020,
+   "file": "KOSARAK10K/ext-K50/part-013.csv",
+   "bytes": 16055,
+   "sha256": "dc090275452b9ccc407592cb90baa24ca758a62f6fa48a6240e6666f2a69d9bd"
+  },
+  {
+   "part": 14,
+   "new_sequences": 0,
+   "extended_sequences": 382,
+   "events": 464,
+   "rows": 464,
+   "utility": 29636,
+   "file": "KOSARAK10K/ext-K50/part-014.csv",
+   "bytes": 8536,
+   "sha256": "b7f94dc64a603511ade45404752c843c51ec8b181270a3dd0f71281d6e8ca1e2"
+  },
+  {
+   "part": 15,
+   "new_sequences": 0,
+   "extended_sequences": 450,
+   "events": 519,
+   "rows": 519,
+   "utility": 28309,
+   "file": "KOSARAK10K/ext-K50/part-015.csv",
+   "bytes": 9500,
+   "sha256": "6e74b2fbc714ccef774e68430c0f8647bb483526ff750f64b3757f5f79904359"
+  },
+  {
+   "part": 16,
+   "new_sequences": 0,
+   "extended_sequences": 428,
+   "events": 504,
+   "rows": 504,
+   "utility": 29716,
+   "file": "KOSARAK10K/ext-K50/part-016.csv",
+   "bytes": 9209,
+   "sha256": "03b432abf84c4b05dd7475159bc53e3ad94825ab579e1fdf8b94e688c08a43ba"
+  },
+  {
+   "part": 17,
+   "new_sequences": 0,
+   "extended_sequences": 1313,
+   "events": 1395,
+   "rows": 1395,
+   "utility": 73840,
+   "file": "KOSARAK10K/ext-K50/part-017.csv",
+   "bytes": 23827,
+   "sha256": "25a183e69acdb8662f6746a17ea28c27d539f788e2a81d06b39abe151dbe14de"
+  },
+  {
+   "part": 18,
+   "new_sequences": 0,
+   "extended_sequences": 308,
+   "events": 375,
+   "rows": 375,
+   "utility": 21886,
+   "file": "KOSARAK10K/ext-K50/part-018.csv",
+   "bytes": 6905,
+   "sha256": "fb85d0e0c01c96d765bfea771483ced01888bb91d15eb291bd0efcfc9269082d"
+  },
+  {
+   "part": 19,
+   "new_sequences": 0,
+   "extended_sequences": 469,
+   "events": 547,
+   "rows": 547,
+   "utility": 32016,
+   "file": "KOSARAK10K/ext-K50/part-019.csv",
+   "bytes": 9981,
+   "sha256": "1f8019fba31273c0d486a25f0a03728a5ab7a3e816c9b315c09e8322c6ebbcee"
+  },
+  {
+   "part": 20,
+   "new_sequences": 0,
+   "extended_sequences": 294,
+   "events": 362,
+   "rows": 362,
+   "utility": 23461,
+   "file": "KOSARAK10K/ext-K50/part-020.csv",
+   "bytes": 6693,
+   "sha256": "ecef78affc4603b912d95753ac3d93499fbe8d1ecda21d46879a4df730991e2c"
+  },
+  {
+   "part": 21,
+   "new_sequences": 0,
+   "extended_sequences": 719,
+   "events": 802,
+   "rows": 802,
+   "utility": 46402,
+   "file": "KOSARAK10K/ext-K50/part-021.csv",
+   "bytes": 14212,
+   "sha256": "ab205d3d2d5eec53c3675a20a83fb42bc94de6be895412a6d4875ce1d12fc5e4"
+  },
+  {
+   "part": 22,
+   "new_sequences": 0,
+   "extended_sequences": 463,
+   "events": 536,
+   "rows": 536,
+   "utility": 30818,
+   "file": "KOSARAK10K/ext-K50/part-022.csv",
+   "bytes": 9829,
+   "sha256": "fa8cbf2f5f80c57050125628c397a74ff8637e7e585b349d554b7645c0ba1a09"
+  },
+  {
+   "part": 23,
+   "new_sequences": 0,
+   "extended_sequences": 448,
+   "events": 522,
+   "rows": 522,
+   "utility": 34092,
+   "file": "KOSARAK10K/ext-K50/part-023.csv",
+   "bytes": 9569,
+   "sha256": "4bdd1114aee5108d6579086d3c73b62e557d1e3466b68fcf4e26f986e7813fb3"
+  },
+  {
+   "part": 24,
+   "new_sequences": 0,
+   "extended_sequences": 355,
+   "events": 434,
+   "rows": 434,
+   "utility": 29051,
+   "file": "KOSARAK10K/ext-K50/part-024.csv",
+   "bytes": 8014,
+   "sha256": "eb36b9d95248991737a8a0a993634e03a6f2d770e7c686f934286e36d99ac294"
+  },
+  {
+   "part": 25,
+   "new_sequences": 0,
+   "extended_sequences": 185,
+   "events": 241,
+   "rows": 241,
+   "utility": 14919,
+   "file": "KOSARAK10K/ext-K50/part-025.csv",
+   "bytes": 4512,
+   "sha256": "ca730ceb4f6c196228291245d49a521abf5424ed43dea449d67c99e606aa3137"
+  },
+  {
+   "part": 26,
+   "new_sequences": 0,
+   "extended_sequences": 3172,
+   "events": 3268,
+   "rows": 3268,
+   "utility": 182280,
+   "file": "KOSARAK10K/ext-K50/part-026.csv",
+   "bytes": 54589,
+   "sha256": "a3fa432dbf063be1fda8780c11b0bdc0848289a332de09218ff26dc174b522fe"
+  },
+  {
+   "part": 27,
+   "new_sequences": 0,
+   "extended_sequences": 373,
+   "events": 453,
+   "rows": 453,
+   "utility": 26111,
+   "file": "KOSARAK10K/ext-K50/part-027.csv",
+   "bytes": 8386,
+   "sha256": "ca294409f0f5477a61fe3e2b5567d38a1c5a86a8ec2f723cb210824b3f98bf42"
+  },
+  {
+   "part": 28,
+   "new_sequences": 0,
+   "extended_sequences": 430,
+   "events": 503,
+   "rows": 503,
+   "utility": 31804,
+   "file": "KOSARAK10K/ext-K50/part-028.csv",
+   "bytes": 9243,
+   "sha256": "f08178f8739b5bb929cacc7e368cd7eabfac58722d2d83a6c989a8a4fac31531"
+  },
+  {
+   "part": 29,
+   "new_sequences": 0,
+   "extended_sequences": 481,
+   "events": 555,
+   "rows": 555,
+   "utility": 35007,
+   "file": "KOSARAK10K/ext-K50/part-029.csv",
+   "bytes": 10153,
+   "sha256": "d865a8749b1ab1c722794882807d3f7230edde507f3c8a93ffe1fcfd458a2ce2"
+  },
+  {
+   "part": 30,
+   "new_sequences": 0,
+   "extended_sequences": 285,
+   "events": 355,
+   "rows": 355,
+   "utility": 26375,
+   "file": "KOSARAK10K/ext-K50/part-030.csv",
+   "bytes": 6555,
+   "sha256": "b6c22f680d8d68353ff5315abfc0057a9cb5d17c30547273bc7732322759c21c"
+  },
+  {
+   "part": 31,
+   "new_sequences": 0,
+   "extended_sequences": 728,
+   "events": 809,
+   "rows": 809,
+   "utility": 45686,
+   "file": "KOSARAK10K/ext-K50/part-031.csv",
+   "bytes": 14493,
+   "sha256": "997b8fa24c8b655e8f78171fcceeb7dae060c94b3a3d0223556caa4f1d70f997"
+  },
+  {
+   "part": 32,
+   "new_sequences": 0,
+   "extended_sequences": 451,
+   "events": 528,
+   "rows": 528,
+   "utility": 30791,
+   "file": "KOSARAK10K/ext-K50/part-032.csv",
+   "bytes": 9648,
+   "sha256": "cd2a96f8c67a4499852609c1ff61c5ef1e48cf55e636c08c06d4cb1454b08afb"
+  },
+  {
+   "part": 33,
+   "new_sequences": 0,
+   "extended_sequences": 326,
+   "events": 394,
+   "rows": 394,
+   "utility": 24843,
+   "file": "KOSARAK10K/ext-K50/part-033.csv",
+   "bytes": 7273,
+   "sha256": "9356dfcfd26a99f2bd2f5afc7682edf5e496e67bc620bbb02ea8afd336c63979"
+  },
+  {
+   "part": 34,
+   "new_sequences": 0,
+   "extended_sequences": 1295,
+   "events": 1376,
+   "rows": 1376,
+   "utility": 83414,
+   "file": "KOSARAK10K/ext-K50/part-034.csv",
+   "bytes": 23782,
+   "sha256": "bb97f96dbfcdf39cefb2860aa0d6e1e741f7e4bb111e08bdc85a8146944cb122"
+  },
+  {
+   "part": 35,
+   "new_sequences": 0,
+   "extended_sequences": 326,
+   "events": 400,
+   "rows": 400,
+   "utility": 22099,
+   "file": "KOSARAK10K/ext-K50/part-035.csv",
+   "bytes": 7425,
+   "sha256": "ac3fd89ac3d83ac7dbf4090ce068339fcd1bcfdca334369686e1b037e8af0fd1"
+  },
+  {
+   "part": 36,
+   "new_sequences": 0,
+   "extended_sequences": 552,
+   "events": 623,
+   "rows": 623,
+   "utility": 39421,
+   "file": "KOSARAK10K/ext-K50/part-036.csv",
+   "bytes": 11361,
+   "sha256": "d371050e7eb87f6c19b6fc2cc6746750b82cb1e4f5516f219181a980123919d8"
+  },
+  {
+   "part": 37,
+   "new_sequences": 0,
+   "extended_sequences": 400,
+   "events": 483,
+   "rows": 483,
+   "utility": 26900,
+   "file": "KOSARAK10K/ext-K50/part-037.csv",
+   "bytes": 8867,
+   "sha256": "ea346c8a3c4f7edde270066b6a21f75c66c33b53931a8425b2a69f4892d449c2"
+  },
+  {
+   "part": 38,
+   "new_sequences": 0,
+   "extended_sequences": 826,
+   "events": 902,
+   "rows": 902,
+   "utility": 48612,
+   "file": "KOSARAK10K/ext-K50/part-038.csv",
+   "bytes": 15832,
+   "sha256": "6c455e3b9adf7420e27d9201ec03a25389c4896d1ad3645293c5f302c8c64a58"
+  },
+  {
+   "part": 39,
+   "new_sequences": 0,
+   "extended_sequences": 450,
+   "events": 525,
+   "rows": 525,
+   "utility": 30544,
+   "file": "KOSARAK10K/ext-K50/part-039.csv",
+   "bytes": 9647,
+   "sha256": "f9d361759fdd525fb616cb2cf9e8e5912416a74424b6c20987d59ccd2fedbb61"
+  },
+  {
+   "part": 40,
+   "new_sequences": 0,
+   "extended_sequences": 273,
+   "events": 339,
+   "rows": 339,
+   "utility": 17900,
+   "file": "KOSARAK10K/ext-K50/part-040.csv",
+   "bytes": 6291,
+   "sha256": "3679e6cb72464ce8c924846c1e98cb9d43bfc7cc2f7adf9ce88d51f7c497dc8b"
+  },
+  {
+   "part": 41,
+   "new_sequences": 0,
+   "extended_sequences": 750,
+   "events": 835,
+   "rows": 835,
+   "utility": 49523,
+   "file": "KOSARAK10K/ext-K50/part-041.csv",
+   "bytes": 15161,
+   "sha256": "7b57f3033503e0768f8d5996d5b2de1a51af4945ea8aae4b9962039fd1e68bf2"
+  },
+  {
+   "part": 42,
+   "new_sequences": 0,
+   "extended_sequences": 512,
+   "events": 586,
+   "rows": 586,
+   "utility": 35047,
+   "file": "KOSARAK10K/ext-K50/part-042.csv",
+   "bytes": 10737,
+   "sha256": "3ff63a07923ad3104a408c97407b37f618ebfd147fe4c3ffa36211581ecec436"
+  },
+  {
+   "part": 43,
+   "new_sequences": 0,
+   "extended_sequences": 495,
+   "events": 565,
+   "rows": 565,
+   "utility": 34191,
+   "file": "KOSARAK10K/ext-K50/part-043.csv",
+   "bytes": 10325,
+   "sha256": "5404a1bae8b3eab4564c412537cacf431fee2672a11c0e0f2e6f932b45db198e"
+  },
+  {
+   "part": 44,
+   "new_sequences": 0,
+   "extended_sequences": 402,
+   "events": 484,
+   "rows": 484,
+   "utility": 25715,
+   "file": "KOSARAK10K/ext-K50/part-044.csv",
+   "bytes": 8894,
+   "sha256": "3700288cd155c2b43836a12f7790507cf5872707878f89fa73fc62f0b65963cf"
+  },
+  {
+   "part": 45,
+   "new_sequences": 0,
+   "extended_sequences": 394,
+   "events": 465,
+   "rows": 465,
+   "utility": 24108,
+   "file": "KOSARAK10K/ext-K50/part-045.csv",
+   "bytes": 8571,
+   "sha256": "6ad992a46412a2ca3018ec0f0adc3030fcc28e8247f8b7818934099005dc938a"
+  },
+  {
+   "part": 46,
+   "new_sequences": 0,
+   "extended_sequences": 463,
+   "events": 537,
+   "rows": 537,
+   "utility": 27882,
+   "file": "KOSARAK10K/ext-K50/part-046.csv",
+   "bytes": 9843,
+   "sha256": "5e21ef64eb371b1afec09b16c73c6e17a21aef758c70d28e9b1c2b44bb9b9ad2"
+  },
+  {
+   "part": 47,
+   "new_sequences": 0,
+   "extended_sequences": 396,
+   "events": 471,
+   "rows": 471,
+   "utility": 25150,
+   "file": "KOSARAK10K/ext-K50/part-047.csv",
+   "bytes": 8699,
+   "sha256": "693378ffc3a2ed1df38a10723c8a9ffa08b83c7648fd1c227c0792e2619a230a"
+  },
+  {
+   "part": 48,
+   "new_sequences": 0,
+   "extended_sequences": 315,
+   "events": 393,
+   "rows": 393,
+   "utility": 22437,
+   "file": "KOSARAK10K/ext-K50/part-048.csv",
+   "bytes": 7312,
+   "sha256": "ec10c7bc455bfedbcef8fe1e7692a4975af1ace3da257b0ceff80b3e2702be3a"
+  },
+  {
+   "part": 49,
+   "new_sequences": 0,
+   "extended_sequences": 264,
+   "events": 331,
+   "rows": 331,
+   "utility": 16755,
+   "file": "KOSARAK10K/ext-K50/part-049.csv",
+   "bytes": 6149,
+   "sha256": "a07c1a6ff821552064446a26632b4b190e3e4b3baf228b07db2a8e085f3d85c0"
+  },
+  {
+   "part": 50,
+   "new_sequences": 0,
+   "extended_sequences": 98,
+   "events": 138,
+   "rows": 138,
+   "utility": 8170,
+   "file": "KOSARAK10K/ext-K50/part-050.csv",
+   "bytes": 2674,
+   "sha256": "8dedbc21519682786c40245e6dd7ea05fd257754c96bbf391d3d1c8c52e079ad"
+  }
+ ],
+ "tool_sha256": "efa9ed49924abe211eec5a91c3c282ac0d801969829865c858508f5bb1586f9c",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

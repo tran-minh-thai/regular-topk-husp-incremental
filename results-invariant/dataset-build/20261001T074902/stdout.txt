@@ -1,0 +1,12 @@
+ok KOSARAK10K new-K10: 10 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K10.json
+ok KOSARAK10K new-K20: 20 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K20.json
+ok KOSARAK10K new-K50: 50 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K50.json
+ok KOSARAK10K new-K100: 100 increments, part 0 = 1000 sequences, 8580 events -> KOSARAK10K/new-K100.json
+ok KOSARAK10K ext-K10: 10 increments, part 0 = 10000 sequences, 43382 events -> KOSARAK10K/ext-K10.json
+ok KOSARAK10K ext-K20: 20 increments, part 0 = 10000 sequences, 43382 events -> KOSARAK10K/ext-K20.json
+ok KOSARAK10K ext-K50: 50 increments, part 0 = 10000 sequences, 43382 events -> KOSARAK10K/ext-K50.json
+ok KOSARAK10K ext-K100: 100 increments, part 0 = 10000 sequences, 43382 events -> KOSARAK10K/ext-K100.json
+ok KOSARAK10K mix-K10: 10 increments, part 0 = 1000 sequences, 4551 events -> KOSARAK10K/mix-K10.json
+ok KOSARAK10K mix-K20: 20 increments, part 0 = 1000 sequences, 4551 events -> KOSARAK10K/mix-K20.json
+ok KOSARAK10K mix-K50: 50 increments, part 0 = 1000 sequences, 4551 events -> KOSARAK10K/mix-K50.json
+ok KOSARAK10K mix-K100: 100 increments, part 0 = 1000 sequences, 4551 events -> KOSARAK10K/mix-K100.json

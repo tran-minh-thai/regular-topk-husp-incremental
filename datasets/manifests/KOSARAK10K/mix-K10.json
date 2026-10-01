@@ -1,0 +1,159 @@
+{
+ "dataset": "KOSARAK10K",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "KOSARAK_seq.txt",
+    "sha256": "5694d65a18c347120891d0549a5ab8599dc17826d970b3c95ef00096ef83019e"
+   },
+   {
+    "name": "KOSARAK_eui.txt",
+    "sha256": "176c4036de190047cedc669af4a4450231c77f3fdc4004c7077f56f0cd8a0413"
+   }
+  ],
+  "sequence_lines_read": "the first 10000",
+  "full": {
+   "file": "KOSARAK10K/full.csv",
+   "bytes": 1380857,
+   "sha256": "05250f6701b7d2ff9df41377121cbfc6c803f7142967407a4cc65a34117a85b5"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 10,
+ "initial": {
+  "sequences": 1000,
+  "events": 4551
+ },
+ "totals": {
+  "sequences": 10000,
+  "events": 81407,
+  "utility": 3975957
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 4551,
+   "rows": 4551,
+   "utility": 202365,
+   "file": "KOSARAK10K/mix-K10/part-000.csv",
+   "bytes": 70727,
+   "sha256": "b177c9ed59af9fd01b20a95e341361e6fab69323f816ee26041d4314f4c53aa3"
+  },
+  {
+   "part": 1,
+   "new_sequences": 900,
+   "extended_sequences": 844,
+   "events": 8315,
+   "rows": 8315,
+   "utility": 415663,
+   "file": "KOSARAK10K/mix-K10/part-001.csv",
+   "bytes": 139962,
+   "sha256": "49a49321915961f21e10f8f6a370502650d9e646d9574221ba697317934e5f04"
+  },
+  {
+   "part": 2,
+   "new_sequences": 900,
+   "extended_sequences": 141,
+   "events": 7704,
+   "rows": 7704,
+   "utility": 372614,
+   "file": "KOSARAK10K/mix-K10/part-002.csv",
+   "bytes": 131663,
+   "sha256": "d3977d513233a7d76c37b0b33a661a95732f8c9083986bde194c8ec392ee2d85"
+  },
+  {
+   "part": 3,
+   "new_sequences": 900,
+   "extended_sequences": 182,
+   "events": 8114,
+   "rows": 8114,
+   "utility": 412625,
+   "file": "KOSARAK10K/mix-K10/part-003.csv",
+   "bytes": 139232,
+   "sha256": "99fee16645b7764a2133b3c3c09d258e20a6dd268ecaff910fa9b7f25e7e4a93"
+  },
+  {
+   "part": 4,
+   "new_sequences": 900,
+   "extended_sequences": 195,
+   "events": 6291,
+   "rows": 6291,
+   "utility": 302009,
+   "file": "KOSARAK10K/mix-K10/part-004.csv",
+   "bytes": 105128,
+   "sha256": "9fc00cc427ff6910c505b31880f02f3dad3f3779cfa43144abe6e3d1cf34e4d6"
+  },
+  {
+   "part": 5,
+   "new_sequences": 900,
+   "extended_sequences": 127,
+   "events": 7754,
+   "rows": 7754,
+   "utility": 379743,
+   "file": "KOSARAK10K/mix-K10/part-005.csv",
+   "bytes": 133456,
+   "sha256": "78ebcecb848fb4bb986e302afb3a292b755ddcfa5f835061fe64cde16a54ae92"
+  },
+  {
+   "part": 6,
+   "new_sequences": 900,
+   "extended_sequences": 395,
+   "events": 7693,
+   "rows": 7693,
+   "utility": 384696,
+   "file": "KOSARAK10K/mix-K10/part-006.csv",
+   "bytes": 130966,
+   "sha256": "8318e7d38d164cb623a924aa050c94a945eccd657e32edaadac1aa075e774800"
+  },
+  {
+   "part": 7,
+   "new_sequences": 900,
+   "extended_sequences": 215,
+   "events": 7480,
+   "rows": 7480,
+   "utility": 363129,
+   "file": "KOSARAK10K/mix-K10/part-007.csv",
+   "bytes": 127527,
+   "sha256": "81cdba043acb7f4707f4fb68032f03a546eda0376b905bdfbd8b6982eb9364a8"
+  },
+  {
+   "part": 8,
+   "new_sequences": 900,
+   "extended_sequences": 162,
+   "events": 7893,
+   "rows": 7893,
+   "utility": 382301,
+   "file": "KOSARAK10K/mix-K10/part-008.csv",
+   "bytes": 135518,
+   "sha256": "d789298ebdda0b483175bea77a2528c6bbda95b3f4cc2be90e44bf7bd3e2d899"
+  },
+  {
+   "part": 9,
+   "new_sequences": 900,
+   "extended_sequences": 161,
+   "events": 8170,
+   "rows": 8170,
+   "utility": 401480,
+   "file": "KOSARAK10K/mix-K10/part-009.csv",
+   "bytes": 139953,
+   "sha256": "e68b80353a0a9d12f277e325da2c04a4eec569960d1f0e605ff360bfff02723b"
+  },
+  {
+   "part": 10,
+   "new_sequences": 900,
+   "extended_sequences": 85,
+   "events": 7442,
+   "rows": 7442,
+   "utility": 359332,
+   "file": "KOSARAK10K/mix-K10/part-010.csv",
+   "bytes": 127235,
+   "sha256": "a8f37bf276228c8fad31889b8ba513f42a4ff4c8232f05741b54fc49b7f4d2bd"
+  }
+ ],
+ "tool_sha256": "efa9ed49924abe211eec5a91c3c282ac0d801969829865c858508f5bb1586f9c",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

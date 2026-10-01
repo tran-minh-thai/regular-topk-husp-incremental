@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+LEVIATHAN,new-K100,100,10,50,OK,101,0,-1,10,0,481383,6301,6328,5,5
+LEVIATHAN,new-K100,100,10,100,OK,101,0,-1,10,0,2340692,6271,6328,5,5
+LEVIATHAN,new-K100,100,10,200,OK,101,0,-1,10,0,5974327,6216,6328,5,5
+LEVIATHAN,new-K100,100,10,500,OK,101,0,-1,10,0,7586576,5995,6328,5,5
+LEVIATHAN,new-K100,100,10,1000,OK,101,0,-1,10,0,6075429,5356,6328,5,5

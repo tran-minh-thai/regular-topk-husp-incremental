@@ -1,0 +1,3 @@
+rho=50 chain=OK roundsRun=101 roundsNotFull=90 round0RegularityCuts=17942 round0IrregularItems=3254/3259 scratchSamplesFinished=5/5
+rho=100 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=32370 round0IrregularItems=3246/3259 scratchSamplesFinished=5/5
+rho=200 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=79319 round0IrregularItems=3214/3259 scratchSamplesFinished=5/5

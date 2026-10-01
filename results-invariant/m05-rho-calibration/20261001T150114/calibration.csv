@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+SIGN,new-K100,100,10,5,OK,101,101,0,3,0,1960,223,230,5,5
+SIGN,new-K100,100,10,10,OK,101,0,-1,10,5,47704,180,230,5,5
+SIGN,new-K100,100,10,20,OK,101,0,-1,10,0,382838,150,230,5,5
+SIGN,new-K100,100,10,50,OK,101,0,-1,10,0,809468,115,230,5,5
+SIGN,new-K100,100,10,100,OK,101,0,-1,10,0,524981,60,230,5,5

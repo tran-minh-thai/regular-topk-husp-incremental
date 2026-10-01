@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/SIGN/ext-K100, --dataset, SIGN, --k, 10, --rho, 20, --arm, T3, --reps, 5, --warmup-rounds, 5, --reference, results-probe/m05-ext-mix/20261001T164846/SIGN__ext-K100__k10__rho20__T1.csv]
+cell: SIGN__ext-K100__k10__rho20__T3.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

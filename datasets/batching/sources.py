@@ -309,18 +309,6 @@ def read_complete_journey(csv_path):
 # ----------------------------------------------------------------------------------------------
 
 TAFENG_COLUMNS = ("CUSTOMER_ID", "TRANSACTION_DT", "PRODUCT_ID", "AMOUNT", "SALES_PRICE")
-def first_release_lines(database, n):
-    """The sequences of the first n release lines (customer ids S1..Sn), in the database's order.
-
-    Events keep their timestamps, which are ranks over the whole database, so a sequence is the
-    same in every subset that holds it.
-    """
-    subset = [s for s in database if int(s.customer[1:]) <= n]
-    if len(subset) != n:
-        raise ValueError(f"{len(subset)} sequences among the first {n} release lines")
-    return subset
-
-
 TAFENG_UNIT = "1 NT$ (median of SALES_PRICE/AMOUNT, Python round(), at least 1; rule of the release)"
 
 
@@ -338,8 +326,9 @@ def render_tafeng_release(raw_csv):
     quantity of an item in an event is the sum of its AMOUNT; its profit is the median of
     SALES_PRICE/AMOUNT over all its lines, rounded by Python's round() and at least 1.
 
-    Returns (seq_text, eui_text, days, raised) where days[i] lists the dates of the events of
-    sequence line i + 1, and raised counts the items whose rounded median is 0 and became 1.
+    Returns (seq_text, eui_text, days, raised, customers) where days[i] lists the dates of the
+    events of sequence line i + 1, raised counts the items whose rounded median is 0 and became 1,
+    and customers[i] is the customer code of sequence line i + 1.
     """
     baskets = collections.defaultdict(collections.Counter)
     unit_prices = collections.defaultdict(list)
@@ -373,11 +362,13 @@ def render_tafeng_release(raw_csv):
     eui = ["# itemID:profit, measured unit price (SALES_PRICE / AMOUNT, median per item)\n"]
     eui += [f"{ids[c]}:{profit[c]}\n" for c in sorted(ids, key=ids.get)]
     raised = sum(1 for v in rounded.values() if v < 1)
-    return "".join(seq_lines), "".join(eui), days, raised
+    return "".join(seq_lines), "".join(eui), days, raised, sorted(by_customer)
 
 
 def read_tafeng(seq_path, eui_path, raw_csv):
     """Ta-Feng from the released files, one event per customer and day; the week field holds the day number.
+
+    Returns (database, drops, codes), codes mapping each sequence id S<line> to its customer code.
 
     The sequences, items, quantities and profits are read from the released files and nothing
     else. The log only supplies the date of each event, and it is trusted to do so only after the
@@ -389,7 +380,7 @@ def read_tafeng(seq_path, eui_path, raw_csv):
     sequence can be found in the released file. The timestamp of an event is its rank by (day,
     release line).
     """
-    seq_text, eui_text, days, raised = render_tafeng_release(raw_csv)
+    seq_text, eui_text, days, raised, customers = render_tafeng_release(raw_csv)
     for name, path, text in (("sequence", seq_path, seq_text), ("profit", eui_path, eui_text)):
         if pathlib.Path(path).read_bytes() != text.encode("utf-8"):
             raise ValueError(f"the {name} file rebuilt from {raw_csv} differs from the released {path}; "
@@ -410,4 +401,33 @@ def read_tafeng(seq_path, eui_path, raw_csv):
         by_customer.setdefault(f"S{line}", []).append(Event(rank, day, items))
     drops = {"items whose rounded median unit price is 0, given profit 1 by the release": raised,
              "day 0": first.isoformat()}
-    return [Sequence(c, evs) for c, evs in by_customer.items()], drops
+    codes = {f"S{line}": code for line, code in enumerate(customers, start=1)}
+    return [Sequence(c, evs) for c, evs in by_customer.items()], drops, codes
+
+
+def code_digest(code):
+    return hashlib.sha256(code.encode("utf-8")).hexdigest()
+
+
+def hash_order(codes):
+    """Sequence ids ordered by the SHA-256 hex digest of their customer code.
+
+    A fixed order that does not follow the codes: the release lines follow the codes, and the
+    codes follow the time a customer joined, so taking the first lines would take the oldest
+    customers. Taking the first n of this order gives a subset close to a uniform sample of
+    customers that is still deterministic, and the subsets of growing n are nested.
+    """
+    return sorted(codes, key=lambda s: code_digest(codes[s]))
+
+
+def first_by_hash(database, n, codes):
+    """The sequences of the first n customers of hash_order, in the database's order.
+
+    Events keep their timestamps, which are ranks over the whole database, so a sequence is the
+    same in every subset that holds it.
+    """
+    chosen = set(hash_order(codes)[:n])
+    subset = [s for s in database if s.customer in chosen]
+    if len(subset) != n:
+        raise ValueError(f"{len(subset)} sequences for the first {n} customers of the hash order")
+    return subset

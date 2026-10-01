@@ -195,7 +195,7 @@ class TafengTest(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             log, seq, eui = self.files(d)
-            database, drops = sources.read_tafeng(seq, eui, log)
+            database, drops, codes = sources.read_tafeng(seq, eui, log)
         # Days from 11/1: A 2 and 30, B 0, 8, 9. Ranks by (day, line): B0, A2, B8, B9, A30.
         self.assertEqual(database, [
             Sequence("S2", [Event(1, 0, ((1, 3, 3),)), Event(3, 8, ((3, 1, 1),)), Event(4, 9, ((2, 1, 11),))]),
@@ -218,7 +218,7 @@ class TafengTest(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             log, seq, eui = self.files(d)
-            database, _ = sources.read_tafeng(seq, eui, log)
+            database, _, codes = sources.read_tafeng(seq, eui, log)
         parts = protocols.split_by_week(database, 2)  # days 0..2 initial, days 3..30 increments
         self.assertEqual(len(parts), 29)
         self.assertEqual(layout(parts)[0], ["S2:1", "S1:2"])
@@ -229,15 +229,31 @@ class TafengTest(unittest.TestCase):
         self.assertTrue(build.check(database, wrong, "day", 28, None, w0=2)[0])
 
 
-    def test_a_subset_takes_the_first_release_lines_not_the_first_buyers(self):
+    def test_the_reader_names_the_customer_code_of_every_line(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             log, seq, eui = self.files(d)
-            database, _ = sources.read_tafeng(seq, eui, log)
-        # The database starts with S2 (first purchase on day 0); the first release line is S1 (customer A).
-        subset = sources.first_release_lines(database, 1)
+            _, _, codes = sources.read_tafeng(seq, eui, log)
+        self.assertEqual(codes, {"S1": "A", "S2": "B"})
+
+    def test_a_subset_follows_the_hash_of_the_customer_code(self):
+        # SHA-256 hex digests begin: A 559aead0, B df7e70e5, C 6b23c0d5, D 3f39d5c3, E a9f51566,
+        # so the hash order is D, A, C, E, B -- neither the line order nor the database order.
+        codes = {"S1": "A", "S2": "B", "S3": "C", "S4": "D", "S5": "E"}
+        self.assertEqual(sources.hash_order(codes), ["S4", "S1", "S3", "S5", "S2"])
+        database = list(reversed(db([1, 1, 1, 1, 1])))  # database order S5, S4, S3, S2, S1
+        self.assertEqual([s.customer for s in sources.first_by_hash(database, 2, codes)], ["S4", "S1"])
+        self.assertEqual([s.customer for s in sources.first_by_hash(database, 3, codes)], ["S4", "S3", "S1"])
+
+    def test_a_subset_is_split_up_to_the_last_day_of_the_whole_database(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            log, seq, eui = self.files(d)
+            database, _, codes = sources.read_tafeng(seq, eui, log)
+        # Hash order A (S1) before B (S2); the database starts with S2 (first purchase on day 0).
+        subset = sources.first_by_hash(database, 1, codes)
         self.assertEqual(subset, [database[1]])
-        self.assertEqual(sources.first_release_lines(database, 2), database)
+        self.assertEqual(sources.first_by_hash(database, 2, codes), database)
         # Days 0..2 initial, last day 30 of the whole database: 28 increments, 27 of them empty.
         parts = protocols.split_by_week(subset, 2, 30)
         self.assertEqual(layout(parts)[0], ["S1:2"])
@@ -249,7 +265,7 @@ class TafengTest(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             log, seq, eui = self.files(d)
-            database, _ = sources.read_tafeng(seq, eui, log)
+            database, _, codes = sources.read_tafeng(seq, eui, log)
         only_b = [database[0]]  # days 0, 8, 9
         self.assertEqual(len(protocols.split_by_week(only_b, 2)), 8)  # days 0..2, then 3..9
         parts = protocols.split_by_week(only_b, 2, 30)

@@ -186,6 +186,19 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
     return True
 
 
+def write_customer_order(name, codes, out_root):
+    """Writes the hash order of the customers, one row per customer, and returns its file record."""
+    rel = pathlib.PurePosixPath(name, "customer-order.csv")
+    path = out_root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = "rank,customer_id,customer_code,code_sha256\n" + "".join(
+        f"{rank},{s},{codes[s]},{sources.code_digest(codes[s])}\n"
+        for rank, s in enumerate(sources.hash_order(codes), start=1))
+    data = text.encode("utf-8")
+    path.write_bytes(data)
+    return {"file": rel.as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
 def write_full(name, database, out_root, file_name="full.csv"):
     rel = pathlib.PurePosixPath(name, file_name)
     size, digest = write_part(out_root / rel, [(s.customer, e) for s in database for e in s.events])
@@ -227,8 +240,8 @@ def main(argv=None):
     h = t.add_mutually_exclusive_group(required=True)
     h.add_argument("--w0", type=int, help="the last day of the initial part")
     t.add_argument("--percent", nargs="+", type=int,
-                   help="build subsets instead: the first P%% of the release lines (rounded down), for each P, "
-                        "split like the whole database")
+                   help="build subsets instead: for each P, the first P%% of the customers (rounded down) in the "
+                        "order of the SHA-256 of their code, split like the whole database")
     h.add_argument("--profile", action="store_true")
     a = parser.parse_args(argv)
     out_root = pathlib.Path(a.out).expanduser().resolve()
@@ -259,7 +272,7 @@ def main(argv=None):
         name, period = "TAFENG", "day"
         seq, seq_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_seq.txt")
         eui, eui_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_eui.txt")
-        database, drops = sources.read_tafeng(seq, eui, a.source)
+        database, drops, codes = sources.read_tafeng(seq, eui, a.source)
         source_files = {"release": a.release,
                         "files": [{"name": "tafeng/TAFENG_seq.txt", "sha256": seq_digest},
                                   {"name": "tafeng/TAFENG_eui.txt", "sha256": eui_digest}],
@@ -292,17 +305,19 @@ def main(argv=None):
             print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
         return 0
     if a.kind == "tafeng" and a.percent:
+        order_file = write_customer_order(name, codes, out_root)
         ok = True
         for percent in a.percent:
             if not 1 <= percent <= 100:
                 raise SystemExit(f"--percent takes 1..100, got {percent}")
             n = len(database) * percent // 100
-            subset = sources.first_release_lines(database, n)
+            subset = sources.first_by_hash(database, n, codes)
             source = dict(source_files, full=write_full(name, subset, out_root, f"full-c{percent}.csv"))
             parts = protocols.split_by_week(subset, a.w0, last)
             extra = {"subset": {"percent": percent, "sequences": n, "of": len(database),
-                                "rule": f"the first {n} lines of the released sequence file (S1..S{n}); "
-                                        "timestamps are ranks over the whole database"},
+                                "rule": f"the first {n} customers ordered by the SHA-256 hex digest of their "
+                                        "customer code; timestamps are ranks over the whole database",
+                                "order_file": order_file},
                      "empty_increments": sum(1 for p in parts[1:] if not p)}
             ok &= emit_split(name, subset, parts, period, len(parts) - 1, None, out_root, source, drops,
                              w0=a.w0, manifest_root=pathlib.Path(a.manifest_dir), suffix=f"-c{percent}",

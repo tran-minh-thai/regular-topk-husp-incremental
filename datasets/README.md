@@ -67,12 +67,15 @@ Mã chuỗi là `S<số dòng trong tệp phát hành>`, để tra ngược đư
 đầu (ngày, rồi số dòng). Ngày 0 là 2000-11-01; lô t gồm mọi sự kiện của ngày 19 + t.
 
 **Tập con theo cỡ** (`--percent 20 40 60 80 100`, manifest `TAFENG/day-D19-cP.json`, tệp đầy đủ
-`TAFENG/full-cP.csv`): tập P% là các chuỗi của ⌊P% · 32.266⌋ dòng đầu tệp phát hành (S1..Sn), nên các
-tập lồng nhau. Mốc thời gian giữ nguyên hạng trên toàn bộ dữ liệu, nên một chuỗi giống hệt nhau ở mọi tập
-chứa nó. Cách chia giữ nguyên bản đầy đủ: ngày 0..19 là phần gốc, ngày cuối là ngày cuối **của toàn bộ dữ
-liệu**, nên tập nào cũng có đúng 100 lô; ngày không có sự kiện của tập con là lô rỗng, đếm trong manifest
-(`empty_increments`). `datasets/check_subsets.py` kiểm các tập chỉ gồm S1..Sn, lồng nhau từng dòng, và tập
-100% trùng từng phần với `TAFENG/day-D19`.
+`TAFENG/full-cP.csv`): khách được xếp theo **mã băm SHA-256 của mã khách** (`TAFENG/customer-order.csv`,
+mã băm tệp ghi trong manifest), và tập P% là ⌊P% · 32.266⌋ khách đầu theo thứ tự ấy, nên các tập lồng
+nhau. Không lấy theo thứ tự dòng: dòng đi theo mã khách, mã khách đi theo thời gian khách vào, và có những
+ngày tệp gốc chỉ có khách mã thấp, nên lấy theo dòng là lấy khách cũ. Mốc thời gian giữ nguyên hạng trên
+toàn bộ dữ liệu, nên một chuỗi giống hệt nhau ở mọi tập chứa nó. Cách chia giữ nguyên bản đầy đủ: ngày
+0..19 là phần gốc, ngày cuối là ngày cuối **của toàn bộ dữ liệu**, nên tập nào cũng có đúng 100 lô; ngày
+không có sự kiện của tập con là lô rỗng, đếm trong manifest (`empty_increments`).
+`datasets/check_subsets.py` tính lại mọi mã băm của tệp thứ tự, kiểm mỗi tập đúng là n khách đầu, các tập
+lồng nhau từng dòng, và tập 100% trùng từng phần với `TAFENG/day-D19`.
 
 ## Chạy
 

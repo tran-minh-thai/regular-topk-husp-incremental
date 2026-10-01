@@ -5,10 +5,11 @@ The faults are the ways the reader could go wrong without anything looking
 wrong: the days of a customer sorted as text (11/10 before 11/9), the
 byte-for-byte comparison with the released files skipped, the release's
 "profit at least 1" rule dropped, the release order kept instead of the order
-of first purchase, and the day numbers counted from the wrong origin. Three
-more concern the customer subsets: customers taken by first purchase instead
-of by release line, a subset ending at its own last day, and days without
-events merged away. Each is injected in turn and the unit tests must fail.
+of first purchase, and the day numbers counted from the wrong origin. Five
+more concern the customer subsets: customers taken by first purchase or by
+release line instead of by the hash of their code, the hash taken of the
+sequence id instead of the code, a subset ending at its own last day, and days
+without events merged away. Each is injected in turn and the unit tests must fail.
 
 The engine -- landing checks, restoring the sources, the report -- is the one
 the Java suites use (fault_injection.py), with the Python tests as runner.
@@ -73,10 +74,26 @@ INJECTIONS = [
     {
         "name": "subset-by-first-purchase",
         "file": SOURCES,
-        "find": "    subset = [s for s in database if int(s.customer[1:]) <= n]",
-        "replace": "    subset = database[:n]",
+        "find": "    chosen = set(hash_order(codes)[:n])",
+        "replace": "    chosen = {s.customer for s in database[:n]}",
         "expected_matches": 1,
-        "what": "takes the first n customers to buy instead of the first n release lines",
+        "what": "takes the first n customers to buy instead of the first n of the hash order",
+    },
+    {
+        "name": "subset-by-release-line",
+        "file": SOURCES,
+        "find": "    chosen = set(hash_order(codes)[:n])",
+        "replace": "    chosen = {f'S{i}' for i in range(1, n + 1)}",
+        "expected_matches": 1,
+        "what": "takes the first n release lines, the oldest customer codes",
+    },
+    {
+        "name": "hash-of-the-sequence-id",
+        "file": SOURCES,
+        "find": "    return sorted(codes, key=lambda s: code_digest(codes[s]))",
+        "replace": "    return sorted(codes, key=lambda s: code_digest(s))",
+        "expected_matches": 1,
+        "what": "hashes the sequence id S<line> instead of the customer code",
     },
     {
         "name": "subset-last-period-ignored",

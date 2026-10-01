@@ -4,7 +4,10 @@
 Three things, each printed with its denominator; the exit code is non-zero on any failure or
 when nothing was compared:
 
-  lines    the subset of P% holds exactly the sequences S1..Sn named in its manifest;
+  order    the customer order file is what its manifest records, every digest is the SHA-256
+           of its customer code, the rows ascend by digest, and the sequence ids S<line>
+           follow the customer codes (the line order of the released file);
+  members  the subset of P% holds exactly the first n customers of that order;
   nesting  every sequence of a smaller subset is in the next larger one, row for row;
   whole    the 100% subset has the same parts, byte for byte, as the split of the whole
            dataset (same full file, same number of parts, same sha256 and size per part).
@@ -16,6 +19,7 @@ The reassembly of each subset's parts is checked by preprocessing.SplitCheck, no
 
 import argparse
 import collections
+import hashlib
 import json
 import pathlib
 import re
@@ -34,6 +38,30 @@ def sequences(path):
     return rows
 
 
+def check_order(path, record):
+    """The rows of the order file as sequence ids in order, and the failures found in it."""
+    failures = []
+    data = path.read_bytes()
+    if (len(data), hashlib.sha256(data).hexdigest()) != (record["bytes"], record["sha256"]):
+        failures.append(f"{path.name} is not the file its manifest records")
+    rows = [line.split(",") for line in data.decode("utf-8").splitlines()[1:]]
+    ids = [r[1] for r in rows]
+    if [int(r[0]) for r in rows] != list(range(1, len(rows) + 1)):
+        failures.append("order ranks are not 1..N")
+    bad_digest = sum(1 for r in rows if hashlib.sha256(r[2].encode("utf-8")).hexdigest() != r[3])
+    if bad_digest:
+        failures.append(f"{bad_digest} digest(s) are not the SHA-256 of their customer code")
+    if any(a[3] >= b[3] for a, b in zip(rows, rows[1:])):
+        failures.append("rows do not ascend strictly by digest")
+    by_line = sorted(rows, key=lambda r: int(r[1][1:]))
+    if [int(r[1][1:]) for r in by_line] != list(range(1, len(rows) + 1)) or \
+            any(a[2] >= b[2] for a, b in zip(by_line, by_line[1:])):
+        failures.append("sequence ids S<line> do not follow the customer codes")
+    print(f"order   {len(rows)} customers; digests recomputed: {len(rows) - bad_digest} of {len(rows)} match",
+          flush=True)
+    return ids, failures
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, help="the output root the subsets were written under")
@@ -50,16 +78,22 @@ def main():
         return 2
     failures = []
     loaded = []
+    first = json.loads(levels[0][1].read_text(encoding="utf-8"))["subset"]["order_file"]
+    order, order_failures = check_order(root / first["file"], first)
+    failures += order_failures
     for percent, path in levels:
         manifest = json.loads(path.read_text(encoding="utf-8"))
         n = manifest["subset"]["sequences"]
+        if manifest["subset"]["order_file"] != first:
+            failures.append(f"c{percent}: another customer order file than c{levels[0][0]}")
         rows = sequences(root / manifest["source"]["full"]["file"])
-        expected = {f"S{i}" for i in range(1, n + 1)}
+        expected = set(order[:n])
         if set(rows) != expected:
-            failures.append(f"c{percent}: {len(set(rows) - expected)} sequence(s) outside S1..S{n}, "
-                            f"{len(expected - set(rows))} missing")
+            failures.append(f"c{percent}: {len(set(rows) - expected)} sequence(s) outside the first {n} of the "
+                            f"order, {len(expected - set(rows))} missing")
         loaded.append((percent, manifest, rows))
-        print(f"lines   c{percent}: {len(rows)} sequences, manifest says {n}", flush=True)
+        print(f"members c{percent}: {len(rows)} sequences, manifest says {n}, "
+              f"{len(set(rows) & expected)} among the first {n} of the order", flush=True)
     pairs = 0
     for (p_small, _, small), (p_large, _, large) in zip(loaded, loaded[1:]):
         pairs += 1

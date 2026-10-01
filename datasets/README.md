@@ -1,46 +1,78 @@
-# datasets/ — dữ liệu thực nghiệm
+# datasets/ — dữ liệu thực nghiệm và bộ chia lô
 
-Chỉ chứa SCRIPT tải/dựng dữ liệu và MANIFEST checksum, KHÔNG chứa dữ liệu
-lớn. Dữ liệu lớn để ở kho riêng hoặc ở một bản phát hành; kho này ghim phiên
-bản của nó bằng manifest checksum được commit ngay tại đây, để một bản sao
-của kho dựng lại được đúng bộ dữ liệu đã dùng.
+Thư mục này chứa **mã dựng dữ liệu** (`build_batches.py`, gói `batching/`) và **manifest**
+(`manifests/`), không chứa dữ liệu. Dữ liệu sinh ra nằm ngoài kho (vài GB) dưới một thư mục do
+người chạy chọn bằng `--out`; manifest ghi mọi tệp **tương đối** với thư mục ấy, kèm mã băm
+SHA-256 và cỡ, nên ai có cùng tệp nguồn cũng dựng lại và đối chiếu được từng byte.
 
-## Bốn tiêu chí lựa chọn
+Mã chỉ dùng thư viện chuẩn của Python, để chạy được trên máy đo không cài thêm gì.
 
-1. Có mã khách hàng để dựng chuỗi theo từng khách hàng.
-2. Có thời gian giao dịch đủ dài, đủ lần lặp để tính độ đều đặn và chia lô
-   mô phỏng cơ sở dữ liệu tăng trưởng.
-3. Có số lượng và đơn giá/lợi nhuận THẬT để tính độ hữu ích — không phải
-   giá trị gán tổng hợp.
-4. Đủ lớn, công khai, được cộng đồng nghiên cứu dùng để thuận tiện so sánh.
+## Bộ dữ liệu
 
-## Dữ liệu dùng chính thức
+| Bộ | Nguồn | Phần gốc | Phần tăng | Vai trò |
+|---|---|---|---|---|
+| SIGN, LEVIATHAN, FIFA, BIBLE, BMS1 | `huspm-datasets`, bản phát hành `v1.2.1-measured-quantity` | 230, 2834, 10450, 21369, 39601 chuỗi đầu tệp (cột OD.Num, Bảng 16 của Pre-HUSPM) | phần còn lại | so trực tiếp với Pre-HUSPM |
+| KOSARAK | như trên, bản đầy đủ 990.002 chuỗi | 90.002 | 900.000 | cấu trúc Kosarak10k của Pre-HUSPM nhân 100, như dự án 03 của nhóm |
+| C8T1S5I8N5K | như trên | 27.133 | 20.000 | sự kiện nhiều mặt hàng; như dự án 03 |
+| Online Retail II | UCI, `online_retail_II.xlsx` | các tuần đầu (tham số `--w0`) | mỗi tuần một lô | dữ liệu thật |
+| The Complete Journey | dunnhumby, `transaction_data.csv` | các tuần đầu (`--w0`) | mỗi tuần một lô | dữ liệu thật |
 
-| Bộ dữ liệu | Vai trò | Chia lô |
-|---|---|---|
-| Chainstore (SPMF) | so sánh hiệu năng, dùng chuẩn bởi các công trình gần hướng | 5 lô đều (20%/lô); bổ sung 10/20/30/40% để dò độ nhạy cỡ lô |
-| Foodmart (SPMF) | bổ trợ cho phép so hiệu năng | như Chainstore |
-| Dunnhumby, The Complete Journey | minh chứng ứng dụng thực tế (~2500 hộ gia đình, >275k giỏ hàng) | khởi tạo = các tuần đầu, mỗi lô tiếp = 1 tháng |
-| UCI Online Retail II | dữ liệu dự phòng cho Dunnhumby nếu cần kiểm tra độc lập | — |
+Tệp nguồn SPMF được chọn theo **mã băm trong manifest của bản phát hành**, không theo tên tệp;
+số chuỗi lệch bảng trên thì công cụ dừng.
 
-⚠️ Dunnhumby: tải qua mirror Kaggle, bản gốc kèm hướng dẫn trên Mendeley
-Data, hoặc nguồn chính thức dunnhumby.com (yêu cầu đăng ký tài khoản). Ghi
-rõ NGUỒN TẢI THẬT và ngày tải vào `manifest.md` khi tải — bản mirror có thể
-khác bản gốc.
+## Ba giao thức tăng cho dữ liệu SPMF (không có mốc thời gian)
 
-## Dữ liệu KHÔNG dùng làm chính, kèm lý do đo được
+Mỗi giao thức nhận K lô (100 theo Pre-HUSPM; 10, 20, 50 cho phép so cỡ lô, cùng phần gốc và cùng
+tổng phần tăng).
 
-| Bộ dữ liệu | Lý do loại |
+- **new** — phần gốc là các chuỗi đầu tệp; phần còn lại chia thành K khối chuỗi liên tiếp, cỡ
+  lệch nhau tối đa một chuỗi.
+- **ext** — mọi chuỗi có mặt từ phần gốc với phần đầu ⌈L/2⌉ sự kiện (ít nhất 1); sự kiện thứ j
+  (từ 0) của phần đuôi dài m vào lô ⌊j·K/m⌋ + 1. Số chuỗi không đổi, nên ngưỡng Top-k không thể
+  giảm: đây là kịch bản đối chứng.
+- **mix** — phần gốc là phần đầu của các chuỗi gốc; lô t gồm lát đuôi thứ t của chúng và khối
+  chuỗi mới thứ t, nguyên vẹn.
+
+## Dữ liệu thật: chuỗi là cả lịch sử của một khách hàng, chia theo tuần
+
+- **Online Retail II.** Bỏ hoá đơn huỷ (mã bắt đầu bằng `C`), dòng không có mã khách hàng, số lượng
+  hoặc đơn giá ≤ 0, dòng không có ngày, và mã không phải sản phẩm (`POST`, `DOT`, `BANK CHARGES`…),
+  như dự án 03. Hai trang tính chồng lấn ở cuối năm 2010: hoá đơn lấy từ trang đầu tiên chứa nó,
+  và manifest đếm số hoá đơn chồng lấn cùng số hoá đơn có dòng khác nhau giữa hai trang.
+  Sự kiện là một hoá đơn; tuần đếm từ thứ Hai của ngày đầu tiên.
+- **The Complete Journey.** Bỏ dòng có số lượng hoặc giá trị bán ≤ 0. Sự kiện là một giỏ hàng;
+  tuần là cột `WEEK_NO`.
+- Cả hai: mặt hàng lặp trong một sự kiện được cộng số lượng; lợi nhuận đơn vị của một mặt hàng là
+  **đơn giá trung vị, đổi sang xu** (làm tròn nửa lên). Mặt hàng có trung vị làm tròn thành 0 xu bị
+  bỏ, và manifest đếm số dòng mất theo đó. Mã mặt hàng được đánh số 1.. theo thứ tự mã gốc.
+  Thứ tự chuỗi là thứ tự khách hàng mua lần đầu; mốc thời gian của sự kiện là hạng của nó theo
+  thời gian, nên hai hoá đơn cùng phút của một khách vẫn là hai sự kiện.
+- Lô t gồm mọi sự kiện của tuần W0 + t; tuần không có giao dịch vẫn là một lô, rỗng.
+
+## Chạy
+
+```bash
+python3 datasets/build_batches.py spmf --dataset SIGN --source-dir DIR \
+    --release-manifest DIR/MANIFEST.sha256 --release v1.2.1-measured-quantity \
+    --out ~/data-local/regular-topk-husp-incremental/splits --k 10 20 50 100
+python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --profile
+python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --w0 5 \
+    --out ~/data-local/regular-topk-husp-incremental/splits --provenance "…"
+java -cp target/classes preprocessing.SplitCheck OUT/SIGN/full.csv OUT/SIGN/new-K100
+```
+
+Mỗi lần chia, công cụ tự kiểm rằng ghép phần gốc và các lô theo thứ tự cho lại đúng cơ sở dữ liệu
+đầy đủ, và không ghi gì nếu kiểm hỏng. `SplitCheck` lặp lại phép kiểm ấy bằng chính mã Java đọc
+dữ liệu (`SequenceBuilder.build` rồi `merge` từng lô). Phép kiểm đơn vị:
+`cd datasets && python3 -m unittest batching.test_batching`.
+
+Định dạng mỗi tệp phần: `customer_id,timestamp,item_id,quantity,unit_profit`, xuống dòng LF.
+
+## Bộ không dùng, kèm lý do
+
+| Bộ | Lý do |
 |---|---|
-| Kosarak, Retail (SPMF) | Độ hữu ích do người dùng tự gán tổng hợp, không phải giá trị thật — chỉ dùng thêm nếu cần kiểm khả năng mở rộng trên dữ liệu lớn/thưa |
-| Olist Brazilian E-Commerce | Tỉ lệ khách hàng mua lại rất thấp (~3%) — không đủ lần lặp để tính độ đều đặn có ý nghĩa |
-| Instacart Market Basket Analysis | Không kèm giá/chi phí sản phẩm khi công bố — không tính trực tiếp được độ hữu ích trừ khi ghép thêm bảng giá ngoài, phát sinh bước xử lý ngoài phạm vi đề tài |
-
-## manifest.md
-
-_(tạo khi tải dữ liệu thật: mỗi dòng ghi tên file, nguồn tải, ngày tải,
-checksum SHA-256, và commit hash của script đã sinh ra nó — đó là bộ tối
-thiểu để một người khác dựng lại đúng bộ dữ liệu này. Bộ sinh ngẫu nhiên
-trong tiền xử lý, nếu có, PHẢI seed theo TỪNG file đầu vào chứ không seed
-dùng chung cho cả mẻ: seed chung làm kết quả của một file phụ thuộc vào thứ
-tự xử lý các file khác, nên chạy lại một file lẻ sẽ ra khác.)_
+| Chainstore, Foodmart (SPMF) | không có mã khách hàng (theo phiếu M02) |
+| Olist Brazilian E-Commerce | tỉ lệ khách mua lại khoảng 3%, không đủ lần lặp để đo độ đều đặn |
+| Instacart | không có giá, không tính được utility nếu không ghép bảng giá ngoài |
+| Online Retail II dựng theo dòng hoá đơn hay theo khách × tháng (dự án 03) | dự án 03 đo: với ngưỡng cố định không có ngưỡng nào vừa chạy xong vừa cho mẫu; ở đây dựng lại theo hoá đơn và cả lịch sử khách hàng, rủi ro mật độ vẫn còn và phải đo lại bằng Top-k |

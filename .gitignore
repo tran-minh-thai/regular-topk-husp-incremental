@@ -20,3 +20,7 @@ build/
 # Rác hệ điều hành
 .DS_Store
 Thumbs.db
+
+# Python bytecode
+__pycache__/
+*.pyc

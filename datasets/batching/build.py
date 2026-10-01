@@ -1,0 +1,255 @@
+"""Build the initial part and the increments of one dataset, write them, check them, record them.
+
+    python3 datasets/build_batches.py spmf --dataset SIGN --source-dir DIR --release-manifest FILE \\
+        --release v1.2.1-measured-quantity --out ROOT [--protocols new ext mix] [--k 10 20 50 100]
+    python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FILE --out ROOT \\
+        [--w0 N | --profile]
+
+Data goes under ROOT (outside the repository: it is large); manifests go to datasets/manifests/ in
+the repository, and name every file relative to ROOT. Nothing is written for a split whose
+reassembly check fails.
+"""
+
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import sys
+
+from . import protocols, sources
+
+HERE = pathlib.Path(__file__).resolve().parent
+MANIFEST_ROOT = HERE.parent / "manifests"
+
+# Initial sizes in sequences, and the total each file must have. Five are OD.Num of Table 16 of
+# Pre-HUSPM (Yan et al., J. Supercomputing 81:81, 2025); KOSARAK and C8T1S5I8N5K follow the
+# group's earlier study on the same release.
+SPMF = {
+    "SIGN": (230, 730),
+    "LEVIATHAN": (2834, 5834),
+    "FIFA": (10450, 20450),
+    "BIBLE": (21369, 36369),
+    "BMS1": (39601, 59601),
+    "KOSARAK": (90002, 990002),
+    "C8T1S5I8N5K": (27133, 47133),
+}
+RETAIL = {
+    "ONLINE_RETAIL_II": sources.read_online_retail,
+    "COMPLETE_JOURNEY": sources.read_complete_journey,
+}
+HEADER = "customer_id,timestamp,item_id,quantity,unit_profit\n"
+
+
+def tool_digest():
+    h = hashlib.sha256()
+    for path in sorted(HERE.glob("*.py")):
+        h.update(path.name.encode())
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def resolve_release_file(source_dir, release_manifest, name):
+    """The file of the release named `name`, found by its checksum among the files in source_dir."""
+    want = {}
+    for line in pathlib.Path(release_manifest).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            digest, file_name = line.split(None, 1)
+            want[file_name.strip()] = digest
+    if name not in want:
+        raise SystemExit(f"{name} is not listed in {release_manifest}")
+    stem, ext = name.rsplit(".", 1)
+    candidates = sorted(pathlib.Path(source_dir).glob(f"{stem}*.{ext}"))
+    for candidate in candidates:
+        if sources.sha256(candidate) == want[name]:
+            return candidate, want[name]
+    raise SystemExit(f"no file in {source_dir} matches the release checksum of {name} "
+                     f"({len(candidates)} candidate(s) checked)")
+
+
+def write_part(path, rows):
+    """Writes one part with LF line ends and returns (bytes, sha256)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    h = hashlib.sha256()
+    size = 0
+    with open(path, "wb") as f:
+        def emit(text):
+            nonlocal size
+            data = text.encode("utf-8")
+            h.update(data)
+            f.write(data)
+            size += len(data)
+        emit(HEADER)
+        buffer = []
+        for customer, event in rows:
+            for item, quantity, profit in event.items:
+                buffer.append(f"{customer},{event.timestamp},{item},{quantity},{profit}\n")
+            if len(buffer) > 50000:
+                emit("".join(buffer))
+                buffer = []
+        emit("".join(buffer))
+    return size, h.hexdigest()
+
+
+def describe(parts):
+    seen = set()
+    described = []
+    for index, rows in enumerate(parts):
+        new = extended = 0
+        customers = set()
+        utility = 0
+        items = 0
+        for customer, event in rows:
+            customers.add(customer)
+            utility += sum(q * p for _, q, p in event.items)
+            items += len(event.items)
+        for customer in customers:
+            if customer in seen:
+                extended += 1
+            else:
+                new += 1
+        seen |= customers
+        described.append({"part": index, "new_sequences": new, "extended_sequences": extended,
+                          "events": len(rows), "rows": items, "utility": utility})
+    return described
+
+
+def check(database, parts, protocol, k, initial, w0=None):
+    """The reassembly check and the shape checks of the ticket; returns a list of failures."""
+    failures = []
+    if protocols.reassemble(parts) != database:
+        failures.append("appending the parts in order does not give back the whole database")
+    sizes = describe(parts)
+    if protocol in ("new", "mix") and sizes[0]["new_sequences"] != initial:
+        failures.append(f"part 0 holds {sizes[0]['new_sequences']} sequences, not {initial}")
+    if protocol == "new":
+        block = [s["new_sequences"] for s in sizes[1:]]
+        if max(block) - min(block) > 1 or any(s["extended_sequences"] for s in sizes[1:]):
+            failures.append(f"G-new blocks are uneven or extend sequences: {min(block)}..{max(block)}")
+    if protocol == "ext" and any(s["new_sequences"] for s in sizes[1:]):
+        failures.append("a G-ext increment adds a sequence")
+    if protocol == "week":
+        for t, rows in enumerate(parts):
+            bad = [e.week for _, e in rows if (e.week > w0 if t == 0 else e.week != w0 + t)]
+            if bad:
+                failures.append(f"part {t} holds events of weeks {sorted(set(bad))[:5]}")
+    for rows in parts:
+        if any(q <= 0 or p <= 0 for _, e in rows for _, q, p in e.items):
+            failures.append("a utility is not positive")
+            break
+    return failures, sizes
+
+
+def emit_split(name, database, parts, protocol, k, initial, out_root, source, drops, w0=None):
+    failures, sizes = check(database, parts, protocol, k, initial, w0)
+    if failures:
+        for f in failures:
+            print(f"FAILED {name} {protocol} K={k}: {f}")
+        return False
+    label = f"week-W{w0}" if protocol == "week" else f"{protocol}-K{k}"
+    files = []
+    for size in sizes:
+        rel = pathlib.PurePosixPath(name, label, f"part-{size['part']:03d}.csv")
+        size["file"] = rel.as_posix()
+        size["bytes"], size["sha256"] = write_part(out_root / rel, parts[size["part"]])
+        files.append(rel)
+    manifest = {
+        "dataset": name,
+        "source": source,
+        "filters_and_drops": drops,
+        "protocol": protocol,
+        "increments": len(parts) - 1,
+        "initial": ({"weeks": f"0..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
+                    if protocol == "week" else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
+        "totals": {"sequences": len(database), "events": sum(len(s.events) for s in database),
+                   "utility": sum(s_["utility"] for s_ in sizes)},
+        "parts": sizes,
+        "tool_sha256": tool_digest(),
+        "row_format": HEADER.strip(),
+    }
+    target = MANIFEST_ROOT / name / f"{label}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifest, f, indent=1)
+        f.write("\n")
+    print(f"ok {name} {label}: {len(parts) - 1} increments, part 0 = {sizes[0]['new_sequences']} sequences, "
+          f"{sizes[0]['events']} events -> {target.relative_to(HERE.parent.parent).as_posix()}")
+    return True
+
+
+def write_full(name, database, out_root):
+    rel = pathlib.PurePosixPath(name, "full.csv")
+    size, digest = write_part(out_root / rel, [(s.customer, e) for s in database for e in s.events])
+    return {"file": rel.as_posix(), "bytes": size, "sha256": digest}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="build_batches.py")
+    sub = parser.add_subparsers(dest="kind", required=True)
+    p = sub.add_parser("spmf")
+    p.add_argument("--dataset", required=True, choices=sorted(SPMF))
+    p.add_argument("--source-dir", required=True)
+    p.add_argument("--release-manifest", required=True)
+    p.add_argument("--release", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--protocols", nargs="+", default=list(protocols.PROTOCOLS), choices=protocols.PROTOCOLS)
+    p.add_argument("--k", nargs="+", type=int, default=[100])
+    r = sub.add_parser("retail")
+    r.add_argument("--dataset", required=True, choices=sorted(RETAIL))
+    r.add_argument("--source", required=True)
+    r.add_argument("--provenance", default="", help="where the source file was obtained, recorded verbatim")
+    r.add_argument("--out", required=True)
+    g = r.add_mutually_exclusive_group(required=True)
+    g.add_argument("--w0", type=int)
+    g.add_argument("--profile", action="store_true")
+    a = parser.parse_args(argv)
+    out_root = pathlib.Path(a.out).expanduser().resolve()
+
+    if a.kind == "spmf":
+        initial, total = SPMF[a.dataset]
+        seq, seq_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{a.dataset}_seq.txt")
+        eui, eui_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{a.dataset}_eui.txt")
+        database, drops = sources.read_spmf(seq, eui)
+        if len(database) != total:
+            print(f"STOP {a.dataset}: {len(database)} sequences, the ticket's table says {total}")
+            return 2
+        source = {"release": a.release,
+                  "files": [{"name": f"{a.dataset}_seq.txt", "sha256": seq_digest},
+                            {"name": f"{a.dataset}_eui.txt", "sha256": eui_digest}],
+                  "full": write_full(a.dataset, database, out_root)}
+        ok = True
+        for protocol in a.protocols:
+            for k in a.k:
+                parts = protocols.split(database, protocol, k, initial)
+                ok &= emit_split(a.dataset, database, parts, protocol, k, initial, out_root, source, drops)
+        return 0 if ok else 1
+
+    database, drops = RETAIL[a.dataset](a.source)
+    weeks = protocols.weeks_with_events(database)
+    last = weeks[-1]
+    if a.profile:
+        lengths = sorted(len(s.events) for s in database)
+        events = sum(lengths)
+        print(f"{a.dataset}: sequences={len(database)} events={events} rows={sum(len(e.items) for s in database for e in s.events)} "
+              f"items={len({i for s in database for e in s.events for i, _, _ in e.items})} "
+              f"events/sequence mean={events / len(database):.2f} median={lengths[len(lengths) // 2]} max={lengths[-1]}")
+        print(f"weeks 0..{last}: {len(weeks)} with events, {last + 1 - len(weeks)} without")
+        print("drops: " + json.dumps(drops))
+        first = collections.Counter(s.events[0].week for s in database)
+        events_by_week = collections.Counter(e.week for s in database for e in s.events)
+        print("w0  increments  initial_sequences  initial_events")
+        for w0 in range(0, min(last, 12)):
+            seqs = sum(v for w, v in first.items() if w <= w0)
+            evs = sum(v for w, v in events_by_week.items() if w <= w0)
+            print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
+        return 0
+    source = {"files": [{"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source)}],
+              "provenance": a.provenance, "full": write_full(a.dataset, database, out_root)}
+    parts = protocols.split_by_week(database, a.w0)
+    ok = emit_split(a.dataset, database, parts, "week", len(parts) - 1, None, out_root, source, drops, w0=a.w0)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,129 @@
+"""Tests of the growth protocols and of the retail assembly, against values written out by hand.
+
+Run from the datasets/ directory:  python3 -m unittest batching.test_batching -v
+"""
+
+import collections
+import unittest
+
+from . import build, protocols, sources
+from .sources import Event, Sequence
+
+
+def db(lengths):
+    """Sequence i (1-based) has lengths[i-1] events; event e of sequence i holds item 10*i + e."""
+    return [Sequence(f"S{i}", [Event(e, None, ((10 * i + e, 1, 1),)) for e in range(1, n + 1)])
+            for i, n in enumerate(lengths, start=1)]
+
+
+def layout(parts):
+    """Each part as a list of 'customer:timestamp' strings."""
+    return [[f"{c}:{e.timestamp}" for c, e in part] for part in parts]
+
+
+class GrowthProtocolsTest(unittest.TestCase):
+
+    def test_new_takes_whole_sequences_in_even_consecutive_blocks(self):
+        # 7 sequences, 2 initial, 5 left for K=3: blocks of 2, 2, 1.
+        parts = protocols.split(db([1, 1, 2, 1, 1, 1, 1]), "new", 3, 2)
+        self.assertEqual(layout(parts), [["S1:1", "S2:1"], ["S3:1", "S3:2", "S4:1"], ["S5:1", "S6:1"], ["S7:1"]])
+
+    def test_ext_keeps_heads_and_spreads_tails(self):
+        # Lengths 5 and 1, K=2. Sequence 1: head = ceil(5/2) = 3 events, tail of m=2 events goes to
+        # increments floor(0*2/2)+1 = 1 and floor(1*2/2)+1 = 2. Sequence 2: head 1, no tail.
+        parts = protocols.split(db([5, 1]), "ext", 2, 0)
+        self.assertEqual(layout(parts), [["S1:1", "S1:2", "S1:3", "S2:1"], ["S1:4"], ["S1:5"]])
+
+    def test_ext_with_a_short_tail_leaves_increments_empty(self):
+        # Length 4, K=3: head 2, tail of m=2: j=0 -> floor(0)+1 = 1, j=1 -> floor(3/2)+1 = 2; increment 3 empty.
+        parts = protocols.split(db([4]), "ext", 3, 0)
+        self.assertEqual(layout(parts), [["S1:1", "S1:2"], ["S1:3"], ["S1:4"], []])
+
+    def test_mix_extends_the_initial_sequences_and_adds_new_ones(self):
+        # 3 sequences of lengths 4, 2, 1; initial 1; K=2. Part 0: head of S1 (2 events). Increment 1:
+        # tail slice 1 of S1 (event 3), then block 1 = S2 whole. Increment 2: event 4 of S1, then S3.
+        parts = protocols.split(db([4, 2, 1]), "mix", 2, 1)
+        self.assertEqual(layout(parts), [["S1:1", "S1:2"], ["S1:3", "S2:1", "S2:2"], ["S1:4", "S3:1"]])
+
+    def test_every_protocol_reassembles_into_the_whole_database(self):
+        database = db([1, 3, 7, 2, 1, 5, 9, 1, 4])
+        for protocol in protocols.PROTOCOLS:
+            for k in (1, 2, 3, 10, 20):
+                parts = protocols.split(database, protocol, k, 4)
+                self.assertEqual(len(parts), k + 1)
+                self.assertEqual(protocols.reassemble(parts), database, f"{protocol} K={k}")
+
+    def test_the_check_rejects_a_split_that_loses_moves_or_duplicates_an_event(self):
+        # S1 has 5 events: head 3, tail events 4 and 5 in increments 1 and 2.
+        database = db([5, 2, 4])
+        good = protocols.split(database, "mix", 2, 2)
+        self.assertEqual(layout(good)[1][0], "S1:4")
+        self.assertEqual(layout(good)[2][0], "S1:5")
+        self.assertEqual(build.check(database, good, "mix", 2, 2)[0], [])
+        lost = [list(p) for p in good]
+        lost[1].pop()
+        moved = [list(p) for p in good]
+        moved[2].append(moved[1].pop(0))  # S1:4 now arrives after S1:5
+        # The injection must really reorder S1, otherwise reassembly is right and nothing is to be caught.
+        self.assertLess(layout(moved)[2].index("S1:5"), layout(moved)[2].index("S1:4"))
+        duplicated = [list(p) for p in good]
+        duplicated[2].append(duplicated[1][0])
+        for name, parts in (("lost", lost), ("moved", moved), ("duplicated", duplicated)):
+            self.assertTrue(build.check(database, parts, "mix", 2, 2)[0], name + " was not caught")
+
+    def test_uneven_new_blocks_are_rejected(self):
+        database = db([1] * 8)
+        parts = protocols.split(database, "new", 3, 2)  # 6 left: 2, 2, 2
+        parts[2].append(parts[1].pop())  # 1, 3, 2
+        failures = build.check(database, parts, "new", 3, 2)[0]
+        self.assertTrue(any("uneven" in f for f in failures), failures)
+
+
+class WeeklySplitTest(unittest.TestCase):
+
+    def test_weeks_go_to_their_increment_and_empty_weeks_stay(self):
+        a = Sequence("a", [Event(1, 0, ((1, 1, 1),)), Event(4, 3, ((2, 1, 1),))])
+        b = Sequence("b", [Event(2, 1, ((1, 1, 1),))])
+        c = Sequence("c", [Event(3, 1, ((3, 1, 1),))])
+        database = [a, b, c]
+        parts = protocols.split_by_week(database, 0)  # week 0 initial; weeks 1, 2, 3 increments
+        self.assertEqual(layout(parts), [["a:1"], ["b:2", "c:3"], [], ["a:4"]])
+        self.assertEqual(build.check(database, parts, "week", 3, None, w0=0)[0], [])
+        wrong = [list(p) for p in parts]
+        wrong[2].append(wrong[3].pop())  # week 3 delivered as week 2
+        self.assertTrue(build.check(database, wrong, "week", 3, None, w0=0)[0])
+
+
+class RetailAssemblyTest(unittest.TestCase):
+
+    def test_lines_become_events_with_median_prices_in_cents_and_summed_quantities(self):
+        drops = collections.Counter()
+        # (customer, event key, sort key, week, item code, quantity)
+        lines = [
+            ("c2", "inv2", (5,), 0, "B", 1),
+            ("c1", "inv1", (3,), 0, "A", 2),
+            ("c1", "inv1", (3,), 0, "A", 1),   # same item twice in one invoice: quantities add
+            ("c1", "inv1", (3,), 0, "B", 4),
+            ("c1", "inv3", (3,), 1, "A", 1),   # same moment as inv1, another invoice: a distinct event
+        ]
+        prices = {"A": [1.0, 2.0, 2.0], "B": [0.125, 0.135]}  # medians 2.00 and 0.13 -> 200 and 13 cents
+        database = sources._assemble(lines, drops, prices)
+        self.assertEqual(database, [
+            Sequence("c1", [Event(1, 0, ((1, 3, 200), (2, 4, 13))), Event(2, 1, ((1, 1, 200),))]),
+            Sequence("c2", [Event(3, 0, ((2, 1, 13),))]),
+        ])
+
+    def test_an_item_priced_below_half_a_cent_is_dropped_and_counted(self):
+        drops = collections.Counter()
+        lines = [("c1", "i", (1,), 0, "A", 1), ("c1", "i", (1,), 0, "Z", 1)]
+        database = sources._assemble(lines, drops, {"A": [1], "Z": [0.004]})
+        self.assertEqual(database, [Sequence("c1", [Event(1, 0, ((1, 1, 100),))])])
+        self.assertEqual(drops["item whose median unit price rounds to 0 cents"], 1)
+        self.assertEqual(drops["line of an item whose median unit price rounds to 0 cents"], 1)
+
+    def test_cents_round_half_up(self):
+        self.assertEqual([sources.cents(v) for v in ("0.125", "0.124", "2", "1.005")], [13, 12, 200, 101])
+
+
+if __name__ == "__main__":
+    unittest.main()

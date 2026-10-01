@@ -1,0 +1,598 @@
+{
+ "dataset": "BIBLE",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "BIBLE_seq.txt",
+    "sha256": "8030ba1631d776e2b94592f5be9d6cac775c2613afb23084c80401443b65a51f"
+   },
+   {
+    "name": "BIBLE_eui.txt",
+    "sha256": "d7b2f5e8cc21b2b080a8a366c723f4c34515035b58a84683ab79194ae48a9377"
+   }
+  ],
+  "full": {
+   "file": "BIBLE/full.csv",
+   "bytes": 14030938,
+   "sha256": "3000ecdeec24b32e5569a9faf23150125d7e45a779a0fee754865f10d082f9dc"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 50,
+ "initial": {
+  "sequences": 21369,
+  "events": 235302
+ },
+ "totals": {
+  "sequences": 36369,
+  "events": 787066,
+  "utility": 35550162
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 21369,
+   "extended_sequences": 0,
+   "events": 235302,
+   "rows": 235302,
+   "utility": 10200990,
+   "file": "BIBLE/mix-K50/part-000.csv",
+   "bytes": 4058600,
+   "sha256": "0fc58b4f347716311e05557adadcc1631c1c7e80639402c941f4778bb38f071b"
+  },
+  {
+   "part": 1,
+   "new_sequences": 300,
+   "extended_sequences": 21369,
+   "events": 27902,
+   "rows": 27902,
+   "utility": 1295151,
+   "file": "BIBLE/mix-K50/part-001.csv",
+   "bytes": 495954,
+   "sha256": "b00d185f450b98bc4dd5ac4b1efb99cc4a726a7dab10cf8af186179cb3a15de1"
+  },
+  {
+   "part": 2,
+   "new_sequences": 300,
+   "extended_sequences": 707,
+   "events": 6227,
+   "rows": 6227,
+   "utility": 278519,
+   "file": "BIBLE/mix-K50/part-002.csv",
+   "bytes": 112465,
+   "sha256": "f15cbfa91096e3141cd906f2f2102e9cad69a57b63f7da7ce1af08b1a013f99f"
+  },
+  {
+   "part": 3,
+   "new_sequences": 300,
+   "extended_sequences": 2370,
+   "events": 8453,
+   "rows": 8453,
+   "utility": 368995,
+   "file": "BIBLE/mix-K50/part-003.csv",
+   "bytes": 152709,
+   "sha256": "6c345bd76cc56bd0bc5bcc6c3b6bef6c0865deffc6ec6250625ce611dd1e029f"
+  },
+  {
+   "part": 4,
+   "new_sequences": 300,
+   "extended_sequences": 3507,
+   "events": 9635,
+   "rows": 9635,
+   "utility": 422188,
+   "file": "BIBLE/mix-K50/part-004.csv",
+   "bytes": 174088,
+   "sha256": "4b160e310ab2e9c888c87c7d2ef0fe86bae6ef3ab084c9894c942ea7f15c0663"
+  },
+  {
+   "part": 5,
+   "new_sequences": 300,
+   "extended_sequences": 3190,
+   "events": 9473,
+   "rows": 9473,
+   "utility": 430645,
+   "file": "BIBLE/mix-K50/part-005.csv",
+   "bytes": 171307,
+   "sha256": "a6b4b3a366337c1371299d820b54ef7fe0754624d37f1e0c1808812ee4a6669f"
+  },
+  {
+   "part": 6,
+   "new_sequences": 300,
+   "extended_sequences": 5184,
+   "events": 12499,
+   "rows": 12499,
+   "utility": 572470,
+   "file": "BIBLE/mix-K50/part-006.csv",
+   "bytes": 226271,
+   "sha256": "983c1cd96b6b4de7835256eb770d80ab0143e31555df6709a5d3efb8506fdadb"
+  },
+  {
+   "part": 7,
+   "new_sequences": 300,
+   "extended_sequences": 4179,
+   "events": 11891,
+   "rows": 11891,
+   "utility": 538728,
+   "file": "BIBLE/mix-K50/part-007.csv",
+   "bytes": 215835,
+   "sha256": "47e00db1819b6603059a0884a0f42cb564ae34be226c68f3b6c59a0737aa279b"
+  },
+  {
+   "part": 8,
+   "new_sequences": 300,
+   "extended_sequences": 5267,
+   "events": 14426,
+   "rows": 14426,
+   "utility": 672034,
+   "file": "BIBLE/mix-K50/part-008.csv",
+   "bytes": 261355,
+   "sha256": "c6d2d147abab0c8de9b8450bd2aed3f56cb20fb84b8919d7d7042e15cf4dae7b"
+  },
+  {
+   "part": 9,
+   "new_sequences": 300,
+   "extended_sequences": 4756,
+   "events": 11443,
+   "rows": 11443,
+   "utility": 528259,
+   "file": "BIBLE/mix-K50/part-009.csv",
+   "bytes": 205351,
+   "sha256": "07a4a441b70958c48a1d3f8c6215e6663d6186630cc72abd21f5f8778ab6abdf"
+  },
+  {
+   "part": 10,
+   "new_sequences": 300,
+   "extended_sequences": 2463,
+   "events": 8244,
+   "rows": 8244,
+   "utility": 386830,
+   "file": "BIBLE/mix-K50/part-010.csv",
+   "bytes": 149195,
+   "sha256": "2f5a3dad04276b2c48af3b01ca00dd71f075bbdb148143d28581a6db2dfb091e"
+  },
+  {
+   "part": 11,
+   "new_sequences": 300,
+   "extended_sequences": 6674,
+   "events": 13652,
+   "rows": 13652,
+   "utility": 621176,
+   "file": "BIBLE/mix-K50/part-011.csv",
+   "bytes": 244936,
+   "sha256": "e813bbcb7aa3fdab668129dd1673b4540fd7e53c4a0c172f9019aa4ea4d48887"
+  },
+  {
+   "part": 12,
+   "new_sequences": 300,
+   "extended_sequences": 4446,
+   "events": 12374,
+   "rows": 12374,
+   "utility": 574546,
+   "file": "BIBLE/mix-K50/part-012.csv",
+   "bytes": 224929,
+   "sha256": "eef036329c3a520f2b8701616e0a01739cf2adc228f9207c9f6cb979eb69029d"
+  },
+  {
+   "part": 13,
+   "new_sequences": 300,
+   "extended_sequences": 5888,
+   "events": 12934,
+   "rows": 12934,
+   "utility": 584463,
+   "file": "BIBLE/mix-K50/part-013.csv",
+   "bytes": 233569,
+   "sha256": "f47380519a2d4e861794b6e27dc9d321b70db60529e8e814dc165b5e9d816621"
+  },
+  {
+   "part": 14,
+   "new_sequences": 300,
+   "extended_sequences": 3268,
+   "events": 11260,
+   "rows": 11260,
+   "utility": 508652,
+   "file": "BIBLE/mix-K50/part-014.csv",
+   "bytes": 204390,
+   "sha256": "648774cfb7258ba2426e5847d7cf640f12e7d70032c2a76ae8ac0b818ddae2ad"
+  },
+  {
+   "part": 15,
+   "new_sequences": 300,
+   "extended_sequences": 4356,
+   "events": 11892,
+   "rows": 11892,
+   "utility": 552471,
+   "file": "BIBLE/mix-K50/part-015.csv",
+   "bytes": 215780,
+   "sha256": "78ad6b7512fbf3701e359d097a4d410ac9a840f21af52aed2b8820fe8e15ae4d"
+  },
+  {
+   "part": 16,
+   "new_sequences": 300,
+   "extended_sequences": 4161,
+   "events": 11497,
+   "rows": 11497,
+   "utility": 540864,
+   "file": "BIBLE/mix-K50/part-016.csv",
+   "bytes": 208780,
+   "sha256": "aa3f0c0b9dcf3613700623516d45717c39361278cafc9df6d36e3058a96e46be"
+  },
+  {
+   "part": 17,
+   "new_sequences": 300,
+   "extended_sequences": 6921,
+   "events": 13872,
+   "rows": 13872,
+   "utility": 620470,
+   "file": "BIBLE/mix-K50/part-017.csv",
+   "bytes": 249838,
+   "sha256": "7c35a446a80916b483fd21795a2a77f64cddd83711ddeffc969ffb1970e2861b"
+  },
+  {
+   "part": 18,
+   "new_sequences": 300,
+   "extended_sequences": 2107,
+   "events": 7230,
+   "rows": 7230,
+   "utility": 325303,
+   "file": "BIBLE/mix-K50/part-018.csv",
+   "bytes": 130404,
+   "sha256": "6d2a1540b4d68529874d77464c8df68f7716ab60a52f2ea87967d01bd860e070"
+  },
+  {
+   "part": 19,
+   "new_sequences": 300,
+   "extended_sequences": 4839,
+   "events": 11653,
+   "rows": 11653,
+   "utility": 532728,
+   "file": "BIBLE/mix-K50/part-019.csv",
+   "bytes": 211323,
+   "sha256": "757a95d0a3074feab0f94b65db04eb0e75e555ffb4a80b1430d0083ff68f2b34"
+  },
+  {
+   "part": 20,
+   "new_sequences": 300,
+   "extended_sequences": 2100,
+   "events": 8142,
+   "rows": 8142,
+   "utility": 366853,
+   "file": "BIBLE/mix-K50/part-020.csv",
+   "bytes": 147364,
+   "sha256": "5fced1a989849dd02f4e279e4538fb96002a453194ccdaf849c513f65e36cd75"
+  },
+  {
+   "part": 21,
+   "new_sequences": 300,
+   "extended_sequences": 7090,
+   "events": 14342,
+   "rows": 14342,
+   "utility": 662236,
+   "file": "BIBLE/mix-K50/part-021.csv",
+   "bytes": 257416,
+   "sha256": "5413656fd84772c9f4590a6e63e0cfa7f3b13d70d2de20d3a9ca02a767fac711"
+  },
+  {
+   "part": 22,
+   "new_sequences": 300,
+   "extended_sequences": 4709,
+   "events": 11419,
+   "rows": 11419,
+   "utility": 512379,
+   "file": "BIBLE/mix-K50/part-022.csv",
+   "bytes": 207105,
+   "sha256": "0b18eb5f2c7d67abd5072105d1763a694a414cca241b55b8fc3c75ea517b515c"
+  },
+  {
+   "part": 23,
+   "new_sequences": 300,
+   "extended_sequences": 4419,
+   "events": 10075,
+   "rows": 10075,
+   "utility": 453859,
+   "file": "BIBLE/mix-K50/part-023.csv",
+   "bytes": 181635,
+   "sha256": "eb33560f67f807315a3265466dadb35e07f39096d21ed78c16d63cc227e2b692"
+  },
+  {
+   "part": 24,
+   "new_sequences": 300,
+   "extended_sequences": 3166,
+   "events": 9263,
+   "rows": 9263,
+   "utility": 422480,
+   "file": "BIBLE/mix-K50/part-024.csv",
+   "bytes": 167478,
+   "sha256": "489c10375d3906df594a3d213125cba92d9b2b62877fc5eb2315e9dfbe1254f3"
+  },
+  {
+   "part": 25,
+   "new_sequences": 300,
+   "extended_sequences": 440,
+   "events": 6624,
+   "rows": 6624,
+   "utility": 301884,
+   "file": "BIBLE/mix-K50/part-025.csv",
+   "bytes": 120144,
+   "sha256": "006fcafaacd1af8b06461533cfdd9f2144ba5fe3d8e96d9c4ee9ae883e1a35fd"
+  },
+  {
+   "part": 26,
+   "new_sequences": 300,
+   "extended_sequences": 10821,
+   "events": 16904,
+   "rows": 16904,
+   "utility": 765770,
+   "file": "BIBLE/mix-K50/part-026.csv",
+   "bytes": 304427,
+   "sha256": "bf3e1ded0b508a48f4a8a816f67d4f1b8a6969d02f069f11508ae19988a69020"
+  },
+  {
+   "part": 27,
+   "new_sequences": 300,
+   "extended_sequences": 3271,
+   "events": 9330,
+   "rows": 9330,
+   "utility": 426111,
+   "file": "BIBLE/mix-K50/part-027.csv",
+   "bytes": 168540,
+   "sha256": "06c1267a323d044b94ad191f549a789468c3ba323feb0ac81f1879eb1ebd1477"
+  },
+  {
+   "part": 28,
+   "new_sequences": 300,
+   "extended_sequences": 4314,
+   "events": 10302,
+   "rows": 10302,
+   "utility": 464152,
+   "file": "BIBLE/mix-K50/part-028.csv",
+   "bytes": 186118,
+   "sha256": "48a9fa892352acbf75577c3162145106b7879e7a8cbe6cc6e65c6f48287f153b"
+  },
+  {
+   "part": 29,
+   "new_sequences": 300,
+   "extended_sequences": 4814,
+   "events": 11347,
+   "rows": 11347,
+   "utility": 501860,
+   "file": "BIBLE/mix-K50/part-029.csv",
+   "bytes": 205263,
+   "sha256": "26f9ce18de328491be38be6254da7f37db793687c03c3f772987fabcc8acf0b6"
+  },
+  {
+   "part": 30,
+   "new_sequences": 300,
+   "extended_sequences": 2102,
+   "events": 8040,
+   "rows": 8040,
+   "utility": 363261,
+   "file": "BIBLE/mix-K50/part-030.csv",
+   "bytes": 145082,
+   "sha256": "518bcd6a3a94c97f12d1d803af6dc24fc60db1fde558aed8af8424eb0710d9a7"
+  },
+  {
+   "part": 31,
+   "new_sequences": 300,
+   "extended_sequences": 7088,
+   "events": 13375,
+   "rows": 13375,
+   "utility": 595261,
+   "file": "BIBLE/mix-K50/part-031.csv",
+   "bytes": 240048,
+   "sha256": "3bc85f9bcb7a0c8dfd1345aa9d5127f161686f8a74d57694356fd108e291dc9a"
+  },
+  {
+   "part": 32,
+   "new_sequences": 300,
+   "extended_sequences": 4734,
+   "events": 10653,
+   "rows": 10653,
+   "utility": 473094,
+   "file": "BIBLE/mix-K50/part-032.csv",
+   "bytes": 192544,
+   "sha256": "5d9d8f9b0a67714d4c54b5ad45a3406df0341612cb97630550669d20c3782ef0"
+  },
+  {
+   "part": 33,
+   "new_sequences": 300,
+   "extended_sequences": 2212,
+   "events": 7844,
+   "rows": 7844,
+   "utility": 361040,
+   "file": "BIBLE/mix-K50/part-033.csv",
+   "bytes": 141361,
+   "sha256": "abd751e42cddcad3189ce17ef62aa3395e776916f45138aecec9bb838742441d"
+  },
+  {
+   "part": 34,
+   "new_sequences": 300,
+   "extended_sequences": 6816,
+   "events": 11735,
+   "rows": 11735,
+   "utility": 538006,
+   "file": "BIBLE/mix-K50/part-034.csv",
+   "bytes": 211371,
+   "sha256": "679ce890266cb0337aca2a4f6ad9796f0c094aa4ee8d410e8b2b48ca0ace4a3e"
+  },
+  {
+   "part": 35,
+   "new_sequences": 300,
+   "extended_sequences": 2552,
+   "events": 7955,
+   "rows": 7955,
+   "utility": 357389,
+   "file": "BIBLE/mix-K50/part-035.csv",
+   "bytes": 143347,
+   "sha256": "95a869f24592c93d983eeb6d4419c49c2392a7e7c46d818a5ee8211d3c232df5"
+  },
+  {
+   "part": 36,
+   "new_sequences": 300,
+   "extended_sequences": 5965,
+   "events": 12441,
+   "rows": 12441,
+   "utility": 579312,
+   "file": "BIBLE/mix-K50/part-036.csv",
+   "bytes": 225043,
+   "sha256": "d4a5297da8119e665d40263829bba019ddb643ae02ea3bb0b057e493d07a8e71"
+  },
+  {
+   "part": 37,
+   "new_sequences": 300,
+   "extended_sequences": 3373,
+   "events": 9767,
+   "rows": 9767,
+   "utility": 425921,
+   "file": "BIBLE/mix-K50/part-037.csv",
+   "bytes": 176658,
+   "sha256": "c76c1fce7333ba9c6c9c0ed1b411ccbe04d31ad928adbc4843789ae880efb3f4"
+  },
+  {
+   "part": 38,
+   "new_sequences": 300,
+   "extended_sequences": 5783,
+   "events": 12513,
+   "rows": 12513,
+   "utility": 587353,
+   "file": "BIBLE/mix-K50/part-038.csv",
+   "bytes": 226344,
+   "sha256": "bc0a7149fba81e383d084366496e88c95996d3709450ae0824d03e46c001c77a"
+  },
+  {
+   "part": 39,
+   "new_sequences": 300,
+   "extended_sequences": 4551,
+   "events": 11499,
+   "rows": 11499,
+   "utility": 517856,
+   "file": "BIBLE/mix-K50/part-039.csv",
+   "bytes": 208104,
+   "sha256": "f0150947166a7f8342fc6226b5385a630c599f65da67788eb09296834772e1e2"
+  },
+  {
+   "part": 40,
+   "new_sequences": 300,
+   "extended_sequences": 1686,
+   "events": 8212,
+   "rows": 8212,
+   "utility": 367023,
+   "file": "BIBLE/mix-K50/part-040.csv",
+   "bytes": 148236,
+   "sha256": "43cfbe70c4f4b0ecffe3498ff2e691ca9a5a797251b6c5c0709652d4b4223de3"
+  },
+  {
+   "part": 41,
+   "new_sequences": 300,
+   "extended_sequences": 7451,
+   "events": 13109,
+   "rows": 13109,
+   "utility": 656159,
+   "file": "BIBLE/mix-K50/part-041.csv",
+   "bytes": 237630,
+   "sha256": "9b842ec5fd1fae4ee7e075aada71b3d8e50846794bcdbb4967faa363100ed720"
+  },
+  {
+   "part": 42,
+   "new_sequences": 300,
+   "extended_sequences": 4651,
+   "events": 10305,
+   "rows": 10305,
+   "utility": 501741,
+   "file": "BIBLE/mix-K50/part-042.csv",
+   "bytes": 186775,
+   "sha256": "7795b5ab27f71ee5a2825c204403e20b8f6b21e9977f6b480ce3717339ab5d77"
+  },
+  {
+   "part": 43,
+   "new_sequences": 300,
+   "extended_sequences": 5372,
+   "events": 12010,
+   "rows": 12010,
+   "utility": 576905,
+   "file": "BIBLE/mix-K50/part-043.csv",
+   "bytes": 218229,
+   "sha256": "f300b00fd40e4801055550116c0a3de2b7c5291ed00dddecc40e2e2592d3b271"
+  },
+  {
+   "part": 44,
+   "new_sequences": 300,
+   "extended_sequences": 4074,
+   "events": 10937,
+   "rows": 10937,
+   "utility": 514714,
+   "file": "BIBLE/mix-K50/part-044.csv",
+   "bytes": 199181,
+   "sha256": "82543e7c5b51e5bfdc8deebe752cee053fe4f90f432ad668977627d9455e8985"
+  },
+  {
+   "part": 45,
+   "new_sequences": 300,
+   "extended_sequences": 3575,
+   "events": 10833,
+   "rows": 10833,
+   "utility": 516603,
+   "file": "BIBLE/mix-K50/part-045.csv",
+   "bytes": 197527,
+   "sha256": "78ad3051c8036f8f5e3919ca26e96c00e9942dcb567fa768d96b39c86825758a"
+  },
+  {
+   "part": 46,
+   "new_sequences": 300,
+   "extended_sequences": 4799,
+   "events": 12149,
+   "rows": 12149,
+   "utility": 582933,
+   "file": "BIBLE/mix-K50/part-046.csv",
+   "bytes": 222168,
+   "sha256": "45eed1f4fc6dad97539a4c42d18c8a382b0615ca17d350eabbfba2f3386604f4"
+  },
+  {
+   "part": 47,
+   "new_sequences": 300,
+   "extended_sequences": 3612,
+   "events": 10327,
+   "rows": 10327,
+   "utility": 509675,
+   "file": "BIBLE/mix-K50/part-047.csv",
+   "bytes": 188463,
+   "sha256": "b5b2e738d7f99d4f20660bc01866b43e1e93c9b9da1a39a4654a6bd88634e78f"
+  },
+  {
+   "part": 48,
+   "new_sequences": 300,
+   "extended_sequences": 2265,
+   "events": 8882,
+   "rows": 8882,
+   "utility": 427347,
+   "file": "BIBLE/mix-K50/part-048.csv",
+   "bytes": 161978,
+   "sha256": "8ea233c080a8986567e42c5dd47d9d4b44ea7a095f02502395afca5ba2b68155"
+  },
+  {
+   "part": 49,
+   "new_sequences": 300,
+   "extended_sequences": 812,
+   "events": 7858,
+   "rows": 7858,
+   "utility": 349653,
+   "file": "BIBLE/mix-K50/part-049.csv",
+   "bytes": 143225,
+   "sha256": "0fd7c7297a9927526b61dc10a2744501d88b0de3fdfb3cf4ab38cae6ca4efec1"
+  },
+  {
+   "part": 50,
+   "new_sequences": 300,
+   "extended_sequences": 4,
+   "events": 7015,
+   "rows": 7015,
+   "utility": 315850,
+   "file": "BIBLE/mix-K50/part-050.csv",
+   "bytes": 127605,
+   "sha256": "f8d6257a53746d302c50e93ca2f5bbcb19eac1347475f321984d2a7ff12316d4"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

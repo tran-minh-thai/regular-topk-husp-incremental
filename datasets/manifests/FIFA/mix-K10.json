@@ -1,0 +1,158 @@
+{
+ "dataset": "FIFA",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "FIFA_seq.txt",
+    "sha256": "39abf6507d035466017a3726d1a93b3fcc2ae2783e1a1046634614c9d2dad13a"
+   },
+   {
+    "name": "FIFA_eui.txt",
+    "sha256": "a1d1548817fd1c3002712bb23734a92388914aa0cdb769faf517ecf6d102f5a0"
+   }
+  ],
+  "full": {
+   "file": "FIFA/full.csv",
+   "bytes": 12906526,
+   "sha256": "578bd0dd70d80b11419371968592d84797a6e058d2621230540f2a553129d3ba"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 10,
+ "initial": {
+  "sequences": 10450,
+  "events": 194232
+ },
+ "totals": {
+  "sequences": 20450,
+  "events": 741092,
+  "utility": 42781841
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 10450,
+   "extended_sequences": 0,
+   "events": 194232,
+   "rows": 194232,
+   "utility": 12168024,
+   "file": "FIFA/mix-K10/part-000.csv",
+   "bytes": 3221626,
+   "sha256": "98adf7899159c2857dceaba31eeb15a900a1e4c7e0bf22ea0621ad4c85a1da4b"
+  },
+  {
+   "part": 1,
+   "new_sequences": 1000,
+   "extended_sequences": 10450,
+   "events": 60101,
+   "rows": 60101,
+   "utility": 3356737,
+   "file": "FIFA/mix-K10/part-001.csv",
+   "bytes": 1057379,
+   "sha256": "b2df5a48f9f91aea626e933e5b47a11f39d2000db41a6a6d8f757cd34b88f12b"
+  },
+  {
+   "part": 2,
+   "new_sequences": 1000,
+   "extended_sequences": 8713,
+   "events": 54680,
+   "rows": 54680,
+   "utility": 3032434,
+   "file": "FIFA/mix-K10/part-002.csv",
+   "bytes": 966164,
+   "sha256": "62ed95dbe1c6af33e289b81ae14b991d2ab1198eefc43855b3ffdaf04598db6a"
+  },
+  {
+   "part": 3,
+   "new_sequences": 1000,
+   "extended_sequences": 9746,
+   "events": 57198,
+   "rows": 57198,
+   "utility": 3180573,
+   "file": "FIFA/mix-K10/part-003.csv",
+   "bytes": 1011997,
+   "sha256": "41404659df70b2711fef1080762f769b27cb07f89aa8c7c8a74c841c8ce4d1a3"
+  },
+  {
+   "part": 4,
+   "new_sequences": 1000,
+   "extended_sequences": 8227,
+   "events": 54685,
+   "rows": 54685,
+   "utility": 3047550,
+   "file": "FIFA/mix-K10/part-004.csv",
+   "bytes": 969647,
+   "sha256": "6dc816aecf40a302d2407e15ebd56ec50e6755836a3661b37d60710e05996393"
+  },
+  {
+   "part": 5,
+   "new_sequences": 1000,
+   "extended_sequences": 8646,
+   "events": 52272,
+   "rows": 52272,
+   "utility": 2960613,
+   "file": "FIFA/mix-K10/part-005.csv",
+   "bytes": 925812,
+   "sha256": "7afd4acf4ea991a898c1df197d52e1e1728d218743dd0029762de4c08a3f5db3"
+  },
+  {
+   "part": 6,
+   "new_sequences": 1000,
+   "extended_sequences": 9439,
+   "events": 55991,
+   "rows": 55991,
+   "utility": 3137153,
+   "file": "FIFA/mix-K10/part-006.csv",
+   "bytes": 992419,
+   "sha256": "c3337d47b4091a188c4a8b18029067f45cb20bce0db5d2eba7b7d05ff28c8626"
+  },
+  {
+   "part": 7,
+   "new_sequences": 1000,
+   "extended_sequences": 9238,
+   "events": 55011,
+   "rows": 55011,
+   "utility": 3057326,
+   "file": "FIFA/mix-K10/part-007.csv",
+   "bytes": 974860,
+   "sha256": "19284cba0c15293ea53aa843715668d21019525c177c102ee2be3a8d6600438f"
+  },
+  {
+   "part": 8,
+   "new_sequences": 1000,
+   "extended_sequences": 8735,
+   "events": 53369,
+   "rows": 53369,
+   "utility": 2994262,
+   "file": "FIFA/mix-K10/part-008.csv",
+   "bytes": 947204,
+   "sha256": "05e801923496b8f127e7bb67a86caa9251d766ffd86725cf68cf8019a767d2f4"
+  },
+  {
+   "part": 9,
+   "new_sequences": 1000,
+   "extended_sequences": 9724,
+   "events": 55055,
+   "rows": 55055,
+   "utility": 3090094,
+   "file": "FIFA/mix-K10/part-009.csv",
+   "bytes": 976991,
+   "sha256": "b1619bb239eeae155497dedf55bdc831f6ebb678ddcdac29be98fe77f66cc8ef"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1000,
+   "extended_sequences": 6868,
+   "events": 48498,
+   "rows": 48498,
+   "utility": 2757075,
+   "file": "FIFA/mix-K10/part-010.csv",
+   "bytes": 862937,
+   "sha256": "f5174e93e2263d5d6983c2a139ce9a0b8ac2df4c6bca4e101b4e01ca9db59ef2"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

@@ -1,0 +1,158 @@
+{
+ "dataset": "BIBLE",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "BIBLE_seq.txt",
+    "sha256": "8030ba1631d776e2b94592f5be9d6cac775c2613afb23084c80401443b65a51f"
+   },
+   {
+    "name": "BIBLE_eui.txt",
+    "sha256": "d7b2f5e8cc21b2b080a8a366c723f4c34515035b58a84683ab79194ae48a9377"
+   }
+  ],
+  "full": {
+   "file": "BIBLE/full.csv",
+   "bytes": 14030938,
+   "sha256": "3000ecdeec24b32e5569a9faf23150125d7e45a779a0fee754865f10d082f9dc"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 10,
+ "initial": {
+  "sequences": 21369,
+  "events": 235302
+ },
+ "totals": {
+  "sequences": 36369,
+  "events": 787066,
+  "utility": 35550162
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 21369,
+   "extended_sequences": 0,
+   "events": 235302,
+   "rows": 235302,
+   "utility": 10200990,
+   "file": "BIBLE/mix-K10/part-000.csv",
+   "bytes": 4058600,
+   "sha256": "0fc58b4f347716311e05557adadcc1631c1c7e80639402c941f4778bb38f071b"
+  },
+  {
+   "part": 1,
+   "new_sequences": 1500,
+   "extended_sequences": 21369,
+   "events": 61690,
+   "rows": 61690,
+   "utility": 2795498,
+   "file": "BIBLE/mix-K10/part-001.csv",
+   "bytes": 1106319,
+   "sha256": "5c95ad2ced203c3c17f9ed6ed038cdb0332be7519a2dd5d5479a61da68494a11"
+  },
+  {
+   "part": 2,
+   "new_sequences": 1500,
+   "extended_sequences": 17574,
+   "events": 58503,
+   "rows": 58503,
+   "utility": 2698321,
+   "file": "BIBLE/mix-K10/part-002.csv",
+   "bytes": 1057803,
+   "sha256": "8a53c6659a75e98a72c6a8caaa474bc4ee8e85fd7bebddf5ddf98e90d095816d"
+  },
+  {
+   "part": 3,
+   "new_sequences": 1500,
+   "extended_sequences": 19252,
+   "events": 62112,
+   "rows": 62112,
+   "utility": 2841308,
+   "file": "BIBLE/mix-K10/part-003.csv",
+   "bytes": 1123400,
+   "sha256": "805196e8b897bf38d9a70b438bfdb1255cab4e863b1eb85d909ebd7747fbf052"
+  },
+  {
+   "part": 4,
+   "new_sequences": 1500,
+   "extended_sequences": 15273,
+   "events": 52394,
+   "rows": 52394,
+   "utility": 2386218,
+   "file": "BIBLE/mix-K10/part-004.csv",
+   "bytes": 947505,
+   "sha256": "70169fe0810a3334326f6b012282c7ac19cd6c780cad85e581170946f7339ea3"
+  },
+  {
+   "part": 5,
+   "new_sequences": 1500,
+   "extended_sequences": 15857,
+   "events": 51723,
+   "rows": 51723,
+   "utility": 2352838,
+   "file": "BIBLE/mix-K10/part-005.csv",
+   "bytes": 933574,
+   "sha256": "90372618b2d6ff1b74d77d7097eccb06ac85aa8840a74c370b334b172dabcf53"
+  },
+  {
+   "part": 6,
+   "new_sequences": 1500,
+   "extended_sequences": 18920,
+   "events": 55923,
+   "rows": 55923,
+   "utility": 2521154,
+   "file": "BIBLE/mix-K10/part-006.csv",
+   "bytes": 1009226,
+   "sha256": "6c2aad6b1f039336ad38bb81554600543c92f11a4a71a9266434312dad1483ea"
+  },
+  {
+   "part": 7,
+   "new_sequences": 1500,
+   "extended_sequences": 17722,
+   "events": 51562,
+   "rows": 51562,
+   "utility": 2324790,
+   "file": "BIBLE/mix-K10/part-007.csv",
+   "bytes": 928467,
+   "sha256": "07d8830fb1edf34538f1fcb7aa001c958b1bbe19d4942c88bcd53eba49e2acb8"
+  },
+  {
+   "part": 8,
+   "new_sequences": 1500,
+   "extended_sequences": 16803,
+   "events": 54432,
+   "rows": 54432,
+   "utility": 2477465,
+   "file": "BIBLE/mix-K10/part-008.csv",
+   "bytes": 984181,
+   "sha256": "b7db76f02930d92c928eb09917c399cc7737f87532c2f7ef1c529f5c68ed5b1c"
+  },
+  {
+   "part": 9,
+   "new_sequences": 1500,
+   "extended_sequences": 20023,
+   "events": 57194,
+   "rows": 57194,
+   "utility": 2766122,
+   "file": "BIBLE/mix-K10/part-009.csv",
+   "bytes": 1039138,
+   "sha256": "6c5eddf8f5ec6e2acfdeebfd8fa3583a0cdf7553649b474033451c0d2a19b8b8"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1500,
+   "extended_sequences": 9281,
+   "events": 46231,
+   "rows": 46231,
+   "utility": 2185458,
+   "file": "BIBLE/mix-K10/part-010.csv",
+   "bytes": 843235,
+   "sha256": "4a2af700b908aed065772d65b7797627c298b4fedefcc76d49432b4ece20344d"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

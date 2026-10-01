@@ -1,0 +1,268 @@
+{
+ "dataset": "SIGN",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "SIGN_seq.txt",
+    "sha256": "5df1403e1316b34c87332bbf7ac3ec087389ec65d4eb1c95cf669e524636193e"
+   },
+   {
+    "name": "SIGN_eui.txt",
+    "sha256": "3c0d3431278443225ce0cb9d7501f3268f92726dc17becb27fccecd0eb39f53a"
+   }
+  ],
+  "full": {
+   "file": "SIGN/full.csv",
+   "bytes": 586398,
+   "sha256": "15261d5d5c46b742f83dfbde197dec580a2c4bd960736f590cc228b0181156a6"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 20,
+ "initial": {
+  "sequences": 230,
+  "events": 6039
+ },
+ "totals": {
+  "sequences": 730,
+  "events": 37958,
+  "utility": 1796483
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 230,
+   "extended_sequences": 0,
+   "events": 6039,
+   "rows": 6039,
+   "utility": 249159,
+   "file": "SIGN/mix-K20/part-000.csv",
+   "bytes": 88748,
+   "sha256": "c84f70f1cf457efcc52926a9180d8c41279e1c6ef1ad861afd70ec7793cca281"
+  },
+  {
+   "part": 1,
+   "new_sequences": 25,
+   "extended_sequences": 230,
+   "events": 1743,
+   "rows": 1743,
+   "utility": 79587,
+   "file": "SIGN/mix-K20/part-001.csv",
+   "bytes": 27155,
+   "sha256": "b1edf5f023f2dbd392c5ef34cd5fb34f1391afc6986bdd62882946352faba899"
+  },
+  {
+   "part": 2,
+   "new_sequences": 25,
+   "extended_sequences": 230,
+   "events": 1633,
+   "rows": 1633,
+   "utility": 75625,
+   "file": "SIGN/mix-K20/part-002.csv",
+   "bytes": 25497,
+   "sha256": "326435cc873c8b69bd5b5817fdc78f7be452d805ca2f4d4ce8b0875e1448337a"
+  },
+  {
+   "part": 3,
+   "new_sequences": 25,
+   "extended_sequences": 227,
+   "events": 1491,
+   "rows": 1491,
+   "utility": 73418,
+   "file": "SIGN/mix-K20/part-003.csv",
+   "bytes": 23265,
+   "sha256": "f7e7d253fcb0631224d3fd1634f5bcaa11a6ccd933b2c83a6cfc868e5c946d57"
+  },
+  {
+   "part": 4,
+   "new_sequences": 25,
+   "extended_sequences": 224,
+   "events": 1495,
+   "rows": 1495,
+   "utility": 71336,
+   "file": "SIGN/mix-K20/part-004.csv",
+   "bytes": 23316,
+   "sha256": "26621f5ce1ec84a3eed6e1fb18132077ed63c6fd0bcd5f7e497d63edbf4ebafc"
+  },
+  {
+   "part": 5,
+   "new_sequences": 25,
+   "extended_sequences": 222,
+   "events": 1519,
+   "rows": 1519,
+   "utility": 72354,
+   "file": "SIGN/mix-K20/part-005.csv",
+   "bytes": 23731,
+   "sha256": "4680e99c637b486a9358d69a07016ad774f1f3a4df04146ea92fae7123cf052b"
+  },
+  {
+   "part": 6,
+   "new_sequences": 25,
+   "extended_sequences": 230,
+   "events": 1561,
+   "rows": 1561,
+   "utility": 75988,
+   "file": "SIGN/mix-K20/part-006.csv",
+   "bytes": 24313,
+   "sha256": "0b30e5bc077cdd9e0ca77e31e446c1a8d62336d3676b7622cd7b18cea85bb6ee"
+  },
+  {
+   "part": 7,
+   "new_sequences": 25,
+   "extended_sequences": 222,
+   "events": 1581,
+   "rows": 1581,
+   "utility": 72308,
+   "file": "SIGN/mix-K20/part-007.csv",
+   "bytes": 24670,
+   "sha256": "85e762232b839b6f4cafd49a3514fb753718220a0244263d4428461f193aa1de"
+  },
+  {
+   "part": 8,
+   "new_sequences": 25,
+   "extended_sequences": 224,
+   "events": 1639,
+   "rows": 1639,
+   "utility": 78054,
+   "file": "SIGN/mix-K20/part-008.csv",
+   "bytes": 25618,
+   "sha256": "1845ac9add20042852698bd0cddd6a3b38b75696b81e436b6c9ee69d5779becd"
+  },
+  {
+   "part": 9,
+   "new_sequences": 25,
+   "extended_sequences": 228,
+   "events": 1466,
+   "rows": 1466,
+   "utility": 74539,
+   "file": "SIGN/mix-K20/part-009.csv",
+   "bytes": 22925,
+   "sha256": "cb0a2de5b379f1e5d90e43031b60a2fa86d0109b7b89f8d0d85aa7e6841ca55f"
+  },
+  {
+   "part": 10,
+   "new_sequences": 25,
+   "extended_sequences": 217,
+   "events": 1399,
+   "rows": 1399,
+   "utility": 65591,
+   "file": "SIGN/mix-K20/part-010.csv",
+   "bytes": 21834,
+   "sha256": "b346c6e47e2a660a591f1a53b14cdc66ed19e66866f77ee3da1dcceba7ac16ad"
+  },
+  {
+   "part": 11,
+   "new_sequences": 25,
+   "extended_sequences": 230,
+   "events": 1656,
+   "rows": 1656,
+   "utility": 88576,
+   "file": "SIGN/mix-K20/part-011.csv",
+   "bytes": 25931,
+   "sha256": "8f664e18ea5c234a10a237ec2da9652c8521d60ab37f058d1667669029dc955d"
+  },
+  {
+   "part": 12,
+   "new_sequences": 25,
+   "extended_sequences": 223,
+   "events": 1573,
+   "rows": 1573,
+   "utility": 80853,
+   "file": "SIGN/mix-K20/part-012.csv",
+   "bytes": 24636,
+   "sha256": "df19fda3a7c13841858d55632837ce839bed66f8f4a88132f83c23d20fe63e0a"
+  },
+  {
+   "part": 13,
+   "new_sequences": 25,
+   "extended_sequences": 229,
+   "events": 1566,
+   "rows": 1566,
+   "utility": 82143,
+   "file": "SIGN/mix-K20/part-013.csv",
+   "bytes": 24474,
+   "sha256": "f36d9cfc202295f26d4aea455e75a2c4f569c51469888d8f254d9ed7cb90ba29"
+  },
+  {
+   "part": 14,
+   "new_sequences": 25,
+   "extended_sequences": 222,
+   "events": 1787,
+   "rows": 1787,
+   "utility": 90059,
+   "file": "SIGN/mix-K20/part-014.csv",
+   "bytes": 27988,
+   "sha256": "11aed91434756f4ed9b29e46004474f7a3fdc30ea514a26fab127f014669de50"
+  },
+  {
+   "part": 15,
+   "new_sequences": 25,
+   "extended_sequences": 224,
+   "events": 1524,
+   "rows": 1524,
+   "utility": 71368,
+   "file": "SIGN/mix-K20/part-015.csv",
+   "bytes": 23733,
+   "sha256": "dba31f71c5c26a2bf24bc2ce04d8649a1502499df6615304388262cb621344ad"
+  },
+  {
+   "part": 16,
+   "new_sequences": 25,
+   "extended_sequences": 223,
+   "events": 1551,
+   "rows": 1551,
+   "utility": 79565,
+   "file": "SIGN/mix-K20/part-016.csv",
+   "bytes": 24249,
+   "sha256": "cc71109584e6eb82f715e57b086d44ae501466f2d828b6e5b1c52804d5ae8cd5"
+  },
+  {
+   "part": 17,
+   "new_sequences": 25,
+   "extended_sequences": 229,
+   "events": 1658,
+   "rows": 1658,
+   "utility": 78373,
+   "file": "SIGN/mix-K20/part-017.csv",
+   "bytes": 25889,
+   "sha256": "c8b54b85d946e2e07201629617f8002781aa64cce8dc18eecc385984bc57189f"
+  },
+  {
+   "part": 18,
+   "new_sequences": 25,
+   "extended_sequences": 227,
+   "events": 1690,
+   "rows": 1690,
+   "utility": 73437,
+   "file": "SIGN/mix-K20/part-018.csv",
+   "bytes": 26472,
+   "sha256": "41e8f77644ef2404cfab9e93494eb7ca26f3c2ecdab2ce995c1f4a6520c12e68"
+  },
+  {
+   "part": 19,
+   "new_sequences": 25,
+   "extended_sequences": 230,
+   "events": 1861,
+   "rows": 1861,
+   "utility": 91239,
+   "file": "SIGN/mix-K20/part-019.csv",
+   "bytes": 29148,
+   "sha256": "c0d5805abd980bd1c3db6fdd11ad8b1d402f622b1acc37bd4a635355d0c2889e"
+  },
+  {
+   "part": 20,
+   "new_sequences": 25,
+   "extended_sequences": 198,
+   "events": 1526,
+   "rows": 1526,
+   "utility": 72911,
+   "file": "SIGN/mix-K20/part-020.csv",
+   "bytes": 23826,
+   "sha256": "e5f8448c10c0b4c5045fb0c46df0052a6014e1a9aa754516ead0b3d9000430ce"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

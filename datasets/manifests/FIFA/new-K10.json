@@ -1,0 +1,158 @@
+{
+ "dataset": "FIFA",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "FIFA_seq.txt",
+    "sha256": "39abf6507d035466017a3726d1a93b3fcc2ae2783e1a1046634614c9d2dad13a"
+   },
+   {
+    "name": "FIFA_eui.txt",
+    "sha256": "a1d1548817fd1c3002712bb23734a92388914aa0cdb769faf517ecf6d102f5a0"
+   }
+  ],
+  "full": {
+   "file": "FIFA/full.csv",
+   "bytes": 12906526,
+   "sha256": "578bd0dd70d80b11419371968592d84797a6e058d2621230540f2a553129d3ba"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "new",
+ "increments": 10,
+ "initial": {
+  "sequences": 10450,
+  "events": 383081
+ },
+ "totals": {
+  "sequences": 20450,
+  "events": 741092,
+  "utility": 42781841
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 10450,
+   "extended_sequences": 0,
+   "events": 383081,
+   "rows": 383081,
+   "utility": 22085287,
+   "file": "FIFA/new-K10/part-000.csv",
+   "bytes": 6478965,
+   "sha256": "9f692926c31ed9a117284667bd1cec478c95ef3ee1c1f34e54bcdf0a19b563c3"
+  },
+  {
+   "part": 1,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 36610,
+   "rows": 36610,
+   "utility": 2128204,
+   "file": "FIFA/new-K10/part-001.csv",
+   "bytes": 658022,
+   "sha256": "33ec617bc9cde9065385f30280171dda528c5829744efd746db66535548622ec"
+  },
+  {
+   "part": 2,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 36561,
+   "rows": 36561,
+   "utility": 2087421,
+   "file": "FIFA/new-K10/part-002.csv",
+   "bytes": 655700,
+   "sha256": "3294256c7238da31505ce9b96754b72cb23c24fae20b04875f4e3c02d988d6f6"
+  },
+  {
+   "part": 3,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 37290,
+   "rows": 37290,
+   "utility": 2134819,
+   "file": "FIFA/new-K10/part-003.csv",
+   "bytes": 671010,
+   "sha256": "651fdf32297fa5eea4d2fa0417e6c2a514d57fc191efbeb912fee13badda0fd7"
+  },
+  {
+   "part": 4,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 36811,
+   "rows": 36811,
+   "utility": 2116668,
+   "file": "FIFA/new-K10/part-004.csv",
+   "bytes": 661139,
+   "sha256": "8dc06188fc940ba0a4e4653c2d73e763d17a7a466d0bb9bf4c77a9794382a7ec"
+  },
+  {
+   "part": 5,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 34664,
+   "rows": 34664,
+   "utility": 2016527,
+   "file": "FIFA/new-K10/part-005.csv",
+   "bytes": 621976,
+   "sha256": "4a9815c741472c5ed210232288e67b1a2e6f2539854275d5125497e7700a5de0"
+  },
+  {
+   "part": 6,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 35753,
+   "rows": 35753,
+   "utility": 2050407,
+   "file": "FIFA/new-K10/part-006.csv",
+   "bytes": 641798,
+   "sha256": "418a27626ca3cb80505c5f9d66a4771104b59c6af891529dff5ace24c951a62b"
+  },
+  {
+   "part": 7,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 35367,
+   "rows": 35367,
+   "utility": 2025899,
+   "file": "FIFA/new-K10/part-007.csv",
+   "bytes": 634525,
+   "sha256": "9c4725c6c62a8cf02a19f6e34dce58c79b26b686c63fc35f4c41e007b1b93fdc"
+  },
+  {
+   "part": 8,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 35231,
+   "rows": 35231,
+   "utility": 2058498,
+   "file": "FIFA/new-K10/part-008.csv",
+   "bytes": 632778,
+   "sha256": "1c2d6d0464f0105b9ebace0ff4122bfe582218387a1669c10f7810d04d4a75b8"
+  },
+  {
+   "part": 9,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 35166,
+   "rows": 35166,
+   "utility": 2056534,
+   "file": "FIFA/new-K10/part-009.csv",
+   "bytes": 631230,
+   "sha256": "d66a39fd25b00b0ef539459cc8c1cc0784d934bb58512dbdc804d3162003c1dd"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1000,
+   "extended_sequences": 0,
+   "events": 34558,
+   "rows": 34558,
+   "utility": 2021577,
+   "file": "FIFA/new-K10/part-010.csv",
+   "bytes": 619893,
+   "sha256": "318dc3b086203ffda091d68916d0e3b13a748ea0fc3df6ea9272990e0aea2b1f"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

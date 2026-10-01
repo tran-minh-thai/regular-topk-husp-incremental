@@ -1,0 +1,158 @@
+{
+ "dataset": "LEVIATHAN",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "LEVIATHAN_seq.txt",
+    "sha256": "d686b504040deead2e5bee83f223c0e33f76e1fbdac9c0a40f4650231cbefce5"
+   },
+   {
+    "name": "LEVIATHAN_eui.txt",
+    "sha256": "a201bbd2f27a280645796fdd4869a5e049dbb9cb4529b2c2d5ee8bdd34bb9d47"
+   }
+  ],
+  "full": {
+   "file": "LEVIATHAN/full.csv",
+   "bytes": 3348201,
+   "sha256": "a5b0bafdd16bc2668d51b9ab5494de4a9135a3afc789a12b5a7a224eb1005e4c"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 10,
+ "initial": {
+  "sequences": 2834,
+  "events": 48426
+ },
+ "totals": {
+  "sequences": 5834,
+  "events": 197251,
+  "utility": 10502159
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 2834,
+   "extended_sequences": 0,
+   "events": 48426,
+   "rows": 48426,
+   "utility": 2468607,
+   "file": "LEVIATHAN/mix-K10/part-000.csv",
+   "bytes": 797871,
+   "sha256": "11ae0b42a0b79dfc8393bdd1c910f1969c69c2376184fd50e9913bbfcf9c76b5"
+  },
+  {
+   "part": 1,
+   "new_sequences": 300,
+   "extended_sequences": 2834,
+   "events": 15942,
+   "rows": 15942,
+   "utility": 847071,
+   "file": "LEVIATHAN/mix-K10/part-001.csv",
+   "bytes": 272081,
+   "sha256": "6e2ddc915b0ae8e021bce4bc45a1f075e2e3e953043ca7b95a856391d505c33f"
+  },
+  {
+   "part": 2,
+   "new_sequences": 300,
+   "extended_sequences": 2686,
+   "events": 15496,
+   "rows": 15496,
+   "utility": 898185,
+   "file": "LEVIATHAN/mix-K10/part-002.csv",
+   "bytes": 265402,
+   "sha256": "42c7c674a02c60354f8d84d616c6d5fcdc0108a432a8a13d23c9d7bbc0e1d66f"
+  },
+  {
+   "part": 3,
+   "new_sequences": 300,
+   "extended_sequences": 2712,
+   "events": 15261,
+   "rows": 15261,
+   "utility": 837591,
+   "file": "LEVIATHAN/mix-K10/part-003.csv",
+   "bytes": 261319,
+   "sha256": "9c110be35a8e3a5c1be8a6699e5d8d99700c70cff7f52d643c0a11c04daf6107"
+  },
+  {
+   "part": 4,
+   "new_sequences": 300,
+   "extended_sequences": 2557,
+   "events": 15027,
+   "rows": 15027,
+   "utility": 831393,
+   "file": "LEVIATHAN/mix-K10/part-004.csv",
+   "bytes": 257748,
+   "sha256": "8d701ee96d5e3720a0ed64073c799541feaba20e73c5f435ae2b1d3f6e4ba89b"
+  },
+  {
+   "part": 5,
+   "new_sequences": 300,
+   "extended_sequences": 2522,
+   "events": 14487,
+   "rows": 14487,
+   "utility": 756831,
+   "file": "LEVIATHAN/mix-K10/part-005.csv",
+   "bytes": 248544,
+   "sha256": "54cc3e700b5a05aaf38025a7ed97718cc7a57c5bd121b905207b4ecd7e17a0e8"
+  },
+  {
+   "part": 6,
+   "new_sequences": 300,
+   "extended_sequences": 2728,
+   "events": 14621,
+   "rows": 14621,
+   "utility": 759918,
+   "file": "LEVIATHAN/mix-K10/part-006.csv",
+   "bytes": 250477,
+   "sha256": "ee60178e515c59b576aa7d78d808af090002cad0d3a0117c634a6bedfa7fa9e4"
+  },
+  {
+   "part": 7,
+   "new_sequences": 300,
+   "extended_sequences": 2663,
+   "events": 14028,
+   "rows": 14028,
+   "utility": 755671,
+   "file": "LEVIATHAN/mix-K10/part-007.csv",
+   "bytes": 240195,
+   "sha256": "df0641ee1ccdbbef960a820627c6ff00133a5a6965b71b97e8bf1156e8782eeb"
+  },
+  {
+   "part": 8,
+   "new_sequences": 300,
+   "extended_sequences": 2606,
+   "events": 15218,
+   "rows": 15218,
+   "utility": 801545,
+   "file": "LEVIATHAN/mix-K10/part-008.csv",
+   "bytes": 260811,
+   "sha256": "040e323bfbefc5b0ac18a6fdeb39ffc04cf634ba450791b1b5cb6d9e02ab1d03"
+  },
+  {
+   "part": 9,
+   "new_sequences": 300,
+   "extended_sequences": 2792,
+   "events": 15424,
+   "rows": 15424,
+   "utility": 806388,
+   "file": "LEVIATHAN/mix-K10/part-009.csv",
+   "bytes": 264540,
+   "sha256": "edecfda43db3e5c5cff3869ca8bcbdaf80ff603a5fe8eba567f7c1a26ee3c1bb"
+  },
+  {
+   "part": 10,
+   "new_sequences": 300,
+   "extended_sequences": 2138,
+   "events": 13321,
+   "rows": 13321,
+   "utility": 738959,
+   "file": "LEVIATHAN/mix-K10/part-010.csv",
+   "bytes": 229723,
+   "sha256": "2935d15277b483133a6020e254c28ea2f15b878826fcea2e33cced1da1fac2c8"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

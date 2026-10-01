@@ -1,0 +1,268 @@
+{
+ "dataset": "SIGN",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "SIGN_seq.txt",
+    "sha256": "5df1403e1316b34c87332bbf7ac3ec087389ec65d4eb1c95cf669e524636193e"
+   },
+   {
+    "name": "SIGN_eui.txt",
+    "sha256": "3c0d3431278443225ce0cb9d7501f3268f92726dc17becb27fccecd0eb39f53a"
+   }
+  ],
+  "full": {
+   "file": "SIGN/full.csv",
+   "bytes": 586398,
+   "sha256": "15261d5d5c46b742f83dfbde197dec580a2c4bd960736f590cc228b0181156a6"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "ext",
+ "increments": 20,
+ "initial": {
+  "sequences": 730,
+  "events": 19162
+ },
+ "totals": {
+  "sequences": 730,
+  "events": 37958,
+  "utility": 1796483
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 730,
+   "extended_sequences": 0,
+   "events": 19162,
+   "rows": 19162,
+   "utility": 804087,
+   "file": "SIGN/ext-K20/part-000.csv",
+   "bytes": 287209,
+   "sha256": "e47c1bd5cd142d0beecbefe391c5bdc4ba7e4cae158691ef9a507819019d1974"
+  },
+  {
+   "part": 1,
+   "new_sequences": 0,
+   "extended_sequences": 730,
+   "events": 1329,
+   "rows": 1329,
+   "utility": 63004,
+   "file": "SIGN/ext-K20/part-001.csv",
+   "bytes": 21038,
+   "sha256": "db452515a9ebe8d9f66eab7c6b4bf939aa38a331ed7b0f06c2551e0a7d1ebe46"
+  },
+  {
+   "part": 2,
+   "new_sequences": 0,
+   "extended_sequences": 726,
+   "events": 879,
+   "rows": 879,
+   "utility": 37779,
+   "file": "SIGN/ext-K20/part-002.csv",
+   "bytes": 13915,
+   "sha256": "6049d919468d1f91219e9dfa0f16893209213a6e2611324c18c5339fe15b8dd2"
+  },
+  {
+   "part": 3,
+   "new_sequences": 0,
+   "extended_sequences": 722,
+   "events": 962,
+   "rows": 962,
+   "utility": 43197,
+   "file": "SIGN/ext-K20/part-003.csv",
+   "bytes": 15303,
+   "sha256": "9e6241f4cf40253e5a3688b777a62f3e86965dbba4b92ac93af130fb4f2683c3"
+  },
+  {
+   "part": 4,
+   "new_sequences": 0,
+   "extended_sequences": 712,
+   "events": 881,
+   "rows": 881,
+   "utility": 39661,
+   "file": "SIGN/ext-K20/part-004.csv",
+   "bytes": 14035,
+   "sha256": "c804792bffa6e627b24364b1f42dbcc973fad7b124ee9e54dcf0346eeea4ee19"
+  },
+  {
+   "part": 5,
+   "new_sequences": 0,
+   "extended_sequences": 709,
+   "events": 917,
+   "rows": 917,
+   "utility": 40277,
+   "file": "SIGN/ext-K20/part-005.csv",
+   "bytes": 14599,
+   "sha256": "15237d1f3cbbeb786a3930042efb8564b79bfce786f702846a1448c2aa77d286"
+  },
+  {
+   "part": 6,
+   "new_sequences": 0,
+   "extended_sequences": 725,
+   "events": 997,
+   "rows": 997,
+   "utility": 42961,
+   "file": "SIGN/ext-K20/part-006.csv",
+   "bytes": 15878,
+   "sha256": "77b073958bf178fe81ad82a30c8c012595ca1ada6b4a4832a4424ce048e1628c"
+  },
+  {
+   "part": 7,
+   "new_sequences": 0,
+   "extended_sequences": 704,
+   "events": 984,
+   "rows": 984,
+   "utility": 49169,
+   "file": "SIGN/ext-K20/part-007.csv",
+   "bytes": 15726,
+   "sha256": "412a7b7bbd6f8ead62f045a016c50cbc01817eaa1d748c848c492fa7e1d67970"
+  },
+  {
+   "part": 8,
+   "new_sequences": 0,
+   "extended_sequences": 715,
+   "events": 844,
+   "rows": 844,
+   "utility": 41527,
+   "file": "SIGN/ext-K20/part-008.csv",
+   "bytes": 13494,
+   "sha256": "8d0a24a76c3b7547308b4ecd344c8517b395d7ea2a1c49ed49ffe0f31a5b2ef9"
+  },
+  {
+   "part": 9,
+   "new_sequences": 0,
+   "extended_sequences": 726,
+   "events": 1027,
+   "rows": 1027,
+   "utility": 53471,
+   "file": "SIGN/ext-K20/part-009.csv",
+   "bytes": 16456,
+   "sha256": "5cc5bf28975a8d9a5ec1dc3238284dbfa0b899b62d59bd695d7af09b2890e8ba"
+  },
+  {
+   "part": 10,
+   "new_sequences": 0,
+   "extended_sequences": 677,
+   "events": 763,
+   "rows": 763,
+   "utility": 42422,
+   "file": "SIGN/ext-K20/part-010.csv",
+   "bytes": 12270,
+   "sha256": "c2a69edf6da9b072a69034fd2953ccdcff7bbcabd47ef15a27f0cf1ef15c9b07"
+  },
+  {
+   "part": 11,
+   "new_sequences": 0,
+   "extended_sequences": 728,
+   "events": 1085,
+   "rows": 1085,
+   "utility": 63236,
+   "file": "SIGN/ext-K20/part-011.csv",
+   "bytes": 17469,
+   "sha256": "ca86c1e30ae112a3679f84eb3fab801985e4cef9949542cc622187f00a85fde4"
+  },
+  {
+   "part": 12,
+   "new_sequences": 0,
+   "extended_sequences": 717,
+   "events": 915,
+   "rows": 915,
+   "utility": 56752,
+   "file": "SIGN/ext-K20/part-012.csv",
+   "bytes": 14767,
+   "sha256": "0f36bcc6f906432219efa84088c5fd27565087ab4aa70d97d948b1cb6b31e7db"
+  },
+  {
+   "part": 13,
+   "new_sequences": 0,
+   "extended_sequences": 724,
+   "events": 956,
+   "rows": 956,
+   "utility": 70670,
+   "file": "SIGN/ext-K20/part-013.csv",
+   "bytes": 15473,
+   "sha256": "28a208c6baced59becc3c063dd298fd9cec966092712857c90c08941860bfc4b"
+  },
+  {
+   "part": 14,
+   "new_sequences": 0,
+   "extended_sequences": 702,
+   "events": 946,
+   "rows": 946,
+   "utility": 66634,
+   "file": "SIGN/ext-K20/part-014.csv",
+   "bytes": 15296,
+   "sha256": "bae3119809ee88ffb688ba77f0888285292fe8a05358611e8dc14ed258abd1d3"
+  },
+  {
+   "part": 15,
+   "new_sequences": 0,
+   "extended_sequences": 709,
+   "events": 899,
+   "rows": 899,
+   "utility": 59093,
+   "file": "SIGN/ext-K20/part-015.csv",
+   "bytes": 14442,
+   "sha256": "ef6622cc1ea999ece5c1dbc914d7f07330243668fce8bfe520b99065b5d08174"
+  },
+  {
+   "part": 16,
+   "new_sequences": 0,
+   "extended_sequences": 718,
+   "events": 941,
+   "rows": 941,
+   "utility": 60771,
+   "file": "SIGN/ext-K20/part-016.csv",
+   "bytes": 15069,
+   "sha256": "f1b7e5b4eae680f627202d42fdca4ffdce7720e2f1c824bb3128f777cf3b7b5f"
+  },
+  {
+   "part": 17,
+   "new_sequences": 0,
+   "extended_sequences": 721,
+   "events": 993,
+   "rows": 993,
+   "utility": 49318,
+   "file": "SIGN/ext-K20/part-017.csv",
+   "bytes": 15756,
+   "sha256": "4eed1deb470bf47d8acfb66d437d594dcc1552d45e5d2c214443b73aa166b367"
+  },
+  {
+   "part": 18,
+   "new_sequences": 0,
+   "extended_sequences": 720,
+   "events": 924,
+   "rows": 924,
+   "utility": 41294,
+   "file": "SIGN/ext-K20/part-018.csv",
+   "bytes": 14621,
+   "sha256": "893a6a746a360d05de608e3d24aa0b6517ac27d6a0d23d8dc64f038462ba14aa"
+  },
+  {
+   "part": 19,
+   "new_sequences": 0,
+   "extended_sequences": 728,
+   "events": 917,
+   "rows": 917,
+   "utility": 41268,
+   "file": "SIGN/ext-K20/part-019.csv",
+   "bytes": 14550,
+   "sha256": "ded2f710f182b00bdfce17ebd4324a1502e5a9f85824bb9533af5e2cb9f530b2"
+  },
+  {
+   "part": 20,
+   "new_sequences": 0,
+   "extended_sequences": 623,
+   "events": 637,
+   "rows": 637,
+   "utility": 29892,
+   "file": "SIGN/ext-K20/part-020.csv",
+   "bytes": 10052,
+   "sha256": "39b923758ba34e7267d80fbc7634f25707f9599c5a318082d4eb064a884b89b8"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

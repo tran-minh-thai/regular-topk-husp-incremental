@@ -1,0 +1,268 @@
+{
+ "dataset": "LEVIATHAN",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "LEVIATHAN_seq.txt",
+    "sha256": "d686b504040deead2e5bee83f223c0e33f76e1fbdac9c0a40f4650231cbefce5"
+   },
+   {
+    "name": "LEVIATHAN_eui.txt",
+    "sha256": "a201bbd2f27a280645796fdd4869a5e049dbb9cb4529b2c2d5ee8bdd34bb9d47"
+   }
+  ],
+  "full": {
+   "file": "LEVIATHAN/full.csv",
+   "bytes": 3348201,
+   "sha256": "a5b0bafdd16bc2668d51b9ab5494de4a9135a3afc789a12b5a7a224eb1005e4c"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "mix",
+ "increments": 20,
+ "initial": {
+  "sequences": 2834,
+  "events": 48426
+ },
+ "totals": {
+  "sequences": 5834,
+  "events": 197251,
+  "utility": 10502159
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 2834,
+   "extended_sequences": 0,
+   "events": 48426,
+   "rows": 48426,
+   "utility": 2468607,
+   "file": "LEVIATHAN/mix-K20/part-000.csv",
+   "bytes": 797871,
+   "sha256": "11ae0b42a0b79dfc8393bdd1c910f1969c69c2376184fd50e9913bbfcf9c76b5"
+  },
+  {
+   "part": 1,
+   "new_sequences": 150,
+   "extended_sequences": 2834,
+   "events": 8384,
+   "rows": 8384,
+   "utility": 466192,
+   "file": "LEVIATHAN/mix-K20/part-001.csv",
+   "bytes": 142727,
+   "sha256": "9e68347799a2ed642cc2a29b2ff7a9120eb51ebeced21711cf882d2b211e0c1b"
+  },
+  {
+   "part": 2,
+   "new_sequences": 150,
+   "extended_sequences": 1983,
+   "events": 7558,
+   "rows": 7558,
+   "utility": 380879,
+   "file": "LEVIATHAN/mix-K20/part-002.csv",
+   "bytes": 129405,
+   "sha256": "4e9a6d53b21e5432dc88957ffa2f89f77594c2060b23faf414be5bf1c842d88f"
+  },
+  {
+   "part": 3,
+   "new_sequences": 150,
+   "extended_sequences": 2119,
+   "events": 8281,
+   "rows": 8281,
+   "utility": 465437,
+   "file": "LEVIATHAN/mix-K20/part-003.csv",
+   "bytes": 141868,
+   "sha256": "7657f55d8d445246f2c4fe905520cde7e473d323ee7412b9f7e71c3b941bdf0e"
+  },
+  {
+   "part": 4,
+   "new_sequences": 150,
+   "extended_sequences": 1870,
+   "events": 7215,
+   "rows": 7215,
+   "utility": 432748,
+   "file": "LEVIATHAN/mix-K20/part-004.csv",
+   "bytes": 123585,
+   "sha256": "a210789958082febf7c17efee4e3feb896f3e45103dfa726f1e1a0dc4013e749"
+  },
+  {
+   "part": 5,
+   "new_sequences": 150,
+   "extended_sequences": 1986,
+   "events": 7540,
+   "rows": 7540,
+   "utility": 414204,
+   "file": "LEVIATHAN/mix-K20/part-005.csv",
+   "bytes": 129127,
+   "sha256": "916d60e69a66ddec12892512eb002c56985f52ec7ba015c581c376f6ef7e831b"
+  },
+  {
+   "part": 6,
+   "new_sequences": 150,
+   "extended_sequences": 2138,
+   "events": 7721,
+   "rows": 7721,
+   "utility": 423387,
+   "file": "LEVIATHAN/mix-K20/part-006.csv",
+   "bytes": 132243,
+   "sha256": "b96fc17a4ba06c7d3c642aa476a01ea510267be2698bb9330e29c2048a47b747"
+  },
+  {
+   "part": 7,
+   "new_sequences": 150,
+   "extended_sequences": 2025,
+   "events": 7598,
+   "rows": 7598,
+   "utility": 426347,
+   "file": "LEVIATHAN/mix-K20/part-007.csv",
+   "bytes": 130270,
+   "sha256": "1cb9d32c9aee29b8bef1139b0e1c5a5d92ce469e6cbe7e52a597d21677bc7b34"
+  },
+  {
+   "part": 8,
+   "new_sequences": 150,
+   "extended_sequences": 1879,
+   "events": 7429,
+   "rows": 7429,
+   "utility": 405046,
+   "file": "LEVIATHAN/mix-K20/part-008.csv",
+   "bytes": 127529,
+   "sha256": "a337de2f3e5add1e856f5d4247e979333e4efa02df263c5f333ef676fbe4bf22"
+  },
+  {
+   "part": 9,
+   "new_sequences": 150,
+   "extended_sequences": 2222,
+   "events": 7341,
+   "rows": 7341,
+   "utility": 374456,
+   "file": "LEVIATHAN/mix-K20/part-009.csv",
+   "bytes": 125694,
+   "sha256": "d2c21ea626b81a315a39cd1f518d817e1067047b0867bdb0806be7f156be3105"
+  },
+  {
+   "part": 10,
+   "new_sequences": 150,
+   "extended_sequences": 1487,
+   "events": 7146,
+   "rows": 7146,
+   "utility": 382375,
+   "file": "LEVIATHAN/mix-K20/part-010.csv",
+   "bytes": 122901,
+   "sha256": "2d416579b7286d73a5f789969562a5ea897300c0e452f925c6db5160ece93dce"
+  },
+  {
+   "part": 11,
+   "new_sequences": 150,
+   "extended_sequences": 2450,
+   "events": 8067,
+   "rows": 8067,
+   "utility": 422104,
+   "file": "LEVIATHAN/mix-K20/part-011.csv",
+   "bytes": 138320,
+   "sha256": "1e71447ef5cb5c2d7a2a1406c02afc27b1c166158ba98caf03c6915df70b59e6"
+  },
+  {
+   "part": 12,
+   "new_sequences": 150,
+   "extended_sequences": 1854,
+   "events": 6554,
+   "rows": 6554,
+   "utility": 337814,
+   "file": "LEVIATHAN/mix-K20/part-012.csv",
+   "bytes": 112208,
+   "sha256": "24eac9eff02312d35cd515e4a7ff0c74d21f0dacd53e01ecdba2fbc414523ca7"
+  },
+  {
+   "part": 13,
+   "new_sequences": 150,
+   "extended_sequences": 2247,
+   "events": 7191,
+   "rows": 7191,
+   "utility": 386731,
+   "file": "LEVIATHAN/mix-K20/part-013.csv",
+   "bytes": 123198,
+   "sha256": "b9ad97014d6e038760877e363535a352ba043d2e68898c639f1dff9b4ebb5092"
+  },
+  {
+   "part": 14,
+   "new_sequences": 150,
+   "extended_sequences": 1870,
+   "events": 6837,
+   "rows": 6837,
+   "utility": 368940,
+   "file": "LEVIATHAN/mix-K20/part-014.csv",
+   "bytes": 117048,
+   "sha256": "0dc23dc6f78de04f3bbc5b997aa485d38bc549b92d5df1250242d425c352169b"
+  },
+  {
+   "part": 15,
+   "new_sequences": 150,
+   "extended_sequences": 1832,
+   "events": 7796,
+   "rows": 7796,
+   "utility": 418668,
+   "file": "LEVIATHAN/mix-K20/part-015.csv",
+   "bytes": 133836,
+   "sha256": "bfd8d0c8c55223f74054ab41f175dd998b426e3629920064e66d1ace6047f2a9"
+  },
+  {
+   "part": 16,
+   "new_sequences": 150,
+   "extended_sequences": 2079,
+   "events": 7422,
+   "rows": 7422,
+   "utility": 382877,
+   "file": "LEVIATHAN/mix-K20/part-016.csv",
+   "bytes": 127026,
+   "sha256": "7ddef3fd5bddd65798a8c3375f8d8c8c1da1657d254b0c2f581490f718a45320"
+  },
+  {
+   "part": 17,
+   "new_sequences": 150,
+   "extended_sequences": 2238,
+   "events": 7815,
+   "rows": 7815,
+   "utility": 416994,
+   "file": "LEVIATHAN/mix-K20/part-017.csv",
+   "bytes": 133989,
+   "sha256": "d36d4a7db69dbe9b7985a10bb843ce09f7936f3db36e5862b2fb628953280c25"
+  },
+  {
+   "part": 18,
+   "new_sequences": 150,
+   "extended_sequences": 1964,
+   "events": 7609,
+   "rows": 7609,
+   "utility": 389394,
+   "file": "LEVIATHAN/mix-K20/part-018.csv",
+   "bytes": 130602,
+   "sha256": "bf6339d25738f0c8045ee2192fe204ff954167c50e62c5659d1b816a24705d2b"
+  },
+  {
+   "part": 19,
+   "new_sequences": 150,
+   "extended_sequences": 2138,
+   "events": 7572,
+   "rows": 7572,
+   "utility": 423769,
+   "file": "LEVIATHAN/mix-K20/part-019.csv",
+   "bytes": 130496,
+   "sha256": "31192455bada2c79c708afa4d22e25ccd1afa669d87537fa2c1c7509ce94efa5"
+  },
+  {
+   "part": 20,
+   "new_sequences": 150,
+   "extended_sequences": 875,
+   "events": 5749,
+   "rows": 5749,
+   "utility": 315190,
+   "file": "LEVIATHAN/mix-K20/part-020.csv",
+   "bytes": 99278,
+   "sha256": "319522f50cc569fc953f83b23f86da440726421a6c93a9018be4707bf95e6325"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

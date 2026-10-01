@@ -1,0 +1,158 @@
+{
+ "dataset": "LEVIATHAN",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "LEVIATHAN_seq.txt",
+    "sha256": "d686b504040deead2e5bee83f223c0e33f76e1fbdac9c0a40f4650231cbefce5"
+   },
+   {
+    "name": "LEVIATHAN_eui.txt",
+    "sha256": "a201bbd2f27a280645796fdd4869a5e049dbb9cb4529b2c2d5ee8bdd34bb9d47"
+   }
+  ],
+  "full": {
+   "file": "LEVIATHAN/full.csv",
+   "bytes": 3348201,
+   "sha256": "a5b0bafdd16bc2668d51b9ab5494de4a9135a3afc789a12b5a7a224eb1005e4c"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "new",
+ "increments": 10,
+ "initial": {
+  "sequences": 2834,
+  "events": 95410
+ },
+ "totals": {
+  "sequences": 5834,
+  "events": 197251,
+  "utility": 10502159
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 2834,
+   "extended_sequences": 0,
+   "events": 95410,
+   "rows": 95410,
+   "utility": 4960437,
+   "file": "LEVIATHAN/new-K10/part-000.csv",
+   "bytes": 1598605,
+   "sha256": "f15737ab2a93be881bf1e2c29856e8797b8d9b2f5938b3f480ed240623bd583c"
+  },
+  {
+   "part": 1,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10021,
+   "rows": 10021,
+   "utility": 539360,
+   "file": "LEVIATHAN/new-K10/part-001.csv",
+   "bytes": 171846,
+   "sha256": "9aae661dd4a010880b41c5dc7c84ac4c0a0bb00da010e9945b0dc46b394a5b23"
+  },
+  {
+   "part": 2,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10899,
+   "rows": 10899,
+   "utility": 645418,
+   "file": "LEVIATHAN/new-K10/part-002.csv",
+   "bytes": 187412,
+   "sha256": "c4caa325f110c7e9ea9dbf05283fdcc30399becd43df9be342e1030f5e312906"
+  },
+  {
+   "part": 3,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10408,
+   "rows": 10408,
+   "utility": 588297,
+   "file": "LEVIATHAN/new-K10/part-003.csv",
+   "bytes": 178885,
+   "sha256": "2001ee99eb5dd95e94c91ace4b119b3183860a08b420b9592839493c6d4b49e1"
+  },
+  {
+   "part": 4,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10490,
+   "rows": 10490,
+   "utility": 597197,
+   "file": "LEVIATHAN/new-K10/part-004.csv",
+   "bytes": 180568,
+   "sha256": "28a320544275905d3066ac806611ad93831efb3ae1d2b1392fc33fc6a8477c0b"
+  },
+  {
+   "part": 5,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10204,
+   "rows": 10204,
+   "utility": 543162,
+   "file": "LEVIATHAN/new-K10/part-005.csv",
+   "bytes": 175654,
+   "sha256": "846ed0b9117e257998747224e29f2b1ae3b734987dbfd85a6d8d7728ead93fba"
+  },
+  {
+   "part": 6,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 9503,
+   "rows": 9503,
+   "utility": 488299,
+   "file": "LEVIATHAN/new-K10/part-006.csv",
+   "bytes": 163315,
+   "sha256": "f7d0e3ce1350fea5ffed77a9a166f3983af20199137bf89c7650a28268726688"
+  },
+  {
+   "part": 7,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 9182,
+   "rows": 9182,
+   "utility": 505111,
+   "file": "LEVIATHAN/new-K10/part-007.csv",
+   "bytes": 157691,
+   "sha256": "1c4e135406dcfd3fc1cf5107be4eede0669c8ceeef31c722881407d7a482557b"
+  },
+  {
+   "part": 8,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10674,
+   "rows": 10674,
+   "utility": 558176,
+   "file": "LEVIATHAN/new-K10/part-008.csv",
+   "bytes": 183456,
+   "sha256": "73adfd96f9288965a156016789ef3f39f01b1833739ed9f9302012d29e2ce939"
+  },
+  {
+   "part": 9,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 10518,
+   "rows": 10518,
+   "utility": 542444,
+   "file": "LEVIATHAN/new-K10/part-009.csv",
+   "bytes": 180501,
+   "sha256": "840a536efa6aee8a8179330f603b484976a2d0632246ed77a25911cc58dbac70"
+  },
+  {
+   "part": 10,
+   "new_sequences": 300,
+   "extended_sequences": 0,
+   "events": 9942,
+   "rows": 9942,
+   "utility": 534258,
+   "file": "LEVIATHAN/new-K10/part-010.csv",
+   "bytes": 170778,
+   "sha256": "75e01620176bbff68398f2630228786155e88602a68395c7052f9e028b81dcd7"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

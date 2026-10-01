@@ -1,0 +1,598 @@
+{
+ "dataset": "FIFA",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "FIFA_seq.txt",
+    "sha256": "39abf6507d035466017a3726d1a93b3fcc2ae2783e1a1046634614c9d2dad13a"
+   },
+   {
+    "name": "FIFA_eui.txt",
+    "sha256": "a1d1548817fd1c3002712bb23734a92388914aa0cdb769faf517ecf6d102f5a0"
+   }
+  ],
+  "full": {
+   "file": "FIFA/full.csv",
+   "bytes": 12906526,
+   "sha256": "578bd0dd70d80b11419371968592d84797a6e058d2621230540f2a553129d3ba"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "new",
+ "increments": 50,
+ "initial": {
+  "sequences": 10450,
+  "events": 383081
+ },
+ "totals": {
+  "sequences": 20450,
+  "events": 741092,
+  "utility": 42781841
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 10450,
+   "extended_sequences": 0,
+   "events": 383081,
+   "rows": 383081,
+   "utility": 22085287,
+   "file": "FIFA/new-K50/part-000.csv",
+   "bytes": 6478965,
+   "sha256": "9f692926c31ed9a117284667bd1cec478c95ef3ee1c1f34e54bcdf0a19b563c3"
+  },
+  {
+   "part": 1,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7723,
+   "rows": 7723,
+   "utility": 443954,
+   "file": "FIFA/new-K50/part-001.csv",
+   "bytes": 139006,
+   "sha256": "94780acf2511a37b894210952bd89704e8aba992144f4d75e721767b8f59658c"
+  },
+  {
+   "part": 2,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7794,
+   "rows": 7794,
+   "utility": 453691,
+   "file": "FIFA/new-K50/part-002.csv",
+   "bytes": 140183,
+   "sha256": "40d39280c35f000f4d0dc256048195bfbc737fff8035e3f7961ef78a35582087"
+  },
+  {
+   "part": 3,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7535,
+   "rows": 7535,
+   "utility": 452538,
+   "file": "FIFA/new-K50/part-003.csv",
+   "bytes": 135764,
+   "sha256": "c3b5f7a378be3d360bd07eb5414069a292e921619397c14cc3de3547672eb5a2"
+  },
+  {
+   "part": 4,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6302,
+   "rows": 6302,
+   "utility": 364127,
+   "file": "FIFA/new-K50/part-004.csv",
+   "bytes": 112997,
+   "sha256": "9019aa68bc95c7d55859ef85e852c36c1b21c5ee385b62d0762b016b9ae0bea7"
+  },
+  {
+   "part": 5,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7256,
+   "rows": 7256,
+   "utility": 413894,
+   "file": "FIFA/new-K50/part-005.csv",
+   "bytes": 130276,
+   "sha256": "c7d25cf89a95a76bece5855174170811589dd6148ac6159d2b2f130272e168a5"
+  },
+  {
+   "part": 6,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7381,
+   "rows": 7381,
+   "utility": 424438,
+   "file": "FIFA/new-K50/part-006.csv",
+   "bytes": 132466,
+   "sha256": "e5f97ef1d250e7969f81b14eb52936a0d3807d7e35ca27dc449d3ee61c0c340c"
+  },
+  {
+   "part": 7,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6890,
+   "rows": 6890,
+   "utility": 396837,
+   "file": "FIFA/new-K50/part-007.csv",
+   "bytes": 123017,
+   "sha256": "0dc91bd2897a9ea6d5ca9b0e6544be108aea6b68195dcf6445a42bed9256cde3"
+  },
+  {
+   "part": 8,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6946,
+   "rows": 6946,
+   "utility": 400062,
+   "file": "FIFA/new-K50/part-008.csv",
+   "bytes": 124409,
+   "sha256": "dad1cef833d4c1dba608cce10e137f13503a031023eae77e8919df958c74d41a"
+  },
+  {
+   "part": 9,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7405,
+   "rows": 7405,
+   "utility": 417777,
+   "file": "FIFA/new-K50/part-009.csv",
+   "bytes": 133244,
+   "sha256": "f28a55e5fee2ea302b83ba0629df2224228199c0ddea7604a1ae75d895e1b840"
+  },
+  {
+   "part": 10,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7939,
+   "rows": 7939,
+   "utility": 448307,
+   "file": "FIFA/new-K50/part-010.csv",
+   "bytes": 142768,
+   "sha256": "41254ecd4f3e2400eacf31b4c3370b14b839a597527a0951b9fb780a79e912a8"
+  },
+  {
+   "part": 11,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7826,
+   "rows": 7826,
+   "utility": 446564,
+   "file": "FIFA/new-K50/part-011.csv",
+   "bytes": 140676,
+   "sha256": "9609517cf8d737f88753c2b3ea84062ed04c6510c9daff8d397c34d9a94491dc"
+  },
+  {
+   "part": 12,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6764,
+   "rows": 6764,
+   "utility": 393667,
+   "file": "FIFA/new-K50/part-012.csv",
+   "bytes": 121701,
+   "sha256": "aea12854d5ce2cccbb161e917f2302b9b9ac3c1413e107af0edfee34ef0f1a47"
+  },
+  {
+   "part": 13,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7669,
+   "rows": 7669,
+   "utility": 430210,
+   "file": "FIFA/new-K50/part-013.csv",
+   "bytes": 137910,
+   "sha256": "f92b767a722db5c031939e46c57113e21caa57b9d78ef8f4d2f15c41bb94ec72"
+  },
+  {
+   "part": 14,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7834,
+   "rows": 7834,
+   "utility": 456149,
+   "file": "FIFA/new-K50/part-014.csv",
+   "bytes": 141373,
+   "sha256": "390958d5a277f8a95f4f851cd1d912d78aa65b149c1a33b3c329210a0bc25f16"
+  },
+  {
+   "part": 15,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7197,
+   "rows": 7197,
+   "utility": 408229,
+   "file": "FIFA/new-K50/part-015.csv",
+   "bytes": 129554,
+   "sha256": "6e45376381a6ac5a0a1a02f58888a1e9c4593cae78e02c681f7279294cb8bdc8"
+  },
+  {
+   "part": 16,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7915,
+   "rows": 7915,
+   "utility": 447240,
+   "file": "FIFA/new-K50/part-016.csv",
+   "bytes": 142193,
+   "sha256": "e4b79a536fe3586846b71024de8e36e9029ce7fcef0fdb885fad07bf2fb570b5"
+  },
+  {
+   "part": 17,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7240,
+   "rows": 7240,
+   "utility": 412953,
+   "file": "FIFA/new-K50/part-017.csv",
+   "bytes": 129776,
+   "sha256": "ca5f19c4d9070e6792e4cef1d7221443adcfbd0b28938e876a77e3d8d565c2ed"
+  },
+  {
+   "part": 18,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7712,
+   "rows": 7712,
+   "utility": 449758,
+   "file": "FIFA/new-K50/part-018.csv",
+   "bytes": 139087,
+   "sha256": "fa8f1c907b13373fe0418dc22c4e1264c4437b0fdd310501a5e12ea06c7f34d4"
+  },
+  {
+   "part": 19,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7133,
+   "rows": 7133,
+   "utility": 414105,
+   "file": "FIFA/new-K50/part-019.csv",
+   "bytes": 128106,
+   "sha256": "ed8477609f0443b4511a1193c9f8429f0b6822358ed666d5c39e8a5170762983"
+  },
+  {
+   "part": 20,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6811,
+   "rows": 6811,
+   "utility": 392612,
+   "file": "FIFA/new-K50/part-020.csv",
+   "bytes": 122181,
+   "sha256": "4c8b2a5472d2e0129aed7ff941464dede89f51f3a58fad886e6c458e32d806dc"
+  },
+  {
+   "part": 21,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6801,
+   "rows": 6801,
+   "utility": 399328,
+   "file": "FIFA/new-K50/part-021.csv",
+   "bytes": 121889,
+   "sha256": "a0243614beeebac1d01adc0403b2fc5bb1660f8fc8fd82631e9430936a808ce5"
+  },
+  {
+   "part": 22,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7090,
+   "rows": 7090,
+   "utility": 406512,
+   "file": "FIFA/new-K50/part-022.csv",
+   "bytes": 127409,
+   "sha256": "d91965c06fa12c88e74f23d94235e2932a3d9cf71f7c16c3c87bd9dd3d1beb7b"
+  },
+  {
+   "part": 23,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7065,
+   "rows": 7065,
+   "utility": 409654,
+   "file": "FIFA/new-K50/part-023.csv",
+   "bytes": 126775,
+   "sha256": "ba52305590721296aa571446fcf64fffab5912066eda0dfe6a36887c6492697b"
+  },
+  {
+   "part": 24,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6889,
+   "rows": 6889,
+   "utility": 403508,
+   "file": "FIFA/new-K50/part-024.csv",
+   "bytes": 123755,
+   "sha256": "ecc855adc85012be57515f141556bd867434c267ea63061bd1074599062e2849"
+  },
+  {
+   "part": 25,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6819,
+   "rows": 6819,
+   "utility": 397525,
+   "file": "FIFA/new-K50/part-025.csv",
+   "bytes": 122352,
+   "sha256": "c8d5e81d391a54d3b40179247235ef09d914da11a5d8ab28db413c3334850077"
+  },
+  {
+   "part": 26,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7625,
+   "rows": 7625,
+   "utility": 431839,
+   "file": "FIFA/new-K50/part-026.csv",
+   "bytes": 137137,
+   "sha256": "bed01b2c53d7ca5c411863fbdef588f3e0510f067264a26b0056eb318f855b5f"
+  },
+  {
+   "part": 27,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6944,
+   "rows": 6944,
+   "utility": 400181,
+   "file": "FIFA/new-K50/part-027.csv",
+   "bytes": 124396,
+   "sha256": "e0b77cdbd8d0a640c334136c1d21fab4ff88ee4c65ac5ca804d12fa7fcfd4ac6"
+  },
+  {
+   "part": 28,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7208,
+   "rows": 7208,
+   "utility": 419037,
+   "file": "FIFA/new-K50/part-028.csv",
+   "bytes": 129556,
+   "sha256": "0ce63102b65fe5cc2f5bd97de3a8b6e2e739cbe81d56c3b72f47d8b90e73513e"
+  },
+  {
+   "part": 29,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6732,
+   "rows": 6732,
+   "utility": 386863,
+   "file": "FIFA/new-K50/part-029.csv",
+   "bytes": 120708,
+   "sha256": "0adb173556b9ded55de7bf28ee63304d36a4cba1b67ce793253710d629e2fb30"
+  },
+  {
+   "part": 30,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7244,
+   "rows": 7244,
+   "utility": 412487,
+   "file": "FIFA/new-K50/part-030.csv",
+   "bytes": 130205,
+   "sha256": "496994010d246d564bd5cd41a9ea773dc84df6d8f7d469c6aca8a1a560f5c18a"
+  },
+  {
+   "part": 31,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7678,
+   "rows": 7678,
+   "utility": 445998,
+   "file": "FIFA/new-K50/part-031.csv",
+   "bytes": 137907,
+   "sha256": "faa7752d8c196cb34c0c5513dec20e22e45d6b687d5b2d22d4d71592c9b84b86"
+  },
+  {
+   "part": 32,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7094,
+   "rows": 7094,
+   "utility": 409938,
+   "file": "FIFA/new-K50/part-032.csv",
+   "bytes": 127396,
+   "sha256": "d442e9d3ce7869773d059b6e974ab127040c0e1668b9badf1602b5e25fb898e1"
+  },
+  {
+   "part": 33,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7123,
+   "rows": 7123,
+   "utility": 398769,
+   "file": "FIFA/new-K50/part-033.csv",
+   "bytes": 128125,
+   "sha256": "8fe5fa1bbabd931b54fd48f67f967146db1810ff8d2be8fbe67de1200ed723bb"
+  },
+  {
+   "part": 34,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6614,
+   "rows": 6614,
+   "utility": 385673,
+   "file": "FIFA/new-K50/part-034.csv",
+   "bytes": 118138,
+   "sha256": "5bf0e9bbf9c729c695bb239d3ea23a2ce41de1baf172a756f228d6b862dd5de4"
+  },
+  {
+   "part": 35,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6858,
+   "rows": 6858,
+   "utility": 385521,
+   "file": "FIFA/new-K50/part-035.csv",
+   "bytes": 123163,
+   "sha256": "3ac6b49129b7508839400659a58c7f7969fa1eb87fe8d5b11cc200a052c8a807"
+  },
+  {
+   "part": 36,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6238,
+   "rows": 6238,
+   "utility": 367683,
+   "file": "FIFA/new-K50/part-036.csv",
+   "bytes": 111544,
+   "sha256": "1e127f920fc025ae7f33190a2185a2499c2c716473686aa554d2ea48d97e294a"
+  },
+  {
+   "part": 37,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7217,
+   "rows": 7217,
+   "utility": 416941,
+   "file": "FIFA/new-K50/part-037.csv",
+   "bytes": 129648,
+   "sha256": "147e5dc37f9357f8ffcaeb6313a949721c7326e6ffddf87f67dcd7156dfa9b40"
+  },
+  {
+   "part": 38,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7346,
+   "rows": 7346,
+   "utility": 427355,
+   "file": "FIFA/new-K50/part-038.csv",
+   "bytes": 132136,
+   "sha256": "e8eeef92a940d14192b5926b9be4217b06cd62c628073413ecac7a639e25374e"
+  },
+  {
+   "part": 39,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7236,
+   "rows": 7236,
+   "utility": 420875,
+   "file": "FIFA/new-K50/part-039.csv",
+   "bytes": 130290,
+   "sha256": "b56d1b7a427ce75d31bfbca1b22c3c63b27904a91aee80aaa13b5592effd99eb"
+  },
+  {
+   "part": 40,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7194,
+   "rows": 7194,
+   "utility": 425644,
+   "file": "FIFA/new-K50/part-040.csv",
+   "bytes": 129364,
+   "sha256": "97c1ddda0c2634be8577a023072bfe9c38053d5d04b4dd08945dc223c07d235d"
+  },
+  {
+   "part": 41,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6623,
+   "rows": 6623,
+   "utility": 376364,
+   "file": "FIFA/new-K50/part-041.csv",
+   "bytes": 118738,
+   "sha256": "f8c8cc38a8cb034a7faba7c9566092d82955ff4f8ceeb66643daa5cec1a30ad7"
+  },
+  {
+   "part": 42,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7400,
+   "rows": 7400,
+   "utility": 437907,
+   "file": "FIFA/new-K50/part-042.csv",
+   "bytes": 132726,
+   "sha256": "a14a02c4f683788e69e1ec631214d3270a54b73293f5daf37da039f9978f5022"
+  },
+  {
+   "part": 43,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7309,
+   "rows": 7309,
+   "utility": 426677,
+   "file": "FIFA/new-K50/part-043.csv",
+   "bytes": 131516,
+   "sha256": "1811a005eace71c68d9651ac7c4aa6a579d1410d47c19dca2ba2985793f174fa"
+  },
+  {
+   "part": 44,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7241,
+   "rows": 7241,
+   "utility": 434619,
+   "file": "FIFA/new-K50/part-044.csv",
+   "bytes": 130245,
+   "sha256": "e4834e1bc0d1a7b255f9f9dc008af1d338108e8dcd62efa09ad61845902669c3"
+  },
+  {
+   "part": 45,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6593,
+   "rows": 6593,
+   "utility": 380967,
+   "file": "FIFA/new-K50/part-045.csv",
+   "bytes": 118209,
+   "sha256": "1401ed44bd475537b8dd91af4085a9af3b871cda3376b1f6ffa2d7c99ca77b75"
+  },
+  {
+   "part": 46,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7305,
+   "rows": 7305,
+   "utility": 428937,
+   "file": "FIFA/new-K50/part-046.csv",
+   "bytes": 131660,
+   "sha256": "346492522d6f326027966ddac38a82ec7ceb45f524ab01a4446afc9d0f72458f"
+  },
+  {
+   "part": 47,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6644,
+   "rows": 6644,
+   "utility": 385151,
+   "file": "FIFA/new-K50/part-047.csv",
+   "bytes": 119234,
+   "sha256": "0e4fcb5579d6dd52fef73c70c89c0175e453a062e6dc22b6767c4ffa9c4acd86"
+  },
+  {
+   "part": 48,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7090,
+   "rows": 7090,
+   "utility": 409355,
+   "file": "FIFA/new-K50/part-048.csv",
+   "bytes": 127399,
+   "sha256": "86428e4c71735e7cf81720dbc14325d0d89aa06bc9a3157921b92b1dd1a8f274"
+  },
+  {
+   "part": 49,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 7301,
+   "rows": 7301,
+   "utility": 433188,
+   "file": "FIFA/new-K50/part-049.csv",
+   "bytes": 130949,
+   "sha256": "0a856c10018d586dd5b81f9bb8cda91fadbdb3de3eec1e395c1063591284047b"
+  },
+  {
+   "part": 50,
+   "new_sequences": 200,
+   "extended_sequences": 0,
+   "events": 6218,
+   "rows": 6218,
+   "utility": 364946,
+   "file": "FIFA/new-K50/part-050.csv",
+   "bytes": 110855,
+   "sha256": "e47a8b50eb9d6e53a1a6568795121b5e574da716b54ab49d89c343f05e276e27"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

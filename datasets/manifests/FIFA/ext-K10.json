@@ -1,0 +1,158 @@
+{
+ "dataset": "FIFA",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "FIFA_seq.txt",
+    "sha256": "39abf6507d035466017a3726d1a93b3fcc2ae2783e1a1046634614c9d2dad13a"
+   },
+   {
+    "name": "FIFA_eui.txt",
+    "sha256": "a1d1548817fd1c3002712bb23734a92388914aa0cdb769faf517ecf6d102f5a0"
+   }
+  ],
+  "full": {
+   "file": "FIFA/full.csv",
+   "bytes": 12906526,
+   "sha256": "578bd0dd70d80b11419371968592d84797a6e058d2621230540f2a553129d3ba"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "ext",
+ "increments": 10,
+ "initial": {
+  "sequences": 20450,
+  "events": 375787
+ },
+ "totals": {
+  "sequences": 20450,
+  "events": 741092,
+  "utility": 42781841
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 20450,
+   "extended_sequences": 0,
+   "events": 375787,
+   "rows": 375787,
+   "utility": 23549915,
+   "file": "FIFA/ext-K10/part-000.csv",
+   "bytes": 6421984,
+   "sha256": "fb5cad5c83d0ffbe5f45c2c3c15a168bfcfc33bd96c403b02218c5d6b5d2d2f5"
+  },
+  {
+   "part": 1,
+   "new_sequences": 0,
+   "extended_sequences": 20450,
+   "events": 45530,
+   "rows": 45530,
+   "utility": 2427157,
+   "file": "FIFA/ext-K10/part-001.csv",
+   "bytes": 796960,
+   "sha256": "e49f3784c2485eb40ffd2953b3b223d51ffa8107b27e1bd6298675ee6e0014fc"
+  },
+  {
+   "part": 2,
+   "new_sequences": 0,
+   "extended_sequences": 17006,
+   "events": 35034,
+   "rows": 35034,
+   "utility": 1850562,
+   "file": "FIFA/ext-K10/part-002.csv",
+   "bytes": 618022,
+   "sha256": "d6305ac5ed8b25a41bdac74a49a40b97b9e764e9eada42fbc5c5ac83c967439d"
+  },
+  {
+   "part": 3,
+   "new_sequences": 0,
+   "extended_sequences": 19108,
+   "events": 38615,
+   "rows": 38615,
+   "utility": 2048416,
+   "file": "FIFA/ext-K10/part-003.csv",
+   "bytes": 681118,
+   "sha256": "a53b9f48949d24645ae87c1cd8d0521adfe66a880bb0f98235abc93ee6e6492d"
+  },
+  {
+   "part": 4,
+   "new_sequences": 0,
+   "extended_sequences": 16009,
+   "events": 34436,
+   "rows": 34436,
+   "utility": 1770080,
+   "file": "FIFA/ext-K10/part-004.csv",
+   "bytes": 611452,
+   "sha256": "fad382bbf5aa2df9d34cdf9312df90a47fd115b3d1fa4faf8866a64d064c3acc"
+  },
+  {
+   "part": 5,
+   "new_sequences": 0,
+   "extended_sequences": 16900,
+   "events": 34119,
+   "rows": 34119,
+   "utility": 1814560,
+   "file": "FIFA/ext-K10/part-005.csv",
+   "bytes": 606018,
+   "sha256": "b328407c58272efaa14b399f9032d77f0c5d82867cdbcfd384ccf91e17a76302"
+  },
+  {
+   "part": 6,
+   "new_sequences": 0,
+   "extended_sequences": 18426,
+   "events": 39120,
+   "rows": 39120,
+   "utility": 2110755,
+   "file": "FIFA/ext-K10/part-006.csv",
+   "bytes": 697525,
+   "sha256": "83b43ce99e7308a71f0bb58780bc2314b665ba84825d783f1e61822e8eed1c46"
+  },
+  {
+   "part": 7,
+   "new_sequences": 0,
+   "extended_sequences": 18033,
+   "events": 37950,
+   "rows": 37950,
+   "utility": 1985607,
+   "file": "FIFA/ext-K10/part-007.csv",
+   "bytes": 676501,
+   "sha256": "12fe8a1d434f9a3dbcf9c15b7576b8ea6ee8588cedefc64115b683573eea4b5b"
+  },
+  {
+   "part": 8,
+   "new_sequences": 0,
+   "extended_sequences": 17084,
+   "events": 35101,
+   "rows": 35101,
+   "utility": 1832045,
+   "file": "FIFA/ext-K10/part-008.csv",
+   "bytes": 626280,
+   "sha256": "7d061f17986c24424b8008867e26f3e4e5e0a8c541d3cf000e34c749a895f6a3"
+  },
+  {
+   "part": 9,
+   "new_sequences": 0,
+   "extended_sequences": 19030,
+   "events": 38548,
+   "rows": 38548,
+   "utility": 1987161,
+   "file": "FIFA/ext-K10/part-009.csv",
+   "bytes": 689578,
+   "sha256": "a2bfd16cfd6ed6e1e8455a9046ce20d890ac550194073b702e934402579c41aa"
+  },
+  {
+   "part": 10,
+   "new_sequences": 0,
+   "extended_sequences": 13337,
+   "events": 26852,
+   "rows": 26852,
+   "utility": 1405583,
+   "file": "FIFA/ext-K10/part-010.csv",
+   "bytes": 481598,
+   "sha256": "38e7404d5eb5e6f300648e543d83452c4174b730940a55efe394710ae8032444"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

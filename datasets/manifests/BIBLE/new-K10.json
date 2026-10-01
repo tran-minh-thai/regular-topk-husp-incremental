@@ -1,0 +1,158 @@
+{
+ "dataset": "BIBLE",
+ "source": {
+  "release": "v1.2.1-measured-quantity",
+  "files": [
+   {
+    "name": "BIBLE_seq.txt",
+    "sha256": "8030ba1631d776e2b94592f5be9d6cac775c2613afb23084c80401443b65a51f"
+   },
+   {
+    "name": "BIBLE_eui.txt",
+    "sha256": "d7b2f5e8cc21b2b080a8a366c723f4c34515035b58a84683ab79194ae48a9377"
+   }
+  ],
+  "full": {
+   "file": "BIBLE/full.csv",
+   "bytes": 14030938,
+   "sha256": "3000ecdeec24b32e5569a9faf23150125d7e45a779a0fee754865f10d082f9dc"
+  }
+ },
+ "filters_and_drops": {},
+ "protocol": "new",
+ "increments": 10,
+ "initial": {
+  "sequences": 21369,
+  "events": 459575
+ },
+ "totals": {
+  "sequences": 36369,
+  "events": 787066,
+  "utility": 35550162
+ },
+ "parts": [
+  {
+   "part": 0,
+   "new_sequences": 21369,
+   "extended_sequences": 0,
+   "events": 459575,
+   "rows": 459575,
+   "utility": 20857125,
+   "file": "BIBLE/new-K10/part-000.csv",
+   "bytes": 8082067,
+   "sha256": "f723593ab390f328a5d0dd7611c7ddd68dbf30a908dc81c08c3501e19171fd2c"
+  },
+  {
+   "part": 1,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 30547,
+   "rows": 30547,
+   "utility": 1339960,
+   "file": "BIBLE/new-K10/part-001.csv",
+   "bytes": 553950,
+   "sha256": "ca3e9cac3f3cca9e7695d099798f770cec28eafd122e3cdf5583ebc25c726912"
+  },
+  {
+   "part": 2,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 36654,
+   "rows": 36654,
+   "utility": 1688499,
+   "file": "BIBLE/new-K10/part-002.csv",
+   "bytes": 667988,
+   "sha256": "5472f9c25ea53ac3f6b0e26ad03a029725824e4e398e9c299c5f1378c24987c5"
+  },
+  {
+   "part": 3,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 37480,
+   "rows": 37480,
+   "utility": 1686971,
+   "file": "BIBLE/new-K10/part-003.csv",
+   "bytes": 683508,
+   "sha256": "069f3cd7b37256f9415da85775681634a37b563fcf0c3e335122ee945f12799a"
+  },
+  {
+   "part": 4,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 32266,
+   "rows": 32266,
+   "utility": 1456647,
+   "file": "BIBLE/new-K10/part-004.csv",
+   "bytes": 586516,
+   "sha256": "47f7159c42b663dc082fc0f1b01ed3a1913f93eeffadc1baa7fe574663934347"
+  },
+  {
+   "part": 5,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 31899,
+   "rows": 31899,
+   "utility": 1407509,
+   "file": "BIBLE/new-K10/part-005.csv",
+   "bytes": 579300,
+   "sha256": "98cb6785684041bc7fd44e64fb24f790cb53314daaa30d81fd3c71caf67d5d45"
+  },
+  {
+   "part": 6,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 30601,
+   "rows": 30601,
+   "utility": 1342928,
+   "file": "BIBLE/new-K10/part-006.csv",
+   "bytes": 554770,
+   "sha256": "17ae6f5a25a20e4747a68fe8bfa23f8b961b1244aafe14094a869fc7e09366e2"
+  },
+  {
+   "part": 7,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 28160,
+   "rows": 28160,
+   "utility": 1231536,
+   "file": "BIBLE/new-K10/part-007.csv",
+   "bytes": 509102,
+   "sha256": "2ac8ce5e97268badd00e1f64b7786623b826af1f6e6222af5c872d924d3723f4"
+  },
+  {
+   "part": 8,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 33074,
+   "rows": 33074,
+   "utility": 1459588,
+   "file": "BIBLE/new-K10/part-008.csv",
+   "bytes": 601334,
+   "sha256": "316569436c5310e6517021b507d8801a95d04d711f7575eb5f3e87c3a87147d9"
+  },
+  {
+   "part": 9,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 32071,
+   "rows": 32071,
+   "utility": 1497199,
+   "file": "BIBLE/new-K10/part-009.csv",
+   "bytes": 581201,
+   "sha256": "ea5bdb4588df0a2bd30ccc2dc09b9a5fd870854148bcf0b54b417866922f3637"
+  },
+  {
+   "part": 10,
+   "new_sequences": 1500,
+   "extended_sequences": 0,
+   "events": 34739,
+   "rows": 34739,
+   "utility": 1582200,
+   "file": "BIBLE/new-K10/part-010.csv",
+   "bytes": 631712,
+   "sha256": "78af96c29b9ab7ce2e5c990cf8633d4f794cf66e9704e40746b4c71271c3e739"
+  }
+ ],
+ "tool_sha256": "8f11279d9c57c6f941d9e731ff31813ad60a8fb72bdbd8bdd86804734183b6ce",
+ "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
+}

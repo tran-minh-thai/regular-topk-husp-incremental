@@ -217,20 +217,27 @@ def measurement_tree_refusal(timing_parent, root):
 def new_record_dirs(parents, stamp):
     """parent/run_id for every parent, with one run id free under all of them: stamp, or stamp-N.
 
-    Created here and never written into twice. Runs started in the same second in different checkouts
-    can share a timing directory, so the id is chosen free under every parent before any is created.
+    Created here and never written into twice. Runs started in the same second (in one checkout or
+    in different checkouts sharing a timing directory) race for an id, so the id is taken by creating
+    its directories, which fails if one exists already: on a collision the directories this call made
+    for that id are removed and the next suffix is tried. Checking first and creating after would let
+    two runs pick the same id and the slower one fail.
     """
-    run_id = stamp
     suffix = 1
-    while any((parent / run_id).exists() for parent in parents):
-        suffix += 1
-        run_id = f"{stamp}-{suffix}"
-    created = []
-    for parent in parents:
-        target = parent / run_id
-        target.mkdir(parents=True)  # raises if another run took the id in the meantime: never shared
-        created.append(target)
-    return created
+    while True:
+        run_id = stamp if suffix == 1 else f"{stamp}-{suffix}"
+        created = []
+        try:
+            for parent in parents:
+                parent.mkdir(parents=True, exist_ok=True)
+                target = parent / run_id
+                target.mkdir()
+                created.append(target)
+            return created
+        except FileExistsError:
+            for target in created:
+                target.rmdir()
+            suffix += 1
 
 
 def relative_to_root(path, root):

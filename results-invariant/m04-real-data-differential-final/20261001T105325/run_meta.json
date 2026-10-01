@@ -1,0 +1,31 @@
+{
+  "run_id": "20261001T105325",
+  "note": "SIGN mix-K100, k=50, maxReg=10: every round against mining from scratch (final code)",
+  "command": [
+    "java",
+    "-Xmx8g",
+    "-cp",
+    "target/classes",
+    "checks.IncrementalAgainstScratch",
+    "<home>/data-local/regular-topk-husp-incremental/splits/SIGN/mix-K100",
+    "50",
+    "10",
+    "50",
+    "7"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-01T10:53:25",
+  "git_commit": "f0bb04938c05976a79363e203b2ef83b366b4aa6",
+  "git_tree": "clean",
+  "compiled_classes_sha256": "a41a6ba7617e64716e6a08d9888fc3225edb4c7f34781b5fafecab5e67eea70e",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

@@ -40,6 +40,7 @@ Usage:
 
 import argparse
 import datetime
+import hashlib
 import json
 import pathlib
 import platform
@@ -103,6 +104,36 @@ def scrub_paths(text, root):
     return text, count
 
 
+def stale_classes(command, root):
+    """The sources newer than their compiled class, when the command runs classes compiled in the tree.
+
+    A run of `java -cp target/classes` executes whatever was compiled last, not the sources at
+    the recorded commit. Sources restored after a temporary edit, without compiling again, make a
+    run whose record names a clean commit while the code that ran was the edited one. Such a run
+    is refused; the caller compiles first.
+    """
+    if not any("target/classes" in argument for argument in command):
+        return []
+    stale = []
+    sources = root / "src" / "main" / "java"
+    classes = root / "target" / "classes"
+    for source in sorted(sources.rglob("*.java")):
+        compiled = classes / source.relative_to(sources).with_suffix(".class")
+        if not compiled.exists() or compiled.stat().st_mtime < source.stat().st_mtime:
+            stale.append(source.relative_to(root).as_posix())
+    return stale
+
+
+def classes_digest(root):
+    """sha256 over every compiled class, path and bytes, in path order."""
+    digest = hashlib.sha256()
+    classes = root / "target" / "classes"
+    for path in sorted(classes.rglob("*.class")):
+        digest.update(path.relative_to(classes).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def relative_to_root(path, root):
     try:
         return pathlib.Path(path).resolve().relative_to(root.resolve()).as_posix()
@@ -135,6 +166,13 @@ def main():
     # may legitimately write into the tree (a tool writing its own report), and reading the
     # state afterwards would then call a clean run modified. The state after the run is kept
     # too, when it differs, so a command that altered tracked sources is still visible.
+    stale = stale_classes(command, root)
+    if stale:
+        print(f"refusing to run: {len(stale)} source file(s) are newer than their compiled class, so the "
+              f"classes that would run are not the sources at this commit; compile first (mvn -o -q compile). "
+              f"First: {stale[:3]}", file=sys.stderr)
+        return 2
+    compiled_digest = classes_digest(root) if any("target/classes" in a for a in command) else None
     tree_before = tree_state(root)
     commit = first_line(["git", "rev-parse", "HEAD"], cwd=root)
     started = datetime.datetime.now()
@@ -188,6 +226,7 @@ def main():
         "started_at": started.isoformat(timespec="seconds"),
         "git_commit": commit,
         "git_tree": tree_before,
+        "compiled_classes_sha256": compiled_digest,
         "platform": platform.platform(),
         "machine": platform.machine(),
         "python": platform.python_version(),

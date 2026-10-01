@@ -46,6 +46,7 @@ itself is never published).
 Usage:
     python3 tools/run_and_record.py --into results-invariant/some-question -- mvn -o test
     python3 tools/run_and_record.py --into results-invariant/q --timing-into results/q -- java ...
+    python3 tools/run_and_record.py --print-host-id
 """
 
 import argparse
@@ -240,6 +241,9 @@ def relative_to_root(path, root):
 
 
 def main():
+    if sys.argv[1:] == ["--print-host-id"]:
+        print(host_id())
+        return 0
     parser = argparse.ArgumentParser()
     parser.add_argument("--into", required=True, help="directory the run record is written under")
     parser.add_argument("--timing-into", default=None,

@@ -177,8 +177,9 @@ class IncrementalStatisticsByHandTest {
      *   projected); a: u 7, bound 14, occurrences {1,2,3}; c: u 6, bound 6. Floor: a 7 and c 6 regular, floor 7.
      *   Step B keeps a (frontier) and cuts ab (6, recorded under a), b and c (recorded under the root). Step C: root
      *   bounds over S3 (visit 5), a and c tracked before; a's bounds over S3 (visit 6): c, 6. The unchanged
-     *   sequences holding a and c: S2. Bound without reading it: 6 + 2 = 8, not below 7. Its projection over S3
-     *   (visit 7) and S2 matched (unchanged visit 1): ac u 8, regular {2, 3}: discovered, threshold 8; its bounds
+     *   sequences holding a and c: S2. ac projected over S3 (visit 7): S3 is added, no extended sequence gained;
+     *   bound without reading S2: 6 + min(utility of S2 = 2, a's record = 2) = 8, not below 7. S2 matched
+     *   (unchanged visit 1): ac u 8, regular {2, 3}: discovered, threshold 8; its bounds
      *   (unchanged 2, touched 8). Step D: a's record 2 below 8, carried. Tree {a, ac}, records {a, root}.
      */
     @Test
@@ -199,8 +200,10 @@ class IncrementalStatisticsByHandTest {
 
     /**
      * As above, but S3 = (a:1)(c:1). Step A as before (visits 1-4); a: u 7, bound 10; c: u 2, bound 2. Floor 7.
-     * Step B as before. Step C: root bounds (visit 5); a's bounds over S3 (visit 6): c, 2. Bound without reading
-     * S2: 2 + 2 = 4, below 7: cut (1), recorded under a, and S2 is never read. Step D: a's record carried.
+     * Step B as before. Step C: root bounds (visit 5); a's bounds over S3 (visit 6): c, 2. ac is projected over
+     * the touched S3 (visit 7) to see whether it gained an occurrence in an extended sequence: S3 is added, so
+     * no. Its part in S2, unread, is then at most min(utility of S2 = 2, a's record of round 0 = 2) = 2; bound
+     * 2 + 2 = 4, below 7: cut (1), recorded under a, and S2 is never read. Step D: a's record carried.
      * Tree {a}, records {a, root}.
      */
     @Test
@@ -210,7 +213,7 @@ class IncrementalStatisticsByHandTest {
         FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
         m.update(db(s1, s2, seq("S3", ev(1, 1, 1), ev(2, 3, 1))));
         assertEquals("[[1]=7.0]", top(m));
-        assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 6, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, false,
+        assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 7, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, false,
                 1, 2);
         assertEquals(0, m.statistics().expandedNodes(), "round 1 expands nothing");
     }

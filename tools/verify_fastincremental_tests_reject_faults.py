@@ -115,6 +115,16 @@ INJECTIONS = [
         "what": "bounds a candidate over the unread sequences without counting their utility",
     },
     {
+        "name": "record-bound-without-the-extension-check",
+        "file": MINER,
+        "find": "            long unchangedBound = gainedInAnExtendedSequence(touchedPart)\n"
+                "                    ? unchangedUtility : Math.min(unchangedUtility, priorRecord);",
+        "replace": "            long unchangedBound = Math.min(unchangedUtility, priorRecord);",
+        "expected_matches": 1,
+        "what": "bounds the unread sequences by the previous record even when the candidate gained an occurrence "
+                "in an extended sequence, where a candidate irregular before can have become regular",
+    },
+    {
         "name": "parent-occurrence-trailing-gap-one-too-long",
         "file": MINER,
         "find": "        return Math.max(worst, (long) n + 1 - previous);",

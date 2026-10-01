@@ -1,0 +1,38 @@
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: round 1: touched-sequence visits ==> expected: <6> but was: <7>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at irhuspminer.IncrementalStatisticsByHandTest.assertRound(IncrementalStatisticsByHandTest.java:64)
+	at irhuspminer.IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate(IncrementalStatisticsByHandTest.java:213)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=23 reexpandedParents=82 discoveredInStepC=144
+fast incremental ties: roundsWithATieAtTheKthPlace=164
+fast incremental ties: rounds=1350 trueDrops=82 reexpandedParents=115 discoveredInStepC=442
+fast incremental EXTEND_ONLY: rounds=1080 trueDrops=0 reexpandedParents=11
+fast incremental NEW_CUSTOMERS_ONLY: rounds=1080 trueDrops=110 reexpandedParents=121 discoveredInStepC=25
+fast incremental MIXED: rounds=1080 trueDrops=134 reexpandedParents=121 discoveredInStepC=659
+fast incremental invariant: results=720 referenceComparisons=720 missingExtensionsCoveredByRecord=1801
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+growing database: compactions=7
+[ERROR] Failures: 
+[ERROR]   IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate:213->assertRound:64 round 1: touched-sequence visits ==> expected: <6> but was: <7>
+[ERROR] Tests run: 15, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.
+[ERROR] 
+[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

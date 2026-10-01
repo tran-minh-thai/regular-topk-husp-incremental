@@ -403,9 +403,9 @@ public final class FastIncrementalMiner {
         }
 
         // --- Step C: discover new candidates from the root and from the touched nodes kept ---
-        discover(root, rootLdb);
+        discover(root, rootLdb, priorRecords);
         for (Node t : frontier) {
-            discover(t, touched.get(t));
+            discover(t, touched.get(t), priorRecords);
         }
 
         // --- Step D: re-expand the parents whose record reaches the cut, carry the others ---
@@ -569,7 +569,7 @@ public final class FastIncrementalMiner {
      * database, reading the unchanged sequences only when needed; one that
      * survives is tracked and its subtree traversed in full.
      */
-    private void discover(Node t, InstanceList ldbProjection) {
+    private void discover(Node t, InstanceList ldbProjection, Map<Node, Long> priorRecords) {
         if (ldbProjection == null || ldbProjection.size == 0) {
             return;
         }
@@ -596,23 +596,56 @@ public final class FastIncrementalMiner {
                     continue; // tracked before: handled in step B
                 }
                 long before = roundTree.size();
-                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j]);
+                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j], priorRecords.getOrDefault(t, 0L));
                 stats.discoveredInStepC += roundTree.size() - before;
             }
         }
     }
 
-    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound) {
+    /**
+     * Evaluates a candidate child of a node tracked since the previous round
+     * (or of the root) that the batch touched. With the strategies, its part in
+     * the unchanged sequences is first bounded without reading them, by the
+     * smaller of two values:
+     *
+     * <ul>
+     *   <li>the utility of the unchanged sequences holding both the node and
+     *       the item;</li>
+     *   <li>the node's record from the previous round, when the child gained no
+     *       occurrence in an EXTENDED sequence. The child was not tracked, so in
+     *       the previous round it was cut on a bound (the record covers its
+     *       subtree there, and the unchanged sequences are a part of that
+     *       database), or occurred nowhere (nothing in the unchanged sequences),
+     *       or was not regular. In the last case it stays not regular: its
+     *       sequences of the previous round keep their gaps, and occurrences
+     *       only in sequences ADDED after all of them cannot shorten any gap --
+     *       the first of them is after the previous last sequence, so the gap
+     *       from the last old occurrence to it is at least the old trailing gap.
+     *       Only an occurrence gained inside the database, in an extended
+     *       sequence, can fill a gap, which is why the record is not used
+     *       then.</li>
+     * </ul>
+     *
+     * The bound adds the candidate's bound over the touched sequences; below
+     * the cut, the candidate is cut and the bound recorded (it does not depend
+     * on the threshold) without reading any unchanged sequence.
+     */
+    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord) {
         if (!passesItemAndPairFilters(t, x, iExt)) {
             return;
         }
         // The unchanged sequences that can hold the child: they hold the node and the item.
         int[] unchanged = unchangedCandidates(t, x);
+        InstanceList touchedPart = null;
         if (options.unchangedSequenceStrategies && unchanged.length > 0) {
-            long unread = ldbBound;
+            long unchangedUtility = 0;
             for (int s : unchanged) {
-                unread += db.seqUtility[s];
+                unchangedUtility += db.seqUtility[s];
             }
+            touchedPart = project(ldbProjection, x, iExt, false);
+            long unchangedBound = gainedInAnExtendedSequence(touchedPart)
+                    ? unchangedUtility : Math.min(unchangedUtility, priorRecord);
+            long unread = ldbBound + unchangedBound;
             if (unread < cut()) {
                 stats.cutByUnreadBound++;
                 record(t, unread);
@@ -622,7 +655,9 @@ public final class FastIncrementalMiner {
         if (!passesParentOccurrenceFilter(t, x)) {
             return;
         }
-        InstanceList touchedPart = project(ldbProjection, x, iExt, false);
+        if (touchedPart == null) {
+            touchedPart = project(ldbProjection, x, iExt, false);
+        }
         InstanceList full;
         if (unchanged.length == 0) {
             full = touchedPart;
@@ -637,6 +672,24 @@ public final class FastIncrementalMiner {
         }
         stats.projectedNodes++;
         acceptProjected(full, x, iExt, t);
+    }
+
+    /** Whether the projection holds an extended sequence whose old version it does not occur in. */
+    private boolean gainedInAnExtendedSequence(InstanceList projection) {
+        int i = 0;
+        while (i < projection.size) {
+            int s = projection.sid[i];
+            boolean inOldPart = false;
+            int oldEnd = db.isNew(s) ? -1 : db.oldPosEnd(s);
+            while (i < projection.size && projection.sid[i] == s) {
+                inOldPart |= projection.pos[i] < oldEnd;
+                i++;
+            }
+            if (!db.isNew(s) && !inOldPart) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

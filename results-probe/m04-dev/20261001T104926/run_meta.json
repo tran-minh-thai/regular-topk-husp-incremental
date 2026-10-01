@@ -1,0 +1,27 @@
+{
+  "run_id": "20261001T104926",
+  "note": "fast incremental tests with the record-based bound over unread sequences (uncommitted)",
+  "command": [
+    "mvn",
+    "-o",
+    "-q",
+    "test",
+    "-Dtest=FastIncremental*,GrowingDatabaseTest,IncrementalStatisticsByHandTest",
+    "-DfailIfNoTests=false"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 2,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 1,
+  "started_at": "2026-10-01T10:49:26",
+  "git_commit": "949ad2ccb0d632c9e2f658646dd2fc10f379c924",
+  "git_tree": "MODIFIED (1 files)",
+  "compiled_classes_sha256": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

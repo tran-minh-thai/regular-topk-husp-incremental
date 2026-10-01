@@ -125,6 +125,10 @@ final class GrowingDatabase {
 
     // ============================ READS ============================
 
+    int pairRegularityCacheSize() {
+        return pairRegularity.size();
+    }
+
     int orig(int dense) {
         return origOf[dense];
     }

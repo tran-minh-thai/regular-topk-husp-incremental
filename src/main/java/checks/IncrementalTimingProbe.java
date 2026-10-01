@@ -65,6 +65,11 @@ public final class IncrementalTimingProbe {
         }
         System.out.printf("PROBE summary: rounds=%d mismatches=%d updateMsTotal=%.1f scratchMsTotal=%.1f%n", round,
                 mismatches, totalUpdate, totalScratch);
+        System.out.println("footprint after the last round: " + miner.footprint());
+        Runtime rt = Runtime.getRuntime();
+        System.gc();
+        System.out.printf("PROBE heap in use after a collection: %.1f MB of %.1f MB maximum%n",
+                (rt.totalMemory() - rt.freeMemory()) / 1e6, rt.maxMemory() / 1e6);
         if (mismatches > 0) {
             System.exit(1);
         }

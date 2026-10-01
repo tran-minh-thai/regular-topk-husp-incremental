@@ -22,6 +22,10 @@ final class LongLongMap {
         return size;
     }
 
+    int capacity() {
+        return keys.length;
+    }
+
     private static int hash(long key) {
         long h = key * 0x9E3779B97F4A7C15L;
         return (int) (h ^ (h >>> 32));

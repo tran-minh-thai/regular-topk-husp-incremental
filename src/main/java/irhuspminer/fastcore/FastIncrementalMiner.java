@@ -289,6 +289,39 @@ public final class FastIncrementalMiner {
         return new MiningResult(top, thetaFinal, pruningThreshold, maxReg, treeOut, recordsOut);
     }
 
+    /**
+     * What the miner holds, counted in entries rather than bytes, so the
+     * memory its structures need can be estimated on any machine: the row
+     * positions allocated and in use (24 bytes each: item, utility, remaining
+     * utility, event), the entries of the inverted index and of the tracked
+     * nodes' occurrence lists (4 bytes each), the slots of the two
+     * co-occurrence maps (16 bytes each), the pair regularity cache, the tree
+     * and the records.
+     */
+    public Map<String, Long> footprint() {
+        Map<String, Long> out = new LinkedHashMap<>();
+        out.put("sequences", (long) db.numSeq);
+        out.put("items", (long) db.numItems);
+        out.put("rowPositionsAllocated", (long) db.items.length);
+        out.put("rowPositionsUsed", (long) db.posUsed);
+        long inverted = 0;
+        for (int x = 0; x < db.numItems; x++) {
+            inverted += db.itemOcc[x].size();
+        }
+        out.put("invertedIndexEntries", inverted);
+        out.put("pairSlots", db.maintainPairs ? (long) db.pairSameEvent.capacity() + db.pairLaterEvent.capacity() : 0L);
+        out.put("pairEntries", db.maintainPairs ? (long) db.pairSameEvent.size() + db.pairLaterEvent.size() : 0L);
+        out.put("pairRegularityCacheEntries", (long) db.pairRegularityCacheSize());
+        long occurrences = 0;
+        for (Node n : tree.values()) {
+            occurrences += n.occ.size();
+        }
+        out.put("treeNodes", (long) tree.size());
+        out.put("treeOccurrenceEntries", occurrences);
+        out.put("records", (long) records.size());
+        return out;
+    }
+
     private static RegularityTracker tracker(OccurrenceList occ) {
         RegularityTracker t = new RegularityTracker();
         for (int i = 0; i < occ.size(); i++) {

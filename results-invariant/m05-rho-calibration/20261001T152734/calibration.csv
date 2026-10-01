@@ -1,0 +1,7 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+KOSARAK10K,new-K100,100,10,50,OK,101,90,11,9,1,17942,3254,3259,5,5
+KOSARAK10K,new-K100,100,10,100,OK,101,0,-1,10,3,32370,3246,3259,5,5
+KOSARAK10K,new-K100,100,10,200,OK,101,0,-1,10,2,79319,3214,3259,5,5
+KOSARAK10K,new-K100,100,10,500,DNF_MEMORY,0,0,-1,0,0,-1,2721,3259,4,5
+KOSARAK10K,new-K100,100,10,1000,DNF_TIME,0,0,-1,0,0,-1,0,3259,3,5
+KOSARAK10K,new-K100,100,10,2000,DNF_TIME,0,0,-1,0,0,-1,0,3259,3,5

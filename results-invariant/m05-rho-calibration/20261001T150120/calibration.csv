@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+ONLINE_RETAIL_II,week-W5,100,10,50,OK,101,95,5,2,2,24193,2790,2801,5,5
+ONLINE_RETAIL_II,week-W5,100,10,100,OK,101,0,-1,10,21,156970,2686,2801,5,5
+ONLINE_RETAIL_II,week-W5,100,10,200,OK,101,0,-1,10,25,765133,2226,2801,4,5
+ONLINE_RETAIL_II,week-W5,100,10,500,DNF_TIME,37,0,-1,10,7,115795976,1046,2801,2,5
+ONLINE_RETAIL_II,week-W5,100,10,1000,SKIPPED,,,,,,,,,,

@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+TAFENG,day-D19,100,10,200,OK,101,101,0,0,0,20966,15468,15469,5,5
+TAFENG,day-D19,100,10,500,OK,101,0,-1,10,16,123451,15414,15469,5,5
+TAFENG,day-D19,100,10,1000,OK,101,0,-1,10,10,323669,15181,15469,5,5
+TAFENG,day-D19,100,10,2000,OK,101,0,-1,10,9,632309,14283,15469,5,5
+TAFENG,day-D19,100,10,5000,OK,101,0,-1,10,4,850703,9866,15469,5,5

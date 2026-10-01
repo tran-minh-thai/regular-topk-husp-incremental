@@ -1,0 +1,6 @@
+rho=50 chain=OK roundsRun=101 roundsNotFull=90 round0RegularityCuts=17942 round0IrregularItems=3254/3259 scratchSamplesFinished=5/5
+rho=100 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=32370 round0IrregularItems=3246/3259 scratchSamplesFinished=5/5
+rho=200 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=79319 round0IrregularItems=3214/3259 scratchSamplesFinished=5/5
+rho=500 chain=DNF_MEMORY roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=2721/3259 scratchSamplesFinished=4/5
+rho=1000 chain=DNF_TIME roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=0/3259 scratchSamplesFinished=3/5
+rho=2000 chain=DNF_TIME roundsRun=0 roundsNotFull=0 round0RegularityCuts=-1 round0IrregularItems=0/3259 scratchSamplesFinished=3/5

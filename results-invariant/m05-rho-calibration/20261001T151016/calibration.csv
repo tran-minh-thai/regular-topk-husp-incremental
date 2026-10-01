@@ -1,0 +1,6 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+BMS1,new-K100,100,10,500,OK,101,0,-1,10,2,4180,374,388,5,5
+BMS1,new-K100,100,10,1000,OK,101,0,-1,10,1,13961,335,388,5,5
+BMS1,new-K100,100,10,2000,OK,101,0,-1,10,0,46935,271,388,5,5
+BMS1,new-K100,100,10,5000,OK,101,0,-1,10,0,514795,192,388,5,5
+BMS1,new-K100,100,10,10000,DNF_MEMORY,63,0,-1,10,0,214571004,96,388,2,5

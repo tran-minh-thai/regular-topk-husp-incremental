@@ -1,0 +1,5 @@
+rho=50 chain=OK roundsRun=101 roundsNotFull=95 round0RegularityCuts=24193 round0IrregularItems=2790/2801 scratchSamplesFinished=5/5
+rho=100 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=156970 round0IrregularItems=2686/2801 scratchSamplesFinished=5/5
+rho=200 chain=OK roundsRun=101 roundsNotFull=0 round0RegularityCuts=765133 round0IrregularItems=2226/2801 scratchSamplesFinished=4/5
+rho=500 chain=DNF_TIME roundsRun=37 roundsNotFull=0 round0RegularityCuts=115795976 round0IrregularItems=1046/2801 scratchSamplesFinished=2/5
+rho=1000 SKIPPED: a smaller threshold already ran past both limits

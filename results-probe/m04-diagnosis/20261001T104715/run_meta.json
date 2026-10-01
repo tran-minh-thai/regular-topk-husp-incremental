@@ -1,0 +1,32 @@
+{
+  "run_id": "20261001T104715",
+  "note": "diagnosis: LEVIATHAN new-K100 k=10 maxReg=50 with the PEU bound and no co-occurrence (baseline), every round against mining from scratch, to count re-expansions without the look-ahead bound",
+  "command": [
+    "java",
+    "-Xmx8g",
+    "-cp",
+    "target/classes",
+    "checks.IncrementalAgainstScratch",
+    "<home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/new-K100",
+    "10",
+    "50",
+    "10",
+    "7",
+    "baseline"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 3,
+  "started_at": "2026-10-01T10:47:15",
+  "git_commit": "6c25f71b476aa936e8adf9783417f132da6deaba",
+  "git_tree": "clean",
+  "compiled_classes_sha256": "49aa22e1b26e40a308d1a70c98856a19c86bc513f973aec5cdf07de701bf16ba",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

@@ -15,7 +15,8 @@ Three numbers are read straight from the records, so none is copied by hand:
   mask 7) and off (mask 6), paired by dataset, split, k and regularity threshold.
 
 The records must come from one build: every run must carry the same hash of the
-compiled classes and a clean tree, or the tool refuses. Denominators are
+compiled classes and a clean tree (clean code; result records of earlier runs
+not yet committed are allowed), or the tool refuses. Denominators are
 printed with every count. Exit code is non-zero on any refusal, on a round that
 differs, or on a round above the corrected bound.
 
@@ -88,7 +89,7 @@ def load_runs(tree):
 
 def check_one_build(runs):
     builds = {r["meta"].get("compiled_classes_sha256") for r in runs}
-    dirty = [r["dir"] for r in runs if r["meta"].get("git_tree") != "clean"]
+    dirty = [r["dir"] for r in runs if not str(r["meta"].get("git_tree", "")).startswith("clean")]
     if None in builds or len(builds) != 1:
         sys.exit(f"refusing: the runs come from {len(builds)} builds (or one has no build hash): {sorted(map(str, builds))}")
     if dirty:

@@ -1,0 +1,12 @@
+order   32266 customers; digests recomputed: 32266 of 32266 match
+members c20: 6453 sequences, manifest says 6453, 6453 among the first 6453 of the order
+members c40: 12906 sequences, manifest says 12906, 12906 among the first 12906 of the order
+members c60: 19359 sequences, manifest says 19359, 19359 among the first 19359 of the order
+members c80: 25812 sequences, manifest says 25812, 25812 among the first 25812 of the order
+members c100: 32266 sequences, manifest says 32266, 32266 among the first 32266 of the order
+nesting c20 in c40: 6453 of 6453 sequences identical
+nesting c40 in c60: 12906 of 12906 sequences identical
+nesting c60 in c80: 19359 of 19359 sequences identical
+nesting c80 in c100: 25812 of 25812 sequences identical
+whole   c100 against day-D19: 101 parts compared
+levels: 5, nesting pairs: 4, parts compared with the whole split: 101, failures: 0

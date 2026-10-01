@@ -13,6 +13,8 @@ Model, per round r >= 1 of a chain:
   touched, n_r the number of sequences after the batch, and t the median over repetitions of the round's
   time. a, c and b, d are fitted by least squares on each chain separately.
 
+Rounds whose batch is empty are left out (counted): the rule never mines them from scratch.
+
 Fit quality: the median absolute relative error of each fitted way on each chain. Above MAX_FIT_ERROR on
 any of them, the model does not fit and the tool stops with exit 1.
 
@@ -86,6 +88,10 @@ def chain_model(invariant_tree, timing_tree, chain):
     upd_rows = {int(r["round"]): r for r in read_csv(upd_inv) if r["status"] == "OK"}
     rem_rows = {int(r["round"]): r for r in read_csv(rem_inv) if r["status"] == "OK"}
     rounds = sorted(r for r in upd_rows if r >= 1 and r in rem_rows and r in upd_t and r in rem_t)
+    # A round with an empty batch has no choice to make: the rule never mines it from scratch (0 / n is not
+    # above any threshold), so it is left out of the fit and of the predicted costs, and counted.
+    empty = [r for r in rounds if int(upd_rows[r]["batch_customers"]) == 0]
+    rounds = [r for r in rounds if r not in empty]
     not_remined = [r for r in rounds if rem_rows[r]["remined"] != "yes"]
     if not_remined:
         sys.exit(f"refusing: {chain}: the threshold-0 run did not mine rounds {not_remined[:5]} from scratch")
@@ -99,7 +105,7 @@ def chain_model(invariant_tree, timing_tree, chain):
     a, c = least_squares(xu, yu)
     b, d = least_squares(xm, ym)
     return {
-        "chain": chain, "rounds": rounds, "L": L, "T": T, "n": n,
+        "chain": chain, "rounds": rounds, "empty": len(empty), "L": L, "T": T, "n": n,
         "a": a, "c": c, "b": b, "d": d,
         "err_update": relative_error(xu, yu, a, c), "err_mining": relative_error(xm, ym, b, d),
         "measured_update": sum(yu), "measured_mining": sum(ym),
@@ -121,11 +127,11 @@ def main(argv):
         sys.exit(__doc__)
     models = [chain_model(argv[1], argv[2], c) for c in argv[3:]]
     fit_ok = True
-    print("chain,rounds,a_per_LT,c,b_per_n,d,median_rel_error_update,median_rel_error_mining,"
+    print("chain,rounds,empty_batches_left_out,a_per_LT,c,b_per_n,d,median_rel_error_update,median_rel_error_mining,"
           "fraction_min,fraction_median,fraction_max")
     for m in models:
         f = sorted(m["L"][r] / m["n"][r] for r in m["rounds"])
-        print(f"{m['chain']},{len(m['rounds'])},{m['a']:.3e},{m['c']:.4f},{m['b']:.3e},{m['d']:.4f},"
+        print(f"{m['chain']},{len(m['rounds'])},{m['empty']},{m['a']:.3e},{m['c']:.4f},{m['b']:.3e},{m['d']:.4f},"
               f"{m['err_update']:.3f},{m['err_mining']:.3f},{f[0]:.4f},{statistics.median(f):.4f},{f[-1]:.4f}")
         if m["err_update"] > MAX_FIT_ERROR or m["err_mining"] > MAX_FIT_ERROR:
             fit_ok = False

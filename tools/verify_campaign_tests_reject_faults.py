@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Check that the tests of tools/campaign.py REJECT wrong implementations.
+
+Each fault below is injected into tools/campaign.py one at a time, the tests
+(tools/test_campaign.py) are run, and they must fail. The engine is shared
+and lives in fault_injection.py, with the Python tests as runner.
+
+Usage, from the repository root (the directory holding pom.xml):
+    python3 tools/verify_campaign_tests_reject_faults.py [--report-dir DIR]
+"""
+
+import argparse
+import os
+import pathlib
+import subprocess
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fault_injection  # noqa: E402
+
+CAMPAIGN = "tools/campaign.py"
+
+INJECTIONS = [
+    {
+        "name": "trapezoid-without-the-end-rounds",
+        "file": CAMPAIGN,
+        "find": "    return total + (points[0][1] + points[-1][1]) / 2.0",
+        "replace": "    return total",
+        "expected_matches": 1,
+        "what": "sums the trapezoids only, counting K rounds instead of K + 1",
+    },
+    {
+        "name": "estimate-from-unfinished-samples",
+        "file": CAMPAIGN,
+        "find": '    if len(samples) < 2 or any(s["status"] != "OK" for s in samples):',
+        "replace": "    if len(samples) < 2:",
+        "expected_matches": 1,
+        "what": "estimates the chain from samples that ran out of time",
+    },
+    {
+        "name": "full-top-k-not-required",
+        "file": CAMPAIGN,
+        "find": '    if int(row["rounds_not_full"]) > 0:',
+        "replace": '    if int(row["rounds_not_full"]) > 1000000:',
+        "expected_matches": 1,
+        "what": "lets a threshold pass whose top-k is not full in some round",
+    },
+    {
+        "name": "budget-exceeded-by-one-allowed",
+        "file": CAMPAIGN,
+        "find": "    if estimate > RHO_CHAIN_BUDGET_SECONDS:",
+        "replace": "    if estimate > RHO_CHAIN_BUDGET_SECONDS + 1:",
+        "expected_matches": 1,
+        "what": "lets a threshold pass whose estimated chain is over the budget",
+    },
+    {
+        "name": "middle-level-by-arithmetic-mean",
+        "file": CAMPAIGN,
+        "find": "    target = math.sqrt(low * high)",
+        "replace": "    target = (low + high) / 2.0",
+        "expected_matches": 1,
+        "what": "takes the middle level nearest the arithmetic mean of the ends",
+    },
+    {
+        "name": "dataset-without-thresholds-skipped-silently",
+        "file": CAMPAIGN,
+        "find": '            problems.append(f"{dataset}: no calibrated thresholds in campaign.json")',
+        "replace": "            pass",
+        "expected_matches": 1,
+        "what": "leaves out a dataset that has no thresholds without saying so",
+    },
+    {
+        "name": "mining-from-scratch-not-first",
+        "file": CAMPAIGN,
+        "find": '    return ["T1"] + [a for a in arms if a != "T1"]',
+        "replace": "    return list(arms)",
+        "expected_matches": 1,
+        "what": "runs the arms in the scenario's order, so an arm can run before the file it is compared with",
+    },
+    {
+        "name": "repetitions-boundary-moved",
+        "file": CAMPAIGN,
+        "find": "    if seconds <= 120:\n        return 5",
+        "replace": "    if seconds < 120:\n        return 5",
+        "expected_matches": 1,
+        "what": "gives 3 repetitions to a run of exactly 120 s",
+    },
+]
+
+
+def run_unit_tests():
+    process = subprocess.run([sys.executable, "-m", "unittest", "test_campaign", "-v"], capture_output=True, text=True,
+                             cwd="tools", env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+    return process.returncode, process.stdout + process.stderr
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-dir", default="results-invariant/campaign-tool-fault-injection",
+                        help="directory the report is written under")
+    args = parser.parse_args()
+    return fault_injection.verify(INJECTIONS, "tools: python3 -m unittest test_campaign", args.report_dir, __file__,
+                                  runner=run_unit_tests)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

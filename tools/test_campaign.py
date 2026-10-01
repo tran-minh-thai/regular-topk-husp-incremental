@@ -1,0 +1,114 @@
+"""Tests of tools/campaign.py: every expected value is worked out by hand in the test."""
+
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import campaign  # noqa: E402
+
+
+def sample(round_, ms, status="OK"):
+    return {"round": str(round_), "ms": str(ms), "status": status}
+
+
+def calibrated(**overrides):
+    row = {"chain_status": "OK", "rounds_not_full": "0", "round0_irregular_items": "5",
+           "scratch_chain_estimate_s": 10.0}
+    row.update(overrides)
+    return row
+
+
+class ScratchChainEstimate(unittest.TestCase):
+
+    def test_constant_time_sums_over_every_round(self):
+        # 1 s in every one of rounds 0..100: 101 s.
+        samples = [sample(r, 1000) for r in (0, 25, 50, 75, 100)]
+        self.assertAlmostEqual(101.0, campaign.scratch_chain_estimate(samples, 100))
+
+    def test_linear_time_is_exact(self):
+        # t(r) = r / 100 s: the sum over r = 0..100 is 5050 / 100 = 50.5 s.
+        samples = [sample(r, r * 10) for r in (0, 25, 50, 75, 100)]
+        self.assertAlmostEqual(50.5, campaign.scratch_chain_estimate(samples, 100))
+
+    def test_a_sample_that_did_not_finish_gives_no_estimate(self):
+        samples = [sample(r, 1000) for r in (0, 25, 50, 75)] + [sample(100, 120000, "DNF_TIME")]
+        self.assertIsNone(campaign.scratch_chain_estimate(samples, 100))
+
+    def test_samples_not_covering_the_chain_give_no_estimate(self):
+        samples = [sample(r, 1000) for r in (0, 25, 50, 75)]
+        self.assertIsNone(campaign.scratch_chain_estimate(samples, 100))
+
+
+class ThresholdRule(unittest.TestCase):
+
+    def test_each_condition_fails_on_its_own(self):
+        self.assertTrue(campaign.passes(calibrated())[0])
+        self.assertFalse(campaign.passes(calibrated(chain_status="DNF_TIME"))[0])
+        self.assertFalse(campaign.passes(calibrated(rounds_not_full="1"))[0])
+        self.assertFalse(campaign.passes(calibrated(round0_irregular_items="0"))[0])
+        self.assertFalse(campaign.passes(calibrated(scratch_chain_estimate_s=None))[0])
+        self.assertFalse(campaign.passes(calibrated(scratch_chain_estimate_s=campaign.RHO_CHAIN_BUDGET_SECONDS + 1))[0])
+        self.assertTrue(campaign.passes(calibrated(scratch_chain_estimate_s=campaign.RHO_CHAIN_BUDGET_SECONDS))[0])
+
+    def test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean(self):
+        # sqrt(5 * 100) = 22.4: 20 is nearest in log scale.
+        self.assertEqual([5, 20, 100], campaign.choose_levels([5, 10, 20, 50, 100]))
+        # sqrt(10 * 100) = 31.6 lies exactly between 20 and 50 in log scale; the smaller is taken.
+        self.assertEqual([10, 20, 100], campaign.choose_levels([10, 20, 50, 100]))
+        self.assertEqual([2000, 5000], campaign.choose_levels([2000, 5000]))
+        self.assertEqual([], campaign.choose_levels([]))
+
+
+class Cells(unittest.TestCase):
+
+    CAMPAIGN = {
+        "datasets": {
+            "A": {"kind": "spmf", "split": "A/{protocol}-K{K}"},
+            "R": {"kind": "real", "split": "R/day-D1"},
+            "R20": {"kind": "real", "split": "R/day-D1-c20", "rho_from": "R"},
+            "M": {"kind": "spmf", "split": "M/{protocol}-K{K}"},
+        },
+        "rho_levels": {"A": {"levels": [10, 20, 50]}, "R": {"levels": [100, 200, 400]}},
+        "scenarios": {
+            "S": {"datasets": ["A", "R", "R20"], "protocols": ["new", "mix", "time"], "K": [10, 100], "k": [10, 50],
+                  "rho": "mid", "arms": ["T3", "T1"]},
+            "ALL": {"datasets": ["A"], "protocols": ["new"], "K": [100], "k": [10], "rho": "all", "arms": ["T1"]},
+            "MISSING": {"datasets": ["A", "M"], "protocols": ["new"], "K": [100], "k": [10], "rho": "mid",
+                        "arms": ["T1"]},
+        },
+    }
+
+    def test_cells_of_a_scenario(self):
+        cells, problems = campaign.cells(self.CAMPAIGN, "S")
+        self.assertEqual([], problems)
+        # A: 2 protocols x 2 values of K x 2 values of k at the middle level 20; R and R20: 2 values of k at 200.
+        self.assertEqual(8 + 2 + 2, len(cells))
+        self.assertIn(("A", "A/mix-K10", 50, 20), cells)
+        self.assertIn(("R20", "R/day-D1-c20", 10, 200), cells)
+        self.assertFalse(any(c[1].startswith("A/time") for c in cells))
+
+    def test_all_levels(self):
+        cells, _ = campaign.cells(self.CAMPAIGN, "ALL")
+        self.assertEqual([10, 20, 50], [c[3] for c in cells])
+
+    def test_a_dataset_without_thresholds_is_reported(self):
+        cells, problems = campaign.cells(self.CAMPAIGN, "MISSING")
+        self.assertEqual(1, len(cells))
+        self.assertEqual(1, len(problems))
+        self.assertIn("M", problems[0])
+
+    def test_mining_from_scratch_runs_first(self):
+        self.assertEqual(["T1", "T3", "T2a"], campaign.arm_order(["T3", "T1", "T2a"]))
+        self.assertEqual(["T1", "T3"], campaign.arm_order(["T3"]))
+
+    def test_repetitions_follow_the_run_book(self):
+        self.assertEqual(15, campaign.repetitions_for(0.999))
+        self.assertEqual(10, campaign.repetitions_for(1.0))
+        self.assertEqual(5, campaign.repetitions_for(10.0))
+        self.assertEqual(5, campaign.repetitions_for(120.0))
+        self.assertEqual(3, campaign.repetitions_for(120.5))
+
+
+if __name__ == "__main__":
+    unittest.main()

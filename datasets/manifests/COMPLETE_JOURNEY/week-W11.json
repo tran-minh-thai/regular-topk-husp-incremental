@@ -24,7 +24,7 @@
  "protocol": "week",
  "increments": 91,
  "initial": {
-  "weeks": "0..11",
+  "weeks": "1..11",
   "sequences": 1413,
   "events": 9718
  },
@@ -1047,6 +1047,6 @@
    "sha256": "a9121d0f149bde2fe1a3c5f3b55593d572edd81a9816307f8f4b47c1b39fe3ef"
   }
  ],
- "tool_sha256": "d6d5b6df939a79aef20f3b773f85c4077303276a40c37d9355f75281b092cc87",
+ "tool_sha256": "5f04d94ee8db7d08b881fe24225823c5af46cac3bdc88e5f377fca1995911cc7",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

@@ -1,0 +1,10 @@
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=23 reexpandedParents=183 discoveredInStepC=69
+fast incremental ties: roundsWithATieAtTheKthPlace=164
+fast incremental ties: rounds=1350 trueDrops=82 reexpandedParents=518 discoveredInStepC=413
+fast incremental EXTEND_ONLY: rounds=1080 trueDrops=0 reexpandedParents=1888
+fast incremental NEW_CUSTOMERS_ONLY: rounds=1080 trueDrops=110 reexpandedParents=184 discoveredInStepC=13
+fast incremental MIXED: rounds=1080 trueDrops=134 reexpandedParents=482 discoveredInStepC=615
+fast incremental invariant: results=720 referenceComparisons=720 missingExtensionsCoveredByRecord=1812
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+growing database: compactions=7

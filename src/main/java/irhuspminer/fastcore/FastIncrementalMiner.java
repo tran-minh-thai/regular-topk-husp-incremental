@@ -11,9 +11,11 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Set;
 
 /**
  * Incremental top-k mining of regular high-utility sequential patterns on the
@@ -354,6 +356,7 @@ public final class FastIncrementalMiner {
 
     private Map<Pattern, Node> roundTree;
     private Map<Node, Long> roundRecords;
+    private Set<Node> resetParents = new LinkedHashSet<>();
 
     private void firstRound() {
         beginRound();
@@ -383,6 +386,7 @@ public final class FastIncrementalMiner {
         root.kids = new HashMap<>();
         roundTree = new LinkedHashMap<>();
         roundRecords = new LinkedHashMap<>();
+        resetParents = new LinkedHashSet<>();
 
         // --- Step A: refresh the touched nodes from the touched sequences, take the floor ---
         Map<Node, InstanceList> touched = new LinkedHashMap<>();
@@ -408,13 +412,18 @@ public final class FastIncrementalMiner {
             discover(t, touched.get(t), priorRecords);
         }
 
-        // --- Step D: re-expand the parents whose record reaches the cut, carry the others ---
+        // --- Step D: re-expand the parents whose record reaches the cut, or whose record step C found
+        // too loose (see evaluateNew); carry the others ---
         for (Map.Entry<Node, Long> entry : priorRecords.entrySet()) {
             Node parent = entry.getKey();
             if (!parent.isRoot() && roundTree.get(parent.pattern) != parent) {
                 continue; // the parent left the tree: its own cut covers its subtree (see the definition-based miner)
             }
-            if (entry.getValue() >= cut()) {
+            boolean reset = resetParents.contains(parent);
+            if (reset || entry.getValue() >= cut()) {
+                if (reset) {
+                    stats.resetParents++;
+                }
                 stats.reexpandedParents++;
                 long before = roundTree.size();
                 expand(parent, fullProjection(parent), true);
@@ -422,6 +431,17 @@ public final class FastIncrementalMiner {
             } else {
                 stats.recordsCarried++;
                 roundRecords.merge(parent, entry.getValue(), Math::max);
+            }
+        }
+        // A parent marked in step C but holding no record from the previous round is re-expanded too:
+        // its candidate was skipped in step C and is found only here.
+        for (Node parent : resetParents) {
+            if (!priorRecords.containsKey(parent)) {
+                stats.resetParents++;
+                stats.reexpandedParents++;
+                long before = roundTree.size();
+                expand(parent, fullProjection(parent), true);
+                stats.createdInStepD += roundTree.size() - before;
             }
         }
         endRound(roundTree, roundRecords);
@@ -631,28 +651,42 @@ public final class FastIncrementalMiner {
      * on the threshold) without reading any unchanged sequence.
      */
     private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord) {
+        if (resetParents.contains(t)) {
+            return; // every untracked child of t is evaluated when t is re-expanded in step D
+        }
         if (!passesItemAndPairFilters(t, x, iExt)) {
             return;
         }
         // The unchanged sequences that can hold the child: they hold the node and the item.
         int[] unchanged = unchangedCandidates(t, x);
         InstanceList touchedPart = null;
+        boolean recordTooLoose = false;
         if (options.unchangedSequenceStrategies && unchanged.length > 0) {
             long unchangedUtility = 0;
             for (int s : unchanged) {
                 unchangedUtility += db.seqUtility[s];
             }
             touchedPart = project(ldbProjection, x, iExt, false);
-            long unchangedBound = gainedInAnExtendedSequence(touchedPart)
-                    ? unchangedUtility : Math.min(unchangedUtility, priorRecord);
+            boolean recordUsable = !gainedInAnExtendedSequence(touchedPart);
+            long unchangedBound = recordUsable ? Math.min(unchangedUtility, priorRecord) : unchangedUtility;
             long unread = ldbBound + unchangedBound;
             if (unread < cut()) {
                 stats.cutByUnreadBound++;
                 record(t, unread);
                 return;
             }
+            recordTooLoose = recordUsable && priorRecord < unchangedUtility;
         }
         if (!passesParentOccurrenceFilter(t, x)) {
+            return;
+        }
+        if (recordTooLoose) {
+            // The record of t, built up round after round from bounds over the touched sequences,
+            // no longer cuts. Instead of reading the unchanged sequences for this candidate now and
+            // for others in later rounds, t is re-expanded once in step D: every untracked child is
+            // evaluated exactly and the record of t is rebuilt from exact values (strategy 6 of
+            // IncUSP-Miner+). Correctness is that of any re-expansion in step D.
+            resetParents.add(t);
             return;
         }
         if (touchedPart == null) {

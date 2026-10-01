@@ -1,0 +1,61 @@
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=23 reexpandedParents=157 discoveredInStepC=69
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: ties, trial 135, k=2, k'=4, maxReg=4, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 2 ==> expected: <[[1]=6.0, [1][2]=6.0]> but was: <[[1]=6.0, [1][3]=6.0]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at irhuspminer.FastIncrementalDifferentialTest.compareRound(FastIncrementalDifferentialTest.java:79)
+	at irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie(FastIncrementalDifferentialTest.java:155)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: EXTEND_ONLY, trial 9, k=5, k'=5, maxReg=3, EUCS=false bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 3 ==> expected: <[[5]=55.0, [2][6]=52.0, [2][2][6]=50.0, [3]=48.0, [2][2]=45.0]> but was: <[[5]=55.0, [2][6]=52.0, [3]=48.0, [2][2]=45.0, [2]=34.0]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at irhuspminer.FastIncrementalDifferentialTest.compareRound(FastIncrementalDifferentialTest.java:79)
+	at irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols(FastIncrementalDifferentialTest.java:111)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[timing redacted: machine-dependent, not kept in this tree]
+[timing redacted: machine-dependent, not kept in this tree]
+org.opentest4j.AssertionFailedError: EXTEND_ONLY, trial 3, k=4, k'=8, maxReg=5, EUCS=false bound=NONE regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=true, round 1: [1][4] is regular and missing, its subtree reaches 41.0, the record under [1] is null ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at irhuspminer.FastIncrementalInvariantTest$Checker.check(FastIncrementalInvariantTest.java:141)
+	at irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound(FastIncrementalInvariantTest.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+growing database: batches=480 pairChecks=25560
+regularity filters: regularPatterns=25731 pairChecks=326521 parentChecks=25159
+growing database: compactions=7
+[ERROR] Failures: 
+[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 135, k=2, k'=4, maxReg=4, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 2 ==> expected: <[[1]=6.0, [1][2]=6.0]> but was: <[[1]=6.0, [1][3]=6.0]>
+[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 9, k=5, k'=5, maxReg=3, EUCS=false bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 3 ==> expected: <[[5]=55.0, [2][6]=52.0, [2][2][6]=50.0, [3]=48.0, [2][2]=45.0]> but was: <[[5]=55.0, [2][6]=52.0, [3]=48.0, [2][2]=45.0, [2]=34.0]>
+[ERROR]   FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound:79 EXTEND_ONLY, trial 3, k=4, k'=8, maxReg=5, EUCS=false bound=NONE regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=true, round 1: [1][4] is regular and missing, its subtree reaches 41.0, the record under [1] is null ==> expected: <true> but was: <false>
+[ERROR] Tests run: 15, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.
+[ERROR] 
+[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -156,7 +156,12 @@ def verify(injections, selector, report_dir, tool_path, runner=None):
 
     stamp = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
     target = pathlib.Path(report_dir) / stamp
-    target.mkdir(parents=True, exist_ok=True)
+    suffix = 1
+    while target.exists():  # never write into the report of another run started in the same second
+        suffix += 1
+        target = pathlib.Path(report_dir) / f"{stamp}-{suffix}"
+    stamp = target.name
+    target.mkdir(parents=True)
     report = {
         "generated_at": stamp,
         "tool": pathlib.Path(os.path.relpath(tool_path)).as_posix(),

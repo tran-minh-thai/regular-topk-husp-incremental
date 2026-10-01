@@ -161,9 +161,17 @@ def main():
         p3 += n
     scrubbed_paths = p1 + p2 + p3
 
+    # Two runs started in the same second used to share one directory, the second overwriting the
+    # first without a word: a loop of quick runs kept one record out of several. A second run in the
+    # same second now gets a suffix, and an existing directory is never written into.
     stamp = started.strftime("%Y%m%dT%H%M%S")
     target = target_parent / stamp
-    target.mkdir(parents=True, exist_ok=True)
+    suffix = 1
+    while target.exists():
+        suffix += 1
+        target = target_parent / f"{stamp}-{suffix}"
+    stamp = target.name
+    target.mkdir(parents=True)
     (target / "stdout.txt").write_text(stdout, encoding="utf-8")
     (target / "stderr.txt").write_text(stderr, encoding="utf-8")
 

@@ -188,6 +188,7 @@ tăng — không còn chính xác.
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
 | `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py`, `verify_fastincremental_tests_reject_faults.py`, `verify_dataset_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
 | `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
+| `summarize_incremental_counters.py` | tóm tắt bộ đếm theo vòng của các lượt `IncrementalAgainstScratch` đã ghi: số vòng khác khai thác lại, lượt đọc của bước A so với cỡ phần bị chạm (cỡ LDB lấy từ manifest), lượt đọc chuỗi không đổi khi bật và tắt chiến lược LDB/NDB. **Từ chối** hồ sơ từ nhiều bản biên dịch hoặc từ cây bẩn. Thoát khác 0 khi có vòng khác hoặc vượt cận |
 | `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 
 ```bash

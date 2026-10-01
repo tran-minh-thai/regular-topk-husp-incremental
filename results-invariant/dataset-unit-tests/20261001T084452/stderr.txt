@@ -1,0 +1,26 @@
+test_every_protocol_reassembles_into_the_whole_database (batching.test_batching.GrowthProtocolsTest.test_every_protocol_reassembles_into_the_whole_database) ... ok
+test_ext_keeps_heads_and_spreads_tails (batching.test_batching.GrowthProtocolsTest.test_ext_keeps_heads_and_spreads_tails) ... ok
+test_ext_with_a_short_tail_leaves_increments_empty (batching.test_batching.GrowthProtocolsTest.test_ext_with_a_short_tail_leaves_increments_empty) ... ok
+test_mix_extends_the_initial_sequences_and_adds_new_ones (batching.test_batching.GrowthProtocolsTest.test_mix_extends_the_initial_sequences_and_adds_new_ones) ... ok
+test_new_takes_whole_sequences_in_even_consecutive_blocks (batching.test_batching.GrowthProtocolsTest.test_new_takes_whole_sequences_in_even_consecutive_blocks) ... ok
+test_the_check_rejects_a_split_that_loses_moves_or_duplicates_an_event (batching.test_batching.GrowthProtocolsTest.test_the_check_rejects_a_split_that_loses_moves_or_duplicates_an_event) ... ok
+test_uneven_new_blocks_are_rejected (batching.test_batching.GrowthProtocolsTest.test_uneven_new_blocks_are_rejected) ... ok
+test_a_smaller_money_unit_keeps_an_item_cents_would_drop (batching.test_batching.RetailAssemblyTest.test_a_smaller_money_unit_keeps_an_item_cents_would_drop) ... ok
+test_an_item_priced_below_half_a_cent_is_dropped_and_counted (batching.test_batching.RetailAssemblyTest.test_an_item_priced_below_half_a_cent_is_dropped_and_counted) ... ok
+test_cents_round_half_up (batching.test_batching.RetailAssemblyTest.test_cents_round_half_up) ... ok
+test_lines_become_events_with_median_prices_in_cents_and_summed_quantities (batching.test_batching.RetailAssemblyTest.test_lines_become_events_with_median_prices_in_cents_and_summed_quantities) ... ok
+test_a_limit_reads_only_the_first_sequence_lines (batching.test_batching.SpmfReaderTest.test_a_limit_reads_only_the_first_sequence_lines) ... ok
+test_an_empty_sequence_line_is_dropped_and_counted (batching.test_batching.SpmfReaderTest.test_an_empty_sequence_line_is_dropped_and_counted) ... ok
+test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments) ... ok
+test_a_release_that_the_log_does_not_rebuild_is_refused (batching.test_batching.TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused) ... ok
+test_a_subset_follows_the_hash_of_the_customer_code (batching.test_batching.TafengTest.test_a_subset_follows_the_hash_of_the_customer_code) ... ok
+test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database) ... ok
+test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment) ... ok
+test_the_reader_names_the_customer_code_of_every_line (batching.test_batching.TafengTest.test_the_reader_names_the_customer_code_of_every_line) ... ok
+test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event) ... ok
+test_weeks_go_to_their_increment_and_empty_weeks_stay (batching.test_batching.WeeklySplitTest.test_weeks_go_to_their_increment_and_empty_weeks_stay) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.005s
+
+OK

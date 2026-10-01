@@ -34,21 +34,35 @@ repository root or the home directory in the captured output is replaced by a
 placeholder. The number of replacements is recorded, like the timing
 redaction, so the scrubbing is visible rather than silent.
 
+A run that produces both kinds of number writes them into two records with
+the same run id: the machine-independent one under --into, and, with
+--timing-into, a paired machine-dependent one. The command learns both
+directories from the environment (RUN_RECORD_DIR, RUN_TIMING_DIR, RUN_ID),
+which exist before it starts. A paired record under results/ is accepted only
+on the declared measurement machine: results/MEASUREMENT_MACHINE.txt must hold
+the host id this tool records (a short hash of the host name, so the name
+itself is never published).
+
 Usage:
     python3 tools/run_and_record.py --into results-invariant/some-question -- mvn -o test
+    python3 tools/run_and_record.py --into results-invariant/q --timing-into results/q -- java ...
 """
 
 import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import platform
 import re
+import socket
 import subprocess
 import sys
 
 MACHINE_INDEPENDENT_TREES = {"results-invariant", "results-probe"}
+MEASUREMENT_TREE = "results"
+MEASUREMENT_MACHINE_FILE = "MEASUREMENT_MACHINE.txt"
 TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed", re.IGNORECASE)
 REDACTED = "[timing redacted: machine-dependent, not kept in this tree]"
 ROOT_PLACEHOLDER = "<repository root>"
@@ -134,6 +148,62 @@ def classes_digest(root):
     return digest.hexdigest()
 
 
+def host_id():
+    """A short hash of the host name: tells machines apart without publishing the name."""
+    return hashlib.sha256(socket.gethostname().encode()).hexdigest()[:12]
+
+
+def machine_description():
+    """CPU model and memory, read from the operating system; 'unavailable' when it cannot be read."""
+    system = platform.system()
+    if system == "Darwin":
+        cpu = first_line(["sysctl", "-n", "machdep.cpu.brand_string"])
+        memory = first_line(["sysctl", "-n", "hw.memsize"])
+    elif system == "Linux":
+        cpu = first_line(["sh", "-c", "grep -m1 'model name' /proc/cpuinfo | cut -d: -f2"])
+        memory = first_line(["sh", "-c", "grep -m1 MemTotal /proc/meminfo"])
+    elif system == "Windows":
+        cpu = platform.processor() or "unavailable"
+        memory = "unavailable"
+    else:
+        cpu, memory = "unavailable", "unavailable"
+    return {"cpu": cpu.strip(), "memory": memory.strip(), "logical_cpus": os.cpu_count()}
+
+
+def measurement_tree_refusal(timing_parent, root):
+    """Why a paired record may not go under results/ on this machine, or None when it may."""
+    try:
+        relative = timing_parent.resolve().relative_to(root.resolve())
+    except ValueError:
+        return None  # outside the repository: a probe kept elsewhere, not a measurement
+    if not relative.parts or relative.parts[0] != MEASUREMENT_TREE:
+        return None
+    declared = root / MEASUREMENT_TREE / MEASUREMENT_MACHINE_FILE
+    if not declared.is_file():
+        return (f"{declared.relative_to(root).as_posix()} does not exist; declare the measurement machine by writing "
+                f"its host id there (this machine's is {host_id()})")
+    ids = [line.strip() for line in declared.read_text(encoding="utf-8").splitlines()
+           if line.strip() and not line.lstrip().startswith("#")]
+    if not ids:
+        return (f"{declared.relative_to(root).as_posix()} exists but declares no host id "
+                f"(this machine's is {host_id()})")
+    if host_id() not in ids:
+        return (f"this machine (host id {host_id()}) is not the declared measurement machine; "
+                f"{declared.relative_to(root).as_posix()} declares {ids}")
+    return None
+
+
+def new_record_dir(parent, stamp):
+    """parent/stamp, or parent/stamp-N when that exists; created here, never written into twice."""
+    target = parent / stamp
+    suffix = 1
+    while target.exists():
+        suffix += 1
+        target = parent / f"{stamp}-{suffix}"
+    target.mkdir(parents=True)
+    return target
+
+
 def relative_to_root(path, root):
     try:
         return pathlib.Path(path).resolve().relative_to(root.resolve()).as_posix()
@@ -144,6 +214,8 @@ def relative_to_root(path, root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--into", required=True, help="directory the run record is written under")
+    parser.add_argument("--timing-into", default=None,
+                        help="directory a paired machine-dependent record is written under (same run id)")
     parser.add_argument("--note", default="", help="what question this run answers")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -161,6 +233,16 @@ def main():
 
     target_parent = pathlib.Path(args.into).resolve()
     machine_independent = bool(MACHINE_INDEPENDENT_TREES.intersection(target_parent.parts))
+    timing_parent = pathlib.Path(args.timing_into).resolve() if args.timing_into else None
+    if timing_parent is not None:
+        if MACHINE_INDEPENDENT_TREES.intersection(timing_parent.parts):
+            print(f"refusing to run: --timing-into {args.timing_into} lies in a machine-independent tree, "
+                  f"where no timing may be kept", file=sys.stderr)
+            return 2
+        refusal = measurement_tree_refusal(timing_parent, root)
+        if refusal:
+            print(f"refusing to run: {refusal}", file=sys.stderr)
+            return 2
 
     # The tree state that describes the code which ran is the state BEFORE the run. A command
     # may legitimately write into the tree (a tool writing its own report), and reading the
@@ -176,7 +258,22 @@ def main():
     tree_before = tree_state(root)
     commit = first_line(["git", "rev-parse", "HEAD"], cwd=root)
     started = datetime.datetime.now()
-    result = subprocess.run(command, capture_output=True, text=True)
+    # The record directories exist before the command starts, so it can write its own files into
+    # them. Two runs started in the same second used to share one directory, the second overwriting
+    # the first without a word; a second run in the same second now gets a suffix.
+    target = new_record_dir(target_parent, started.strftime("%Y%m%dT%H%M%S"))
+    stamp = target.name
+    timing_target = None
+    if timing_parent is not None:
+        timing_target = timing_parent / stamp
+        if timing_target.exists():
+            print(f"refusing to run: {timing_target} already exists", file=sys.stderr)
+            return 2
+        timing_target.mkdir(parents=True)
+    child_env = dict(os.environ, RUN_RECORD_DIR=str(target), RUN_ID=stamp)
+    if timing_target is not None:
+        child_env["RUN_TIMING_DIR"] = str(timing_target)
+    result = subprocess.run(command, capture_output=True, text=True, env=child_env)
     finished = datetime.datetime.now()
     tree_after = tree_state(root)
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
@@ -199,17 +296,6 @@ def main():
         p3 += n
     scrubbed_paths = p1 + p2 + p3
 
-    # Two runs started in the same second used to share one directory, the second overwriting the
-    # first without a word: a loop of quick runs kept one record out of several. A second run in the
-    # same second now gets a suffix, and an existing directory is never written into.
-    stamp = started.strftime("%Y%m%dT%H%M%S")
-    target = target_parent / stamp
-    suffix = 1
-    while target.exists():
-        suffix += 1
-        target = target_parent / f"{stamp}-{suffix}"
-    stamp = target.name
-    target.mkdir(parents=True)
     (target / "stdout.txt").write_text(stdout, encoding="utf-8")
     (target / "stderr.txt").write_text(stderr, encoding="utf-8")
 
@@ -227,6 +313,8 @@ def main():
         "git_commit": commit,
         "git_tree": tree_before,
         "compiled_classes_sha256": compiled_digest,
+        "host_id": host_id(),
+        "machine_description": machine_description(),
         "platform": platform.platform(),
         "machine": platform.machine(),
         "python": platform.python_version(),
@@ -238,6 +326,14 @@ def main():
     if not machine_independent:
         meta["finished_at"] = finished.isoformat(timespec="seconds")
     (target / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    if timing_target is not None:
+        paired = dict(meta, tree_kind="machine-dependent", timing_lines_redacted=0,
+                      finished_at=finished.isoformat(timespec="seconds"),
+                      paired_with=relative_to_root(target, root))
+        (timing_target / "run_meta.json").write_text(json.dumps(paired, indent=2) + "\n", encoding="utf-8")
+        meta_note = relative_to_root(timing_target, root)
+        meta["paired_timing_record"] = meta_note if meta_note != "(outside the repository)" else "(outside the repository)"
+        (target / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
     sys.stdout.write(result.stdout)
     sys.stderr.write(result.stderr)

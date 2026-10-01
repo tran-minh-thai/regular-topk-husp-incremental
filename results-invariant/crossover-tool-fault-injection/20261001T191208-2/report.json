@@ -1,0 +1,82 @@
+{
+  "generated_at": "20261001T191208-2",
+  "tool": "tools/verify_crossover_tests_reject_faults.py",
+  "tool_sha256": "30b1f923b6a2ed69f2a4f34026e7c6e0d9115f900436da1e56bd10914dd85184",
+  "engine_sha256": "ebfa8128dc641530a2e4fe1a848ae3b157fbc46d3f0b10972ccb1a8c7520f1d0",
+  "git_commit": "b099cc778f62fe26655e79394266695934e673d4",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_crossover",
+  "injections_attempted": 4,
+  "injections_caught": 4,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "ratio-inverted",
+      "file": "tools/crossover.py",
+      "what": "takes the ratio as T3 over T1, so a faster update reads as a slower one",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster",
+        "RecordedCell.test_fraction_uses_the_sequences_after_the_batch"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_crossover_is_the_lowest_bin_from_which_mining_is_faster (test_crossover.RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster)",
+        "FAIL: test_fraction_uses_the_sequences_after_the_batch (test_crossover.RecordedCell.test_fraction_uses_the_sequences_after_the_batch)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "fraction-over-the-previous-round-sequences",
+      "file": "tools/crossover.py",
+      "what": "divides the touched sequences by the number of sequences before the batch",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedCell.test_fraction_uses_the_sequences_after_the_batch"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_fraction_uses_the_sequences_after_the_batch (test_crossover.RecordedCell.test_fraction_uses_the_sequences_after_the_batch)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "bins-counted-whatever-their-size",
+      "file": "tools/crossover.py",
+      "what": "lets a bin of one or two rounds decide the crossover",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedCell.test_bins_with_fewer_than_three_rounds_do_not_count",
+        "RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_bins_with_fewer_than_three_rounds_do_not_count (test_crossover.RecordedCell.test_bins_with_fewer_than_three_rounds_do_not_count)",
+        "FAIL: test_crossover_is_the_lowest_bin_from_which_mining_is_faster (test_crossover.RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "crossover-without-every-bin-above",
+      "file": "tools/crossover.py",
+      "what": "takes the first bin where mining is faster even when updating is faster again above it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedCell.test_a_faster_bin_below_a_slower_one_is_not_the_crossover"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_faster_bin_below_a_slower_one_is_not_the_crossover (test_crossover.RecordedCell.test_a_faster_bin_below_a_slower_one_is_not_the_crossover)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

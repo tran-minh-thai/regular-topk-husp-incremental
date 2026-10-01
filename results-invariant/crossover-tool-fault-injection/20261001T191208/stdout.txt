@@ -1,0 +1,12 @@
+injections attempted: 4
+  CAUGHT                   ratio-inverted
+      failed: RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster
+      failed: RecordedCell.test_fraction_uses_the_sequences_after_the_batch
+  CAUGHT                   fraction-over-the-previous-round-sequences
+      failed: RecordedCell.test_fraction_uses_the_sequences_after_the_batch
+  CAUGHT                   bins-counted-whatever-their-size
+      failed: RecordedCell.test_bins_with_fewer_than_three_rounds_do_not_count
+      failed: RecordedCell.test_crossover_is_the_lowest_bin_from_which_mining_is_faster
+  CAUGHT                   crossover-without-every-bin-above
+      failed: RecordedCell.test_a_faster_bin_below_a_slower_one_is_not_the_crossover
+report: results-invariant/crossover-tool-fault-injection/20261001T191208-2/report.json

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261001T143911",
+  "note": "SIGN new-K100, k=10, maxReg=10, lookahead: every round against mining from scratch (look-ahead record min(PEU, c))",
+  "command": [
+    "java",
+    "-Xmx8g",
+    "-cp",
+    "target/classes",
+    "checks.IncrementalAgainstScratch",
+    "<home>/data-local/regular-topk-husp-incremental/splits/SIGN/new-K100",
+    "10",
+    "10",
+    "10",
+    "7",
+    "lookahead"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-01T14:39:11",
+  "git_commit": "ce9c4055bbec011297258d34bf54115c5751bfcc",
+  "git_tree": "clean",
+  "compiled_classes_sha256": "359e620c893f7e79057d3c23aadf66855aec74587f6bddda2ba9c15cec26c1bf",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

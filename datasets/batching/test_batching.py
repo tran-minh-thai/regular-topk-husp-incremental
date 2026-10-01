@@ -229,5 +229,35 @@ class TafengTest(unittest.TestCase):
         self.assertTrue(build.check(database, wrong, "day", 28, None, w0=2)[0])
 
 
+    def test_a_subset_takes_the_first_release_lines_not_the_first_buyers(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            log, seq, eui = self.files(d)
+            database, _ = sources.read_tafeng(seq, eui, log)
+        # The database starts with S2 (first purchase on day 0); the first release line is S1 (customer A).
+        subset = sources.first_release_lines(database, 1)
+        self.assertEqual(subset, [database[1]])
+        self.assertEqual(sources.first_release_lines(database, 2), database)
+        # Days 0..2 initial, last day 30 of the whole database: 28 increments, 27 of them empty.
+        parts = protocols.split_by_week(subset, 2, 30)
+        self.assertEqual(layout(parts)[0], ["S1:2"])
+        self.assertEqual(layout(parts)[28], ["S1:5"])
+        self.assertEqual(sum(1 for p in parts[1:] if not p), 27)
+        self.assertEqual(build.check(subset, parts, "day", 28, None, w0=2)[0], [])
+
+    def test_a_given_last_period_keeps_the_trailing_empty_increments(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            log, seq, eui = self.files(d)
+            database, _ = sources.read_tafeng(seq, eui, log)
+        only_b = [database[0]]  # days 0, 8, 9
+        self.assertEqual(len(protocols.split_by_week(only_b, 2)), 8)  # days 0..2, then 3..9
+        parts = protocols.split_by_week(only_b, 2, 30)
+        self.assertEqual(len(parts), 29)
+        self.assertEqual((layout(parts)[6], layout(parts)[7]), (["S2:3"], ["S2:4"]))
+        self.assertEqual(parts[8:], [[] for _ in range(21)])
+        with self.assertRaises(ValueError):
+            protocols.split_by_week(only_b, 2, 8)  # day 9 lies beyond
+
 if __name__ == "__main__":
     unittest.main()

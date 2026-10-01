@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Check that the dataset unit tests REJECT wrong versions of the Ta-Feng reader.
+"""Check that the dataset unit tests REJECT wrong versions of the Ta-Feng reader and subsets.
 
 The faults are the ways the reader could go wrong without anything looking
 wrong: the days of a customer sorted as text (11/10 before 11/9), the
 byte-for-byte comparison with the released files skipped, the release's
 "profit at least 1" rule dropped, the release order kept instead of the order
-of first purchase, and the day numbers counted from the wrong origin. Each is
-injected into datasets/batching/sources.py in turn and the unit tests must fail.
+of first purchase, and the day numbers counted from the wrong origin. Three
+more concern the customer subsets: customers taken by first purchase instead
+of by release line, a subset ending at its own last day, and days without
+events merged away. Each is injected in turn and the unit tests must fail.
 
 The engine -- landing checks, restoring the sources, the report -- is the one
 the Java suites use (fault_injection.py), with the Python tests as runner.
@@ -25,6 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fault_injection  # noqa: E402
 
 SOURCES = "datasets/batching/sources.py"
+PROTOCOLS = "datasets/batching/protocols.py"
 
 INJECTIONS = [
     {
@@ -66,6 +69,30 @@ INJECTIONS = [
         "replace": "            keyed.append(((date - first).days + 1, line, event.items))",
         "expected_matches": 1,
         "what": "counts days from the day before the first date of the log",
+    },
+    {
+        "name": "subset-by-first-purchase",
+        "file": SOURCES,
+        "find": "    subset = [s for s in database if int(s.customer[1:]) <= n]",
+        "replace": "    subset = database[:n]",
+        "expected_matches": 1,
+        "what": "takes the first n customers to buy instead of the first n release lines",
+    },
+    {
+        "name": "subset-last-period-ignored",
+        "file": PROTOCOLS,
+        "find": "    if last is None:\n        last = max(e.week for s in database for e in s.events)",
+        "replace": "    if True:\n        last = max(e.week for s in database for e in s.events)",
+        "expected_matches": 1,
+        "what": "ends a subset at its own last day, so its trailing empty increments disappear",
+    },
+    {
+        "name": "empty-increments-dropped",
+        "file": PROTOCOLS,
+        "find": "        part.sort(key=lambda row: row[1].timestamp)\n    return parts",
+        "replace": "        part.sort(key=lambda row: row[1].timestamp)\n    return [parts[0]] + [p for p in parts[1:] if p]",
+        "expected_matches": 1,
+        "what": "merges away the days without events instead of keeping them as empty increments",
     },
 ]
 

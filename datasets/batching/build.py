@@ -147,13 +147,14 @@ def check(database, parts, protocol, k, initial, w0=None):
 
 
 def emit_split(name, database, parts, protocol, k, initial, out_root, source, drops, w0=None,
-               manifest_root=MANIFEST_ROOT):
+               manifest_root=MANIFEST_ROOT, suffix="", extra=None):
     failures, sizes = check(database, parts, protocol, k, initial, w0)
     if failures:
         for f in failures:
             print(f"FAILED {name} {protocol} K={k}: {f}")
         return False
     label = f"{protocol}-{protocols.PERIODS[protocol]}{w0}" if protocol in protocols.PERIODS else f"{protocol}-K{k}"
+    label += suffix
     files = []
     for size in sizes:
         rel = pathlib.PurePosixPath(name, label, f"part-{size['part']:03d}.csv")
@@ -170,6 +171,7 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
                     if protocol in protocols.PERIODS else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
         "totals": {"sequences": len(database), "events": sum(len(s.events) for s in database),
                    "utility": sum(s_["utility"] for s_ in sizes)},
+        **(extra or {}),
         "parts": sizes,
         "tool_sha256": tool_digest(),
         "row_format": HEADER.strip(),
@@ -184,8 +186,8 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
     return True
 
 
-def write_full(name, database, out_root):
-    rel = pathlib.PurePosixPath(name, "full.csv")
+def write_full(name, database, out_root, file_name="full.csv"):
+    rel = pathlib.PurePosixPath(name, file_name)
     size, digest = write_part(out_root / rel, [(s.customer, e) for s in database for e in s.events])
     return {"file": rel.as_posix(), "bytes": size, "sha256": digest}
 
@@ -224,6 +226,9 @@ def main(argv=None):
                    help="where manifests go; the repository's datasets/manifests unless re-building to compare")
     h = t.add_mutually_exclusive_group(required=True)
     h.add_argument("--w0", type=int, help="the last day of the initial part")
+    t.add_argument("--percent", nargs="+", type=int,
+                   help="build subsets instead: the first P%% of the release lines (rounded down), for each P, "
+                        "split like the whole database")
     h.add_argument("--profile", action="store_true")
     a = parser.parse_args(argv)
     out_root = pathlib.Path(a.out).expanduser().resolve()
@@ -286,6 +291,23 @@ def main(argv=None):
             evs = sum(v for w, v in events_by_period.items() if w <= w0)
             print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
         return 0
+    if a.kind == "tafeng" and a.percent:
+        ok = True
+        for percent in a.percent:
+            if not 1 <= percent <= 100:
+                raise SystemExit(f"--percent takes 1..100, got {percent}")
+            n = len(database) * percent // 100
+            subset = sources.first_release_lines(database, n)
+            source = dict(source_files, full=write_full(name, subset, out_root, f"full-c{percent}.csv"))
+            parts = protocols.split_by_week(subset, a.w0, last)
+            extra = {"subset": {"percent": percent, "sequences": n, "of": len(database),
+                                "rule": f"the first {n} lines of the released sequence file (S1..S{n}); "
+                                        "timestamps are ranks over the whole database"},
+                     "empty_increments": sum(1 for p in parts[1:] if not p)}
+            ok &= emit_split(name, subset, parts, period, len(parts) - 1, None, out_root, source, drops,
+                             w0=a.w0, manifest_root=pathlib.Path(a.manifest_dir), suffix=f"-c{percent}",
+                             extra=extra)
+        return 0 if ok else 1
     source = dict(source_files, full=write_full(name, database, out_root))
     parts = protocols.split_by_week(database, a.w0)
     ok = emit_split(name, database, parts, period, len(parts) - 1, None, out_root, source, drops, w0=a.w0,

@@ -309,6 +309,18 @@ def read_complete_journey(csv_path):
 # ----------------------------------------------------------------------------------------------
 
 TAFENG_COLUMNS = ("CUSTOMER_ID", "TRANSACTION_DT", "PRODUCT_ID", "AMOUNT", "SALES_PRICE")
+def first_release_lines(database, n):
+    """The sequences of the first n release lines (customer ids S1..Sn), in the database's order.
+
+    Events keep their timestamps, which are ranks over the whole database, so a sequence is the
+    same in every subset that holds it.
+    """
+    subset = [s for s in database if int(s.customer[1:]) <= n]
+    if len(subset) != n:
+        raise ValueError(f"{len(subset)} sequences among the first {n} release lines")
+    return subset
+
+
 TAFENG_UNIT = "1 NT$ (median of SALES_PRICE/AMOUNT, Python round(), at least 1; rule of the release)"
 
 

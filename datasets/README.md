@@ -66,6 +66,14 @@ cả hai tệp phát hành; lệch một byte thì công cụ dừng.
 Mã chuỗi là `S<số dòng trong tệp phát hành>`, để tra ngược được. Thứ tự chuỗi là thứ tự mua lần
 đầu (ngày, rồi số dòng). Ngày 0 là 2000-11-01; lô t gồm mọi sự kiện của ngày 19 + t.
 
+**Tập con theo cỡ** (`--percent 20 40 60 80 100`, manifest `TAFENG/day-D19-cP.json`, tệp đầy đủ
+`TAFENG/full-cP.csv`): tập P% là các chuỗi của ⌊P% · 32.266⌋ dòng đầu tệp phát hành (S1..Sn), nên các
+tập lồng nhau. Mốc thời gian giữ nguyên hạng trên toàn bộ dữ liệu, nên một chuỗi giống hệt nhau ở mọi tập
+chứa nó. Cách chia giữ nguyên bản đầy đủ: ngày 0..19 là phần gốc, ngày cuối là ngày cuối **của toàn bộ dữ
+liệu**, nên tập nào cũng có đúng 100 lô; ngày không có sự kiện của tập con là lô rỗng, đếm trong manifest
+(`empty_increments`). `datasets/check_subsets.py` kiểm các tập chỉ gồm S1..Sn, lồng nhau từng dòng, và tập
+100% trùng từng phần với `TAFENG/day-D19`.
+
 ## Chạy
 
 ```bash
@@ -78,6 +86,8 @@ python3 datasets/build_batches.py retail --dataset ONLINE_RETAIL_II --source FIL
 python3 datasets/build_batches.py tafeng --release-dir DIR --release-manifest MANIFEST.sha256 \
     --release hausp-ub-v2-tafeng --source ta_feng_all_months_merged.csv --w0 19 \
     --out ~/data-local/regular-topk-husp-incremental/splits --provenance "…"
+python3 datasets/build_batches.py tafeng … --w0 19 --percent 20 40 60 80 100 --out …   # tập con
+python3 datasets/check_subsets.py --out ~/data-local/regular-topk-husp-incremental/splits
 java -cp target/classes preprocessing.SplitCheck OUT/SIGN/full.csv OUT/SIGN/new-K100
 ```
 

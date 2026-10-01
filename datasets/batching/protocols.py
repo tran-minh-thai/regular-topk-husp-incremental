@@ -97,12 +97,18 @@ def _heads_and_tails(sequences, k, parts):
             parts[t].extend(_rows(s, events))
 
 
-def split_by_week(database, w0):
-    """Part 0 holds periods 0..w0, increment t holds period w0 + t, up to the last period with events.
+def split_by_week(database, w0, last=None):
+    """Part 0 holds periods 0..w0, increment t holds period w0 + t, up to period `last`.
 
-    The period is the event field `week`: a week for the retail data, a day for Ta-Feng.
+    The period is the event field `week`: a week for the retail data, a day for Ta-Feng. `last`
+    defaults to the last period with events; a subset of a database passes the last period of the
+    whole database, so that it gets the same increments, empty ones included.
     """
-    last = max(e.week for s in database for e in s.events)
+    if last is None:
+        last = max(e.week for s in database for e in s.events)
+    beyond = [e.week for s in database for e in s.events if e.week > last]
+    if beyond:
+        raise ValueError(f"events of period {max(beyond)} lie beyond the last period {last}")
     if not 0 <= w0 < last:
         raise ValueError(f"w0 must lie in 0..{last - 1}, got {w0}")
     parts = [[] for _ in range(last - w0 + 1)]

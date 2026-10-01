@@ -1,0 +1,13 @@
+== row-changed (full files changed: 1)
+  c20 in c40: 1 sequence(s) differ or are missing, first ['S1']
+  c40 in c60: 1 sequence(s) differ or are missing, first ['S1']
+NOT CAUGHT
+== outside-line (full files changed: 1)
+  c20: 1 sequence(s) outside S1..S6453, 1 missing
+  c20 in c40: 1 sequence(s) differ or are missing, first ['S99999']
+NOT CAUGHT
+== part-hash (full files changed: 0)
+levels: 5, nesting pairs: 4, parts compared with the whole split: 101, failures: 1
+  c100 part 50 differs from day-D19
+NOT CAUGHT
+faults caught: 0 of 3

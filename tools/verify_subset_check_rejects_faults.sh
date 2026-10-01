@@ -18,7 +18,11 @@ for fault in row-changed outside-line part-hash; do
   esac
   changed=$(for p in 20 40 60 80 100; do cmp -s "$S/full-c$p.csv" "$T/out/TAFENG/full-c$p.csv" || echo x; done | wc -l | tr -d ' ')
   echo "== $fault (full files changed: $changed)"
-  if python3 datasets/check_subsets.py --out "$T/out" --manifest-dir "$T/manifests" | tail -2; then echo "NOT CAUGHT"; else caught=$((caught+1)); fi
+  # The exit code is the checker's own: a pipe into tail would report tail's.
+  python3 datasets/check_subsets.py --out "$T/out" --manifest-dir "$T/manifests" > "$T/report.txt"
+  code=$?
+  tail -2 "$T/report.txt"
+  if [ "$code" -eq 0 ]; then echo "NOT CAUGHT"; else echo "caught (exit $code)"; caught=$((caught+1)); fi
 done
 rm -rf "$T"
 echo "faults caught: $caught of 3"

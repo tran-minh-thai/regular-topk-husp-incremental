@@ -88,8 +88,8 @@ INJECTIONS = [
     {
         "name": "round-zero-left-out",
         "file": RUNNER,
-        "find": "        for (RoundOutcome o : first) {\n            invariant.append(",
-        "replace": "        for (RoundOutcome o : first.subList(1, first.size())) {\n            invariant.append(",
+        "find": "        for (RoundOutcome o : first) {\n            String gained",
+        "replace": "        for (RoundOutcome o : first.subList(1, first.size())) {\n            String gained",
         "expected_matches": 1,
         "what": "writes no invariant row for round 0, the mining of the initial database",
     },

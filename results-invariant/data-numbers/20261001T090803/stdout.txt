@@ -1,0 +1,6 @@
+inputs read: 16
+data-numbers.json is up to date
+current file: exit 0
+inputs read: 16
+numbers-fault.json differs from a fresh export although no input changed: it was edited by hand, or written by another version of this tool
+changed copy: exit 1

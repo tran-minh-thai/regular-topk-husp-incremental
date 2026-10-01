@@ -45,7 +45,12 @@
   "percent": 100,
   "sequences": 32266,
   "of": 32266,
-  "rule": "the first 32266 lines of the released sequence file (S1..S32266); timestamps are ranks over the whole database"
+  "rule": "the first 32266 customers ordered by the SHA-256 hex digest of their customer code; timestamps are ranks over the whole database",
+  "order_file": {
+   "file": "TAFENG/customer-order.csv",
+   "bytes": 2784973,
+   "sha256": "5f53226379a82f2b5376a355ad46358129f616d69de5bc3f01b33c0b2d96ded2"
+  }
  },
  "empty_increments": 0,
  "parts": [
@@ -1161,6 +1166,6 @@
    "sha256": "1f76dc2a9f673279f651d6a475910c5366ca4774c36b9927a16eb6b1a55b9108"
   }
  ],
- "tool_sha256": "0762787fd2b2d495057707ba3cb0702f1883851dc03fca81cd8f806004336ac8",
+ "tool_sha256": "2a2274cc4b9784a4216dc876583d37ca51e0b0f1f7653f9db535cd3af0ce4586",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

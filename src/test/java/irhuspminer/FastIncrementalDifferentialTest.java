@@ -5,11 +5,18 @@ import irhuspminer.fastcore.FastIncrementalMiner;
 import irhuspminer.fastcore.FastTopKMiner;
 import irhuspminer.fastcore.IncrementalStatistics;
 import org.junit.jupiter.api.Test;
+import preprocessing.model.Element;
+import preprocessing.model.ItemUtility;
+import preprocessing.model.QSequence;
 import preprocessing.model.SequenceDatabase;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -116,6 +123,84 @@ class FastIncrementalDifferentialTest {
                 tally.require("fast incremental " + protocol);
             }
         }
+    }
+
+    /**
+     * Unit utilities everywhere, so many patterns tie and the tie rule decides
+     * which are reported; a cut or a re-expansion test written with the wrong
+     * strictness only shows on such data. Counts the rounds in which the k-th
+     * and (k+1)-th regular patterns of the grown database really tie, and
+     * requires some.
+     */
+    @Test
+    void everyRoundMatchesMiningFromScratchWhenUtilitiesTie() {
+        Random rnd = new Random(20261001L + 405);
+        Tally tally = new Tally();
+        int tiedRounds = 0;
+        for (int t = 0; t < 150; t++) {
+            SequenceDatabase db = FastCoreTestSupport.tieHeavyDatabase(rnd, 5 + rnd.nextInt(6), MAX_ITEM);
+            int k = 1 + rnd.nextInt(5);
+            long maxReg = 2 + rnd.nextInt(4);
+            int kPrime = rnd.nextBoolean() ? k : 2 * k;
+            FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+            FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+            FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
+            String setup = "ties, trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", " + config + ", "
+                    + opts;
+            compareRound(miner, db, k, maxReg, Double.NEGATIVE_INFINITY, tally, setup + ", round 0");
+            for (int round = 1; round <= 8; round++) {
+                double previous = miner.result().getThetaFinal();
+                SequenceDatabase grown = growWithUnitUtilities(rnd, db, MAX_ITEM);
+                miner.update(grown);
+                compareRound(miner, grown, k, maxReg, previous, tally, setup + ", round " + round);
+                List<CandidateNode> oneMore = new FastTopKMiner(grown, k + 1, maxReg, FastCoreConfig.baseline()).mine();
+                if (oneMore.size() == k + 1 && oneMore.get(k).getUSD() == oneMore.get(k - 1).getUSD()) {
+                    tiedRounds++;
+                }
+                db = grown;
+            }
+        }
+        System.out.println("fast incremental ties: roundsWithATieAtTheKthPlace=" + tiedRounds);
+        assertTrue(tiedRounds > 0, "no round had a tie at the k-th place, so ties were not tested");
+        tally.require("fast incremental ties");
+    }
+
+    /** One growth round of extensions and new customers in which every unit is worth 1. */
+    static SequenceDatabase growWithUnitUtilities(Random rnd, SequenceDatabase db, int maxItem) {
+        Map<String, QSequence> m = new LinkedHashMap<>(db.asMap());
+        List<String> ids = new ArrayList<>(m.keySet());
+        int extended = rnd.nextInt(3);
+        for (int i = 0; i < extended; i++) {
+            String cid = ids.get(rnd.nextInt(ids.size()));
+            QSequence old = m.get(cid);
+            List<Element> merged = new ArrayList<>(old.getElements());
+            merged.add(unitElement(rnd, old.lastTimestamp() + 1, maxItem));
+            m.put(cid, new QSequence(cid, merged));
+        }
+        int added = 1 + rnd.nextInt(3);
+        for (int a = 0; a < added; a++) {
+            String cid = "c" + (m.size() + 1);
+            List<Element> elements = new ArrayList<>();
+            int n = 1 + rnd.nextInt(3);
+            for (int e = 0; e < n; e++) {
+                elements.add(unitElement(rnd, e + 1, maxItem));
+            }
+            m.put(cid, new QSequence(cid, elements));
+        }
+        return new SequenceDatabase(m);
+    }
+
+    static Element unitElement(Random rnd, long ts, int maxItem) {
+        int numItems = 1 + rnd.nextInt(2);
+        List<ItemUtility> items = new ArrayList<>();
+        Set<Integer> used = new HashSet<>();
+        while (items.size() < numItems) {
+            int item = 1 + rnd.nextInt(maxItem);
+            if (used.add(item)) {
+                items.add(new ItemUtility(item, 1, 1));
+            }
+        }
+        return new Element(ts, items);
     }
 
     @Test

@@ -1,0 +1,6 @@
+fast incremental drift, 100-round chains: rounds=1212 trueDrops=23 reexpandedParents=76 discoveredInStepC=185
+fast incremental ties: roundsWithATieAtTheKthPlace=164
+fast incremental ties: rounds=1350 trueDrops=82 reexpandedParents=93 discoveredInStepC=444
+fast incremental EXTEND_ONLY: rounds=1080 trueDrops=0 reexpandedParents=11
+fast incremental NEW_CUSTOMERS_ONLY: rounds=1080 trueDrops=110 reexpandedParents=117 discoveredInStepC=32
+fast incremental MIXED: rounds=1080 trueDrops=134 reexpandedParents=112 discoveredInStepC=659

@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Check that the tests of the experiment runner REJECT wrong implementations.
+
+Each fault below is injected into the runner one at a time, the runner's
+tests are run, and they must fail. The first four are the faults the work
+order names (a row written under the wrong arm, the top-k compared as a set,
+round 0 left out, the loading of a batch timed); the others are other ways an
+arm's rows could come from something other than the arm.
+
+The engine -- landing checks, restoring the sources, the report -- is shared
+and lives in fault_injection.py.
+
+Usage, from the repository root (the directory holding pom.xml):
+    python3 tools/verify_runner_tests_reject_faults.py [--report-dir DIR]
+"""
+
+import argparse
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fault_injection  # noqa: E402
+
+RUNNER = "src/main/java/experiments/ExperimentRunner.java"
+ARMS = "src/main/java/experiments/Arm.java"
+TEST_SELECTOR = "ExperimentRunnerTest"
+
+INJECTIONS = [
+    {
+        "name": "row-written-under-another-arm",
+        "file": RUNNER,
+        "find": "        f.add(cell.arm.label);\n        f.add(cell.arm.config.bound.name());",
+        "replace": "        f.add(Arm.T3.label);\n        f.add(cell.arm.config.bound.name());",
+        "expected_matches": 1,
+        "what": "writes every invariant row under the label T3, whatever arm produced it",
+    },
+    {
+        "name": "static-arm-run-with-another-configuration",
+        "file": RUNNER,
+        "find": "FastTopKMiner miner = new FastTopKMiner(db, k, rho, kPrime, arm.config);",
+        "replace": "FastTopKMiner miner = new FastTopKMiner(db, k, rho, kPrime, irhuspminer.fastcore.FastCoreConfig.baseline());",
+        "expected_matches": 1,
+        "what": "runs every mining-from-scratch arm with the configuration of T1, so T1-EUCS rows come from T1",
+    },
+    {
+        "name": "arm-defined-with-the-wrong-options",
+        "file": ARMS,
+        "find": "            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "replace": "            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "expected_matches": 1,
+        "what": "defines the arm without record reset with every option on, so its rows are those of T3",
+    },
+    {
+        "name": "top-k-compared-as-a-set",
+        "file": RUNNER,
+        "find": "            for (String s : ranked) {\n                md.update(s.getBytes(StandardCharsets.UTF_8));",
+        "replace": "            List<String> sorted = new ArrayList<>(ranked);\n            java.util.Collections.sort(sorted);\n"
+                   "            for (String s : sorted) {\n                md.update(s.getBytes(StandardCharsets.UTF_8));",
+        "expected_matches": 1,
+        "what": "digests the top-k after sorting it, so two rankings of the same patterns compare equal",
+    },
+    {
+        "name": "round-zero-left-out",
+        "file": RUNNER,
+        "find": "        for (RoundOutcome o : first) {\n            invariant.append(",
+        "replace": "        for (RoundOutcome o : first.subList(1, first.size())) {\n            invariant.append(",
+        "expected_matches": 1,
+        "what": "writes no invariant row for round 0, the mining of the initial database",
+    },
+    {
+        "name": "loading-timed-with-the-round",
+        "file": RUNNER,
+        "find": "            SequenceDatabase db = r == 0 ? source.restart() : source.next();\n"
+                "            RoundOutcome o = new RoundOutcome(r, db.size(), source.batchCustomers(r));\n"
+                "            out.add(o);\n"
+                "            sampler.reset();\n"
+                "            long start = System.nanoTime();",
+        "replace": "            long start = System.nanoTime();\n"
+                   "            SequenceDatabase db = r == 0 ? source.restart() : source.next();\n"
+                   "            RoundOutcome o = new RoundOutcome(r, db.size(), source.batchCustomers(r));\n"
+                   "            out.add(o);\n"
+                   "            sampler.reset();",
+        "expected_matches": 1,
+        "what": "starts the clock before the batch is read and merged, so a round's time includes loading it",
+    },
+    {
+        "name": "mismatch-of-an-exact-arm-not-failing-the-run",
+        "file": RUNNER,
+        "find": "        if (mismatches > 0 && s.arm.exact) {",
+        "replace": "        if (mismatches > 0 && !s.arm.exact) {",
+        "expected_matches": 1,
+        "what": "lets an exact arm that differs from mining from scratch finish with exit code 0",
+    },
+]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-dir", default="results-invariant/runner-fault-injection",
+                        help="directory the report is written under")
+    args = parser.parse_args()
+    return fault_injection.verify(INJECTIONS, TEST_SELECTOR, args.report_dir, __file__)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

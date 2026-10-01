@@ -1,0 +1,84 @@
+package experiments;
+
+import irhuspminer.fastcore.FastCoreConfig;
+import irhuspminer.fastcore.FastIncrementalMiner;
+
+/**
+ * The methods an experiment can run on a chain of batches. Each is one fixed
+ * combination of an engine, a pruning configuration, options and an update
+ * rule; the incremental ones share one implementation and differ only in the
+ * fields given here.
+ */
+public enum Arm {
+    /** The drop-aware update: PEU, no co-occurrence values, every option. */
+    T3("T3", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** Mining the accumulated database from scratch after every batch, same pruning configuration as T3. */
+    T1("T1", Kind.STATIC, FastCoreConfig.baseline(), null, null, 1.0, true),
+    /** As T1 with the look-ahead bound and co-occurrence values. */
+    T1_EUCS("T1-EUCS", Kind.STATIC, FastCoreConfig.full(), null, null, 1.0, true),
+    /** Incremental, keeping the previous round's threshold as the floor; not exact when the threshold falls. */
+    T2A("T2a", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.PREVIOUS_THRESHOLD, 1.0, false),
+    /** As T2a, mining from scratch in a round where a previous top-k pattern lost regularity. */
+    T2B("T2b", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE, 1.0, true),
+    T3_FULL_REEXPANSION("T3-full-reexpansion", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, false), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    T3_NO_LDB_NDB("T3-no-ldb-ndb", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(false, true, true, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    T3_NO_RESET("T3-no-reset", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    T3_NO_PAIR_FILTER("T3-no-pair-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, false, true, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    T3_NO_PARENT_FILTER("T3-no-parent-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, false, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
+    T3_LOOKAHEAD("T3-lookahead", Kind.INCREMENTAL, new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    T3_KPRIME_1_5K("T3-kprime-1.5k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.5, true),
+    T3_KPRIME_2K("T3-kprime-2k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE, 2.0, true);
+
+    public enum Kind { STATIC, INCREMENTAL }
+
+    public final String label;
+    public final Kind kind;
+    public final FastCoreConfig config;
+    public final FastIncrementalMiner.Options options;
+    public final FastIncrementalMiner.Update update;
+    private final double kPrimeFactor;
+    /** Whether the arm must match mining from scratch in every round; a round that does not is an error. */
+    public final boolean exact;
+
+    Arm(String label, Kind kind, FastCoreConfig config, FastIncrementalMiner.Options options,
+        FastIncrementalMiner.Update update, double kPrimeFactor, boolean exact) {
+        this.label = label;
+        this.kind = kind;
+        this.config = config;
+        this.options = options;
+        this.update = update;
+        this.kPrimeFactor = kPrimeFactor;
+        this.exact = exact;
+    }
+
+    /** The size of the pruning heap: k, or the factor times k rounded up. */
+    public int kPrime(int k) {
+        return (int) Math.ceil(k * kPrimeFactor);
+    }
+
+    /** The arm with this label; an unknown label is refused, never read as a default. */
+    public static Arm byLabel(String label) {
+        for (Arm a : values()) {
+            if (a.label.equals(label)) {
+                return a;
+            }
+        }
+        StringBuilder known = new StringBuilder();
+        for (Arm a : values()) {
+            known.append(known.length() == 0 ? "" : ", ").append(a.label);
+        }
+        throw new IllegalArgumentException("unknown arm '" + label + "'; known: " + known);
+    }
+}

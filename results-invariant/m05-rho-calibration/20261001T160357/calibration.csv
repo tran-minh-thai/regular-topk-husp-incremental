@@ -1,0 +1,3 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+ONLINE_RETAIL_II,week-W5,100,10,70,OK,101,0,-1,10,22,65486,2760,2801,5,5
+ONLINE_RETAIL_II,week-W5,100,10,150,OK,101,0,-1,10,23,422108,2471,2801,5,5

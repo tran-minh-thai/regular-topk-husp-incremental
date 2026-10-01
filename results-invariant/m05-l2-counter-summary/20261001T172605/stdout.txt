@@ -1,0 +1,3 @@
+differential tree: 28 runs, one build 7d682d8bb271, all trees clean
+agreement: rounds=2828 differing=0
+step A: rounds with a non-empty batch=2776 (empty batches skipped=24); above |LDB|*touched=1297; above |LDB|*(2*touched+1)=0; largest visits/(|LDB|*(2*touched+1))=0.657

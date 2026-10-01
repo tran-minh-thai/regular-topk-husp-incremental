@@ -1,0 +1,459 @@
+{
+  "generated_at": "20261001T100822",
+  "tool": "tools/verify_fastincremental_tests_reject_faults.py",
+  "tool_sha256": "a3d329510f26ccbf74a90954c589a4b7a3ed4798ff2da331db261478cf84c6b6",
+  "engine_sha256": "a8a81920fc22c1ddb0b27759d4681f9dc12334380096154864ed4fd1a7ef776d",
+  "git_commit": "a880981bc50d41db2063b238bc8ce43ecd052ace",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest",
+  "injections_attempted": 17,
+  "injections_caught": 16,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "untouched-trailing-gap-not-updated",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "reads the regularity of tracked nodes against the previous number of sequences, so the trailing gap of an untouched node does not widen",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion --",
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded:192 round 2 ==> expected: <[[5]=5.0, [1][5]=4.0]> but was: <[[2, 5][1][1, 5]=5.0, [5]=5.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 0, k=4, k'=8, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=false, round 3 ==> expected: <[[3]=8.0]> but was: <[[3]=8.0, [5]=7.0]>"
+      ]
+    },
+    {
+      "name": "touched-node-refreshed-on-new-sequences-only",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "refreshes a touched node from the added sequences only, ignoring the extended ones",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 0, k=4, k'=8, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=false, round 7 ==> expected: <[[3]=13.0]> but was: <[[3]=12.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 0, k=1, k'=2, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 2 ==> expected: <[[3]=43.0]> but was: <[[5][3, 4]=42.0]>",
+        "[ERROR]   FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound:79 EXTEND_ONLY, trial 0, k=1, k'=1, maxReg=2, EUCS=true bound=TSU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=false parentOccurrence=false, round 2: node bound of [3] ==> expected: <86.0> but was: <57.0>",
+        "[ERROR] Tests run: 18, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]"
+      ]
+    },
+    {
+      "name": "swu-old-contribution-not-subtracted",
+      "file": "src/main/java/irhuspminer/fastcore/GrowingDatabase.java",
+      "what": "adds the new version's utility to the sequence-weighted utility without taking the old off",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch",
+        "GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything --",
+        "[ERROR] Failures:",
+        "[ERROR]   GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch:267->checkAgainstDefinitions:219 trial 0, round 1: sequence-weighted utility of 4 ==> expected: <56> but was: <71>",
+        "[ERROR]   GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything:285->checkAgainstDefinitions:219 round 10: sequence-weighted utility of 1 ==> expected: <13668> but was: <36762>",
+        "[ERROR] Tests run: 18, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "eucs-old-contribution-not-subtracted",
+      "file": "src/main/java/irhuspminer/fastcore/GrowingDatabase.java",
+      "what": "adds the new version's co-occurrences without taking the old ones off",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch",
+        "GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything --",
+        "[ERROR] Failures:",
+        "[ERROR]   GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch:267->checkAgainstDefinitions:245 trial 0, round 1: later-event value of 4,4 ==> expected: <47> but was: <62>",
+        "[ERROR]   GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything:285->checkAgainstDefinitions:245 round 10: later-event value of 1,1 ==> expected: <10696> but was: <24304>",
+        "[ERROR] Tests run: 18, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "inverted-index-ignores-appended-events",
+      "file": "src/main/java/irhuspminer/fastcore/GrowingDatabase.java",
+      "what": "updates the inverted index for added sequences only, not for items an extension brings in",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch",
+        "GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters",
+        "GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Tests run: 6, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 0, k=4, k'=8, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=false, round 3 ==> expected: <[[3]=8.0]> but was: <[]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 0, k=1, k'=2, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 4 ==> expected: <[[5][3, 4][6]=56.0]> but was: <[[3]=43.0]>"
+      ]
+    },
+    {
+      "name": "pair-regularity-from-the-previous-round",
+      "file": "src/main/java/irhuspminer/fastcore/GrowingDatabase.java",
+      "what": "keeps a pair's shared sequences as computed in an earlier round after a batch changed them",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch",
+        "GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters",
+        "GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Tests run: 6, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.maintainedStructuresMatchTheirDefinitionsAfterEveryBatch --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.reclaimingAbandonedRowsKeepsEverything --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 21, k=5, k'=5, maxReg=5, EUCS=true bound=TSU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=false, round 1 ==> expected: <[[5][2, 4]=9.0, [2, 4]=8.0, [5][4]=8.0, [4]=7.0, [1][4]=6.0]> but was: <[[2, 4]=8.0, [4]=7.0, [1][4]=6.0, [2]=6.0, [2][4]=6.0]>"
+      ]
+    },
+    {
+      "name": "look-ahead-bound-recorded",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "records the threshold-dependent look-ahead bound instead of PEU for a candidate it cut",
+      "status": "NOT_CAUGHT",
+      "maven_exit_code": 0,
+      "failing_tests": [],
+      "failing_test_lines": []
+    },
+    {
+      "name": "old-remaining-utility-not-reduced",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "takes off the old version's contribution with the new version's remaining utility",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 98, k=3, k'=3, maxReg=5, EUCS=false bound=TSU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 1 ==> expected: <[[2, 4][2, 4][4, 5][3]=7.0, [2][2, 4][4, 5][3]=6.0, [2, 4][2][4, 5][3]=6.0]> but was: <[[2, 4][2, 4][4, 5][3]=7.0, [2, 4][2, 4][4][3]=6.0, [2, 4][2, 4][4, 5]=6.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 0, k=1, k'=2, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 5 ==> expected: <[[5][3, 4][6]=56.0]> but was: <[[1][3, 4][6]=50.0]>",
+        "[ERROR]   FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound:79 EXTEND_ONLY, trial 0, k=1, k'=1, maxReg=2, EUCS=true bound=TSU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=false parentOccurrence=false, round 2: node bound of [3] ==> expected: <86.0> but was: <57.0>",
+        "[ERROR] Tests run: 18, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]"
+      ]
+    },
+    {
+      "name": "unchanged-sequences-never-read",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "evaluates a discovered candidate on the touched sequences only",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 0, k=4, k'=8, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=false, round 3 ==> expected: <[[3]=8.0]> but was: <[]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 0, k=1, k'=2, maxReg=3, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 8 ==> expected: <[[5][3, 4][6][5][2]=84.0]> but was: <[[5][3, 4][6][5]=72.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch:258->compareRound:79 drift trial 0, k=4, k'=8, maxReg=14, EUCS=true bound=PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 2 ==> expected: <[[2]=41.0, [2, 4][4][3]=32.0, [4][3]=31.0, [4]=29.0]> but was: <[[2]=41.0, [2, 4][4][3]=32.0, [4]=29.0, [2, 3]=28.0]>"
+      ]
+    },
+    {
+      "name": "unread-bound-without-unchanged-utility",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "bounds a candidate over the unread sequences without counting their utility",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 36, k=2, k'=2, maxReg=5, EUCS=true bound=LA_PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=true, round 5 ==> expected: <[[1]=12.0, [4]=8.0]> but was: <[[1]=12.0, [5]=8.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 4, k=4, k'=4, maxReg=5, EUCS=false bound=TSU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 3 ==> expected: <[[5][2]=42.0, [2]=35.0, [4][5][2]=34.0, [4]=33.0]> but was: <[[2]=35.0, [4][5][2]=34.0, [4]=33.0, [4, 5][3, 5][5][2, 5]=30.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch:258->compareRound:79 drift trial 2, k=5, k'=5, maxReg=21, EUCS=true bound=TSU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=false parentOccurrence=false, round 5 ==> expected: <[[1]=70.0, [2]=62.0, [1, 4]=55.0, [4]=51.0, [5]=51.0]> but was: <[[1]=70.0, [2]=62.0, [4]=51.0, [5]=51.0, [2][2]=47.0]>"
+      ]
+    },
+    {
+      "name": "parent-occurrence-trailing-gap-one-too-long",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "measures the trailing gap of the shared sequences one too long, cutting regular patterns",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound",
+        "GrowingDatabaseTest.intersectionRegularityMatchesItsDefinition",
+        "GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters",
+        "IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate",
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence",
+        "IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate --",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion --",
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.noRegularPatternIsCutByTheRegularityFilters --",
+        "[ERROR] irhuspminer.fastcore.GrowingDatabaseTest.intersectionRegularityMatchesItsDefinition --"
+      ]
+    },
+    {
+      "name": "floor-from-the-best-instead-of-the-k-prime-th",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "takes the floor from the best tracked regular utility, above the k'-th",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalInvariantTest.invariantHoldsAndTheReferenceIsMatchedAfterEveryRound --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded:192 round 2 ==> expected: <[[5]=5.0, [1][5]=4.0]> but was: <[[5]=5.0, [2]=4.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:155->compareRound:79 ties, trial 8, k=3, k'=6, maxReg=4, EUCS=false bound=PEU regularityPruning=true, unchangedSequenceStrategies=true pairRegularity=true parentOccurrence=true, round 1 ==> expected: <[[2, 3]=8.0, [2][2]=6.0, [2][2, 3]=6.0]> but was: <[[2, 3]=8.0, [2][2]=6.0, [3][2]=6.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:111->compareRound:79 EXTEND_ONLY, trial 2, k=3, k'=3, maxReg=5, EUCS=false bound=PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=false parentOccurrence=false, round 2 ==> expected: <[[2, 5][3][1][4, 5]=41.0, [2][3][1][4, 5]=39.0, [5][3][1][4, 5]=39.0]> but was: <[[2, 5][3][1][4, 5]=41.0, [4, 5]=38.0, [2, 5][3][1][4]=35.0]>",
+        "[ERROR]   FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch:258->compareRound:79 drift trial 0, k=4, k'=8, maxReg=14, EUCS=true bound=PEU regularityPruning=true, unchangedSequenceStrategies=false pairRegularity=true parentOccurrence=true, round 1 ==> expected: <[[2]=35.0, [2, 4][4][3]=32.0, [2][4]=26.0, [2][4][3]=26.0]> but was: <[[2]=35.0, [2][4]=26.0, [3]=22.0, [2, 4]=21.0]>"
+      ]
+    },
+    {
+      "name": "reexpansion-needs-strictly-more",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "re-expands a parent only when its record is strictly above the cut, losing exact ties",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.aRecordEqualToTheCutIsReexpanded:192 round 2 ==> expected: <[[5]=5.0, [1][5]=4.0]> but was: <[[5]=5.0, [2]=4.0]>",
+        "[ERROR] Tests run: 18, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "counter-unchanged-visits-counted-as-touched",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "counts every sequence visit as a visit to a touched sequence",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence",
+        "IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion --",
+        "[ERROR] Failures:",
+        "[ERROR]   IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence:195->assertRound:64 round 1: touched-sequence visits ==> expected: <8> but was: <10>",
+        "[ERROR]   IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion:165->assertRound:64 round 2: touched-sequence visits ==> expected: <4> but was: <12>",
+        "[ERROR] Tests run: 18, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "counter-step-a-projection-not-counted",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "does not count the visits step A makes while projecting touched nodes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate",
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence",
+        "IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate --",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion --",
+        "[ERROR] Failures:",
+        "[ERROR]   IncrementalStatisticsByHandTest.anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate:213->assertRound:66 round 1: step A visits ==> expected: <4> but was: <2>",
+        "[ERROR]   IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence:195->assertRound:66 round 1: step A visits ==> expected: <4> but was: <2>",
+        "[ERROR]   IncrementalStatisticsByHandTest.touchedNodesCutsDropAndReexpansion:160->assertRound:66 round 1: step A visits ==> expected: <2> but was: <1>",
+        "[ERROR] Tests run: 18, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results."
+      ]
+    },
+    {
+      "name": "counter-discovery-not-counted",
+      "file": "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java",
+      "what": "does not count the nodes discovered in step C",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie",
+        "FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols",
+        "FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch",
+        "IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence --",
+        "[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie --",
+        "[ERROR] irhuspminer.FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratchWhenUtilitiesTie:165 fast incremental ties: nothing was discovered in step C, so step C was not tested ==> expected: <true> but was: <false>",
+        "[ERROR]   FastIncrementalDifferentialTest.everyRoundMatchesMiningFromScratch_threeProtocols:123 fast incremental NEW_CUSTOMERS_ONLY: nothing was discovered in step C, so step C was not tested ==> expected: <true> but was: <false>",
+        "[ERROR]   FastIncrementalDifferentialTest.hundredRoundChainsWithDriftMatchMiningFromScratch:262 fast incremental drift, 100-round chains: nothing was discovered in step C, so step C was not tested ==> expected: <true> but was: <false>",
+        "[ERROR]   IncrementalStatisticsByHandTest.discoveryReadsAnUnchangedSequence:195->assertRound:78 round 1: discovered in step C ==> expected: <1> but was: <0>",
+        "[ERROR] Tests run: 18, Failures: 4, Errors: 0, Skipped: 0"
+      ]
+    },
+    {
+      "name": "static-counter-bound-visits-not-counted",
+      "file": "src/main/java/irhuspminer/fastcore/FastTopKMiner.java",
+      "what": "the static core does not count the visits made while bounding with PEU",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FastCoreStatisticsByHandTest.coOccurrenceCut",
+        "FastCoreStatisticsByHandTest.peuBoundNoItemFilter"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] irhuspminer.FastCoreStatisticsByHandTest.peuBoundNoItemFilter --",
+        "[ERROR] irhuspminer.FastCoreStatisticsByHandTest.coOccurrenceCut --",
+        "[ERROR] Failures:",
+        "[ERROR]   FastCoreStatisticsByHandTest.coOccurrenceCut:103->assertCounts:59 sequence visits ==> expected: <11> but was: <6>",
+        "[ERROR]   FastCoreStatisticsByHandTest.peuBoundNoItemFilter:83->assertCounts:59 sequence visits ==> expected: <14> but was: <9>",
+        "[ERROR] Tests run: 18, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    }
+  ]
+}

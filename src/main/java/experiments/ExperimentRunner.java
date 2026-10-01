@@ -52,8 +52,12 @@ import java.util.Map;
  * exits 3. Usage errors and refusals exit 2.
  *
  * <pre>
+ * <p>With --reps auto, the number of repetitions follows the time of the
+ * first one, by the rule of the run book: under 1 s, 15; under 10 s, 10;
+ * up to 120 s, 5; longer, 3.
+ *
  * ExperimentRunner --split DIR --dataset NAME --k K --rho R --arm LABEL
- *     [--reference T1_FILE] [--reps N] [--warmup-rounds N] [--timeout-seconds S]
+ *     [--reference T1_FILE] [--reps N|auto] [--warmup-rounds N] [--timeout-seconds S]
  *     [--invariant-out DIR] [--timing-out DIR | --no-timing]
  * </pre>
  * The output directories default to RUN_RECORD_DIR and RUN_TIMING_DIR, set by
@@ -396,6 +400,7 @@ public final class ExperimentRunner {
         Arm arm;
         Path reference;
         int reps = 1;
+        boolean autoReps;
         int warmupRounds = 0;
         long timeoutSeconds = 0;
         Path invariantOut;
@@ -431,7 +436,12 @@ public final class ExperimentRunner {
             s.reference = Paths.get(v.remove("reference"));
         }
         if (v.containsKey("reps")) {
-            s.reps = Integer.parseInt(v.remove("reps"));
+            String reps = v.remove("reps");
+            if (reps.equals("auto")) {
+                s.autoReps = true;
+            } else {
+                s.reps = Integer.parseInt(reps);
+            }
         }
         if (v.containsKey("warmup-rounds")) {
             s.warmupRounds = Integer.parseInt(v.remove("warmup-rounds"));
@@ -465,6 +475,21 @@ public final class ExperimentRunner {
         return s;
     }
 
+    /** Repetitions for a chain whose first repetition took the given time, by the run book's rule. */
+    static int repetitionsFor(long chainNanos) {
+        double seconds = chainNanos / 1e9;
+        if (seconds < 1) {
+            return 15;
+        }
+        if (seconds < 10) {
+            return 10;
+        }
+        if (seconds <= 120) {
+            return 5;
+        }
+        return 3;
+    }
+
     /** Runs the settings on the source; returns the exit code. */
     static int run(Settings s, BatchSource source) throws IOException {
         Cell cell = new Cell(s.dataset, s.split.getFileName().toString(), s.k, s.rho, s.arm);
@@ -488,7 +513,8 @@ public final class ExperimentRunner {
                 long deadline = s.timeoutSeconds > 0 ? System.nanoTime() + s.timeoutSeconds * 1_000_000_000L : 0L;
                 runChain(s.arm, source, s.k, s.rho, deadline, Math.min(s.warmupRounds, increments), sampler);
             }
-            for (int rep = 1; rep <= s.reps; rep++) {
+            int reps = s.reps;
+            for (int rep = 1; rep <= reps; rep++) {
                 System.gc();
                 long baseline = sampler.usedBytes();
                 long deadline = s.timeoutSeconds > 0 ? System.nanoTime() + s.timeoutSeconds * 1_000_000_000L : 0L;
@@ -503,6 +529,14 @@ public final class ExperimentRunner {
                 if (rep == 1) {
                     first = outcomes;
                     firstSignatures = signatures;
+                    if (s.autoReps) {
+                        long chain = 0;
+                        for (RoundOutcome o : outcomes) {
+                            chain += o.nanos;
+                        }
+                        reps = repetitionsFor(chain);
+                        s.reps = reps;
+                    }
                 } else {
                     int common = Math.min(signatures.size(), firstSignatures.size());
                     for (int i = 0; i < common; i++) {

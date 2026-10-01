@@ -337,4 +337,16 @@ class ExperimentRunnerTest {
             }
         }
     }
+
+    /** The run book's repetitions, at each boundary: under 1 s 15, under 10 s 10, up to 120 s 5, longer 3. */
+    @Test
+    void repetitionsFollowTheRunBook() {
+        long s = 1_000_000_000L;
+        assertEquals(15, ExperimentRunner.repetitionsFor(s - 1));
+        assertEquals(10, ExperimentRunner.repetitionsFor(s));
+        assertEquals(10, ExperimentRunner.repetitionsFor(10 * s - 1));
+        assertEquals(5, ExperimentRunner.repetitionsFor(10 * s));
+        assertEquals(5, ExperimentRunner.repetitionsFor(120 * s));
+        assertEquals(3, ExperimentRunner.repetitionsFor(120 * s + 1));
+    }
 }

@@ -56,6 +56,31 @@ class GrowthModelRegularityTest {
         }
     }
 
+    /**
+     * The counter of parents re-expanded without a record is not blind: with a regularity threshold above
+     * the number of sequences, a pattern first seen in a new sequence can be regular, its parent may hold
+     * no record, and step C then has such a parent re-expanded.
+     */
+    @Test
+    void parentsWithoutARecordAreCountedWhenTheyAreReexpanded() {
+        Random rnd = new Random(20261002L);
+        long counted = 0;
+        long rounds = 0;
+        for (int t = 0; t < 400; t++) {
+            SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 2 + rnd.nextInt(3), MAX_ITEM);
+            FastIncrementalMiner miner = new FastIncrementalMiner(db, 1 + rnd.nextInt(3), 30, FastCoreConfig.baseline());
+            for (int r = 0; r < ROUNDS; r++) {
+                db = GrowthScenarios.grow(rnd, db, MAX_ITEM, GrowthScenarios.Protocol.NEW_CUSTOMERS_ONLY);
+                miner.update(db);
+                IncrementalStatistics st = miner.statistics();
+                assertTrue(st.resetParentsWithoutRecord() <= st.resetParents(), "a part larger than the whole");
+                counted += st.resetParentsWithoutRecord();
+                rounds++;
+            }
+        }
+        assertTrue(counted > 0, "no parent without a record was re-expanded over " + rounds + " rounds");
+    }
+
     @Test
     void extendingOldSequencesDoesTurnItemsRegular() {
         long[] t = totals(GrowthScenarios.Protocol.EXTEND_ONLY, FastCoreConfig.baseline(), 400);

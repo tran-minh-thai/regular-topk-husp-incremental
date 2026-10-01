@@ -30,6 +30,14 @@ TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,G
                  "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest")
 
 INJECTIONS = [
+    {
+        "name": "reset-without-record-not-counted",
+        "file": MINER,
+        "find": "                stats.resetParentsWithoutRecord++;\n",
+        "replace": "",
+        "expected_matches": 1,
+        "what": "re-expands a parent that held no record without counting it apart",
+    },
     # ----- the count of items turning regular, which new-sequence growth must keep at 0 -----
     {
         "name": "item-new-in-the-round-counted-as-turned-regular",

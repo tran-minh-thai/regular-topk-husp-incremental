@@ -1,0 +1,5 @@
+database=full.csv sequences=5861 k=10 maxReg=1000 limitSeconds=3600 maxExpansions=2000 config=[EUCS=true bound=LA_PEU regularityPruning=true]
+no filter: status=STOPPED at the work limit expanded=2000 projected=3885277 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=5115048 cutBound=1378283 cutEucs=133781 cutSwu=7 cutNode=1 tree=0
+pair regularity: status=STOPPED at the work limit expanded=2000 projected=618147 cutPairRegularity=4639628 cutParentOccurrence=0 cutRegularity=1847918 cutBound=138554 cutEucs=1631 cutSwu=0 cutNode=1 tree=0
+parent occurrences: status=STOPPED at the work limit expanded=2000 projected=21320 cutPairRegularity=0 cutParentOccurrence=3863957 cutRegularity=1251091 cutBound=1378283 cutEucs=133781 cutSwu=7 cutNode=1 tree=0
+both: status=STOPPED at the work limit expanded=2000 projected=21320 cutPairRegularity=4639628 cutParentOccurrence=596827 cutRegularity=1251091 cutBound=138554 cutEucs=1631 cutSwu=0 cutNode=1 tree=0

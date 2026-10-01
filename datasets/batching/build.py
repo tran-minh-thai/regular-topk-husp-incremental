@@ -299,11 +299,25 @@ def main(argv=None):
         print("drops: " + json.dumps(drops))
         first = collections.Counter(s.events[0].week for s in database)
         events_by_period = collections.Counter(e.week for s in database for e in s.events)
+        rows = []
+        for w0 in range(periods[0], last):
+            rows.append({"w0": w0, "initial_periods": w0 - periods[0] + 1, "increments": last - w0,
+                         "initial_sequences": sum(v for w, v in first.items() if w <= w0),
+                         "initial_events": sum(v for w, v in events_by_period.items() if w <= w0)})
         print("w0  increments  initial_sequences  initial_events")
-        for w0 in range(periods[0], min(last, periods[0] + (25 if period == "day" else 12))):
-            seqs = sum(v for w, v in first.items() if w <= w0)
-            evs = sum(v for w, v in events_by_period.items() if w <= w0)
-            print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")
+        for row in rows[:25 if period == "day" else 12]:
+            print(f"{row['w0']:3d}  {row['increments']:10d}  {row['initial_sequences']:17d}  {row['initial_events']:14d}")
+        # Every initial size the calendar allows, for the numbers a paper quotes about splits that were not
+        # built (such as the initial part 100 increments would leave).
+        profile = {"dataset": name, "period": period, "source": source_files,
+                   "first_period": periods[0], "last_period": last,
+                   "sequences": len(database), "events": events, "by_w0": rows, "tool_sha256": tool_digest()}
+        target = pathlib.Path(a.manifest_dir) / name / f"profile-{period}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with open(target, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(profile, f, indent=1)
+            f.write("\n")
+        print(f"profile -> {name}/{target.name}")
         return 0
     if a.kind == "tafeng" and a.percent:
         order_file = write_customer_order(name, codes, out_root)

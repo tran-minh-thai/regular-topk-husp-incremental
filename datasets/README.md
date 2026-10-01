@@ -100,6 +100,14 @@ Mỗi lần chia, công cụ tự kiểm rằng ghép phần gốc và các lô 
 dữ liệu (`SequenceBuilder.build` rồi `merge` từng lô). Phép kiểm đơn vị:
 `cd datasets && python3 -m unittest batching.test_batching`.
 
+## Số cho bài báo
+
+`datasets/export_numbers.py --data ROOT` đọc manifest (và tệp `profile-*.json` mà lệnh `--profile` ghi cạnh manifest) rồi
+ghi **mọi số mà mục dữ liệu của bài trích** vào `datasets/data-numbers.json`: số nguyên và tỉ lệ dạng tử/mẫu, không làm
+tròn, kèm mã băm của mọi tệp đầu vào. Số của tập con theo thứ tự dòng (lý do bài nêu để không dùng cách ấy) được tính lại
+từ các tệp phần của `TAFENG/day-D19`, sau khi đối chiếu mã băm từng tệp với manifest. `--check` thoát khác 0 khi tệp đã
+cũ. Phía bài đọc tệp này bằng công cụ của mình (`paper/tools/`) để sinh macro và bảng; bài không gõ tay số nào.
+
 Định dạng mỗi tệp phần: `customer_id,timestamp,item_id,quantity,unit_profit`, xuống dòng LF.
 
 ## Bộ không dùng, kèm lý do

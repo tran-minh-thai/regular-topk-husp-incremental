@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the dataset unit tests REJECT wrong versions of the Ta-Feng reader and subsets.
+"""Check that the dataset unit tests REJECT wrong versions of the dataset tools.
 
 The faults are the ways the reader could go wrong without anything looking
 wrong: the days of a customer sorted as text (11/10 before 11/9), the
@@ -10,7 +10,9 @@ more concern the customer subsets: customers taken by first purchase or by
 release line instead of by the hash of their code, the hash taken of the
 sequence id instead of the code, a subset ending at its own last day, and days
 without events merged away. One more starts ranges of periods at 0 although
-The Complete Journey numbers its weeks from 1. Each is injected in turn and the unit tests must fail.
+The Complete Journey numbers its weeks from 1. Four more concern the number
+export: the line-order boundary, the initial part's events, the extreme of a
+list of ratios, and a part read without checking its digest. Each is injected in turn and the unit tests must fail.
 
 The engine -- landing checks, restoring the sources, the report -- is the one
 the Java suites use (fault_injection.py), with the Python tests as runner.
@@ -30,6 +32,7 @@ import fault_injection  # noqa: E402
 
 SOURCES = "datasets/batching/sources.py"
 PROTOCOLS = "datasets/batching/protocols.py"
+EXPORT = "datasets/export_numbers.py"
 
 INJECTIONS = [
     {
@@ -120,11 +123,43 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "starts every range of periods at 0, so weeks numbered from 1 gain a week that does not exist",
     },
+    {
+        "name": "line-order-boundary-off-by-one",
+        "file": EXPORT,
+        "find": "    inside = lambda customer: int(customer[1:]) <= n  # noqa: E731",
+        "replace": "    inside = lambda customer: int(customer[1:]) < n  # noqa: E731",
+        "expected_matches": 1,
+        "what": "leaves the last line of the line-order subset out",
+    },
+    {
+        "name": "initial-part-not-counted",
+        "file": EXPORT,
+        "find": "        mine = sum(1 for customer, _ in events if inside(customer))\n        total += len(events)",
+        "replace": "        mine = sum(1 for customer, _ in events if inside(customer)) if part[\"part\"] > 0 else 0\n        total += len(events)",
+        "expected_matches": 1,
+        "what": "leaves the initial part's events out of the subset's share",
+    },
+    {
+        "name": "extreme-inverted",
+        "file": EXPORT,
+        "find": "        if pick(r[\"num\"] * best[\"den\"], best[\"num\"] * r[\"den\"]):",
+        "replace": "        if not pick(r[\"num\"] * best[\"den\"], best[\"num\"] * r[\"den\"]):",
+        "expected_matches": 1,
+        "what": "returns the wrong end of a list of ratios",
+    },
+    {
+        "name": "unchecked-part-bytes",
+        "file": EXPORT,
+        "find": "    if (len(data), sha256_bytes(data)) != (part[\"bytes\"], part[\"sha256\"]):",
+        "replace": "    if False:",
+        "expected_matches": 1,
+        "what": "reads a part without checking it is the file its manifest records",
+    },
 ]
 
 
 def run_unit_tests():
-    process = subprocess.run([sys.executable, "-m", "unittest", "batching.test_batching", "-v"],
+    process = subprocess.run([sys.executable, "-m", "unittest", "batching.test_batching", "test_export_numbers", "-v"],
                              cwd="datasets", capture_output=True, text=True,
                              env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     return process.returncode, process.stdout + process.stderr
@@ -135,7 +170,7 @@ def main():
     parser.add_argument("--report-dir", default="results-invariant/dataset-fault-injection",
                         help="directory the report is written under")
     args = parser.parse_args()
-    return fault_injection.verify(INJECTIONS, "datasets: python3 -m unittest batching.test_batching",
+    return fault_injection.verify(INJECTIONS, "datasets: python3 -m unittest batching.test_batching test_export_numbers",
                                   args.report_dir, __file__, runner=run_unit_tests)
 
 

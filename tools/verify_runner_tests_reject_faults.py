@@ -29,6 +29,14 @@ TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest"
 
 INJECTIONS = [
     {
+        "name": "regularity-gain-does-not-stop-the-run",
+        "file": RUNNER,
+        "find": "        if (firstRegularityGain >= 0) {",
+        "replace": "        if (false) {",
+        "expected_matches": 1,
+        "what": "lets a round in which an item turned regular pass, so a broken growth model goes unreported",
+    },
+    {
         "name": "increment-extending-a-sequence-accepted",
         "file": SOURCE,
         "find": "                    if (earlier.contains(r.getCustomerId())) {",

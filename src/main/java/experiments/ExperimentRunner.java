@@ -49,7 +49,10 @@ import java.util.Map;
  * difference means the search is not deterministic, and the run exits 4.
  * A round that passes the time limit of the run, or runs out of memory, ends
  * the chain with a row whose status says so (DNF_TIME, DNF_MEMORY); the run
- * exits 3. Usage errors and refusals exit 2.
+ * exits 3. Usage errors and refusals exit 2. A round of an incremental arm in
+ * which an item turned from irregular to regular makes the run exit 5: the
+ * database grows by new sequences only, under which no gap can shrink, so
+ * such a round means the growth model or the regularity bookkeeping is wrong.
  *
  * <pre>
  * <p>With --reps auto, the number of repetitions follows the time of the
@@ -78,7 +81,7 @@ public final class ExperimentRunner {
     static final List<String> COUNTERS = List.of(
             "events", "touched_nodes", "sequence_visits", "ldb_visits", "ndb_visits", "step_a_visits", "projected_nodes",
             "expanded_nodes",
-            "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld",
+            "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld", "items_turned_regular",
             "cut_by_pair_regularity", "cut_by_parent_occurrence", "discovered_in_step_c", "reexpanded_parents",
             "reset_parents", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
 
@@ -206,6 +209,7 @@ public final class ExperimentRunner {
         c.put("cut_by_regularity", Long.toString(st.cutByRegularity()));
         c.put("cut_by_unread_bound", Long.toString(st.cutByUnreadBound()));
         c.put("capped_records_withheld", Long.toString(st.cappedRecordsWithheld()));
+        c.put("items_turned_regular", Long.toString(st.itemsTurnedRegular()));
         c.put("cut_by_pair_regularity", Long.toString(st.cutByPairRegularity()));
         c.put("cut_by_parent_occurrence", Long.toString(st.cutByParentOccurrence()));
         c.put("discovered_in_step_c", Long.toString(st.discoveredInStepC()));
@@ -599,7 +603,12 @@ public final class ExperimentRunner {
         int firstMismatch = -1;
         int compared = 0;
         int drops = 0;
+        int firstRegularityGain = -1;
         for (RoundOutcome o : first) {
+            String gained = o.counters.getOrDefault("items_turned_regular", NA);
+            if (firstRegularityGain < 0 && !gained.equals(NA) && Long.parseLong(gained) > 0) {
+                firstRegularityGain = o.round;
+            }
             invariant.append(invariantRow(cell, increments, o, reference)).append('\n');
             String m = match(o, reference, s.arm);
             compared += m.equals("yes") || m.equals("no") ? 1 : 0;
@@ -621,6 +630,11 @@ public final class ExperimentRunner {
             System.out.println("MISMATCH: arm " + s.arm.label + " differs from mining from scratch, first in round "
                     + firstMismatch + "; reproduce with the same split, k and rho");
             return 1;
+        }
+        if (firstRegularityGain >= 0) {
+            System.out.println("GROWTH MODEL VIOLATED: an item turned from irregular to regular in round "
+                    + firstRegularityGain + "; appending new sequences cannot do that");
+            return 5;
         }
         if (nondeterministic) {
             return 4;

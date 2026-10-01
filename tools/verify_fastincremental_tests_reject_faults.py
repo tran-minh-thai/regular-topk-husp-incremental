@@ -27,9 +27,34 @@ MINER = f"{FC}/FastIncrementalMiner.java"
 GDB = f"{FC}/GrowingDatabase.java"
 STATIC = f"{FC}/FastTopKMiner.java"
 TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
-                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest")
+                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest")
 
 INJECTIONS = [
+    # ----- the count of items turning regular, which new-sequence growth must keep at 0 -----
+    {
+        "name": "item-new-in-the-round-counted-as-turned-regular",
+        "file": MINER,
+        "find": "            if (now[x] && x < itemRegularBefore.length && !itemRegularBefore[x]) {",
+        "replace": "            if (now[x] && (x >= itemRegularBefore.length || !itemRegularBefore[x])) {",
+        "expected_matches": 1,
+        "what": "counts an item first seen in the round as one that turned regular",
+    },
+    {
+        "name": "turned-regular-not-counted",
+        "file": MINER,
+        "find": "                gained++;\n",
+        "replace": "",
+        "expected_matches": 1,
+        "what": "notes the round of a regularity gain but never counts the item",
+    },
+    {
+        "name": "count-not-handed-to-the-round-statistics",
+        "file": MINER,
+        "find": "        stats.itemsTurnedRegular = roundItemsTurnedRegular;\n",
+        "replace": "",
+        "expected_matches": 1,
+        "what": "computes the count but leaves the round's statistics at 0",
+    },
     # ----- the six faults of the work order -----
     {
         "name": "untouched-trailing-gap-not-updated",

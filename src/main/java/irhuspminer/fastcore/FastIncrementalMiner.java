@@ -214,6 +214,7 @@ public final class FastIncrementalMiner {
     private Map<Node, Integer> cappedSince = new HashMap<>();
     /** Per item, whether it was regular after the previous round; read only with the look-ahead bound. */
     private boolean[] itemRegularBefore = new boolean[0];
+    private long roundItemsTurnedRegular;
     /** The last round in which an item that existed before turned from irregular to regular; -1 if none. */
     private int lastRegularityGain = -1;
     private static final int NOT_CAPPED = Integer.MAX_VALUE;
@@ -421,6 +422,7 @@ public final class FastIncrementalMiner {
 
     private void beginRound() {
         stats = new IncrementalStatistics();
+        stats.itemsTurnedRegular = roundItemsTurnedRegular;
         stats.ldbSequences = db.ldbCount();
         stats.ndbSequences = db.numSeq - db.ldbCount();
         heap = new PriorityQueue<>(RANKING.reversed());
@@ -550,23 +552,26 @@ public final class FastIncrementalMiner {
 
     /**
      * Notes whether an item that existed after the previous round has turned
-     * from irregular to regular. Only an occurrence gained in an extended
-     * sequence can do that, but an item's regularity also changes without a
-     * gain (its trailing gap widens), so every item is read: one look-up each.
-     * Needed only when the look-ahead bound counts regular items alone.
+     * from irregular to regular, and counts such items. Only an occurrence
+     * gained in an extended sequence can do that: appending new sequences
+     * never shortens a gap. An item's regularity also changes without a gain
+     * (its trailing gap widens), so every item is read: one look-up each. The
+     * round of the last gain is needed only when the look-ahead bound counts
+     * regular items alone; the count is kept under every configuration, as
+     * the check that growth appended new sequences only.
      */
     private void noteRegularityGains() {
-        if (config.bound != FastCoreConfig.Bound.LA_PEU) {
-            return;
-        }
         boolean[] now = new boolean[db.numItems];
+        long gained = 0;
         for (int x = 0; x < now.length; x++) {
             now[x] = db.itemRegular(x, maxReg);
             if (now[x] && x < itemRegularBefore.length && !itemRegularBefore[x]) {
+                gained++;
                 lastRegularityGain = db.round;
             }
         }
         itemRegularBefore = now;
+        roundItemsTurnedRegular = gained;
     }
 
     /** Whether step D re-expands a parent for its record, under the update rule and the options. */

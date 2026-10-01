@@ -8,6 +8,7 @@ import preprocessing.model.SequenceDatabase;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -30,25 +31,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class IrhuspMinerThresholdDropTest {
 
     private static final int A = 1;
-    private static final int C = 3;
+    private static final int B = 2;
 
     @Test
     void topKPatternLosingRegularityMustNotHidePatternsBelowTheOldThreshold() {
-        // Round 1 (n = 3): <a> occurs in c1, c2 with utility 20 and periods {1, 1, 2}: regular for maxReg = 2.
-        // <c> occurs in c3 only, first gap 3: not regular. Top-1 = <a>, threshold 20.
+        // Growth by new sequences only. Round 1 (n = 3): c1 = <{a:10, b:1}>, c2 = <{a:10}>, c3 = <{b:1}>.
+        // <a> occurs in c1, c2: periods {1, 1, 2}, regular for maxReg = 2, utility 20.
+        // <b> occurs in c1, c3: periods {1, 2, 1}, regular, utility 2. <{a, b}> occurs in c1 only: period 3.
+        // Top-1 = <a>, threshold 20.
         Map<String, QSequence> m = new LinkedHashMap<>();
-        m.put("c1", new QSequence("c1", Arrays.asList(GrowthScenarios.element(1, A, 1, 10))));
+        m.put("c1", new QSequence("c1", Arrays.asList(GrowthScenarios.element(1, A, 1, 10, B, 1, 1))));
         m.put("c2", new QSequence("c2", Arrays.asList(GrowthScenarios.element(1, A, 1, 10))));
-        m.put("c3", new QSequence("c3", Arrays.asList(GrowthScenarios.element(1, C, 1, 15))));
+        m.put("c3", new QSequence("c3", Arrays.asList(GrowthScenarios.element(1, B, 1, 1))));
         SequenceDatabase sd = new SequenceDatabase(m);
 
-        // Round 2 (n = 4): c1 is extended with {c}, customer c4 = <{c}> is added.
-        // <a> gains nothing, its trailing gap becomes 5 - 2 = 3 > 2: it LOSES regularity.
-        // <c> now occurs in c1, c3, c4 with periods {1, 2, 1, 1}: regular, utility 17 < 20.
+        // Round 2 (n = 4): only c4 = <{b:1}> is appended; no sequence of round 1 changes.
+        // <a>'s trailing gap becomes 5 - 2 = 3 > 2: it LOSES regularity.
+        // <b> occurs in c1, c3, c4: periods {1, 2, 1, 1}, regular, utility 3 < 20.
         Map<String, QSequence> m2 = new LinkedHashMap<>(sd.asMap());
-        m2.put("c1", new QSequence("c1", Arrays.asList(
-                GrowthScenarios.element(1, A, 1, 10), GrowthScenarios.element(2, C, 1, 1))));
-        m2.put("c4", new QSequence("c4", Arrays.asList(GrowthScenarios.element(1, C, 1, 1))));
+        m2.put("c4", new QSequence("c4", Arrays.asList(GrowthScenarios.element(1, B, 1, 1))));
         SequenceDatabase sdPrime = new SequenceDatabase(m2);
 
         int k = 1;
@@ -56,9 +57,14 @@ class IrhuspMinerThresholdDropTest {
         MiningResult prior = new IrhuspMinerStatic(sd, k, maxReg).mineFull();
         MiningResult fromScratch = new IrhuspMinerStatic(sdPrime, k, maxReg).mineFull();
 
-        // Preconditions: the scenario really is a threshold drop.
+        // Preconditions: the scenario really is a threshold drop, and the round-1 threshold used as a floor
+        // would leave nothing: no regular pattern of round 2 reaches 20.
         assertEquals(20.0, prior.getThetaFinal(), 1e-9, "round 1 threshold");
-        assertEquals(17.0, fromScratch.getThetaFinal(), 1e-9, "round 2 threshold, from scratch");
+        assertEquals(3.0, fromScratch.getThetaFinal(), 1e-9, "round 2 threshold, from scratch");
+        assertEquals(Set.of(new Pattern(List.of(List.of(B)))), topKPatterns(fromScratch), "round 2 top-1");
+        for (CandidateNode c : new IrhuspMinerStatic(sdPrime, 10, maxReg).mineFull().getTopK()) {
+            assertTrue(c.getUSD() < 20.0, "a regular pattern of round 2 reaches the old threshold: " + c);
+        }
 
         MiningResult incremental = new IrhuspMinerIncremental(sd, sdPrime, k, maxReg).mine(prior);
         assertEquals(topKPatterns(fromScratch), topKPatterns(incremental),

@@ -5,6 +5,7 @@ import irhuspminer.fastcore.FastIncrementalMiner;
 import irhuspminer.fastcore.FastTopKMiner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import preprocessing.SequenceBuilder;
 import preprocessing.io.TransactionRecord;
 import preprocessing.model.SequenceDatabase;
 
@@ -240,6 +241,54 @@ class ExperimentRunnerTest {
         assertEquals(ExperimentRunner.digest(ranked), ExperimentRunner.digest(List.of("[1]=9", "[2]=7", "[3]=7")));
         assertNotEquals(ExperimentRunner.digest(ranked), ExperimentRunner.digest(List.of("[1]=9", "[3]=7", "[2]=7")));
         assertNotEquals(ExperimentRunner.digest(ranked), ExperimentRunner.digest(List.of("[1]=9", "[2]=7", "[3]=6")));
+    }
+
+    /**
+     * A round in which an item turns from irregular to regular makes an incremental arm exit 5. Only an
+     * extended sequence can do that, which the batch source refuses, so this source skips that refusal on
+     * purpose: c2 and c3 gain item 1, whose positions go from {1} (gaps 1, 3) to {1, 2, 3} (every gap 1).
+     */
+    @Test
+    void aRoundInWhichAnItemTurnsRegularStopsTheRun() throws IOException {
+        List<List<TransactionRecord>> parts = List.of(
+                List.of(new TransactionRecord("c1", 1, 1, 1, 5), new TransactionRecord("c2", 1, 2, 1, 1),
+                        new TransactionRecord("c3", 1, 2, 1, 1)),
+                List.of(new TransactionRecord("c2", 2, 1, 1, 5), new TransactionRecord("c3", 2, 1, 1, 5)));
+        BatchSource extending = new BatchSource() {
+            private SequenceDatabase current;
+
+            @Override
+            public int increments() {
+                return 1;
+            }
+
+            @Override
+            public SequenceDatabase restart() {
+                current = SequenceBuilder.build(parts.get(0));
+                return current;
+            }
+
+            @Override
+            public SequenceDatabase next() {
+                current = SequenceBuilder.merge(current, parts.get(1));
+                return current;
+            }
+
+            @Override
+            public int batchCustomers(int round) {
+                return round == 0 ? 3 : 2;
+            }
+        };
+        ExperimentRunner.Settings t1 = settings("ext-K1", 1, 1, Arm.T1, null, "regain-ref");
+        assertEquals(0, ExperimentRunner.run(t1, extending), "mining from scratch keeps no bookkeeping to check");
+        Path reference = t1.invariantOut.resolve(new ExperimentRunner.Cell("RANDOM", "ext-K1", 1, 1, Arm.T1).fileName());
+        ExperimentRunner.Settings s = settings("ext-K1", 1, 1, Arm.T3, reference, "regain");
+        assertEquals(5, ExperimentRunner.run(s, extending));
+        List<Map<String, String>> rows = rows(s.invariantOut.resolve(
+                new ExperimentRunner.Cell("RANDOM", "ext-K1", 1, 1, Arm.T3).fileName()));
+        assertEquals("0", rows.get(0).get("items_turned_regular"));
+        assertEquals("1", rows.get(1).get("items_turned_regular"));
+        assertEquals("yes", rows.get(1).get("match_t1"), "the arm is still exact; the stop is about the growth model");
     }
 
     /** A reference whose round 3 differs makes an exact arm exit 1 and mark that round. */

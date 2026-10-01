@@ -55,7 +55,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAMPAIGN = ROOT / "experiments" / "campaign.json"
 RHO_CHAIN_BUDGET_SECONDS = 3600
-EXACT_FAILURE, DNF, NONDETERMINISTIC = 1, 3, 4
+EXACT_FAILURE, DNF, NONDETERMINISTIC, REGULARITY_GAIN = 1, 3, 4, 5
 
 
 def load_campaign():
@@ -344,6 +344,9 @@ def run(args):
                 return 1
             elif code == NONDETERMINISTIC:
                 print(f"STOP: {name} is not deterministic across repetitions")
+                return 1
+            elif code == REGULARITY_GAIN:
+                print(f"STOP: in {name} an item turned regular, which appending new sequences cannot do; report it")
                 return 1
             elif code != 0:
                 print(f"STOP: {name} exited {code}")

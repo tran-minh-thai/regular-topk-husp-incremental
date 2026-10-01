@@ -1,0 +1,65 @@
+package irhuspminer;
+
+import irhuspminer.fastcore.FastCoreConfig;
+import irhuspminer.fastcore.FastIncrementalMiner;
+import irhuspminer.fastcore.IncrementalStatistics;
+import org.junit.jupiter.api.Test;
+import preprocessing.model.SequenceDatabase;
+
+import java.util.Random;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Appending new sequences never shortens a gap between consecutive sequences holding a pattern: the
+ * gaps before the old end are unchanged, and the old trailing gap either widens or becomes an interior
+ * gap of the same length. So no item turns from irregular to regular, and the guard on capped records
+ * (which acts only after such a turn) never withholds a record. Extending an old sequence can make an
+ * item regular, which is the control that shows the counters are not blind.
+ */
+class GrowthModelRegularityTest {
+
+    private static final int ROUNDS = 6;
+    private static final int MAX_ITEM = 5;
+
+    private static long[] totals(GrowthScenarios.Protocol protocol, FastCoreConfig config, int trials) {
+        Random rnd = new Random(20261001L + protocol.ordinal());
+        long turned = 0;
+        long withheld = 0;
+        long rounds = 0;
+        for (int t = 0; t < trials; t++) {
+            SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 3 + rnd.nextInt(6), MAX_ITEM);
+            int k = 1 + rnd.nextInt(4);
+            long maxReg = 1 + rnd.nextInt(4);
+            FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, config);
+            for (int r = 0; r < ROUNDS; r++) {
+                db = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
+                miner.update(db);
+                IncrementalStatistics st = miner.statistics();
+                turned += st.itemsTurnedRegular();
+                withheld += st.cappedRecordsWithheld();
+                rounds++;
+            }
+        }
+        return new long[] {turned, withheld, rounds};
+    }
+
+    @Test
+    void appendingNewSequencesTurnsNoItemRegularAndWithholdsNoRecord() {
+        for (FastCoreConfig config : new FastCoreConfig[] {FastCoreConfig.full(), FastCoreConfig.baseline(),
+                new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true)}) {
+            long[] t = totals(GrowthScenarios.Protocol.NEW_CUSTOMERS_ONLY, config, 400);
+            assertEquals(400L * ROUNDS, t[2], "rounds checked");
+            assertEquals(0, t[0], "items turned regular under new-sequence growth, " + config);
+            assertEquals(0, t[1], "capped records withheld under new-sequence growth, " + config);
+        }
+    }
+
+    @Test
+    void extendingOldSequencesDoesTurnItemsRegular() {
+        long[] t = totals(GrowthScenarios.Protocol.EXTEND_ONLY, FastCoreConfig.baseline(), 400);
+        assertTrue(t[0] > 0, "the counter must see items turn regular when old sequences are extended, got " + t[0]
+                + " over " + t[2] + " rounds");
+    }
+}

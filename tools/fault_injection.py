@@ -32,6 +32,8 @@ import subprocess
 import tempfile
 
 TIMING_SUFFIX = re.compile(r",?\s*Time elapsed:.*$")
+# A duration anywhere in a kept line: "Ran 19 tests in 0.004s", a test message quoting "303.535 ms".
+DURATION = re.compile(r"\b\d+(\.\d+)?\s?(ms|s)\b")
 FAILING_TEST = re.compile(r"^\[ERROR\]\s+([A-Za-z0-9_$]+)\.([A-Za-z0-9_]+)[:(]")
 # Python unittest: "FAIL: test_name (package.module.Class.test_name)".
 FAILING_UNITTEST = re.compile(r"^(?:FAIL|ERROR): ([A-Za-z0-9_]+) \(([A-Za-z0-9_.]+?)\.[A-Za-z0-9_]+\)")
@@ -154,7 +156,7 @@ def verify(injections, selector, report_dir, tool_path, runner=None):
                 # Timing and absolute paths are stripped: this report lives in the
                 # machine-independent tree.
                 "failing_test_lines": [
-                    scrub_paths(TIMING_SUFFIX.sub("", line.strip())) for line in log.splitlines()
+                    scrub_paths(DURATION.sub("<duration>", TIMING_SUFFIX.sub("", line.strip()))) for line in log.splitlines()
                     if "Tests run" in line or "FAILURE" in line or "ERROR]" in line
                     or line.startswith(("FAIL:", "ERROR:", "FAILED", "Ran "))
                 ][:12],

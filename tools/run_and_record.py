@@ -65,7 +65,7 @@ import sys
 MACHINE_INDEPENDENT_TREES = {"results-invariant", "results-probe"}
 MEASUREMENT_TREE = "results"
 MEASUREMENT_MACHINE_FILE = "MEASUREMENT_MACHINE.txt"
-TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed", re.IGNORECASE)
+TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed|^Ran \d+ tests? in ", re.IGNORECASE)
 REDACTED = "[timing redacted: machine-dependent, not kept in this tree]"
 ROOT_PLACEHOLDER = "<repository root>"
 HOME_PLACEHOLDER = "<home>"

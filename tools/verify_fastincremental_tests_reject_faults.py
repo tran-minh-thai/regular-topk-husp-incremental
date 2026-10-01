@@ -148,7 +148,32 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "re-expands a parent only when its record is strictly above the cut, losing exact ties",
     },
+    {
+        "name": "reset-parent-without-record-not-reexpanded",
+        "file": MINER,
+        "find": "            if (!priorRecords.containsKey(parent)) {\n                stats.resetParents++;",
+        "replace": "            if (false) {\n                stats.resetParents++;",
+        "expected_matches": 1,
+        "what": "skips a candidate for a parent marked in step C but never re-expands the parent when it held no "
+                "record from the previous round",
+    },
+    {
+        "name": "candidate-skipped-without-marking-its-parent",
+        "file": MINER,
+        "find": "            resetParents.add(t);\n            return;",
+        "replace": "            return;",
+        "expected_matches": 1,
+        "what": "skips a candidate whose parent's record no longer cuts, without re-expanding the parent",
+    },
     # ----- counters -----
+    {
+        "name": "counter-reset-not-counted",
+        "file": MINER,
+        "find": "                if (reset) {\n                    stats.resetParents++;\n                }",
+        "replace": "",
+        "expected_matches": 1,
+        "what": "does not count the parents re-expanded because their record no longer cut",
+    },
     {
         "name": "counter-unchanged-visits-counted-as-touched",
         "file": MINER,

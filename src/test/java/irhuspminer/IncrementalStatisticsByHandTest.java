@@ -199,6 +199,44 @@ class IncrementalStatisticsByHandTest {
     }
 
     /**
+     * The record of a parent no longer cuts a candidate: the parent is re-expanded in step D instead of the
+     * candidate being read. k = 1, regularity threshold 2, PEU bound without co-occurrence, all options.
+     *
+     * Round 0: S1 = (a:5)(b:1), S2 = (a:1)(c:1), S3 = (e:20)(a:1)(c:1). b {1} and e {3} are irregular (last or
+     *   first gap 3). Root bounds (visits 1-3); b and e cut on regularity (2). a projected (1, visits 4-6): u 7,
+     *   bound 10, threshold 7; its bounds (visits 7-9): c 4 below 7, cut by bound and recorded under a (4); b cut on
+     *   regularity (3). c projected (2, visits 10-12): u 2, bound 2: node condition, recorded under c.
+     *   Expanded: the root, a. Tree {a, c}, records {a: 4, c: 2}.
+     *
+     * Round 1: S4 = (a:1)(c:5) is added. Step A: root bounds over S4 (visit 1); a and c touched and projected
+     *   (visits 2, 3): a u 8, bound 16; c u 7, bound 7. Floor 8. Step B keeps a and cuts c (7 below 8, recorded
+     *   under the root). Step C: root bounds (visit 4); a's bounds over S4 (visit 5): c, 6. ac is projected over S4
+     *   (visit 6); S4 is added, so a's record can be used: the unchanged S2 and S3 hold a and c, worth 24, the record
+     *   is 4, bound 6 + 4 = 10, not below 8. The record (4) is below what it replaced (24) and still does not cut:
+     *   a is marked, the candidate skipped. Step D: a is re-expanded (reset 1): its projection by matching over
+     *   S1, S2, S3 (unchanged 1-3) and S4 (visit 7); its bounds (unchanged 4-6, visit 8); b irregular; c projected
+     *   (1; unchanged 7-9, visit 9): u 10, regular: created, threshold 10; its bounds (unchanged 10, 11, visit 10).
+     *   Expanded: a, ac. Tree {a, ac}, records {root}.
+     */
+    @Test
+    void aParentWhoseRecordNoLongerCutsIsReexpanded() {
+        QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
+        QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
+        QSequence s3 = seq("S3", ev(1, 5, 20), ev(2, 1, 1), ev(3, 3, 1));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        assertEquals("[[1]=7.0]", top(m));
+        assertRound(m.statistics(), "round 0", 3, 0, 0, 0, 12, 0, 0, 2, 0, 0, 0, 0, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, false,
+                2, 2);
+        assertEquals(2, m.statistics().expandedNodes(), "round 0 expanded: the root, a");
+        m.update(db(s1, s2, s3, seq("S4", ev(1, 1, 1), ev(2, 3, 5))));
+        assertEquals("[[1][3]=10.0]", top(m));
+        assertRound(m.statistics(), "round 1", 1, 3, 2, 0, 10, 11, 3, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, false,
+                2, 1);
+        assertEquals(1, m.statistics().resetParents(), "round 1: a re-expanded because its record no longer cut");
+        assertEquals(2, m.statistics().expandedNodes(), "round 1 expanded: a, ac");
+    }
+
+    /**
      * As above, but S3 = (a:1)(c:1). Step A as before (visits 1-4); a: u 7, bound 10; c: u 2, bound 2. Floor 7.
      * Step B as before. Step C: root bounds (visit 5); a's bounds over S3 (visit 6): c, 2. ac is projected over
      * the touched S3 (visit 7) to see whether it gained an occurrence in an extended sequence: S3 is added, so

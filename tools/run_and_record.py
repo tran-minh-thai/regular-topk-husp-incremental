@@ -99,10 +99,25 @@ def redact_timing(text):
     return "\n".join(kept) + ("\n" if text.endswith("\n") else ""), redacted
 
 
+RESULT_TREES = ("results", "results-invariant", "results-probe")
+
+
 def tree_state(root):
-    status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=root)
-    changed_files = len([line for line in status.stdout.splitlines() if line.strip()])
-    return "clean" if changed_files == 0 else f"MODIFIED ({changed_files} files)"
+    """'clean'; 'clean (N untracked result records)' when the only changes are new files under a result
+    tree -- records of earlier runs not yet committed, as in a campaign; or 'MODIFIED (N files)'.
+
+    Only the first two describe the code that ran. Untracked lines are listed one per file so a
+    record directory counts by its files.
+    """
+    status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], capture_output=True,
+                            text=True, cwd=root)
+    lines = [line for line in status.stdout.splitlines() if line.strip()]
+    results = [line for line in lines
+               if line.startswith("?? ") and line[3:].strip('"').split("/", 1)[0] in RESULT_TREES]
+    others = len(lines) - len(results)
+    if others:
+        return f"MODIFIED ({others} files)"
+    return "clean" if not results else f"clean ({len(results)} untracked result records)"
 
 
 def scrub_paths(text, root):

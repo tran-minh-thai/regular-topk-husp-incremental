@@ -149,9 +149,19 @@ public final class RegularityCalibration {
             int round = 0;
             SequenceDatabase db = source.restart();
             for (int sample : samples) {
-                while (round < sample) {
-                    db = source.next();
-                    round++;
+                try {
+                    while (round < sample) {
+                        db = source.next();
+                        round++;
+                    }
+                } catch (OutOfMemoryError e) {
+                    // Building the database of the sampled round ran out of memory: neither it nor any later
+                    // round can be sampled, and the row says so.
+                    db = null;
+                    times.append(String.join(",", dataset, splitName, Integer.toString(k), Long.toString(rho),
+                            "scratch_round", Integer.toString(sample), "DNF_MEMORY", "0.0")).append('\n');
+                    lastSampleTimedOut = true;
+                    break;
                 }
                 String status = "OK";
                 long start = System.nanoTime();

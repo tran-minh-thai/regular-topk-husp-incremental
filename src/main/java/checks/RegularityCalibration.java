@@ -41,8 +41,10 @@ import java.util.Locale;
  *
  * Thresholds are taken in increasing order. Mining costs more as the
  * threshold grows (fewer candidates are cut), so once a threshold runs past
- * both limits -- the chain and the last sample -- the larger ones are not run,
- * and the output says which were skipped.
+ * both limits -- the chain and the last sample, in time or in memory -- the
+ * larger ones are not run, and the output says which were skipped. Both files
+ * are rewritten after every threshold, so a process that dies keeps what it
+ * had measured.
  *
  * Usage: RegularityCalibration SPLIT_DIRECTORY DATASET k CHAIN_LIMIT_SECONDS SAMPLE_LIMIT_SECONDS rho [rho ...]
  */
@@ -132,6 +134,9 @@ public final class RegularityCalibration {
                 }
             } catch (FastIncrementalMiner.TimeLimitExceeded e) {
                 chainStatus = "DNF_TIME";
+            } catch (OutOfMemoryError e) {
+                miner = null;
+                chainStatus = "DNF_MEMORY";
             }
             long chainNanos = System.nanoTime() - chainStart;
             miner = null;
@@ -158,6 +163,9 @@ public final class RegularityCalibration {
                 } catch (FastTopKMiner.TimeLimitExceeded e) {
                     status = "DNF_TIME";
                     lastSampleTimedOut = true;
+                } catch (OutOfMemoryError e) {
+                    status = "DNF_MEMORY";
+                    lastSampleTimedOut = true;
                 }
                 times.append(String.join(",", dataset, splitName, Integer.toString(k), Long.toString(rho),
                         "scratch_round", Integer.toString(sample), status, ms(System.nanoTime() - start))).append('\n');
@@ -168,11 +176,18 @@ public final class RegularityCalibration {
                     Integer.toString(falls), Long.toString(round0Cuts), Integer.toString(irregularItems),
                     Integer.toString(itemGaps.size()), Integer.toString(finished),
                     Integer.toString(samples.length))).append('\n');
-            stop = chainStatus.equals("DNF_TIME") && lastSampleTimedOut;
+            stop = !chainStatus.equals("OK") && lastSampleTimedOut;
+            // Written after every threshold, so a process that dies later keeps what it measured.
+            write(recordDir, timingDir, counts, times);
             System.out.println("rho=" + rho + " chain=" + chainStatus + " roundsRun=" + roundsRun + " roundsNotFull="
                     + notFull + " round0RegularityCuts=" + round0Cuts + " round0IrregularItems=" + irregularItems + "/"
                     + itemGaps.size() + " scratchSamplesFinished=" + finished + "/" + samples.length);
         }
+        write(recordDir, timingDir, counts, times);
+    }
+
+    private static void write(String recordDir, String timingDir, StringBuilder counts, StringBuilder times)
+            throws java.io.IOException {
         Files.writeString(Paths.get(recordDir).resolve("calibration.csv"), counts.toString(), StandardCharsets.UTF_8);
         if (timingDir != null) {
             Files.writeString(Paths.get(timingDir).resolve("calibration-timing.csv"), times.toString(),

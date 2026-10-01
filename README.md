@@ -83,6 +83,26 @@ nhánh bị cắt. Mỗi bước chỉ đọc phần lập luận cần:
 Mọi lựa chọn trong `FastIncrementalMiner.Options` không làm đổi Top-k; điều đó
 được kiểm sau từng vòng.
 
+Dưới cận nhìn trước, nhánh bị cắt tại ngưỡng cắt c được ghi min(PEU, c): cận
+nhìn trước chỉ tính mặt hàng đều đặn có SWU ≥ c, nên c chặn trên mọi hậu duệ mà
+mọi mặt hàng đều đặn lúc cắt. Bước D dựa vào giá trị ấy được; bước C chỉ dùng nó
+làm cận phần chuỗi không đổi khi chưa có mặt hàng nào chuyển từ không đều đặn sang
+đều đặn kể từ lúc cắt (phản ví dụ khi bỏ điều kiện này: `LookAheadRecordTest`).
+
+`FastIncrementalMiner.Update` chọn quy tắc cập nhật: nhận biết ngưỡng giảm (mặc
+định, chính xác ở mọi vòng), giữ ngưỡng vòng trước (phương án so sánh ngây thơ,
+sai được khi ngưỡng giảm), hoặc giữ ngưỡng vòng trước nhưng khai thác lại từ đầu
+khi một mẫu Top-k cũ mất tính đều đặn (chính xác). Ba quy tắc dùng chung một mã,
+chỉ khác ở sàn cắt và bước D.
+
+**Bộ chạy thực nghiệm.** `experiments/ExperimentRunner` chạy một nhánh (`Arm`)
+trên một chuỗi lô và ghi hai tệp: một dòng bộ đếm mỗi vòng (Top-k, mã băm Top-k
+theo thứ tự xếp hạng, có khớp khai thác lại không) vào hồ sơ trong
+`results-invariant/`, và một dòng thời gian, bộ nhớ mỗi vòng mỗi lần lặp vào hồ sơ
+đi cặp. Chỉ việc của nhánh được tính giờ; đọc và gộp lô thì không. Danh sách lượt
+chạy sinh từ `experiments/campaign.json` bởi `tools/campaign.py`; lệnh cho máy đo ở
+`RUNBOOK.md`.
+
 ### IRHUSP-Rule — `src/main/java/irhusprule/`
 
 Từ mỗi mẫu Top-k có từ hai itemset trở lên, tách tại mọi **vị trí tách** để
@@ -136,7 +156,9 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │   │   ├── fastcore/             lõi Top-k nhanh: tĩnh (FastTopKMiner) và gia tăng (FastIncrementalMiner,
 │   │   │                         GrowingDatabase, IncrementalStatistics)
 │   │   ├── CandidateNode, LdbPartition
-│   ├── checks/                   công cụ đọc dữ liệu đã chia lô: so từng vòng với khai thác lại, thăm dò bộ lọc
+│   ├── checks/                   công cụ đọc dữ liệu đã chia lô: so từng vòng với khai thác lại, thăm dò bộ lọc,
+│   │                             hiệu chỉnh ngưỡng đều đặn (RegularityCalibration)
+│   ├── experiments/              bộ chạy thực nghiệm: một nhánh trên một chuỗi lô, hai tệp kết quả
 │   └── irhusprule/
 │       ├── SequentialRule        luật + bốn đại lượng đếm + bảy độ đo
 │       ├── IrhuspRuleMiner       sinh toàn bộ tập luật từ đầu
@@ -145,6 +167,7 @@ Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đ
 │       └── RuleThresholds, RuleFilter, RuleReport
 ├── src/test/java/                JUnit 5, phản chiếu cấu trúc trên
 ├── datasets/                     script dựng dữ liệu + manifest checksum
+├── experiments/campaign.json     bộ dữ liệu, mức ρ đã hiệu chỉnh, kịch bản KB1–KB6
 ├── tools/                        công cụ kiểm tra và ghi lại lượt chạy
 ├── RUNBOOK.md                    lệnh chạy trên máy đo, đi theo git
 ├── results/                      đo THỜI GIAN — chỉ ghi từ máy đo đã khai
@@ -187,8 +210,10 @@ tăng — không còn chính xác.
 |---|---|
 | `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
 | `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py`, `verify_fastincremental_tests_reject_faults.py`, `verify_dataset_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
-| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường, đầu ra. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
+| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường (kèm mã băm tên máy, CPU, RAM), đầu ra. Với `--timing-into`, ghi thêm một hồ sơ thời gian đi cặp cùng mã lượt chạy; cây `results/` chỉ nhận khi máy là máy đo đã khai trong `results/MEASUREMENT_MACHINE.txt`. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
 | `summarize_incremental_counters.py` | tóm tắt bộ đếm theo vòng của các lượt `IncrementalAgainstScratch` đã ghi: số vòng khác khai thác lại, lượt đọc của bước A so với cỡ phần bị chạm (cỡ LDB lấy từ manifest), lượt đọc chuỗi không đổi khi bật và tắt chiến lược LDB/NDB. **Từ chối** hồ sơ từ nhiều bản biên dịch hoặc từ cây bẩn. Thoát khác 0 khi có vòng khác hoặc vượt cận |
+| `campaign.py` | chọn ba mức ρ mỗi bộ từ hồ sơ hiệu chỉnh theo quy tắc ghi trong mã, in và chạy các lượt của một kịch bản (khai thác lại chạy trước trong mỗi ô; bỏ qua lượt đã có hồ sơ ở cùng commit; dừng khi nhánh chính xác khác khai thác lại, khi kết quả không lặp lại được, hoặc khi commit đổi giữa chừng), ước tính chi phí. Kiểm bằng `test_campaign.py`, tiêm lỗi bằng `verify_campaign_tests_reject_faults.py` |
+| `verify_runner_tests_reject_faults.py` | tiêm lỗi vào bộ chạy thực nghiệm: ghi nhầm nhánh, so Top-k chỉ theo tập, bỏ vòng 0, tính cả thời gian nạp dữ liệu, và ba lỗi khác |
 | `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
 
 ```bash

@@ -38,7 +38,7 @@ def main():
         full = dataset / "full.csv"
         splits = sorted(p for p in dataset.iterdir() if p.is_dir())
         if not full.exists() or not splits:
-            print(f"{dataset.name}: no full.csv or no split directory")
+            print(f"{dataset.name}: no full.csv or no split directory", flush=True)
             failed += 1
             continue
         for split in splits:
@@ -46,7 +46,7 @@ def main():
             result = subprocess.run(["java", f"-Xmx{a.heap}", "-cp", str(classes), "preprocessing.SplitCheck",
                                      str(full), str(split)], capture_output=True, text=True)
             line = (result.stdout.strip() or result.stderr.strip()).splitlines()
-            print(f"{dataset.name} {line[-1] if line else '(no output)'}")
+            print(f"{dataset.name} {line[-1] if line else '(no output)'}", flush=True)
             if result.returncode != 0:
                 failed += 1
     print(f"splits checked: {checked}, failed: {failed}")

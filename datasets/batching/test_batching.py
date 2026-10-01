@@ -97,6 +97,19 @@ class SpmfReaderTest(unittest.TestCase):
         ])
         self.assertEqual(drops, {"empty sequence line": 1})
 
+    def test_a_limit_reads_only_the_first_sequence_lines(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            seq = os.path.join(d, "x_seq.txt")
+            eui = os.path.join(d, "x_eui.txt")
+            with open(seq, "w") as f:
+                f.write("# comment\n1[1] -1 -2\n2[1] -1 -2\n3[1] -1 -2\n")
+            with open(eui, "w") as f:
+                f.write("1:5\n2:3\n3:2\n")
+            database, _ = sources.read_spmf(seq, eui, limit=2)
+        self.assertEqual([s.customer for s in database], ["S1", "S2"])
+        self.assertEqual(database[1].events[0].items, ((2, 1, 3),))
+
 
 class WeeklySplitTest(unittest.TestCase):
 

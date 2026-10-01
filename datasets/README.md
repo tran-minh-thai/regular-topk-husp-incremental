@@ -12,7 +12,7 @@ Mã chỉ dùng thư viện chuẩn của Python, để chạy được trên m�
 | Bộ | Nguồn | Phần gốc | Phần tăng | Vai trò |
 |---|---|---|---|---|
 | SIGN, LEVIATHAN, FIFA, BIBLE, BMS1 | `huspm-datasets`, bản phát hành `v1.2.1-measured-quantity` | 230, 2834, 10450, 21369, 39601 chuỗi đầu tệp (cột OD.Num, Bảng 16 của Pre-HUSPM) | phần còn lại | so trực tiếp với Pre-HUSPM |
-| KOSARAK | như trên, bản đầy đủ 990.002 chuỗi | 90.002 | 900.000 | cấu trúc Kosarak10k của Pre-HUSPM nhân 100, như dự án 03 của nhóm |
+| KOSARAK10K | như trên: 10.000 dòng chuỗi đầu của `KOSARAK_seq.txt` | 1000 | 9000 | cùng cỡ Kosarak10k của Pre-HUSPM (10.000 chuỗi, OD.Num 1000) |
 | C8T1S5I8N5K | như trên | 27.133 | 20.000 | sự kiện nhiều mặt hàng; như dự án 03 |
 | Online Retail II | UCI, `online_retail_II.xlsx` | các tuần đầu (tham số `--w0`) | mỗi tuần một lô | dữ liệu thật |
 | The Complete Journey | dunnhumby, `transaction_data.csv` | các tuần đầu (`--w0`) | mỗi tuần một lô | dữ liệu thật |
@@ -73,6 +73,7 @@ dữ liệu (`SequenceBuilder.build` rồi `merge` từng lô). Phép kiểm đ�
 | Bộ | Lý do |
 |---|---|
 | Chainstore, Foodmart (SPMF) | không có mã khách hàng (theo phiếu M02) |
+| KOSARAK đầy đủ (990.002 chuỗi) | quá lớn; chủ nhiệm chốt dùng 10.000 chuỗi đầu (KOSARAK10K), cùng cỡ thực nghiệm của Pre-HUSPM |
 | Olist Brazilian E-Commerce | tỉ lệ khách mua lại khoảng 3%, không đủ lần lặp để đo độ đều đặn |
 | Instacart | không có giá, không tính được utility nếu không ghép bảng giá ngoài |
 | Online Retail II dựng theo dòng hoá đơn hay theo khách × tháng (dự án 03) | dự án 03 đo: với ngưỡng cố định không có ngưỡng nào vừa chạy xong vừa cho mẫu; ở đây dựng lại theo hoá đơn và cả lịch sử khách hàng, rủi ro mật độ vẫn còn và phải đo lại bằng Top-k |

@@ -53,8 +53,10 @@ def _check_event(customer, items):
 # separate item:profit table.
 # ----------------------------------------------------------------------------------------------
 
-def read_spmf(seq_path, eui_path):
+def read_spmf(seq_path, eui_path, limit=None):
+    """Reads the file, or only its first `limit` sequence lines when a limit is given."""
     drops = collections.Counter()
+    lines_read = 0
     profit = {}
     for line in pathlib.Path(eui_path).read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -68,6 +70,9 @@ def read_spmf(seq_path, eui_path):
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
+            if limit is not None and lines_read == limit:
+                break
+            lines_read += 1
             customer = f"S{len(database) + 1}"
             events = []
             if "[" not in line:

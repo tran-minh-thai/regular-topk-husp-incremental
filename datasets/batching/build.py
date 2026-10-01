@@ -23,17 +23,19 @@ from . import protocols, sources
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_ROOT = HERE.parent / "manifests"
 
-# Initial sizes in sequences, and the total each file must have. Five are OD.Num of Table 16 of
-# Pre-HUSPM (Yan et al., J. Supercomputing 81:81, 2025); KOSARAK and C8T1S5I8N5K follow the
-# group's earlier study on the same release.
+# Initial size and total in sequences, the release file read, and how many of its sequence lines
+# are read (None: all). Five initial sizes are OD.Num of Table 16 of Pre-HUSPM (Yan et al.,
+# J. Supercomputing 81:81, 2025). KOSARAK10K is the first 10000 sequence lines of the release's
+# KOSARAK, the size of Pre-HUSPM's Kosarak10k (10000 sequences, OD.Num 1000). C8T1S5I8N5K follows
+# the group's earlier study on the same release.
 SPMF = {
-    "SIGN": (230, 730),
-    "LEVIATHAN": (2834, 5834),
-    "FIFA": (10450, 20450),
-    "BIBLE": (21369, 36369),
-    "BMS1": (39601, 59601),
-    "KOSARAK": (90002, 990002),
-    "C8T1S5I8N5K": (27133, 47133),
+    "SIGN": (230, 730, "SIGN", None),
+    "LEVIATHAN": (2834, 5834, "LEVIATHAN", None),
+    "FIFA": (10450, 20450, "FIFA", None),
+    "BIBLE": (21369, 36369, "BIBLE", None),
+    "BMS1": (39601, 59601, "BMS1", None),
+    "KOSARAK10K": (1000, 10000, "KOSARAK", 10000),
+    "C8T1S5I8N5K": (27133, 47133, "C8T1S5I8N5K", None),
 }
 RETAIL = {
     "ONLINE_RETAIL_II": sources.read_online_retail,
@@ -141,7 +143,8 @@ def check(database, parts, protocol, k, initial, w0=None):
     return failures, sizes
 
 
-def emit_split(name, database, parts, protocol, k, initial, out_root, source, drops, w0=None):
+def emit_split(name, database, parts, protocol, k, initial, out_root, source, drops, w0=None,
+               manifest_root=MANIFEST_ROOT):
     failures, sizes = check(database, parts, protocol, k, initial, w0)
     if failures:
         for f in failures:
@@ -168,13 +171,13 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
         "tool_sha256": tool_digest(),
         "row_format": HEADER.strip(),
     }
-    target = MANIFEST_ROOT / name / f"{label}.json"
+    target = manifest_root / name / f"{label}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1)
         f.write("\n")
     print(f"ok {name} {label}: {len(parts) - 1} increments, part 0 = {sizes[0]['new_sequences']} sequences, "
-          f"{sizes[0]['events']} events -> {target.relative_to(HERE.parent.parent).as_posix()}")
+          f"{sizes[0]['events']} events -> {name}/{label}.json")
     return True
 
 
@@ -195,11 +198,15 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--protocols", nargs="+", default=list(protocols.PROTOCOLS), choices=protocols.PROTOCOLS)
     p.add_argument("--k", nargs="+", type=int, default=[100])
+    p.add_argument("--manifest-dir", default=str(MANIFEST_ROOT),
+                   help="where manifests go; the repository's datasets/manifests unless re-building to compare")
     r = sub.add_parser("retail")
     r.add_argument("--dataset", required=True, choices=sorted(RETAIL))
     r.add_argument("--source", required=True)
     r.add_argument("--provenance", default="", help="where the source file was obtained, recorded verbatim")
     r.add_argument("--out", required=True)
+    r.add_argument("--manifest-dir", default=str(MANIFEST_ROOT),
+                   help="where manifests go; the repository's datasets/manifests unless re-building to compare")
     g = r.add_mutually_exclusive_group(required=True)
     g.add_argument("--w0", type=int)
     g.add_argument("--profile", action="store_true")
@@ -207,23 +214,25 @@ def main(argv=None):
     out_root = pathlib.Path(a.out).expanduser().resolve()
 
     if a.kind == "spmf":
-        initial, total = SPMF[a.dataset]
-        seq, seq_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{a.dataset}_seq.txt")
-        eui, eui_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{a.dataset}_eui.txt")
-        database, drops = sources.read_spmf(seq, eui)
+        initial, total, stem, limit = SPMF[a.dataset]
+        seq, seq_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{stem}_seq.txt")
+        eui, eui_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{stem}_eui.txt")
+        database, drops = sources.read_spmf(seq, eui, limit)
         if len(database) != total:
             print(f"STOP {a.dataset}: {len(database)} sequences, the ticket's table says {total} "
                   f"(dropped while reading: {drops})")
             return 2
         source = {"release": a.release,
-                  "files": [{"name": f"{a.dataset}_seq.txt", "sha256": seq_digest},
-                            {"name": f"{a.dataset}_eui.txt", "sha256": eui_digest}],
+                  "files": [{"name": f"{stem}_seq.txt", "sha256": seq_digest},
+                            {"name": f"{stem}_eui.txt", "sha256": eui_digest}],
+                  "sequence_lines_read": "all" if limit is None else f"the first {limit}",
                   "full": write_full(a.dataset, database, out_root)}
         ok = True
         for protocol in a.protocols:
             for k in a.k:
                 parts = protocols.split(database, protocol, k, initial)
-                ok &= emit_split(a.dataset, database, parts, protocol, k, initial, out_root, source, drops)
+                ok &= emit_split(a.dataset, database, parts, protocol, k, initial, out_root, source, drops,
+                                 manifest_root=pathlib.Path(a.manifest_dir))
         return 0 if ok else 1
 
     database, drops = RETAIL[a.dataset](a.source)
@@ -248,7 +257,8 @@ def main(argv=None):
     source = {"files": [{"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source)}],
               "provenance": a.provenance, "full": write_full(a.dataset, database, out_root)}
     parts = protocols.split_by_week(database, a.w0)
-    ok = emit_split(a.dataset, database, parts, "week", len(parts) - 1, None, out_root, source, drops, w0=a.w0)
+    ok = emit_split(a.dataset, database, parts, "week", len(parts) - 1, None, out_root, source, drops, w0=a.w0,
+                    manifest_root=pathlib.Path(a.manifest_dir))
     return 0 if ok else 1
 
 

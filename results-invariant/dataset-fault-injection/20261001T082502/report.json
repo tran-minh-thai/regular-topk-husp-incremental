@@ -1,0 +1,103 @@
+{
+  "generated_at": "20261001T082502",
+  "tool": "tools/verify_dataset_tests_reject_faults.py",
+  "tool_sha256": "8b2ad8d92f93d0723a7a52f71cb0eb8ecdf0fa337c4d142cc233a45bfa0a503a",
+  "engine_sha256": "a8a81920fc22c1ddb0b27759d4681f9dc12334380096154864ed4fd1a7ef776d",
+  "git_commit": "2169eaeef6898d971fd3e242756e5cc7880fb171",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "datasets: python3 -m unittest batching.test_batching",
+  "injections_attempted": 5,
+  "injections_caught": 5,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "days-sorted-as-text",
+      "file": "datasets/batching/sources.py",
+      "what": "orders a customer's days by their text as the log writes it, so 11/10 comes before 11/9",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused",
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "ERROR: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "FAIL: test_a_release_that_the_log_does_not_rebuild_is_refused (batching.test_batching.TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1, errors=2)"
+      ]
+    },
+    {
+      "name": "release-bytes-not-compared",
+      "file": "datasets/batching/sources.py",
+      "what": "trusts the log's days without checking that the log rebuilds the released files",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_release_that_the_log_does_not_rebuild_is_refused (batching.test_batching.TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused)",
+        "Ran 17 tests in 0.003s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "zero-profit-not-raised",
+      "file": "datasets/batching/sources.py",
+      "what": "drops the release's rule that a profit is at least 1",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "ERROR: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 17 tests in 0.004s",
+        "FAILED (errors=2)"
+      ]
+    },
+    {
+      "name": "release-order-kept",
+      "file": "datasets/batching/sources.py",
+      "what": "keeps the release's sequence order instead of the order of first purchase",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "FAIL: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 17 tests in 0.005s",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "day-origin-shifted",
+      "file": "datasets/batching/sources.py",
+      "what": "counts days from the day before the first date of the log",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "FAIL: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 17 tests in 0.005s",
+        "FAILED (failures=2)"
+      ]
+    }
+  ]
+}

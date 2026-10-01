@@ -1,0 +1,17 @@
+injections attempted: 5
+  CAUGHT                   days-sorted-as-text
+      failed: TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused
+      failed: TafengTest.test_days_go_to_their_increment
+      failed: TafengTest.test_the_release_is_read_with_the_day_of_every_event
+  CAUGHT                   release-bytes-not-compared
+      failed: TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused
+  CAUGHT                   zero-profit-not-raised
+      failed: TafengTest.test_days_go_to_their_increment
+      failed: TafengTest.test_the_release_is_read_with_the_day_of_every_event
+  CAUGHT                   release-order-kept
+      failed: TafengTest.test_days_go_to_their_increment
+      failed: TafengTest.test_the_release_is_read_with_the_day_of_every_event
+  CAUGHT                   day-origin-shifted
+      failed: TafengTest.test_days_go_to_their_increment
+      failed: TafengTest.test_the_release_is_read_with_the_day_of_every_event
+report: results-invariant/dataset-fault-injection/20261001T082502/report.json

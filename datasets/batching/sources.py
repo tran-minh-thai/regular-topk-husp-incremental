@@ -54,6 +54,7 @@ def _check_event(customer, items):
 # ----------------------------------------------------------------------------------------------
 
 def read_spmf(seq_path, eui_path):
+    drops = collections.Counter()
     profit = {}
     for line in pathlib.Path(eui_path).read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -69,6 +70,11 @@ def read_spmf(seq_path, eui_path):
                 continue
             customer = f"S{len(database) + 1}"
             events = []
+            if "[" not in line:
+                # A sequence without a single item, such as a lone "-2". It cannot be written as rows
+                # and the fixed-threshold engine skips it on reading, so it is dropped and counted.
+                drops["empty sequence line"] += 1
+                continue
             for chunk in line.split("-1"):
                 chunk = chunk.replace("-2", "").strip()
                 if not chunk:
@@ -85,7 +91,7 @@ def read_spmf(seq_path, eui_path):
                 _check_event(customer, items)
                 events.append(Event(len(events) + 1, None, tuple(items)))
             database.append(Sequence(customer, events))
-    return database, {}
+    return database, dict(drops)
 
 
 # ----------------------------------------------------------------------------------------------

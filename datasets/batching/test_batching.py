@@ -79,6 +79,25 @@ class GrowthProtocolsTest(unittest.TestCase):
         self.assertTrue(any("uneven" in f for f in failures), failures)
 
 
+class SpmfReaderTest(unittest.TestCase):
+
+    def test_an_empty_sequence_line_is_dropped_and_counted(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            seq = os.path.join(d, "x_seq.txt")
+            eui = os.path.join(d, "x_eui.txt")
+            with open(seq, "w") as f:
+                f.write("1[2] 2[1] -1 3[1] -2\n-2\n2[4] -1 -2\n")
+            with open(eui, "w") as f:
+                f.write("1:5\n2:3\n3:2\n")
+            database, drops = sources.read_spmf(seq, eui)
+        self.assertEqual(database, [
+            Sequence("S1", [Event(1, None, ((1, 2, 5), (2, 1, 3))), Event(2, None, ((3, 1, 2),))]),
+            Sequence("S2", [Event(1, None, ((2, 4, 3),))]),
+        ])
+        self.assertEqual(drops, {"empty sequence line": 1})
+
+
 class WeeklySplitTest(unittest.TestCase):
 
     def test_weeks_go_to_their_increment_and_empty_weeks_stay(self):

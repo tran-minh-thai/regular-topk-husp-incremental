@@ -212,7 +212,8 @@ def main(argv=None):
         eui, eui_digest = resolve_release_file(a.source_dir, a.release_manifest, f"{a.dataset}_eui.txt")
         database, drops = sources.read_spmf(seq, eui)
         if len(database) != total:
-            print(f"STOP {a.dataset}: {len(database)} sequences, the ticket's table says {total}")
+            print(f"STOP {a.dataset}: {len(database)} sequences, the ticket's table says {total} "
+                  f"(dropped while reading: {drops})")
             return 2
         source = {"release": a.release,
                   "files": [{"name": f"{a.dataset}_seq.txt", "sha256": seq_digest},

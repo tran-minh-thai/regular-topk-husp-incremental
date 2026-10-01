@@ -36,6 +36,30 @@ EXPORT = "datasets/export_numbers.py"
 
 INJECTIONS = [
     {
+        "name": "extended-split-exported",
+        "file": EXPORT,
+        "find": '    if any(p["extended_sequences"] for p in parts):',
+        "replace": "    if False:",
+        "expected_matches": 1,
+        "what": "exports the numbers of a split that extends sequences",
+    },
+    {
+        "name": "items-per-event-over-sequences",
+        "file": EXPORT,
+        "find": '            "items_per_event": ratio(rows, m["totals"]["events"]),',
+        "replace": '            "items_per_event": ratio(rows, m["totals"]["sequences"]),',
+        "expected_matches": 1,
+        "what": "divides the item occurrences by the sequences instead of the events",
+    },
+    {
+        "name": "initial-part-counted-as-an-increment",
+        "file": EXPORT,
+        "find": "    increments = parts[1:]",
+        "replace": "    increments = parts",
+        "expected_matches": 1,
+        "what": "counts the initial part among the increments when reading their sizes",
+    },
+    {
         "name": "repeated-item-keeps-the-last-quantity",
         "file": SOURCES,
         "find": "                    quantities[item] = quantities.get(item, 0) + quantity",
@@ -108,6 +132,14 @@ INJECTIONS = [
         "what": "takes the first n release lines, the oldest customer codes",
     },
     {
+        "name": "subset-reordered-by-hash",
+        "file": SOURCES,
+        "find": "    subset = [s for s in database if s.customer in chosen]",
+        "replace": "    subset = [s for c in hash_order(codes)[:n] for s in database if s.customer == c]",
+        "expected_matches": 1,
+        "what": "puts the chosen customers in hash order instead of keeping the line order of the release",
+    },
+    {
         "name": "hash-of-the-sequence-id",
         "file": SOURCES,
         "find": "    return sorted(codes, key=lambda s: code_digest(codes[s]))",
@@ -138,38 +170,6 @@ INJECTIONS = [
         "replace": "    return 0",
         "expected_matches": 1,
         "what": "starts every range of periods at 0, so weeks numbered from 1 gain a week that does not exist",
-    },
-    {
-        "name": "line-order-boundary-off-by-one",
-        "file": EXPORT,
-        "find": "    inside = lambda customer: int(customer[1:]) <= n  # noqa: E731",
-        "replace": "    inside = lambda customer: int(customer[1:]) < n  # noqa: E731",
-        "expected_matches": 1,
-        "what": "leaves the last line of the line-order subset out",
-    },
-    {
-        "name": "initial-part-not-counted",
-        "file": EXPORT,
-        "find": "        mine = sum(1 for customer, _ in events if inside(customer))\n        total += len(events)",
-        "replace": "        mine = sum(1 for customer, _ in events if inside(customer)) if part[\"part\"] > 0 else 0\n        total += len(events)",
-        "expected_matches": 1,
-        "what": "leaves the initial part's events out of the subset's share",
-    },
-    {
-        "name": "extreme-inverted",
-        "file": EXPORT,
-        "find": "        if pick(r[\"num\"] * best[\"den\"], best[\"num\"] * r[\"den\"]):",
-        "replace": "        if not pick(r[\"num\"] * best[\"den\"], best[\"num\"] * r[\"den\"]):",
-        "expected_matches": 1,
-        "what": "returns the wrong end of a list of ratios",
-    },
-    {
-        "name": "unchecked-part-bytes",
-        "file": EXPORT,
-        "find": "    if (len(data), sha256_bytes(data)) != (part[\"bytes\"], part[\"sha256\"]):",
-        "replace": "    if False:",
-        "expected_matches": 1,
-        "what": "reads a part without checking it is the file its manifest records",
     },
 ]
 

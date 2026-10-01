@@ -46,11 +46,17 @@ SPMF = {
     "ONLINE_RETAIL_II_ALL": (383, 4383, "ONLINE_RETAIL_II_ALL", None),
     "TAFENG": (22266, 32266, "tafeng/TAFENG", None),
 }
-# Ta-Feng by size: the first n sequence lines of the release, n = floor(32266 * P / 100), with a
+# Ta-Feng by size (command tafeng-subsets): the first n = floor(32266 * P / 100) customers in the
+# order of the SHA-256 of their customer code, kept in the line order of the release, with a
 # remainder of 100 * P new sequences, so that every subset grows by 100 increments of P sequences.
-for _percent in (20, 40, 60, 80):
-    _n = 32266 * _percent // 100
-    SPMF[f"TAFENG_C{_percent}"] = (_n - 100 * _percent, _n, "tafeng/TAFENG", _n)
+TAFENG_SUBSETS = (20, 40, 60, 80)
+TAFENG_SEQUENCES = 32266
+
+
+def subset_shape(percent, total=TAFENG_SEQUENCES):
+    """(sequences, initial part) of the P% subset."""
+    n = total * percent // 100
+    return n, n - 100 * percent
 RETAIL = {
     "ONLINE_RETAIL_II": (sources.read_online_retail, f"{sources.ONLINE_RETAIL_UNIT} GBP"),
     "COMPLETE_JOURNEY": (sources.read_complete_journey, f"{sources.COMPLETE_JOURNEY_UNIT} USD"),
@@ -181,7 +187,8 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
         "initial": ({f"{protocol}s": f"{protocols.first_period(database)}..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
                     if protocol in protocols.PERIODS else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
         "totals": {"sequences": len(database), "events": sum(len(s.events) for s in database),
-                   "utility": sum(s_["utility"] for s_ in sizes)},
+                   "utility": sum(s_["utility"] for s_ in sizes),
+                   "distinct_items": len({i for s in database for e in s.events for i, _, _ in e.items})},
         **(extra or {}),
         "parts": sizes,
         "tool_sha256": tool_digest(),
@@ -214,6 +221,67 @@ def write_full(name, database, out_root, file_name="full.csv"):
     rel = pathlib.PurePosixPath(name, file_name)
     size, digest = write_part(out_root / rel, [(s.customer, e) for s in database for e in s.events])
     return {"file": rel.as_posix(), "bytes": size, "sha256": digest}
+
+
+def day_range(rows, days):
+    """(first, last) day number over the events of the customers in rows, or None for no rows."""
+    customers = {c for c, _ in rows}
+    held = [d for c in customers for d in days[c]]
+    return [min(held), max(held)] if held else None
+
+
+def build_tafeng_subsets(a, out_root):
+    """The Ta-Feng subsets: sequences as in the release (and as in TAFENG/new-K100), customers chosen
+    by the hash order of their code, kept in release line order, split by new sequences."""
+    seq, seq_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_seq.txt")
+    eui, eui_digest = resolve_release_file(a.release_dir, a.release_manifest, "tafeng/TAFENG_eui.txt")
+    database, drops = sources.read_spmf(seq, eui)
+    if len(database) != TAFENG_SEQUENCES:
+        print(f"STOP TAFENG: {len(database)} sequences, expected {TAFENG_SEQUENCES}")
+        return 2
+    # The log gives the customer code of every release line, trusted only after the release's rules
+    # applied to it rebuild both released files byte for byte (read_tafeng refuses otherwise).
+    dated, dated_drops, codes = sources.read_tafeng(seq, eui, a.source)
+    days = {s.customer: [e.week for e in s.events] for s in dated}
+    for s in database:
+        if len(days[s.customer]) != len(s.events):
+            raise SystemExit(f"{s.customer}: {len(s.events)} events in the release, {len(days[s.customer])} days")
+    order_file = write_customer_order("TAFENG", codes, out_root)
+    source = {"release": a.release,
+              "files": [{"name": "tafeng/TAFENG_seq.txt", "sha256": seq_digest},
+                        {"name": "tafeng/TAFENG_eui.txt", "sha256": eui_digest}],
+              "codes_and_days_from": {"name": pathlib.Path(a.source).name, "sha256": sources.sha256(a.source),
+                                      "provenance": a.provenance},
+              "byte_identity": "the release's rules applied to the log give back both released files"}
+    whole_parts = protocols.split(database, "new", 100, SPMF["TAFENG"][0])
+    print(f"TAFENG new-K100 days: initial {day_range(whole_parts[0], days)}, "
+          f"last increment {day_range(whole_parts[-1], days)}")
+    ok = True
+    for percent in a.percent:
+        if percent not in TAFENG_SUBSETS:
+            raise SystemExit(f"--percent takes {TAFENG_SUBSETS}, got {percent}")
+        n, initial = subset_shape(percent)
+        subset = sources.first_by_hash(database, n, codes)
+        name = f"TAFENG_C{percent}"
+        parts = protocols.split(subset, "new", 100, initial)
+        # The rule not taken, for comparison: the first n release lines, which follow the customer codes.
+        by_lines = protocols.split(database[:n], "new", 100, initial)
+        ranges = {"initial": day_range(parts[0], days), "last_increment": day_range(parts[-1], days),
+                  "first_lines_initial": day_range(by_lines[0], days),
+                  "first_lines_last_increment": day_range(by_lines[-1], days),
+                  "whole_initial": day_range(whole_parts[0], days),
+                  "whole_last_increment": day_range(whole_parts[-1], days),
+                  "day_0": dated_drops["day 0"]}
+        extra = {"subset": {"percent": percent, "sequences": n, "of": len(database),
+                            "rule": f"the first {n} customers ordered by the SHA-256 hex digest of their customer "
+                                    "code, kept in the line order of the release; sequences as in TAFENG",
+                            "order_file": order_file},
+                 "days": ranges}
+        ok &= emit_split(name, subset, parts, "new", 100, initial, out_root,
+                         dict(source, full=write_full(name, subset, out_root)), drops,
+                         manifest_root=pathlib.Path(a.manifest_dir), extra=extra)
+        print(f"  {name} days: initial {ranges['initial']}, last increment {ranges['last_increment']}")
+    return 0 if ok else 1
 
 
 def main(argv=None):
@@ -256,8 +324,21 @@ def main(argv=None):
                    help="build subsets instead: for each P, the first P%% of the customers (rounded down) in the "
                         "order of the SHA-256 of their code, split like the whole database")
     h.add_argument("--profile", action="store_true")
+    u = sub.add_parser("tafeng-subsets", help="Ta-Feng subsets by the hash of the customer code, split by new sequences")
+    u.add_argument("--release-dir", required=True, help="directory holding tafeng/TAFENG_seq.txt and _eui.txt")
+    u.add_argument("--release-manifest", required=True)
+    u.add_argument("--release", required=True)
+    u.add_argument("--source", required=True, help="ta_feng_all_months_merged.csv, for the customer codes and days")
+    u.add_argument("--provenance", default="", help="where the log was obtained, recorded verbatim")
+    u.add_argument("--out", required=True)
+    u.add_argument("--percent", nargs="+", type=int, default=list(TAFENG_SUBSETS))
+    u.add_argument("--manifest-dir", default=str(MANIFEST_ROOT),
+                   help="where manifests go; the repository's datasets/manifests unless re-building to compare")
     a = parser.parse_args(argv)
     out_root = pathlib.Path(a.out).expanduser().resolve()
+
+    if a.kind == "tafeng-subsets":
+        return build_tafeng_subsets(a, out_root)
 
     if a.kind == "spmf":
         initial, total, stem, limit = SPMF[a.dataset]

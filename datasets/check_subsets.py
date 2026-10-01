@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Check the customer subsets of a dataset built with `build_batches.py tafeng --percent`.
+"""Check the Ta-Feng subsets built with `build_batches.py tafeng-subsets`.
 
-Three things, each printed with its denominator; the exit code is non-zero on any failure or
-when nothing was compared:
+Each check prints its denominator; the exit code is non-zero on any failure or when nothing was
+compared:
 
-  order    the customer order file is what its manifest records, every digest is the SHA-256
-           of its customer code, the rows ascend by digest, and the sequence ids S<line>
-           follow the customer codes (the line order of the released file);
-  members  the subset of P% holds exactly the first n customers of that order;
+  order    the customer order file is what the manifests record, every digest is the SHA-256 of
+           its customer code, the rows ascend by digest, and the sequence ids S<line> follow the
+           customer codes (the line order of the released file);
+  members  the P% subset holds exactly the first n customers of that order;
+  rows     every sequence of a subset has the rows it has in the whole database (TAFENG/full.csv),
+           and the subset keeps the whole database's sequence order;
   nesting  every sequence of a smaller subset is in the next larger one, row for row;
-  whole    the 100% subset has the same parts, byte for byte, as the split of the whole
-           dataset (same full file, same number of parts, same sha256 and size per part).
+  shape    the initial part holds n - 100 P sequences and every increment P new ones, none extended.
 
-    python3 datasets/check_subsets.py --out ROOT [--dataset TAFENG] [--whole day-D19]
+    python3 datasets/check_subsets.py --out ROOT
 
 The reassembly of each subset's parts is checked by preprocessing.SplitCheck, not here.
 """
@@ -65,17 +66,21 @@ def check_order(path, record):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, help="the output root the subsets were written under")
-    parser.add_argument("--dataset", default="TAFENG")
-    parser.add_argument("--whole", default="day-D19", help="label of the split of the whole dataset")
+    parser.add_argument("--whole", default="TAFENG", help="the dataset the subsets are taken from")
+    parser.add_argument("--split", default="new-K100", help="label of the subsets' split and of the whole one")
     parser.add_argument("--manifest-dir", default=str(MANIFESTS))
     a = parser.parse_args()
     root = pathlib.Path(a.out).expanduser()
-    mdir = pathlib.Path(a.manifest_dir) / a.dataset
-    pattern = re.compile(re.escape(a.whole) + r"-c(\d+)\.json")
-    levels = sorted((int(m.group(1)), p) for p in mdir.glob("*.json") if (m := pattern.fullmatch(p.name)))
+    mdir = pathlib.Path(a.manifest_dir)
+    pattern = re.compile(re.escape(a.whole) + r"_C(\d+)")
+    levels = sorted((int(m.group(1)), d / f"{a.split}.json") for d in mdir.iterdir()
+                    if (m := pattern.fullmatch(d.name)) and (d / f"{a.split}.json").is_file())
     if not levels:
-        print(f"no subset manifest {a.whole}-c*.json under {mdir.as_posix()}")
+        print(f"no subset manifest {a.whole}_C*/{a.split}.json under {mdir.as_posix()}")
         return 2
+    whole_manifest = json.loads((mdir / a.whole / f"{a.split}.json").read_text(encoding="utf-8"))
+    whole = sequences(root / whole_manifest["source"]["full"]["file"])
+    whole_order = list(whole)
     failures = []
     loaded = []
     first = json.loads(levels[0][1].read_text(encoding="utf-8"))["subset"]["order_file"]
@@ -85,50 +90,44 @@ def main():
         manifest = json.loads(path.read_text(encoding="utf-8"))
         n = manifest["subset"]["sequences"]
         if manifest["subset"]["order_file"] != first:
-            failures.append(f"c{percent}: another customer order file than c{levels[0][0]}")
+            failures.append(f"C{percent}: another customer order file than C{levels[0][0]}")
         rows = sequences(root / manifest["source"]["full"]["file"])
         expected = set(order[:n])
         if set(rows) != expected:
-            failures.append(f"c{percent}: {len(set(rows) - expected)} sequence(s) outside the first {n} of the "
+            failures.append(f"C{percent}: {len(set(rows) - expected)} sequence(s) outside the first {n} of the "
                             f"order, {len(expected - set(rows))} missing")
-        loaded.append((percent, manifest, rows))
-        print(f"members c{percent}: {len(rows)} sequences, manifest says {n}, "
+        print(f"members C{percent}: {len(rows)} sequences, manifest says {n}, "
               f"{len(set(rows) & expected)} among the first {n} of the order", flush=True)
+        differ = [c for c in rows if whole.get(c) != rows[c]]
+        if differ:
+            failures.append(f"C{percent}: {len(differ)} sequence(s) differ from the whole database, first {differ[:3]}")
+        if list(rows) != [c for c in whole_order if c in rows]:
+            failures.append(f"C{percent}: sequences are not in the whole database's order")
+        print(f"rows    C{percent}: {len(rows) - len(differ)} of {len(rows)} sequences identical to {a.whole}; "
+              f"order {'kept' if list(rows) == [c for c in whole_order if c in rows] else 'NOT kept'}", flush=True)
+        parts = manifest["parts"]
+        initial = n - 100 * percent
+        shape = (parts[0]["new_sequences"] == initial and len(parts) == 101
+                 and all(p["new_sequences"] == percent and p["extended_sequences"] == 0 for p in parts[1:]))
+        if not shape:
+            failures.append(f"C{percent}: not an initial part of {initial} and 100 increments of {percent} new sequences")
+        print(f"shape   C{percent}: initial {parts[0]['new_sequences']} (expected {initial}), "
+              f"{len(parts) - 1} increments; days {manifest.get('days')}", flush=True)
+        loaded.append((percent, rows))
     pairs = 0
-    for (p_small, _, small), (p_large, _, large) in zip(loaded, loaded[1:]):
+    for (p_small, small), (p_large, large) in zip(loaded, loaded[1:]):
         pairs += 1
         differ = [c for c in small if large.get(c) != small[c]]
-        print(f"nesting c{p_small} in c{p_large}: {len(small) - len(differ)} of {len(small)} sequences identical",
+        print(f"nesting C{p_small} in C{p_large}: {len(small) - len(differ)} of {len(small)} sequences identical",
               flush=True)
         if differ:
-            failures.append(f"c{p_small} in c{p_large}: {len(differ)} sequence(s) differ or are missing, "
+            failures.append(f"C{p_small} in C{p_large}: {len(differ)} sequence(s) differ or are missing, "
                             f"first {differ[:3]}")
-    whole_path = mdir / f"{a.whole}.json"
-    full_level = [m for p, m, _ in loaded if p == 100]
-    compared_parts = 0
-    if not full_level:
-        failures.append("no 100% subset to compare with the whole dataset")
-    elif not whole_path.exists():
-        failures.append(f"no manifest {whole_path.as_posix()}")
-    else:
-        whole = json.loads(whole_path.read_text(encoding="utf-8"))
-        c100 = full_level[0]
-        for key in ("bytes", "sha256"):
-            if whole["source"]["full"][key] != c100["source"]["full"][key]:
-                failures.append(f"c100 full file {key} differs from {a.whole}")
-        if len(whole["parts"]) != len(c100["parts"]):
-            failures.append(f"c100 has {len(c100['parts'])} parts, {a.whole} {len(whole['parts'])}")
-        else:
-            for x, y in zip(whole["parts"], c100["parts"]):
-                compared_parts += 1
-                if (x["sha256"], x["bytes"]) != (y["sha256"], y["bytes"]):
-                    failures.append(f"c100 part {y['part']} differs from {a.whole}")
-        print(f"whole   c100 against {a.whole}: {compared_parts} parts compared", flush=True)
-    print(f"levels: {len(levels)}, nesting pairs: {pairs}, parts compared with the whole split: {compared_parts}, "
+    print(f"levels: {len(levels)}, nesting pairs: {pairs}, whole database: {len(whole)} sequences, "
           f"failures: {len(failures)}")
     for f in failures[:20]:
         print("  " + f)
-    return 0 if not failures and pairs > 0 and compared_parts > 0 else 1
+    return 0 if not failures and pairs > 0 and whole else 1
 
 
 if __name__ == "__main__":

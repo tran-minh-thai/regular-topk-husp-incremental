@@ -2,19 +2,13 @@
 """Export the dataset numbers a paper quotes, read from the manifests, as language-neutral JSON.
 
 The paper must not carry numbers typed by hand: a typed number does not follow when the data
-changes. This tool reads the manifests (and the profiles written next to them), and writes
-every number the data section needs into one JSON file. Ratios are written as a numerator and
-a denominator, never rounded: how many decimals to print is the paper's choice.
+changes. This tool reads the manifests of the splits the experiments use (every database grows
+by new sequences, split new-K100) and writes every number the data section needs into one JSON
+file. Ratios are written as a numerator and a denominator, never rounded: how many decimals to
+print is the paper's choice.
 
-Two groups of numbers need the split data itself, under --data:
-  * the event share of each hash-order subset per increment is read from the manifests, but
-  * the line-order subset (the first 20% of the released lines), which the paper quotes to
-    say why that rule was not used, has no manifest any more; its numbers are recomputed
-    from the parts of the whole split, after each part's sha256 is checked against the
-    manifest.
-
-    python3 datasets/export_numbers.py --data ROOT            write datasets/data-numbers.json
-    python3 datasets/export_numbers.py --data ROOT --check    exit non-zero if that file is stale
+    python3 datasets/export_numbers.py            write datasets/data-numbers.json
+    python3 datasets/export_numbers.py --check    exit non-zero if that file is stale
 
 Every input file is listed with its sha256 in the output, so a stale file can be told apart from
 a changed input.
@@ -29,10 +23,10 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFESTS = HERE / "manifests"
 OUTPUT = HERE / "data-numbers.json"
-SPMF = ("SIGN", "LEVIATHAN", "FIFA", "BIBLE", "BMS1", "KOSARAK10K", "C8T1S5I8N5K")
-REAL = {"ONLINE_RETAIL_II": "week-W5", "COMPLETE_JOURNEY": "week-W11", "TAFENG": "day-D19"}
-SUBSET_PERCENTS = (20, 40, 60, 80, 100)
-LINE_ORDER_PERCENT = 20
+DATASETS = ("SIGN", "LEVIATHAN", "FIFA", "BIBLE", "BMS1", "KOSARAK10K", "C8T1S5I8N5K", "ONLINE_RETAIL_II_ALL",
+            "TAFENG")
+SPLIT = "new-K100"
+SUBSETS = ("TAFENG_C20", "TAFENG_C40", "TAFENG_C60", "TAFENG_C80")
 
 
 def sha256_bytes(data):
@@ -56,103 +50,44 @@ def ratio(num, den):
     return {"num": num, "den": den}
 
 
-def extreme(ratios, pick):
-    """The smallest or largest of a list of ratios, compared exactly."""
-    best = ratios[0]
-    for r in ratios[1:]:
-        if pick(r["num"] * best["den"], best["num"] * r["den"]):
-            best = r
-    return best
-
-
-def real_dataset(inputs, name, label):
-    m = inputs.json(f"{name}/{label}.json")
-    period = m["protocol"]
-    first, last_initial = (int(x) for x in m["initial"][f"{period}s"].split(".."))
-    increments = m["parts"][1:]
-    return {"period": period, "first_period": first, "last_initial_period": last_initial,
-            "initial_periods": last_initial - first + 1, "increments": m["increments"],
-            "empty_increments": sum(1 for p in increments if p["events"] == 0),
-            "empty_increment_indices": [p["part"] for p in increments if p["events"] == 0],
+def dataset(m):
+    """The numbers of one split: sizes, the initial part, the increments."""
+    parts = m["parts"]
+    increments = parts[1:]
+    if any(p["extended_sequences"] for p in parts):
+        raise SystemExit(f"{m['dataset']}: a part extends a sequence; the experiments append new sequences only")
+    rows = sum(p["rows"] for p in parts)
+    per_increment = [p["new_sequences"] for p in increments]
+    return {"release": m["source"].get("release"), "sequences": m["totals"]["sequences"],
+            "events": m["totals"]["events"], "item_occurrences": rows, "utility": m["totals"]["utility"],
+            "events_per_sequence": ratio(m["totals"]["events"], m["totals"]["sequences"]),
+            "items_per_event": ratio(rows, m["totals"]["events"]),
+            "distinct_items": m["totals"]["distinct_items"],
             "initial_sequences": m["initial"]["sequences"], "initial_events": m["initial"]["events"],
-            "sequences": m["totals"]["sequences"], "events": m["totals"]["events"]}
+            "increments": m["increments"], "new_sequences_per_increment_min": min(per_increment),
+            "new_sequences_per_increment_max": max(per_increment),
+            "initial_share": ratio(m["initial"]["sequences"], m["totals"]["sequences"]),
+            "merged_repeated_items": m["filters_and_drops"].get("repeated item in an event, quantities summed", 0)}
 
 
-def with_k_increments(inputs, name, period, k):
-    """From the profile: the initial part that k increments would leave."""
-    profile = inputs.json(f"{name}/profile-{period}.json")
-    rows = [r for r in profile["by_w0"] if r["increments"] == k]
-    if len(rows) != 1:
-        raise SystemExit(f"{name}: {len(rows)} profile rows with {k} increments")
-    r = rows[0]
-    return {"increments": k, "w0": r["w0"], "initial_periods": r["initial_periods"],
-            "initial_sequences": r["initial_sequences"], "initial_events": r["initial_events"],
-            "event_share": ratio(r["initial_events"], profile["events"])}
-
-
-def checked_part_rows(data_root, part):
-    path = data_root / part["file"]
-    data = path.read_bytes()
-    if (len(data), sha256_bytes(data)) != (part["bytes"], part["sha256"]):
-        raise SystemExit(f"{part['file']} is not the file its manifest records")
-    return data.decode("utf-8").splitlines()[1:]
-
-
-def line_order_subset(whole, data_root, percent):
-    """Event shares of the first `percent`% of the released lines, recomputed from the parts."""
-    n = whole["totals"]["sequences"] * percent // 100
-    inside = lambda customer: int(customer[1:]) <= n  # noqa: E731
-    total = chosen = wholly_inside = 0
-    shares = []
-    for part in whole["parts"]:
-        events = {tuple(row.split(",", 2)[:2]) for row in checked_part_rows(data_root, part)}
-        if len(events) != part["events"]:
-            raise SystemExit(f"{part['file']}: {len(events)} events, manifest says {part['events']}")
-        mine = sum(1 for customer, _ in events if inside(customer))
-        total += len(events)
-        chosen += mine
-        if part["part"] > 0:
-            shares.append(ratio(mine, len(events)))
-            wholly_inside += mine == len(events)
-    return {"percent": percent, "sequences": n, "events": chosen, "event_share": ratio(chosen, total),
-            "increment_share_min": extreme(shares, lambda a, b: a < b),
-            "increment_share_max": extreme(shares, lambda a, b: a > b),
-            "increments_wholly_inside": wholly_inside}
-
-
-def tafeng_subsets(inputs, data_root):
-    whole = inputs.json("TAFENG/day-D19.json")
+def subsets(inputs, whole):
     levels = []
-    for percent in SUBSET_PERCENTS:
-        m = inputs.json(f"TAFENG/day-D19-c{percent}.json")
-        if len(m["parts"]) != len(whole["parts"]):
-            raise SystemExit(f"c{percent}: {len(m['parts'])} parts, the whole split {len(whole['parts'])}")
-        shares = [ratio(a["events"], b["events"]) for a, b in zip(m["parts"][1:], whole["parts"][1:])]
-        events = [p["events"] for p in m["parts"][1:]]
-        levels.append({"percent": percent, "sequences": m["subset"]["sequences"],
-                       "initial_sequences": m["initial"]["sequences"], "initial_events": m["initial"]["events"],
-                       "events": m["totals"]["events"], "utility": m["totals"]["utility"],
-                       "increments": m["increments"], "empty_increments": m["empty_increments"],
-                       "min_increment_events": min(events), "max_increment_events": max(events),
-                       "event_share": ratio(m["totals"]["events"], whole["totals"]["events"]),
-                       "increment_share_min": extreme(shares, lambda a, b: a < b),
-                       "increment_share_max": extreme(shares, lambda a, b: a > b),
-                       "increments_wholly_inside": sum(1 for r in shares if r["num"] == r["den"])})
-    return {"customers": whole["totals"]["sequences"], "initial_days": real_dataset(inputs, "TAFENG", "day-D19")[
-        "initial_periods"], "levels": levels,
-            "line_order": line_order_subset(whole, data_root, LINE_ORDER_PERCENT)}
+    for name in SUBSETS:
+        m = inputs.json(f"{name}/{SPLIT}.json")
+        d = dataset(m)
+        d.update({"percent": m["subset"]["percent"], "rule": m["subset"]["rule"],
+                  "sequence_share": ratio(m["totals"]["sequences"], whole["totals"]["sequences"]),
+                  "event_share": ratio(m["totals"]["events"], whole["totals"]["events"]),
+                  "days": m["days"]})
+        levels.append(d)
+    return levels
 
 
-def export(manifests, data_root):
+def export(manifests):
     inputs = Inputs(manifests)
-    spmf = {}
-    for name in SPMF:
-        m = inputs.json(f"{name}/new-K100.json")
-        spmf[name] = {"initial_sequences": m["initial"]["sequences"], "sequences": m["totals"]["sequences"],
-                      "increments": m["increments"], "release": m["source"]["release"]}
-    real = {name: real_dataset(inputs, name, label) for name, label in REAL.items()}
-    real["COMPLETE_JOURNEY"]["with_100_increments"] = with_k_increments(inputs, "COMPLETE_JOURNEY", "week", 100)
-    numbers = {"spmf": spmf, "real": real, "tafeng_subsets": tafeng_subsets(inputs, data_root)}
+    datasets = {name: dataset(inputs.json(f"{name}/{SPLIT}.json")) for name in DATASETS}
+    whole = inputs.json(f"TAFENG/{SPLIT}.json")
+    numbers = {"split": SPLIT, "datasets": datasets, "tafeng_subsets": subsets(inputs, whole)}
     return {"generated_by": "datasets/export_numbers.py", "inputs": dict(sorted(inputs.used.items())),
             "numbers": numbers}
 
@@ -163,12 +98,11 @@ def render(document):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", required=True, help="the output root the splits were written under")
     parser.add_argument("--manifest-dir", default=str(MANIFESTS))
     parser.add_argument("--out", default=str(OUTPUT))
     parser.add_argument("--check", action="store_true", help="compare with --out instead of writing it")
     a = parser.parse_args()
-    data = render(export(pathlib.Path(a.manifest_dir), pathlib.Path(a.data).expanduser()))
+    data = render(export(pathlib.Path(a.manifest_dir)))
     out = pathlib.Path(a.out)
     document = json.loads(data)
     print(f"inputs read: {len(document['inputs'])}")

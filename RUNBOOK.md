@@ -108,10 +108,19 @@ caffeinate -dims python3 tools/campaign.py run KB1 --invariant-into results-inva
 
 Thay `KB1` bằng `KB2` … `KB6`.
 
-Nhánh T3-hybrid đọc ngưỡng τ từ `hybrid_threshold` trong `experiments/campaign.json`. τ được đóng băng **trước**
-chiến dịch, từ mô hình chi phí (`tools/fit_hybrid_threshold.py`), và không đổi theo kết quả chiến dịch. Khi trường ấy
-còn trống, bộ điều phối dừng ở lượt T3-hybrid đầu tiên và báo. The Complete Journey đã bị loại; lý do ghi trong
-`campaign.json` và `datasets/README.md`. Số hiệu bảng, hình trong bài do phía nội dung đặt;
+Nhánh T3-hybrid **không** thuộc chiến dịch đợt này (quyết định sau M07): mô hình chi phí đăng ký trước không khớp. Mã
+và phép kiểm của nó giữ nguyên; muốn chạy thì gọi bộ chạy bằng tay với `--arm T3-hybrid --hybrid-threshold τ`. The
+Complete Journey đã bị loại; lý do ghi trong `campaign.json` và `datasets/README.md`.
+
+### Điểm giao chi phí (sau KB2 và KB4)
+
+Từ hồ sơ của nhánh T1 và T3, công cụ xuất theo từng vòng tỉ lệ chuỗi bị lô chạm |LDB|/n cùng thời gian hai nhánh, và
+điểm giao theo quy tắc ghi đầu `tools/crossover.py` (viết trước chiến dịch). Kết quả có số thời gian của máy đo nên
+ghi vào `results/`:
+
+```bash
+python3 tools/run_and_record.py --into results/m05-crossover --note "crossover, measurement campaign" -- python3 tools/crossover.py results-invariant/m05-campaign results/m05-campaign
+``` Số hiệu bảng, hình trong bài do phía nội dung đặt;
 tệp này gọi chúng bằng nội dung.
 
 Một lượt của nhánh chính xác (mọi nhánh trừ T2a) mà khác khai thác lại ở bất kỳ

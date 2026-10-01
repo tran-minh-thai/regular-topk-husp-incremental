@@ -1,7 +1,0 @@
-differential tree: 13 runs, one build a41a6ba7617e, all trees clean
-agreement: rounds=1313 differing=0
-step A: rounds with a non-empty batch=1288 (empty batches skipped=12); above |LDB|*touched=643; above |LDB|*(2*touched+1)=0; largest visits/(|LDB|*(2*touched+1))=0.644
-unchanged-sequence strategies: 3 pairs from 6 runs
-  SIGN mix-K100 k=50 maxReg=20: unchanged visits on=40539373 off=68789298 reduction=41.1% same thresholds and matches in every round=True
-  SIGN new-K100 k=50 maxReg=10: unchanged visits on=6073357 off=9165248 reduction=33.7% same thresholds and matches in every round=True
-  TAFENG day-D19-c20 k=10 maxReg=400: unchanged visits on=1301317 off=2282989 reduction=43.0% same thresholds and matches in every round=True

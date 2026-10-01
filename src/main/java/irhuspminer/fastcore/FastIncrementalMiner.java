@@ -143,6 +143,8 @@ public final class FastIncrementalMiner {
     private final long maxReg;
     private final FastCoreConfig config;
     private final Options options;
+    private final long deadlineNanos;
+    private int deadlineCountdown;
     private final GrowingDatabase db;
 
     private final Node root = new Node(Pattern.empty(), new int[0][], -1, false, 0, 0, null);
@@ -194,6 +196,32 @@ public final class FastIncrementalMiner {
 
     public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
                                 Options options) {
+        this(initial, k, maxReg, kPrime, config, options, 0L);
+    }
+
+    /** Thrown when a round passes the time limit given to the miner; the statistics so far stay readable. */
+    public static final class TimeLimitExceeded extends RuntimeException {
+        private final transient IncrementalStatistics statistics;
+
+        TimeLimitExceeded(IncrementalStatistics statistics) {
+            super("the time limit was reached");
+            this.statistics = statistics;
+        }
+
+        /** The counts of the round that was stopped, up to the moment it stopped. */
+        public IncrementalStatistics statistics() {
+            return statistics;
+        }
+    }
+
+    /**
+     * As the six-argument form, with a time limit for measuring tools: a
+     * round still running at System.nanoTime() == deadlineNanos stops with
+     * {@link TimeLimitExceeded}; zero means no limit. The miner is unusable
+     * after that.
+     */
+    public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
+                                Options options, long deadlineNanos) {
         if (k <= 0) {
             throw new IllegalArgumentException("k must be positive");
         }
@@ -209,6 +237,7 @@ public final class FastIncrementalMiner {
         this.maxReg = maxReg;
         this.config = config;
         this.options = options;
+        this.deadlineNanos = deadlineNanos;
         this.db = new GrowingDatabase(initial);
         firstRound();
     }
@@ -349,6 +378,15 @@ public final class FastIncrementalMiner {
             }
         }
         endRound(roundTree, roundRecords);
+    }
+
+    private void checkDeadline() {
+        if (deadlineNanos != 0 && --deadlineCountdown <= 0) {
+            deadlineCountdown = 256;
+            if (System.nanoTime() - deadlineNanos >= 0) {
+                throw new TimeLimitExceeded(stats);
+            }
+        }
     }
 
     private long cut() {
@@ -765,6 +803,7 @@ public final class FastIncrementalMiner {
         if (projected.size == 0) {
             return;
         }
+        checkDeadline();
         boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
         if (lookAhead) {
             laThreshold = cut();
@@ -1184,6 +1223,7 @@ public final class FastIncrementalMiner {
 
     /** Builds the projection of the node extended by one candidate over the whole database, then accepts it. */
     private void processExtension(InstanceList parent, int candidate, boolean isIExt, Node parentNode) {
+        checkDeadline();
         if (!passesParentOccurrenceFilter(parentNode, candidate)) {
             return;
         }

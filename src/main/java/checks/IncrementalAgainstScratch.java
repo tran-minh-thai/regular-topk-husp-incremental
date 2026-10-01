@@ -1,0 +1,108 @@
+package checks;
+
+import irhuspminer.CandidateNode;
+import irhuspminer.MiningResult;
+import irhuspminer.fastcore.FastCoreConfig;
+import irhuspminer.fastcore.FastIncrementalMiner;
+import irhuspminer.fastcore.FastTopKMiner;
+import irhuspminer.fastcore.IncrementalStatistics;
+import preprocessing.model.SequenceDatabase;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Replays a split through the fast incremental miner and compares EVERY round
+ * with the fast core mining the grown database from scratch: the top-k in
+ * order with utilities, and the k-th utility. Prints one line per round with
+ * the counts that say what the round exercised, and a summary with the
+ * denominators.
+ *
+ * Exit codes: 0 every round matched and the run had a round in which the
+ * threshold truly fell and a round with a re-expansion; 1 a round differed
+ * (the run stops there and prints what is needed to reproduce it); 3 every
+ * round matched but the drop-aware part was not exercised, so the run does
+ * not count as evidence for it.
+ *
+ * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline]]]
+ * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences (default 7).
+ */
+public final class IncrementalAgainstScratch {
+
+    private IncrementalAgainstScratch() {
+    }
+
+    static List<String> ranked(List<CandidateNode> topK) {
+        List<String> out = new ArrayList<>();
+        for (CandidateNode c : topK) {
+            out.add(c.getPattern() + "=" + (long) c.getUSD());
+        }
+        return out;
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (args.length < 3) {
+            System.err.println("usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline]]]");
+            System.exit(2);
+        }
+        Path dir = Paths.get(args[0]);
+        int k = Integer.parseInt(args[1]);
+        long maxReg = Long.parseLong(args[2]);
+        int kPrime = args.length > 3 ? Integer.parseInt(args[3]) : k;
+        int mask = args.length > 4 ? Integer.parseInt(args[4]) : 7;
+        FastCoreConfig config = args.length > 5 && args[5].equals("baseline") ? FastCoreConfig.baseline() : FastCoreConfig.full();
+        FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0);
+
+        SplitReplay replay = new SplitReplay(dir);
+        SequenceDatabase db = replay.current();
+        System.out.printf("split=%s increments=%d k=%d k'=%d maxReg=%d config=[%s] options=[%s]%n",
+                dir.getFileName(), replay.increments(), k, kPrime, maxReg, config, options);
+        FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, options);
+        int rounds = 0;
+        int trueDrops = 0;
+        long reexpanded = 0;
+        long discovered = 0;
+        double previous = Double.NEGATIVE_INFINITY;
+        for (int round = 0; ; round++) {
+            if (round > 0) {
+                db = replay.advance();
+                miner.update(db);
+            }
+            MiningResult scratch = new FastTopKMiner(db, k, maxReg, FastCoreConfig.baseline()).mineFull();
+            List<String> expected = ranked(scratch.getTopK());
+            List<String> actual = ranked(miner.topK());
+            IncrementalStatistics st = miner.statistics();
+            boolean drop = scratch.getThetaFinal() < previous;
+            System.out.printf("round=%d sequences=%d theta=%d match=%s trueDrop=%s floorBelowPrevious=%s reexpanded=%d "
+                            + "discovered=%d touched=%d untouched=%d ldbVisits=%d ndbVisits=%d stepAVisits=%d tree=%d records=%d%n",
+                    round, db.size(), (long) scratch.getThetaFinal(), expected.equals(actual), drop, st.thresholdDrop(),
+                    st.reexpandedParents(), st.discoveredInStepC(), st.refreshedTouched(), st.refreshedUntouched(),
+                    st.ldbSequenceVisits(), st.ndbSequenceVisits(), st.stepAVisits(), st.treeSize(), st.records());
+            if (!expected.equals(actual)) {
+                System.out.println("MISMATCH at round " + round + " of " + dir + " with k=" + k + " k'=" + kPrime
+                        + " maxReg=" + maxReg + " optionMask=" + mask + " config=" + config);
+                System.out.println("  from scratch: " + expected);
+                System.out.println("  incremental:  " + actual);
+                System.exit(1);
+            }
+            rounds++;
+            if (round > 0) {
+                trueDrops += drop ? 1 : 0;
+                reexpanded += st.reexpandedParents();
+                discovered += st.discoveredInStepC();
+            }
+            previous = scratch.getThetaFinal();
+            if (!replay.hasNext()) {
+                break;
+            }
+        }
+        System.out.printf("summary: roundsCompared=%d mismatches=0 roundsWithTrueDrop=%d reexpandedParents=%d discoveredInStepC=%d%n",
+                rounds, trueDrops, reexpanded, discovered);
+        if (trueDrops == 0 || reexpanded == 0) {
+            System.out.println("NOT EXERCISED: no true threshold drop or no re-expansion in this run");
+            System.exit(3);
+        }
+    }
+}

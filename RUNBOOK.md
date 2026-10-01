@@ -43,7 +43,6 @@ manifest trong kho:
 
 ```bash
 python3 datasets/check_splits.py --out ~/data-local/regular-topk-husp-incremental/splits
-python3 datasets/check_subsets.py --out ~/data-local/regular-topk-husp-incremental/splits
 ```
 
 Trong lúc đo: **không chạy gì khác song song** (một lệnh `campaign.py run` tại một
@@ -99,14 +98,15 @@ caffeinate -dims python3 tools/campaign.py run KB1 --invariant-into results-inva
 
 | kịch bản | trả lời câu hỏi | sẽ thành |
 |---|---|---|
-| KB1 | ngưỡng Top-k có thật sự giảm trên dữ liệu thật không (Online Retail II, Ta-Feng), T2a sai bao nhiêu vòng, và thời gian T3, T3-hybrid so với T2b | bảng số vòng ngưỡng giảm, số vòng sai và thời gian, theo bộ và ρ |
-| KB2 | chi phí theo số lô K, giữ nguyên phần gốc và tổng phần tăng | hình thời gian theo K, mỗi giao thức một khung |
+| KB1 | ngưỡng Top-k có thật sự giảm trên dữ liệu thật không (Online Retail II của nhóm, Ta-Feng), T2a sai bao nhiêu vòng, và thời gian T3 so với T2b | bảng số vòng ngưỡng giảm, số vòng sai và thời gian, theo bộ và ρ |
+| KB2 | chi phí theo số lô K, giữ nguyên phần gốc và tổng phần tăng | hình thời gian theo K, mỗi bộ một khung |
 | KB3 | ảnh hưởng của k và ρ | hình thời gian theo k, mỗi ρ một đường |
 | KB4 | chi phí theo từng lô qua 100 lô | hình thời gian, bộ nhớ, cỡ cây, số bản ghi theo lô |
 | KB5 | mỗi thành phần của cơ chế đóng góp bao nhiêu | bảng ablation |
-| KB6 | khả năng mở rộng theo cỡ dữ liệu | hình thời gian theo phần trăm khách Ta-Feng |
+| KB6 | khả năng mở rộng theo cỡ dữ liệu | hình thời gian theo phần trăm chuỗi đầu tệp Ta-Feng |
 
-Thay `KB1` bằng `KB2` … `KB6`.
+Thay `KB1` bằng `KB2` … `KB6`. Mọi kịch bản chỉ dùng cách chia thêm chuỗi mới (`new-K…`); bộ chạy từ chối lô nối
+thêm vào chuỗi đã có.
 
 Nhánh T3-hybrid **không** thuộc chiến dịch đợt này (quyết định sau M07): mô hình chi phí đăng ký trước không khớp. Mã
 và phép kiểm của nó giữ nguyên; muốn chạy thì gọi bộ chạy bằng tay với `--arm T3-hybrid --hybrid-threshold τ`. The

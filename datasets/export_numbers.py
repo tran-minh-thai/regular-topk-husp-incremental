@@ -178,8 +178,14 @@ def main():
             return 1
         current = out.read_bytes()
         if current != data:
-            stale = sorted(k for k, v in json.loads(current)["inputs"].items() if document["inputs"].get(k) != v)
-            print(f"{out.name} is stale; inputs changed since it was written: {stale or 'none (the tool changed)'}")
+            old_inputs = json.loads(current)["inputs"]
+            changed = sorted(k for k in set(old_inputs) | set(document["inputs"])
+                             if old_inputs.get(k) != document["inputs"].get(k))
+            if changed:
+                print(f"{out.name} is stale: {len(changed)} input(s) changed since it was written: {changed}")
+            else:
+                print(f"{out.name} differs from a fresh export although no input changed: it was edited by hand, "
+                      "or written by another version of this tool")
             return 1
         print(f"{out.name} is up to date")
         return 0

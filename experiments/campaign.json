@@ -211,7 +211,6 @@
       "arms": [
         "T1",
         "T3",
-        "T3-hybrid",
         "T2a",
         "T2b"
       ]
@@ -243,8 +242,7 @@
       "rho": "mid",
       "arms": [
         "T1",
-        "T3",
-        "T3-hybrid"
+        "T3"
       ]
     },
     "KB3": {
@@ -273,8 +271,7 @@
       "rho": "all",
       "arms": [
         "T1",
-        "T3",
-        "T3-hybrid"
+        "T3"
       ],
       "rho_override": {
         "ONLINE_RETAIL_II": [
@@ -307,8 +304,7 @@
       "rho": "mid",
       "arms": [
         "T1",
-        "T3",
-        "T3-hybrid"
+        "T3"
       ]
     },
     "KB5": {
@@ -341,8 +337,7 @@
         "T3-lookahead",
         "T3-kprime-1.5k",
         "T3-kprime-2k",
-        "T1-EUCS",
-        "T3-hybrid"
+        "T1-EUCS"
       ]
     },
     "KB6": {
@@ -368,6 +363,5 @@
         "T3"
       ]
     }
-  },
-  "hybrid_threshold": null
+  }
 }

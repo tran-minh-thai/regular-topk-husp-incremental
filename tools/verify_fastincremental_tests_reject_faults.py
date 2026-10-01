@@ -84,10 +84,11 @@ INJECTIONS = [
     {
         "name": "look-ahead-bound-recorded",
         "file": MINER,
-        "find": "                    stats.cutByBound++;\n                    record(node, peu[it]);",
-        "replace": "                    stats.cutByBound++;\n                    record(node, bound);",
+        "find": "                    } else {\n                        record(node, peu[it]);",
+        "replace": "                    } else {\n                        record(node, bound);",
         "expected_matches": 1,
-        "what": "records the threshold-dependent look-ahead bound instead of PEU for a candidate it cut",
+        "what": "records the threshold-dependent look-ahead bound instead of PEU for a candidate whose PEU is "
+                "already below the cut",
     },
     # ----- parts the argument rests on -----
     {

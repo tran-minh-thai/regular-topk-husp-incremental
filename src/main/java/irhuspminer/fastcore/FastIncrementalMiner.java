@@ -92,32 +92,74 @@ import java.util.Set;
  */
 public final class FastIncrementalMiner {
 
-    /** Switches for the parts whose effect is measured; none of them changes the reported top-k. */
+    /**
+     * Switches for the parts whose effect is measured; none of them changes the reported top-k.
+     * <ul>
+     *   <li>unchangedSequenceStrategies: bound a discovered candidate's part in the unchanged sequences
+     *       without reading them, and find the sequences to read through the inverted index;</li>
+     *   <li>pairRegularityFilter, parentOccurrenceFilter: the two regularity filters before a projection;</li>
+     *   <li>resetRecords: when a parent's record no longer cuts a candidate in step C, re-expand the parent
+     *       once in step D instead of reading the unchanged sequences for the candidate (needs the
+     *       strategies to have any effect);</li>
+     *   <li>selectiveReexpansion: in step D, re-expand only the parents whose record reaches the cut;
+     *       without it, every parent holding a record is re-expanded in a round whose floor fell.</li>
+     * </ul>
+     */
     public static final class Options {
         public final boolean unchangedSequenceStrategies;
         public final boolean pairRegularityFilter;
         public final boolean parentOccurrenceFilter;
+        public final boolean resetRecords;
+        public final boolean selectiveReexpansion;
 
         public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter) {
+            this(unchangedSequenceStrategies, pairRegularityFilter, parentOccurrenceFilter, true, true);
+        }
+
+        public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter,
+                       boolean resetRecords, boolean selectiveReexpansion) {
             this.unchangedSequenceStrategies = unchangedSequenceStrategies;
             this.pairRegularityFilter = pairRegularityFilter;
             this.parentOccurrenceFilter = parentOccurrenceFilter;
+            this.resetRecords = resetRecords;
+            this.selectiveReexpansion = selectiveReexpansion;
         }
 
         public static Options all() {
-            return new Options(true, true, true);
+            return new Options(true, true, true, true, true);
         }
 
+        /** No strategies and no filters; record reset and selective re-expansion stay as they are by default. */
         public static Options none() {
-            return new Options(false, false, false);
+            return new Options(false, false, false, true, true);
         }
 
         @Override
         public String toString() {
             return "unchangedSequenceStrategies=" + unchangedSequenceStrategies + " pairRegularity=" + pairRegularityFilter
-                    + " parentOccurrence=" + parentOccurrenceFilter;
+                    + " parentOccurrence=" + parentOccurrenceFilter + " resetRecords=" + resetRecords
+                    + " selectiveReexpansion=" + selectiveReexpansion;
         }
     }
+
+    /**
+     * How a round's floor is taken; only DROP_AWARE is exact in every round. The other two are the
+     * comparison methods of the experiments and differ from it in exactly the places named.
+     * <ul>
+     *   <li>DROP_AWARE: the floor is the k'-th utility among the tracked nodes regular on the grown
+     *       database, and step D re-expands the parents whose record reaches the cut.</li>
+     *   <li>PREVIOUS_THRESHOLD: the floor is the previous round's pruning threshold, and step D re-expands
+     *       no parent for its record (parents marked for a record reset still are). Exact while the
+     *       threshold does not fall; when it falls, patterns between the new and the old threshold can be
+     *       lost.</li>
+     *   <li>PREVIOUS_THRESHOLD_OR_REMINE: as PREVIOUS_THRESHOLD, but when a pattern of the previous top-k
+     *       is no longer regular after step A, the round is abandoned and the grown database is mined
+     *       from scratch with the same search as the first round. Utilities never fall under append-only
+     *       growth, so the threshold can fall only when a previous top-k pattern stops being regular:
+     *       this variant is exact.</li>
+     * </ul>
+     */
+    public enum Update { DROP_AWARE, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE }
 
     /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
     static final class Node {
@@ -158,6 +200,7 @@ public final class FastIncrementalMiner {
     private final long maxReg;
     private final FastCoreConfig config;
     private final Options options;
+    private final Update updateRule;
     private final long deadlineNanos;
     private final long maxExpansions;
     private int deadlineCountdown;
@@ -257,6 +300,12 @@ public final class FastIncrementalMiner {
      */
     public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
                                 Options options, long deadlineNanos, long maxExpansions) {
+        this(initial, k, maxReg, kPrime, config, options, Update.DROP_AWARE, deadlineNanos, maxExpansions);
+    }
+
+    /** As the eight-argument form, with the update rule of a comparison method instead of the drop-aware one. */
+    public FastIncrementalMiner(SequenceDatabase initial, int k, long maxReg, int kPrime, FastCoreConfig config,
+                                Options options, Update updateRule, long deadlineNanos, long maxExpansions) {
         if (k <= 0) {
             throw new IllegalArgumentException("k must be positive");
         }
@@ -272,6 +321,7 @@ public final class FastIncrementalMiner {
         this.maxReg = maxReg;
         this.config = config;
         this.options = options;
+        this.updateRule = updateRule;
         this.deadlineNanos = deadlineNanos;
         this.maxExpansions = maxExpansions;
         this.db = new GrowingDatabase(initial, config.useEucs);
@@ -424,8 +474,12 @@ public final class FastIncrementalMiner {
         refreshBelow(root, rootLdb, touched);
         stats.refreshedTouched = touched.size();
         stats.refreshedUntouched = priorTree.size() - touched.size();
-        floor = safeFloor(priorTree.values());
+        floor = updateRule == Update.DROP_AWARE ? safeFloor(priorTree.values()) : pruningThreshold;
         stats.thresholdDrop = floor < pruningThreshold;
+        if (updateRule == Update.PREVIOUS_THRESHOLD_OR_REMINE && previousTopKLostRegularity()) {
+            remineFromScratch();
+            return;
+        }
 
         // --- Step B: keep, cut and record the tracked nodes, parents before children ---
         List<Node> frontier = new ArrayList<>();
@@ -447,7 +501,7 @@ public final class FastIncrementalMiner {
                 continue; // the parent left the tree: its own cut covers its subtree (see the definition-based miner)
             }
             boolean reset = resetParents.contains(parent);
-            if (reset || entry.getValue() >= cut()) {
+            if (reset || reexpandsForRecord(entry.getValue())) {
                 if (reset) {
                     stats.resetParents++;
                 }
@@ -493,6 +547,41 @@ public final class FastIncrementalMiner {
             }
         }
         itemRegularBefore = now;
+    }
+
+    /** Whether step D re-expands a parent for its record, under the update rule and the options. */
+    private boolean reexpandsForRecord(long recordValue) {
+        if (updateRule != Update.DROP_AWARE) {
+            return false;
+        }
+        if (recordValue >= cut()) {
+            return true;
+        }
+        return !options.selectiveReexpansion && stats.thresholdDrop;
+    }
+
+    /** Whether a pattern of the previous top-k is not regular on the grown database (read after step A). */
+    private boolean previousTopKLostRegularity() {
+        for (Node n : topK) {
+            if (n.occ.reg(db.numSeq) > maxReg) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Drops the tree and the records and mines the grown database as the first round does. */
+    private void remineFromScratch() {
+        stats.remined = true;
+        root.priorKids = new HashMap<>();
+        root.kids = new HashMap<>();
+        roundTree = new LinkedHashMap<>();
+        roundRecords = new LinkedHashMap<>();
+        roundCappedSince = new HashMap<>();
+        resetParents = new LinkedHashSet<>();
+        floor = 0;
+        expand(root, rootProjection(), false);
+        endRound(roundTree, roundRecords);
     }
 
     private void checkDeadline() {
@@ -740,7 +829,7 @@ public final class FastIncrementalMiner {
         if (!passesParentOccurrenceFilter(t, x)) {
             return;
         }
-        if (recordTooLoose) {
+        if (recordTooLoose && options.resetRecords) {
             // The record of t, built up round after round from bounds over the touched sequences,
             // no longer cuts. Instead of reading the unchanged sequences for this candidate now and
             // for others in later rounds, t is re-expanded once in step D: every untracked child is

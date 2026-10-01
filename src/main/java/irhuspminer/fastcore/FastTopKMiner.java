@@ -536,8 +536,30 @@ public final class FastTopKMiner {
         return mineFull().getTopK();
     }
 
+    /** Thrown when mining passes the time limit given to {@link #mineFull(long)}. */
+    public static final class TimeLimitExceeded extends RuntimeException {
+        TimeLimitExceeded() {
+            super("the time limit was reached");
+        }
+    }
+
+    private long deadlineNanos;
+    private int deadlineCountdown;
+
     /** As {@link #mine()}, with the surviving tree and the pruned-branch records. */
     public MiningResult mineFull() {
+        return mineFull(0L);
+    }
+
+    /**
+     * As {@link #mineFull()}, stopping with {@link TimeLimitExceeded} once
+     * System.nanoTime() reaches deadlineNanos; zero means no limit. The limit
+     * is only read, never acted on otherwise, so a run that finishes returns
+     * exactly what {@link #mineFull()} returns.
+     */
+    public MiningResult mineFull(long deadlineNanos) {
+        this.deadlineNanos = deadlineNanos;
+        this.deadlineCountdown = 0;
         heap = new PriorityQueue<>(RANKING.reversed());
         theta = 0;
         tree = new LinkedHashMap<>();
@@ -620,6 +642,12 @@ public final class FastTopKMiner {
     private void expand(InstanceList projected, int lastItem, Pattern node) {
         if (projected.size == 0) {
             return;
+        }
+        if (deadlineNanos != 0 && --deadlineCountdown <= 0) {
+            deadlineCountdown = 256;
+            if (System.nanoTime() - deadlineNanos >= 0) {
+                throw new TimeLimitExceeded();
+            }
         }
         stats.expandedNodes++;
 

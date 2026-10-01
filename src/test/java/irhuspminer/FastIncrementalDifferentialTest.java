@@ -48,8 +48,9 @@ class FastIncrementalDifferentialTest {
 
     static List<FastIncrementalMiner.Options> options() {
         List<FastIncrementalMiner.Options> out = new ArrayList<>();
-        for (int mask = 0; mask < 8; mask++) {
-            out.add(new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0));
+        for (int mask = 0; mask < 32; mask++) {
+            out.add(new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0,
+                    (mask & 8) != 0, (mask & 16) != 0));
         }
         return out;
     }
@@ -99,7 +100,7 @@ class FastIncrementalDifferentialTest {
                 int kPrime = rnd.nextBoolean() ? k : 2 * k;
                 List<FastCoreConfig> configs = configs();
                 FastCoreConfig config = configs.get(rnd.nextInt(configs.size()));
-                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
                 FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
                 String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
                         + config + ", " + opts;
@@ -143,7 +144,7 @@ class FastIncrementalDifferentialTest {
             long maxReg = 2 + rnd.nextInt(4);
             int kPrime = rnd.nextBoolean() ? k : 2 * k;
             FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
-            FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+            FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
             FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
             String setup = "ties, trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", " + config + ", "
                     + opts;
@@ -182,7 +183,7 @@ class FastIncrementalDifferentialTest {
         int k = 1 + rnd.nextInt(3);
         long maxReg = 2 + rnd.nextInt(4);
         FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
-        FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+        FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
         FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, config, opts);
         long reexpanded = 0;
         for (int round = 1; round <= 2; round++) {
@@ -246,7 +247,7 @@ class FastIncrementalDifferentialTest {
             long maxReg = 10 + rnd.nextInt(20);
             int kPrime = rnd.nextBoolean() ? k : 2 * k;
             FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
-            FastIncrementalMiner.Options opts = options().get(rnd.nextInt(8));
+            FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
             FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
             String setup = "drift trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", " + config + ", "
                     + opts;
@@ -260,5 +261,65 @@ class FastIncrementalDifferentialTest {
             }
         }
         tally.require("fast incremental drift, 100-round chains");
+    }
+
+    /**
+     * The two comparison methods, which differ from the drop-aware update only
+     * in the floor and in step D. Re-mining when a previous top-k pattern loses
+     * regularity must match mining from scratch in every round, and must have
+     * re-mined. Keeping the previous threshold must match in every round while
+     * the threshold cannot fall (extension only); under the other protocols its
+     * first wrong round in a chain must be a round where the threshold truly
+     * fell, and it must be wrong somewhere, or measuring it says nothing.
+     */
+    @Test
+    void comparisonUpdateRulesBehaveAsDescribed() {
+        int remined = 0;
+        int previousThresholdWrong = 0;
+        int rounds = 0;
+        for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
+            Random rnd = new Random(20261002L + protocol.ordinal());
+            for (int t = 0; t < 120; t++) {
+                SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(6), MAX_ITEM);
+                int k = 1 + rnd.nextInt(5);
+                long maxReg = 2 + rnd.nextInt(4);
+                FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
+                FastIncrementalMiner remine = new FastIncrementalMiner(db, k, maxReg, k, config, opts,
+                        FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE, 0L, 0L);
+                FastIncrementalMiner previous = new FastIncrementalMiner(db, k, maxReg, k, config, opts,
+                        FastIncrementalMiner.Update.PREVIOUS_THRESHOLD, 0L, 0L);
+                String setup = protocol + ", trial " + t + ", k=" + k + ", maxReg=" + maxReg + ", " + config + ", " + opts;
+                double before = new FastTopKMiner(db, k, maxReg, FastCoreConfig.baseline()).mineFull().getThetaFinal();
+                boolean wrongYet = false;
+                for (int round = 1; round <= 8; round++) {
+                    SequenceDatabase grown = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
+                    MiningResult scratch = new FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull();
+                    boolean trueDrop = scratch.getThetaFinal() < before;
+                    remine.update(grown);
+                    previous.update(grown);
+                    rounds++;
+                    String where = setup + ", round " + round;
+                    assertEquals(FastCoreTestSupport.ranked(scratch), FastCoreTestSupport.ranked(remine.result()),
+                            where + ": re-mining on loss of regularity");
+                    remined += remine.statistics().remined() ? 1 : 0;
+                    boolean wrong = !FastCoreTestSupport.ranked(scratch).equals(FastCoreTestSupport.ranked(previous.result()));
+                    if (protocol == GrowthScenarios.Protocol.EXTEND_ONLY) {
+                        assertTrue(!wrong, where + ": keeping the previous threshold under extension only");
+                    }
+                    if (wrong && !wrongYet) {
+                        assertTrue(trueDrop, where + ": keeping the previous threshold went wrong in a round without a drop");
+                        wrongYet = true;
+                    }
+                    previousThresholdWrong += wrong ? 1 : 0;
+                    before = scratch.getThetaFinal();
+                    db = grown;
+                }
+            }
+        }
+        System.out.println("comparison update rules: rounds=" + rounds + " remined=" + remined
+                + " previousThresholdWrongRounds=" + previousThresholdWrong);
+        assertTrue(remined > 0, "re-mining never happened, so it was not tested");
+        assertTrue(previousThresholdWrong > 0, "keeping the previous threshold was never wrong, so measuring it says nothing");
     }
 }

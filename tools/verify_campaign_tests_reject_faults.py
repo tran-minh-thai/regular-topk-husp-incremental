@@ -85,6 +85,30 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "gives 3 repetitions to a run of exactly 120 s",
     },
+    {
+        "name": "status-accepts-rounds-not-starting-at-zero",
+        "file": CAMPAIGN,
+        "find": "    if finished and rounds != list(range(increments + 1)):",
+        "replace": "    if finished and rounds[-1:] != [increments]:",
+        "expected_matches": 1,
+        "what": "accepts a run whose rows lack round 0, as long as the last round is K",
+    },
+    {
+        "name": "status-ignores-empty-fields",
+        "file": CAMPAIGN,
+        "find": '    empty = [k for r in rows for k, v in r.items() if v in ("", None)]',
+        "replace": "    empty = []",
+        "expected_matches": 1,
+        "what": "accepts a row with an empty field",
+    },
+    {
+        "name": "status-accepts-a-missing-timing-file",
+        "file": CAMPAIGN,
+        "find": '        problems.append(f"no paired timing file {timing.parent.name}/{timing.name}")',
+        "replace": "        pass",
+        "expected_matches": 1,
+        "what": "accepts a run whose paired timing file is missing",
+    },
 ]
 
 

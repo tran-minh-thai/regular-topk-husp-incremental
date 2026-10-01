@@ -2,6 +2,7 @@
 
 import pathlib
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -120,6 +121,48 @@ class Cells(unittest.TestCase):
         self.assertEqual(5, campaign.repetitions_for(10.0))
         self.assertEqual(5, campaign.repetitions_for(120.0))
         self.assertEqual(3, campaign.repetitions_for(120.5))
+
+
+class RecordedFiles(unittest.TestCase):
+    """One run's two files: the invariant rows of rounds 0..K and the paired timing rows."""
+
+    HEADER = "increments,round,status,match_t1,true_drop_t1,theta_k"
+    THEADER = "rep,round,status,round_ms"
+
+    def write(self, rounds, timing_rounds=None, empty=False, reps=2):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        record = tmp / "inv" / "20261001T000000"
+        record.mkdir(parents=True)
+        lines = [self.HEADER] + [f"2,{r},OK,yes,no,{'' if empty and r == 1 else 5}" for r in rounds]
+        (record / "cell.csv").write_text("\n".join(lines) + "\n")
+        if timing_rounds is not None:
+            paired = tmp / "tim" / "20261001T000000"
+            paired.mkdir(parents=True)
+            tl = [self.THEADER] + [f"{rep},{r},OK,1.0" for rep in range(1, reps + 1) for r in timing_rounds]
+            (paired / "cell.csv").write_text("\n".join(tl) + "\n")
+        return record / "cell.csv", tmp / "tim"
+
+    def test_a_complete_run(self):
+        f, tim = self.write([0, 1, 2], [0, 1, 2])
+        problems, summary = campaign.check_files(f, tim)
+        self.assertEqual([], problems)
+        self.assertIn("reps=2", summary)
+
+    def test_round_zero_missing(self):
+        f, tim = self.write([1, 2], [1, 2])
+        self.assertTrue(campaign.check_files(f, tim)[0])
+
+    def test_an_empty_field(self):
+        f, tim = self.write([0, 1, 2], [0, 1, 2], empty=True)
+        self.assertTrue(campaign.check_files(f, tim)[0])
+
+    def test_no_paired_timing_file(self):
+        f, tim = self.write([0, 1, 2], None)
+        self.assertTrue(campaign.check_files(f, tim)[0])
+
+    def test_timing_rounds_that_differ(self):
+        f, tim = self.write([0, 1, 2], [0, 1])
+        self.assertTrue(campaign.check_files(f, tim)[0])
 
 
 if __name__ == "__main__":

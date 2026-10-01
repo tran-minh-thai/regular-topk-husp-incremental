@@ -24,6 +24,12 @@ Commands:
       again). A run of an exact arm that differs from mining from scratch
       stops the campaign; so does a run that is not deterministic.
 
+  status SCENARIO --invariant-into DIR --timing-into DIR [--datasets A,B] [--substitute DATASET] [--any-commit]
+      For every run the scenario generates: is it recorded (at the current commit, unless --any-commit),
+      does its file hold one row per round 0..K with every column filled, does its paired timing file
+      hold the same rounds for every repetition, did it finish, did it agree with mining from scratch.
+      Exits non-zero when a run is missing or a file is incomplete.
+
   estimate CALIBRATION_TREE TIMING_DIR [--trial-tree DIR --trial-timing DIR]
       The cost of every scenario on the machine the timings come from, from
       the calibration (and trial) timings; see the function for the model.
@@ -322,6 +328,77 @@ def run(args):
     return 0
 
 
+def check_files(invariant_file, timing_dir):
+    """Problems of one recorded run's two files, and a short summary of what it recorded."""
+    problems = []
+    rows = read_csv(invariant_file)
+    if not rows:
+        return ["no rows"], ""
+    increments = int(rows[0]["increments"])
+    rounds = [int(r["round"]) for r in rows]
+    finished = rows[-1]["status"] == "OK"
+    if finished and rounds != list(range(increments + 1)):
+        problems.append(f"rounds {rounds[:3]}... are not 0..{increments}")
+    if not finished and rounds != list(range(len(rounds))):
+        problems.append("rounds of an unfinished run are not 0..last")
+    empty = [k for r in rows for k, v in r.items() if v in ("", None)]
+    if empty:
+        problems.append(f"empty fields: {sorted(set(empty))}")
+    timing = pathlib.Path(timing_dir) / invariant_file.parent.name / invariant_file.name
+    if not timing.is_file():
+        problems.append(f"no paired timing file {timing.parent.name}/{timing.name}")
+        reps = 0
+    else:
+        trows = read_csv(timing)
+        reps = len({r["rep"] for r in trows})
+        first = [int(r["round"]) for r in trows if r["rep"] == "1"]
+        if first != rounds:
+            problems.append("timing rounds of repetition 1 differ from the invariant rows")
+        empty_t = [k for r in trows for k, v in r.items() if v in ("", None)]
+        if empty_t:
+            problems.append(f"empty timing fields: {sorted(set(empty_t))}")
+    matches = [r["match_t1"] for r in rows]
+    summary = (f"status={rows[-1]['status']} rounds={len(rows)} reps={reps} "
+               f"no-match={matches.count('no')} no-reference={matches.count('no-reference')} "
+               f"true-drops={[r['true_drop_t1'] for r in rows].count('yes')}")
+    return problems, summary
+
+
+def status(args):
+    campaign = load_campaign()
+    todo, problems = cells(campaign, args.scenario, args.datasets, None, args.substitute)
+    for p in problems:
+        print("PROBLEM:", p)
+    commit = None if args.any_commit else head_commit()
+    arms = arm_order(campaign["scenarios"][args.scenario]["arms"])
+    missing = incomplete = 0
+    for dataset, split, k, rho in todo:
+        for arm in arms:
+            name = cell_file(dataset, split, k, rho, arm)
+            found = existing_any(args.invariant_into, name) if commit is None else existing(args.invariant_into, name, commit)
+            if not found:
+                print(f"MISSING {name}")
+                missing += 1
+                continue
+            file_problems, summary = check_files(found[0], args.timing_into)
+            if file_problems:
+                incomplete += 1
+                print(f"INCOMPLETE {name} [{found[0].parent.name}]: {'; '.join(file_problems)}")
+            else:
+                print(f"ok {name} [{found[0].parent.name}] {summary}")
+    total = len(todo) * len(arms)
+    print(f"{args.scenario}: {total} runs planned, {total - missing} recorded, {missing} missing, {incomplete} incomplete")
+    return 1 if missing or incomplete or problems else 0
+
+
+def existing_any(tree, name):
+    """Files with this name under tree/<run id>/, whatever the commit, newest first."""
+    tree = pathlib.Path(tree)
+    if not tree.is_dir():
+        return []
+    return [d / name for d in sorted((p for p in tree.iterdir() if p.is_dir()), reverse=True) if (d / name).is_file()]
+
+
 # ----------------------------------------------------------------------------------------------------
 # cost estimate
 # ----------------------------------------------------------------------------------------------------
@@ -399,15 +476,18 @@ def main(argv):
     s.add_argument("tree")
     s.add_argument("timing_dir")
     s.add_argument("--write", action="store_true")
-    for name in ("plan", "run"):
+    for name in ("plan", "run", "status"):
         p = sub.add_parser(name)
         p.add_argument("scenario")
         p.add_argument("--datasets", type=lambda v: v.split(","), default=None)
         p.add_argument("--k", type=lambda v: [int(x) for x in v.split(",")], default=None)
         p.add_argument("--substitute", default=None, help="run the scenario on this dataset instead (a trial)")
-        if name == "run":
+        if name in ("run", "status"):
             p.add_argument("--invariant-into", required=True)
             p.add_argument("--timing-into", required=True)
+        if name == "status":
+            p.add_argument("--any-commit", action="store_true")
+        if name == "run":
             p.add_argument("--reps", default=None)
             p.add_argument("--timeout-seconds", type=int, default=None)
             p.add_argument("--heap", default=None)
@@ -418,9 +498,10 @@ def main(argv):
     e.add_argument("tree")
     e.add_argument("timing_dir")
     args = parser.parse_args(argv[1:])
-    if args.command in ("plan", "run") and args.scenario not in load_campaign()["scenarios"]:
+    if args.command in ("plan", "run", "status") and args.scenario not in load_campaign()["scenarios"]:
         sys.exit(f"refusing: unknown scenario '{args.scenario}'")
-    return {"select-rho": select_rho, "plan": plan, "run": run, "estimate": estimate}[args.command](args)
+    return {"select-rho": select_rho, "plan": plan, "run": run, "status": status,
+            "estimate": estimate}[args.command](args)
 
 
 if __name__ == "__main__":

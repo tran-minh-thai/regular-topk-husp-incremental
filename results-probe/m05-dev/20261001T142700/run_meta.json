@@ -1,0 +1,28 @@
+{
+  "run_id": "20261001T142700",
+  "note": "temporary search with the capped-record guard: differences and how often the guard withheld a record",
+  "command": [
+    "mvn",
+    "-o",
+    "-q",
+    "test",
+    "-Dtest=TemporaryCappedRecordSearch",
+    "-DfailIfNoTests=false",
+    "-Dsearch.seeds=20000"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-01T14:27:00",
+  "git_commit": "9494c1f79c5c6e9345bae80e1eca948afcfdcc80",
+  "git_tree": "MODIFIED (4 files)",
+  "compiled_classes_sha256": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

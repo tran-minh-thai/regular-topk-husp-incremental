@@ -68,7 +68,20 @@ import java.util.Set;
  *   <li>pruned-branch records hold bounds that do not depend on the
  *       threshold (never the look-ahead bound), so an untouched child cut
  *       under a higher threshold is still covered when the threshold
- *       falls;</li>
+ *       falls. A candidate cut by the look-ahead bound at cut c is recorded
+ *       with min(PEU, c): every extension whose items are all promising at c
+ *       is covered by the look-ahead bound, which is below c, so such an
+ *       extension has utility below c, now and later (an untouched pattern
+ *       keeps its utility). When the look-ahead counts only REGULAR items,
+ *       c covers only extensions whose items were regular at the cut; an
+ *       untouched extension that is regular later was regular then (its
+ *       occurrences did not change and the number of sequences only grew,
+ *       and an item occurs wherever a pattern holding it occurs), so step D
+ *       may rely on c. Step C bounds a touched candidate's part in the
+ *       unchanged sequences by the record, and an extension can gain
+ *       regularity there by an item that became regular since; such a
+ *       capped record is therefore not used in step C once an item that
+ *       existed at the cut has turned from irregular to regular;</li>
  *   <li>cutting uses max(floor, admission threshold), admission uses the
  *       admission threshold of THIS round, which starts at zero;</li>
  *   <li>nothing is recorded for a cut on regularity or for an extension that
@@ -153,6 +166,13 @@ public final class FastIncrementalMiner {
     private final Node root = new Node(Pattern.empty(), new int[0][], -1, false, 0, 0, null);
     private Map<Pattern, Node> tree = new LinkedHashMap<>();
     private Map<Node, Long> records = new LinkedHashMap<>();
+    /** Records holding a look-ahead cap that covers regular items only: the earliest round such a cap was taken. */
+    private Map<Node, Integer> cappedSince = new HashMap<>();
+    /** Per item, whether it was regular after the previous round; read only with the look-ahead bound. */
+    private boolean[] itemRegularBefore = new boolean[0];
+    /** The last round in which an item that existed before turned from irregular to regular; -1 if none. */
+    private int lastRegularityGain = -1;
+    private static final int NOT_CAPPED = Integer.MAX_VALUE;
     private long pruningThreshold;
     private List<Node> topK = new ArrayList<>();
     private IncrementalStatistics stats = new IncrementalStatistics();
@@ -344,6 +364,7 @@ public final class FastIncrementalMiner {
     }
 
     private void endRound(Map<Pattern, Node> newTree, Map<Node, Long> newRecords) {
+        cappedSince = roundCappedSince;
         List<Node> held = new ArrayList<>(heap);
         held.sort(RANKING);
         topK = new ArrayList<>(held.subList(0, Math.min(k, held.size())));
@@ -356,12 +377,15 @@ public final class FastIncrementalMiner {
 
     private Map<Pattern, Node> roundTree;
     private Map<Node, Long> roundRecords;
+    private Map<Node, Integer> roundCappedSince;
     private Set<Node> resetParents = new LinkedHashSet<>();
 
     private void firstRound() {
         beginRound();
         roundTree = new LinkedHashMap<>();
         roundRecords = new LinkedHashMap<>();
+        roundCappedSince = new HashMap<>();
+        noteRegularityGains();
         floor = 0;
         expand(root, rootProjection(), false);
         endRound(roundTree, roundRecords);
@@ -375,8 +399,10 @@ public final class FastIncrementalMiner {
      */
     public void update(SequenceDatabase grown) {
         db.applyRound(grown);
+        noteRegularityGains();
         beginRound();
         Map<Node, Long> priorRecords = records;
+        Map<Node, Integer> priorCapped = cappedSince;
         Map<Pattern, Node> priorTree = tree;
         for (Node n : priorTree.values()) {
             n.priorKids = n.kids;
@@ -386,6 +412,7 @@ public final class FastIncrementalMiner {
         root.kids = new HashMap<>();
         roundTree = new LinkedHashMap<>();
         roundRecords = new LinkedHashMap<>();
+        roundCappedSince = new HashMap<>();
         resetParents = new LinkedHashSet<>();
 
         // --- Step A: refresh the touched nodes from the touched sequences, take the floor ---
@@ -407,9 +434,9 @@ public final class FastIncrementalMiner {
         }
 
         // --- Step C: discover new candidates from the root and from the touched nodes kept ---
-        discover(root, rootLdb, priorRecords);
+        discover(root, rootLdb, priorRecords, priorCapped);
         for (Node t : frontier) {
-            discover(t, touched.get(t), priorRecords);
+            discover(t, touched.get(t), priorRecords, priorCapped);
         }
 
         // --- Step D: re-expand the parents whose record reaches the cut, or whose record step C found
@@ -430,7 +457,7 @@ public final class FastIncrementalMiner {
                 stats.createdInStepD += roundTree.size() - before;
             } else {
                 stats.recordsCarried++;
-                roundRecords.merge(parent, entry.getValue(), Math::max);
+                record(parent, entry.getValue(), priorCapped.getOrDefault(parent, NOT_CAPPED));
             }
         }
         // A parent marked in step C but holding no record from the previous round is re-expanded too:
@@ -445,6 +472,27 @@ public final class FastIncrementalMiner {
             }
         }
         endRound(roundTree, roundRecords);
+    }
+
+    /**
+     * Notes whether an item that existed after the previous round has turned
+     * from irregular to regular. Only an occurrence gained in an extended
+     * sequence can do that, but an item's regularity also changes without a
+     * gain (its trailing gap widens), so every item is read: one look-up each.
+     * Needed only when the look-ahead bound counts regular items alone.
+     */
+    private void noteRegularityGains() {
+        if (config.bound != FastCoreConfig.Bound.LA_PEU) {
+            return;
+        }
+        boolean[] now = new boolean[db.numItems];
+        for (int x = 0; x < now.length; x++) {
+            now[x] = db.itemRegular(x, maxReg);
+            if (now[x] && x < itemRegularBefore.length && !itemRegularBefore[x]) {
+                lastRegularityGain = db.round;
+            }
+        }
+        itemRegularBefore = now;
     }
 
     private void checkDeadline() {
@@ -589,7 +637,8 @@ public final class FastIncrementalMiner {
      * database, reading the unchanged sequences only when needed; one that
      * survives is tracked and its subtree traversed in full.
      */
-    private void discover(Node t, InstanceList ldbProjection, Map<Node, Long> priorRecords) {
+    private void discover(Node t, InstanceList ldbProjection, Map<Node, Long> priorRecords,
+                          Map<Node, Integer> priorCapped) {
         if (ldbProjection == null || ldbProjection.size == 0) {
             return;
         }
@@ -616,7 +665,8 @@ public final class FastIncrementalMiner {
                     continue; // tracked before: handled in step B
                 }
                 long before = roundTree.size();
-                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j], priorRecords.getOrDefault(t, 0L));
+                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j], priorRecords.getOrDefault(t, 0L),
+                        priorCapped.getOrDefault(t, NOT_CAPPED));
                 stats.discoveredInStepC += roundTree.size() - before;
             }
         }
@@ -649,8 +699,13 @@ public final class FastIncrementalMiner {
      * The bound adds the candidate's bound over the touched sequences; below
      * the cut, the candidate is cut and the bound recorded (it does not depend
      * on the threshold) without reading any unchanged sequence.
+     *
+     * <p>A record capped by a look-ahead cut covers only extensions whose items
+     * were regular at the cut (see the class comment); once an item that
+     * existed then has become regular, it is not used here.
      */
-    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord) {
+    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord,
+                             int priorCappedRound) {
         if (resetParents.contains(t)) {
             return; // every untracked child of t is evaluated when t is re-expanded in step D
         }
@@ -668,14 +723,19 @@ public final class FastIncrementalMiner {
             }
             touchedPart = project(ldbProjection, x, iExt, false);
             boolean recordUsable = !gainedInAnExtendedSequence(touchedPart);
-            long unchangedBound = recordUsable ? Math.min(unchangedUtility, priorRecord) : unchangedUtility;
+            if (recordUsable && priorCappedRound != NOT_CAPPED && priorCappedRound < lastRegularityGain) {
+                stats.cappedRecordsWithheld++;
+                recordUsable = false;
+            }
+            boolean recordBinds = recordUsable && priorRecord < unchangedUtility;
+            long unchangedBound = recordBinds ? priorRecord : unchangedUtility;
             long unread = ldbBound + unchangedBound;
             if (unread < cut()) {
                 stats.cutByUnreadBound++;
-                record(t, unread);
+                record(t, unread, recordBinds ? priorCappedRound : NOT_CAPPED);
                 return;
             }
-            recordTooLoose = recordUsable && priorRecord < unchangedUtility;
+            recordTooLoose = recordBinds;
         }
         if (!passesParentOccurrenceFilter(t, x)) {
             return;
@@ -914,8 +974,16 @@ public final class FastIncrementalMiner {
      * extension occurs nowhere.
      */
     private void record(Node parent, long bound) {
+        record(parent, bound, NOT_CAPPED);
+    }
+
+    /** As above; cappedRound is the round of a look-ahead cap the value rests on, or NOT_CAPPED. */
+    private void record(Node parent, long bound, int cappedRound) {
         if (bound > 0 && (parent.isRoot() || roundTree.get(parent.pattern) == parent)) {
             roundRecords.merge(parent, bound, Math::max);
+            if (cappedRound != NOT_CAPPED) {
+                roundCappedSince.merge(parent, cappedRound, Math::min);
+            }
         }
     }
 
@@ -1136,7 +1204,9 @@ public final class FastIncrementalMiner {
     /**
      * The candidates surviving the item filters, the co-occurrence values
      * and the bound against the cut now. Every cut on utility is recorded
-     * under the node with a bound that does not depend on the threshold.
+     * under the node with a bound that does not depend on the threshold: PEU,
+     * or, for a cut by the look-ahead bound, min(PEU, c) with c the cut the
+     * look-ahead was taken at (see the class comment).
      */
     private int[] collectCandidates(Node node, boolean iExt, boolean skipTracked) {
         long[] peu = iExt ? gPeuI : gPeuS;
@@ -1155,7 +1225,11 @@ public final class FastIncrementalMiner {
                 long bound = lookAhead ? la[it] : peu[it];
                 if (bound < cut()) {
                     stats.cutByBound++;
-                    record(node, peu[it]);
+                    if (lookAhead && laThreshold < peu[it]) {
+                        record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);
+                    } else {
+                        record(node, peu[it]);
+                    }
                     continue;
                 }
             }

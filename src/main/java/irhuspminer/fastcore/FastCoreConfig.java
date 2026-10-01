@@ -31,9 +31,10 @@ public final class FastCoreConfig {
      *       ones reaching the threshold, or, with EUCS, the co-occurrence
      *       neighbours of the prefix's last item.</li>
      * </ul>
-     * TSU and LA_PEU depend on the threshold. A candidate they cut is recorded
-     * with its PEU value, which does not, so that a later round whose
-     * threshold has fallen can still rely on the record.
+     * TSU and LA_PEU depend on the threshold, so neither is ever recorded for
+     * a later round: the static miner records PEU, and the incremental miner
+     * records min(PEU, c) for a candidate the look-ahead cut at cut c (see
+     * FastIncrementalMiner for when that value may be relied on).
      */
     public enum Bound { NONE, PEU, TSU, LA_PEU }
 

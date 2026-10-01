@@ -27,7 +27,10 @@ package irhuspminer.fastcore;
  *       counts the unchanged sequences without reading them (step C),
  *       regularity during or after the projection, and the node condition.
  *       Cuts of tracked nodes in step B are counted apart:
- *       {@link #stepBCutByBound()} and {@link #stepBCutByRegularity()}.</li>
+ *       {@link #stepBCutByBound()} and {@link #stepBCutByRegularity()}.
+ *       {@link #cappedRecordsWithheld()}: candidates in step C whose node's
+ *       record, capped by a look-ahead cut, was not used to bound the
+ *       unchanged sequences because an item has turned regular since.</li>
  *   <li>{@link #discoveredInStepC()}: nodes that entered the tree during
  *       step C; {@link #reexpandedParents()} parents re-expanded in step D,
  *       of which {@link #resetParents()} because step C found their record
@@ -58,6 +61,7 @@ public final class IncrementalStatistics {
     long cutByParentOccurrence;
     long cutByBound;
     long cutByUnreadBound;
+    long cappedRecordsWithheld;
     long cutByRegularity;
     long cutByNodeCondition;
     long stepBCutByBound;
@@ -86,6 +90,7 @@ public final class IncrementalStatistics {
     public long cutByParentOccurrence() { return cutByParentOccurrence; }
     public long cutByBound() { return cutByBound; }
     public long cutByUnreadBound() { return cutByUnreadBound; }
+    public long cappedRecordsWithheld() { return cappedRecordsWithheld; }
     public long cutByRegularity() { return cutByRegularity; }
     public long cutByNodeCondition() { return cutByNodeCondition; }
     public long stepBCutByBound() { return stepBCutByBound; }
@@ -106,7 +111,7 @@ public final class IncrementalStatistics {
                 + " stepAVisits=" + stepAVisits + " projected=" + projectedNodes + " expanded=" + expandedNodes
                 + " cutSwu=" + cutBySwu
                 + " cutEucs=" + cutByEucs + " cutPairReg=" + cutByPairRegularity + " cutParentOcc=" + cutByParentOccurrence
-                + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cutReg=" + cutByRegularity
+                + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cappedWithheld=" + cappedRecordsWithheld + " cutReg=" + cutByRegularity
                 + " cutNode=" + cutByNodeCondition + " bCutBound=" + stepBCutByBound + " bCutReg=" + stepBCutByRegularity
                 + " discoveredC=" + discoveredInStepC + " reexpandedD=" + reexpandedParents + " resetD=" + resetParents + " createdD=" + createdInStepD
                 + " carried=" + recordsCarried + " drop=" + thresholdDrop + " tree=" + treeSize + " records=" + records;

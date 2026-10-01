@@ -125,6 +125,14 @@ class WeeklySplitTest(unittest.TestCase):
         wrong[2].append(wrong[3].pop())  # week 3 delivered as week 2
         self.assertTrue(build.check(database, wrong, "week", 3, None, w0=0)[0])
 
+    def test_weeks_numbered_from_one_start_their_range_at_one(self):
+        # As in The Complete Journey, whose WEEK_NO starts at 1: w0 = 2 is two weeks, 1 and 2.
+        a = Sequence("a", [Event(1, 1, ((1, 1, 1),)), Event(2, 2, ((2, 1, 1),)), Event(3, 4, ((3, 1, 1),))])
+        self.assertEqual(protocols.first_period([a]), 1)
+        self.assertEqual(layout(protocols.split_by_week([a], 2)), [["a:1", "a:2"], [], ["a:3"]])
+        with self.assertRaises(ValueError):
+            protocols.split_by_week([a], 0)  # an empty initial part
+
 
 class RetailAssemblyTest(unittest.TestCase):
 

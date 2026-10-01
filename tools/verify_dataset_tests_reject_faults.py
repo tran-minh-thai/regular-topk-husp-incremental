@@ -9,7 +9,8 @@ of first purchase, and the day numbers counted from the wrong origin. Five
 more concern the customer subsets: customers taken by first purchase or by
 release line instead of by the hash of their code, the hash taken of the
 sequence id instead of the code, a subset ending at its own last day, and days
-without events merged away. Each is injected in turn and the unit tests must fail.
+without events merged away. One more starts ranges of periods at 0 although
+The Complete Journey numbers its weeks from 1. Each is injected in turn and the unit tests must fail.
 
 The engine -- landing checks, restoring the sources, the report -- is the one
 the Java suites use (fault_injection.py), with the Python tests as runner.
@@ -110,6 +111,14 @@ INJECTIONS = [
         "replace": "        part.sort(key=lambda row: row[1].timestamp)\n    return [parts[0]] + [p for p in parts[1:] if p]",
         "expected_matches": 1,
         "what": "merges away the days without events instead of keeping them as empty increments",
+    },
+    {
+        "name": "periods-counted-from-zero",
+        "file": PROTOCOLS,
+        "find": "    return min(e.week for s in database for e in s.events)",
+        "replace": "    return 0",
+        "expected_matches": 1,
+        "what": "starts every range of periods at 0, so weeks numbered from 1 gain a week that does not exist",
     },
 ]
 

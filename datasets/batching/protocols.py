@@ -109,8 +109,11 @@ def split_by_week(database, w0, last=None):
     beyond = [e.week for s in database for e in s.events if e.week > last]
     if beyond:
         raise ValueError(f"events of period {max(beyond)} lie beyond the last period {last}")
-    if not 0 <= w0 < last:
-        raise ValueError(f"w0 must lie in 0..{last - 1}, got {w0}")
+    first = first_period(database)
+    if not first <= w0 < last:
+        # Below the first period the initial part would be empty: the data does not start at 0
+        # everywhere (The Complete Journey numbers its weeks from 1).
+        raise ValueError(f"w0 must lie in {first}..{last - 1}, got {w0}")
     parts = [[] for _ in range(last - w0 + 1)]
     for s in database:
         for e in s.events:
@@ -120,6 +123,11 @@ def split_by_week(database, w0, last=None):
     for part in parts:
         part.sort(key=lambda row: row[1].timestamp)
     return parts
+
+
+def first_period(database):
+    """The first period that holds an event; ranges of periods start here, not at 0."""
+    return min(e.week for s in database for e in s.events)
 
 
 def weeks_with_events(database):

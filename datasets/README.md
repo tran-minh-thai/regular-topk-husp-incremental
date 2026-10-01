@@ -15,7 +15,7 @@ Mã chỉ dùng thư viện chuẩn của Python, để chạy được trên m�
 | KOSARAK10K | như trên: 10.000 dòng chuỗi đầu của `KOSARAK_seq.txt` | 1000 | 9000 | cùng cỡ Kosarak10k của Pre-HUSPM (10.000 chuỗi, OD.Num 1000) |
 | C8T1S5I8N5K | như trên; 47.132 chuỗi (dòng cuối tệp là `-2`, chuỗi rỗng, bị bỏ) | 27.133 | 19.999 | sự kiện nhiều mặt hàng; như dự án 03 |
 | Online Retail II | UCI, `online_retail_II.xlsx` | tuần 0..5 (`--w0 5`) | mỗi tuần một lô, 100 lô | dữ liệu thật |
-| The Complete Journey | dunnhumby, `transaction_data.csv` | tuần 0..11 (`--w0 11`) | mỗi tuần một lô, 91 lô | dữ liệu thật |
+| The Complete Journey | dunnhumby, `transaction_data.csv` | tuần 1..11, tức 11 tuần (`--w0 11`; `WEEK_NO` bắt đầu từ 1) | mỗi tuần một lô, 91 lô | dữ liệu thật |
 | Ta-Feng | bản phát hành nhóm `hausp-ub-v2-tafeng` (tệp của dự án 02), nguyên tệp; ngày lấy từ `ta_feng_all_months_merged.csv` | ngày 0..19 (`--w0 19`) | mỗi ngày một lô, 100 lô | dữ liệu thật, utility đo được |
 
 Tệp nguồn SPMF được chọn theo **mã băm trong manifest của bản phát hành**, không theo tên tệp;
@@ -51,7 +51,8 @@ tổng phần tăng).
   và được đếm. Mã mặt hàng được đánh số 1.. theo thứ tự mã gốc.
   Thứ tự chuỗi là thứ tự khách hàng mua lần đầu; mốc thời gian của sự kiện là hạng của nó theo
   thời gian, nên hai hoá đơn cùng phút của một khách vẫn là hai sự kiện.
-- Lô t gồm mọi sự kiện của tuần W0 + t; tuần không có giao dịch vẫn là một lô, rỗng.
+- Lô t gồm mọi sự kiện của tuần W0 + t; tuần không có giao dịch vẫn là một lô, rỗng. Phần gốc gồm các tuần từ tuần
+  đầu tiên có giao dịch tới W0: Online Retail II đánh số từ 0, The Complete Journey từ 1.
 
 ## Ta-Feng: dùng nguyên tệp của bản phát hành, chỉ lấy thêm ngày
 

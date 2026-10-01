@@ -167,7 +167,7 @@ def emit_split(name, database, parts, protocol, k, initial, out_root, source, dr
         "filters_and_drops": drops,
         "protocol": protocol,
         "increments": len(parts) - 1,
-        "initial": ({f"{protocol}s": f"0..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
+        "initial": ({f"{protocol}s": f"{protocols.first_period(database)}..{w0}", "sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}
                     if protocol in protocols.PERIODS else {"sequences": sizes[0]["new_sequences"], "events": sizes[0]["events"]}),
         "totals": {"sequences": len(database), "events": sum(len(s.events) for s in database),
                    "utility": sum(s_["utility"] for s_ in sizes)},
@@ -294,12 +294,13 @@ def main(argv=None):
         print(f"{name}: sequences={len(database)} events={events} rows={sum(len(e.items) for s in database for e in s.events)} "
               f"items={len({i for s in database for e in s.events for i, _, _ in e.items})} "
               f"events/sequence mean={events / len(database):.2f} median={lengths[len(lengths) // 2]} max={lengths[-1]}")
-        print(f"{period}s 0..{last}: {len(periods)} with events, {last + 1 - len(periods)} without")
+        print(f"{period}s {periods[0]}..{last}: {len(periods)} with events, "
+              f"{last - periods[0] + 1 - len(periods)} without")
         print("drops: " + json.dumps(drops))
         first = collections.Counter(s.events[0].week for s in database)
         events_by_period = collections.Counter(e.week for s in database for e in s.events)
         print("w0  increments  initial_sequences  initial_events")
-        for w0 in range(0, min(last, 25 if period == "day" else 12)):
+        for w0 in range(periods[0], min(last, periods[0] + (25 if period == "day" else 12))):
             seqs = sum(v for w, v in first.items() if w <= w0)
             evs = sum(v for w, v in events_by_period.items() if w <= w0)
             print(f"{w0:3d}  {last - w0:10d}  {seqs:17d}  {evs:14d}")

@@ -50,6 +50,15 @@ def temporary_directories():
     return sorted((n for n in names if len(n) > 1), key=len, reverse=True)
 
 
+def redact_line(line):
+    """A kept test-output line with absolute paths, then timing, removed.
+
+    Paths go first: a temporary directory can hold a segment such as "8s" that reads as a
+    duration, and redacting durations first breaks the path so it is no longer recognised.
+    """
+    return DURATION.sub("<duration>", TIMING_SUFFIX.sub("", scrub_paths(line.strip())))
+
+
 def scrub_paths(text):
     """Replace the repository root, the system temporary directory, then the home directory, by placeholders.
 
@@ -156,7 +165,7 @@ def verify(injections, selector, report_dir, tool_path, runner=None):
                 # Timing and absolute paths are stripped: this report lives in the
                 # machine-independent tree.
                 "failing_test_lines": [
-                    scrub_paths(DURATION.sub("<duration>", TIMING_SUFFIX.sub("", line.strip()))) for line in log.splitlines()
+                    redact_line(line) for line in log.splitlines()
                     if "Tests run" in line or "FAILURE" in line or "ERROR]" in line
                     or line.startswith(("FAIL:", "ERROR:", "FAILED", "Ran "))
                 ][:12],

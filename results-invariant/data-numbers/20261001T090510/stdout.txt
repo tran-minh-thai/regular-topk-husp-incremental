@@ -1,0 +1,2 @@
+inputs read: 16
+wrote data-numbers.json: 7123 bytes

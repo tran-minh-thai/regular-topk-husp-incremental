@@ -7,8 +7,12 @@ ra sẽ không tra ngược được về đúng lần chạy đã báo cáo.
 
 ## Máy đo đã khai báo
 
-_(điền khi chốt cấu hình phần cứng dùng để đo thời gian/bộ nhớ — CPU, RAM,
-hệ điều hành, phiên bản JDK.)_
+**Dự kiến (chủ nhiệm khai 2026-10-01): Apple M2, 16 GB RAM.** Hệ điều hành, phiên bản
+JDK và tên máy điền ở lượt thực nghiệm đầu tiên, từ bản ghi môi trường của chính lượt ấy; máy
+chạy lượt đầu là máy đo của dự án và mọi lượt sau dùng đúng máy đó.
+
+Hệ quả phải giữ khi viết lệnh chạy: heap Java đặt vừa 16 GB (khoảng 12 GB), và một lượt hết
+bộ nhớ được ghi là không chạy xong (DNF), không bị bỏ khỏi bảng.
 
 Số liệu thời gian và bộ nhớ PHỤ THUỘC MÁY, nên mọi bảng có cột thời gian phải
 khai đúng máy này. Ngược lại, các đại lượng dạng BỘ ĐẾM (số kết quả, số nút

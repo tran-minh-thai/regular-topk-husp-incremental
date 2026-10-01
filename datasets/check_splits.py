@@ -6,7 +6,7 @@ full.csv on the Java path the experiments take. The counts are printed with
 their denominator, and the exit code is non-zero when a split differs or when
 nothing was found to check.
 
-    python3 datasets/check_splits.py --out ROOT [--heap 24g]
+    python3 datasets/check_splits.py --out ROOT [--heap 8g]
 
 Run after `mvn -o compile`; the classes are read from target/classes beside
 this file's repository.
@@ -23,7 +23,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    parser.add_argument("--heap", default="24g")
+    parser.add_argument("--heap", default="8g", help="Java heap per check; the measurement machine has 16 GB")
     a = parser.parse_args()
     root = pathlib.Path(a.out).expanduser()
     classes = REPO / "target" / "classes"

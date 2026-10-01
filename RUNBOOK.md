@@ -99,14 +99,19 @@ caffeinate -dims python3 tools/campaign.py run KB1 --invariant-into results-inva
 
 | kịch bản | trả lời câu hỏi | sẽ thành |
 |---|---|---|
-| KB1 | ngưỡng Top-k có thật sự giảm trên dữ liệu thật không, và gia tăng ngây thơ (T2a) sai bao nhiêu vòng | bảng số vòng ngưỡng giảm và số vòng sai, theo bộ và ρ |
+| KB1 | ngưỡng Top-k có thật sự giảm trên dữ liệu thật không (Online Retail II, Ta-Feng), T2a sai bao nhiêu vòng, và thời gian T3, T3-hybrid so với T2b | bảng số vòng ngưỡng giảm, số vòng sai và thời gian, theo bộ và ρ |
 | KB2 | chi phí theo số lô K, giữ nguyên phần gốc và tổng phần tăng | hình thời gian theo K, mỗi giao thức một khung |
 | KB3 | ảnh hưởng của k và ρ | hình thời gian theo k, mỗi ρ một đường |
 | KB4 | chi phí theo từng lô qua 100 lô | hình thời gian, bộ nhớ, cỡ cây, số bản ghi theo lô |
 | KB5 | mỗi thành phần của cơ chế đóng góp bao nhiêu | bảng ablation |
 | KB6 | khả năng mở rộng theo cỡ dữ liệu | hình thời gian theo phần trăm khách Ta-Feng |
 
-Thay `KB1` bằng `KB2` … `KB6`. Số hiệu bảng, hình trong bài do phía nội dung đặt;
+Thay `KB1` bằng `KB2` … `KB6`.
+
+Nhánh T3-hybrid đọc ngưỡng τ từ `hybrid_threshold` trong `experiments/campaign.json`. τ được đóng băng **trước**
+chiến dịch, từ mô hình chi phí (`tools/fit_hybrid_threshold.py`), và không đổi theo kết quả chiến dịch. Khi trường ấy
+còn trống, bộ điều phối dừng ở lượt T3-hybrid đầu tiên và báo. The Complete Journey đã bị loại; lý do ghi trong
+`campaign.json` và `datasets/README.md`. Số hiệu bảng, hình trong bài do phía nội dung đặt;
 tệp này gọi chúng bằng nội dung.
 
 Một lượt của nhánh chính xác (mọi nhánh trừ T2a) mà khác khai thác lại ở bất kỳ

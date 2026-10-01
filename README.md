@@ -93,7 +93,9 @@ làm cận phần chuỗi không đổi khi chưa có mặt hàng nào chuyển 
 định, chính xác ở mọi vòng), giữ ngưỡng vòng trước (phương án so sánh ngây thơ,
 sai được khi ngưỡng giảm), hoặc giữ ngưỡng vòng trước nhưng khai thác lại từ đầu
 khi một mẫu Top-k cũ mất tính đều đặn (chính xác). Ba quy tắc dùng chung một mã,
-chỉ khác ở sàn cắt và bước D.
+chỉ khác ở sàn cắt và bước D. `setRemineAboveTouchedFraction(τ)` làm bộ khai thác thích nghi (nhánh T3-hybrid): vòng
+nào có tỉ lệ chuỗi bị lô chạm trên số chuỗi sau lô vượt τ thì khai thác lại từ đầu bằng phép tìm của vòng 0 (dựng lại
+cây và bản ghi), các vòng khác cập nhật; cả hai đường đều chính xác.
 
 **Bộ chạy thực nghiệm.** `experiments/ExperimentRunner` chạy một nhánh (`Arm`)
 trên một chuỗi lô và ghi hai tệp: một dòng bộ đếm mỗi vòng (Top-k, mã băm Top-k

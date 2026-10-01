@@ -29,6 +29,7 @@ import pathlib
 import platform
 import re
 import subprocess
+import tempfile
 
 TIMING_SUFFIX = re.compile(r",?\s*Time elapsed:.*$")
 FAILING_TEST = re.compile(r"^\[ERROR\]\s+([A-Za-z0-9_$]+)\.([A-Za-z0-9_]+)[:(]")
@@ -40,11 +41,25 @@ def sha256(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 
 
+def temporary_directories():
+    """The system temporary directory as the platform names it, and its resolved form (longest first)."""
+    base = tempfile.gettempdir()
+    names = {base, os.path.realpath(base)}
+    return sorted((n for n in names if len(n) > 1), key=len, reverse=True)
+
+
 def scrub_paths(text):
-    """Replace the repository root, then the home directory, by placeholders."""
+    """Replace the repository root, the system temporary directory, then the home directory, by placeholders.
+
+    A failing test's message can name a temporary directory a test framework made (JUnit's @TempDir);
+    that path names this machine and its user's session, so it is replaced like the others.
+    """
     root = str(pathlib.Path.cwd().resolve())
     home = str(pathlib.Path.home())
-    return text.replace(root, "<repository root>").replace(home, "<home>")
+    text = text.replace(root, "<repository root>")
+    for temporary in temporary_directories():
+        text = text.replace(temporary, "<temporary directory>")
+    return text.replace(home, "<home>")
 
 
 def run_tests(selector):

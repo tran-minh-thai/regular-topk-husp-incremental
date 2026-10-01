@@ -58,6 +58,7 @@ import platform
 import re
 import socket
 import subprocess
+import tempfile
 import sys
 
 MACHINE_INDEPENDENT_TREES = {"results-invariant", "results-probe"}
@@ -67,6 +68,7 @@ TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed", re.IGNO
 REDACTED = "[timing redacted: machine-dependent, not kept in this tree]"
 ROOT_PLACEHOLDER = "<repository root>"
 HOME_PLACEHOLDER = "<home>"
+TEMP_PLACEHOLDER = "<temporary directory>"
 
 
 def first_line(args, cwd=None):
@@ -104,15 +106,18 @@ def tree_state(root):
 
 
 def scrub_paths(text, root):
-    """Replace the repository root, then the home directory, by placeholders.
+    """Replace the repository root, the system temporary directory, then the home directory, by placeholders.
 
     The root goes first because it lies inside the home directory: the other
     order would leave '<home>/...' fragments that still name the layout of
     this machine. Returns the scrubbed text and the number of replacements.
     """
     home = str(pathlib.Path.home())
+    base = tempfile.gettempdir()
+    temporary = sorted({base, os.path.realpath(base)} - {"/", ""}, key=len, reverse=True)
     count = 0
-    for absolute, placeholder in ((str(root), ROOT_PLACEHOLDER), (home, HOME_PLACEHOLDER)):
+    pairs = [(str(root), ROOT_PLACEHOLDER)] + [(t, TEMP_PLACEHOLDER) for t in temporary] + [(home, HOME_PLACEHOLDER)]
+    for absolute, placeholder in pairs:
         count += text.count(absolute)
         text = text.replace(absolute, placeholder)
     return text, count

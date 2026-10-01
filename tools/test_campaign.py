@@ -165,5 +165,22 @@ class RecordedFiles(unittest.TestCase):
         self.assertTrue(campaign.check_files(f, tim)[0])
 
 
+class TrialFactors(unittest.TestCase):
+
+    def test_factors_by_k_and_by_split(self):
+        chains = {
+            ("S", "new-K100", 10, 20, "T1"): 10.0, ("S", "new-K100", 1000, 20, "T1"): 30.0,
+            ("S", "new-K100", 10, 100, "T1"): 20.0, ("S", "new-K100", 1000, 100, "T1"): 80.0,
+            ("S", "new-K100", 10, 20, "T3"): 4.0, ("S", "ext-K100", 10, 20, "T3"): 12.0,
+            ("S", "mix-K100", 10, 20, "T3"): 2.0,
+        }
+        by_k, by_split = campaign.trial_factors(chains, "S", "new-K100")
+        # k = 1000 against k = 10: 3.0 at rho 20, 4.0 at rho 100; the larger is kept.
+        self.assertAlmostEqual(4.0, by_k["scratch"][1000])
+        # ext: 12 / 4 = 3; mix: 2 / 4 = 0.5, raised to 1.
+        self.assertAlmostEqual(3.0, by_split["incremental"]["ext-K100"])
+        self.assertAlmostEqual(1.0, by_split["incremental"]["mix-K100"])
+
+
 if __name__ == "__main__":
     unittest.main()

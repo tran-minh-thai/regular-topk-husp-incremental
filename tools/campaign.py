@@ -30,7 +30,7 @@ Commands:
       hold the same rounds for every repetition, did it finish, did it agree with mining from scratch.
       Exits non-zero when a run is missing or a file is incomplete.
 
-  estimate CALIBRATION_TREE TIMING_DIR [--trial-tree DIR --trial-timing DIR]
+  estimate CALIBRATION_TREE TIMING_DIR [--trial-timing DIR --trial-dataset NAME]
       The cost of every scenario on the machine the timings come from, from
       the calibration (and trial) timings; see the function for the model.
 
@@ -413,34 +413,87 @@ def repetitions_for(seconds):
     return 3
 
 
+def trial_chain_seconds(trial_timing_dir):
+    """Median over repetitions of the summed round times, per (dataset, split, k, rho, arm), from timing files."""
+    out = {}
+    for f in sorted(pathlib.Path(trial_timing_dir).glob("*/*.csv")):
+        rows = read_csv(f)
+        if not rows or "round_ms" not in rows[0]:
+            continue
+        per_rep = {}
+        for r in rows:
+            per_rep[r["rep"]] = per_rep.get(r["rep"], 0.0) + float(r["round_ms"]) / 1000.0
+        sums = sorted(per_rep.values())
+        r0 = rows[0]
+        out[(r0["dataset"], r0["split"], int(r0["k"]), int(r0["rho"]), r0["arm"])] = sums[len(sums) // 2]
+    return out
+
+
+def trial_factors(chains, dataset, calibrated_split):
+    """Cost factors of one trial dataset, against its calibrated cell (k = 10): per arm kind, by k and by split.
+
+    For each k the largest ratio over the thresholds is kept; a factor below 1 is raised to 1, so a factor
+    never makes a cell cheaper than the calibrated one.
+    """
+    kinds = {"T1": "scratch", "T3": "incremental"}
+    by_k = {"scratch": {}, "incremental": {}}
+    by_split = {"scratch": {}, "incremental": {}}
+    for (ds, split, k, rho, arm), t in chains.items():
+        if ds != dataset or arm not in kinds:
+            continue
+        kind = kinds[arm]
+        base = chains.get((ds, calibrated_split, 10, rho, arm))
+        if not base:
+            continue
+        if split == calibrated_split and k != 10:
+            by_k[kind][k] = max(by_k[kind].get(k, 1.0), t / base)
+        if k == 10 and split != calibrated_split:
+            by_split[kind][split.split("-")[0] + "-" + split.split("-")[1]] = max(1.0, t / base)
+    return by_k, by_split
+
+
 def estimate(args):
-    """Seconds per scenario and dataset on the calibrating machine.
+    """Hours per scenario and dataset on the machine the timings come from (the development machine).
 
     Model, stated so it can be checked against the campaign's own records:
-    * one run of mining from scratch over the chain at (dataset, threshold, k = 10, K = 100) costs the
-      calibration's trapezoid estimate; one run of the drop-aware chain costs its measured time; every other
-      incremental arm is costed as the drop-aware chain, and T1-EUCS as T1;
-    * other values of k and K, and the protocols other than the calibrated one, cost as the calibrated cell:
-      this is the weakest part of the model and is flagged in the output;
-    * a run costs (repetitions by the run book + warm-up) x its time, the warm-up being 5 of 100 rounds;
-    * a run whose single time exceeds the timeout is a predicted DNF and costs one timeout.
+    * one run at a calibrated cell (dataset, threshold, k = 10, the calibrated split) costs: mining from scratch,
+      the calibration's trapezoid estimate over the chain; the drop-aware chain, its measured time. Every other
+      incremental arm is costed as the drop-aware chain, T1-EUCS as T1;
+    * with --trial-timing, other values of k and other splits (protocol, number of batches) are costed by the
+      factors measured on the trial dataset (printed), and never below the calibrated cell; without it, as the
+      calibrated cell, flagged;
+    * a run costs (repetitions by the run book + 5 warm-up rounds of 100) x its time; one whose time exceeds the
+      timeout is a predicted DNF and costs one timeout;
+    * a run shared by several scenarios is costed once, under the first.
     """
     campaign = load_campaign()
     rows = calibration_rows(args.tree, args.timing_dir)
-    calibrated = {(r["dataset"], int(r["rho"])): r for r in rows if r["chain_status"] != "SKIPPED"}
+    calibrated = {(r["dataset"], int(r["rho"])): r for r in rows if r["chain_status"] not in ("SKIPPED",)}
     timeout = campaign["timeout_seconds"]
+    by_k = by_split = None
+    if args.trial_timing:
+        chains = trial_chain_seconds(args.trial_timing)
+        trial_split = campaign["datasets"][args.trial_dataset]["split"].format(protocol="new", K=100).split("/")[-1]
+        by_k, by_split = trial_factors(chains, args.trial_dataset, trial_split)
+        print(f"# factors from the trial on {args.trial_dataset} (k against k=10; split against {trial_split}):")
+        for kind in ("scratch", "incremental"):
+            ks = " ".join(f"k={k}:x{f:.2f}" for k, f in sorted(by_k[kind].items()))
+            splits = " ".join(f"{s}:x{f:.2f}" for s, f in sorted(by_split[kind].items()))
+            print(f"#   {kind}: {ks} | {splits}")
+    seen = set()
     grand = 0.0
-    print("scenario,dataset,cells,runs,predicted_dnf_runs,hours,assumptions")
+    print("scenario,dataset,cells,runs,shared_runs,predicted_dnf_runs,hours,assumptions")
     for scenario, spec in campaign["scenarios"].items():
         for dataset in spec["datasets"]:
             source = campaign["datasets"][dataset].get("rho_from", dataset)
             todo, problems = cells(campaign, scenario, [dataset])
             if problems:
-                print(f"{scenario},{dataset},,,,,{'; '.join(problems)}")
+                print(f"{scenario},{dataset},,,,,,{'; '.join(problems)}")
                 continue
             seconds = 0.0
-            runs = dnf = 0
+            runs = shared = dnf = 0
             notes = set()
+            spmf = campaign["datasets"][dataset]["kind"] == "spmf"
             for _, split, k, rho in todo:
                 cal = calibrated.get((source, rho))
                 if cal is None:
@@ -448,24 +501,41 @@ def estimate(args):
                     continue
                 if source != dataset:
                     notes.add(f"costed as {source}")
-                if k != 10 or "K100" not in split and campaign["datasets"][dataset]["kind"] == "spmf":
-                    notes.add("k or K costed as k=10, K=100")
-                if "new-" not in split and campaign["datasets"][dataset]["kind"] == "spmf":
-                    notes.add("protocol costed as new")
+                split_name = pathlib.PurePosixPath(split).name
                 for arm in arm_order(spec["arms"]):
-                    if arm in ("T1", "T1-EUCS"):
+                    key = (dataset, split, k, rho, arm)
+                    if key in seen:
+                        shared += 1
+                        continue
+                    seen.add(key)
+                    kind = "scratch" if arm in ("T1", "T1-EUCS") else "incremental"
+                    if kind == "scratch":
                         t = cal["scratch_chain_estimate_s"]
                     else:
                         t = cal["drop_aware_chain_ms"] / 1000.0 if cal["drop_aware_chain_ms"] else None
                     runs += 1
+                    if t is not None and by_k is not None:
+                        if k != 10:
+                            if k in by_k[kind]:
+                                t *= by_k[kind][k]
+                            else:
+                                notes.add(f"no factor for k={k}")
+                        if spmf and split_name != "new-K100":
+                            short = "-".join(split_name.split("-")[:2])
+                            if short in by_split[kind]:
+                                t *= by_split[kind][short]
+                            else:
+                                notes.add(f"no factor for {short}")
+                    elif by_k is None and (k != 10 or (spmf and split_name != "new-K100")):
+                        notes.add("k and split costed as the calibrated cell")
                     if t is None or t > timeout:
                         dnf += 1
                         seconds += timeout
                         continue
                     seconds += (repetitions_for(t) + 0.05) * t
             grand += seconds
-            print(f"{scenario},{dataset},{len(todo)},{runs},{dnf},{seconds / 3600:.2f},{'; '.join(sorted(notes))}")
-    print(f"total,,,,,{grand / 3600:.2f},")
+            print(f"{scenario},{dataset},{len(todo)},{runs},{shared},{dnf},{seconds / 3600:.2f},{'; '.join(sorted(notes))}")
+    print(f"total,,,,,,{grand / 3600:.2f},")
     return 0
 
 
@@ -497,6 +567,8 @@ def main(argv):
     e = sub.add_parser("estimate")
     e.add_argument("tree")
     e.add_argument("timing_dir")
+    e.add_argument("--trial-timing", default=None, help="timing records of a trial run, for the k and split factors")
+    e.add_argument("--trial-dataset", default="SIGN")
     args = parser.parse_args(argv[1:])
     if args.command in ("plan", "run", "status") and args.scenario not in load_campaign()["scenarios"]:
         sys.exit(f"refusing: unknown scenario '{args.scenario}'")

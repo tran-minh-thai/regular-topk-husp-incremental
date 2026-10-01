@@ -198,15 +198,23 @@ def measurement_tree_refusal(timing_parent, root):
     return None
 
 
-def new_record_dir(parent, stamp):
-    """parent/stamp, or parent/stamp-N when that exists; created here, never written into twice."""
-    target = parent / stamp
+def new_record_dirs(parents, stamp):
+    """parent/run_id for every parent, with one run id free under all of them: stamp, or stamp-N.
+
+    Created here and never written into twice. Runs started in the same second in different checkouts
+    can share a timing directory, so the id is chosen free under every parent before any is created.
+    """
+    run_id = stamp
     suffix = 1
-    while target.exists():
+    while any((parent / run_id).exists() for parent in parents):
         suffix += 1
-        target = parent / f"{stamp}-{suffix}"
-    target.mkdir(parents=True)
-    return target
+        run_id = f"{stamp}-{suffix}"
+    created = []
+    for parent in parents:
+        target = parent / run_id
+        target.mkdir(parents=True)  # raises if another run took the id in the meantime: never shared
+        created.append(target)
+    return created
 
 
 def relative_to_root(path, root):
@@ -266,15 +274,11 @@ def main():
     # The record directories exist before the command starts, so it can write its own files into
     # them. Two runs started in the same second used to share one directory, the second overwriting
     # the first without a word; a second run in the same second now gets a suffix.
-    target = new_record_dir(target_parent, started.strftime("%Y%m%dT%H%M%S"))
+    parents = [target_parent] + ([timing_parent] if timing_parent is not None else [])
+    created = new_record_dirs(parents, started.strftime("%Y%m%dT%H%M%S"))
+    target = created[0]
     stamp = target.name
-    timing_target = None
-    if timing_parent is not None:
-        timing_target = timing_parent / stamp
-        if timing_target.exists():
-            print(f"refusing to run: {timing_target} already exists", file=sys.stderr)
-            return 2
-        timing_target.mkdir(parents=True)
+    timing_target = created[1] if timing_parent is not None else None
     child_env = dict(os.environ, RUN_RECORD_DIR=str(target), RUN_ID=stamp)
     if timing_target is not None:
         child_env["RUN_TIMING_DIR"] = str(timing_target)

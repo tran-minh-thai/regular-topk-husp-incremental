@@ -1,0 +1,30 @@
+{
+  "run_id": "20261001T211422",
+  "note": "M09 dataset unit tests",
+  "command": [
+    "sh",
+    "-c",
+    "cd datasets && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest batching.test_batching test_export_numbers -v"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 1,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-01T21:14:22",
+  "git_commit": "c69378f14fb4c1c579ffffde23dd01fabd4755cc",
+  "git_tree": "clean (6 untracked result records)",
+  "compiled_classes_sha256": null,
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

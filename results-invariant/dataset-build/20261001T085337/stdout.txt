@@ -1,0 +1,16 @@
+COMPLETE_JOURNEY: sequences=2500 events=275539 rows=2576815 items=91905 events/sequence mean=110.22 median=78 max=1298
+weeks 0..102: 102 with events, 1 without
+drops: {"rows read": 2595732, "quantity <= 0": 14466, "sales value <= 0": 4451, "rows kept": 2576815}
+w0  increments  initial_sequences  initial_events
+  0         102                  0               0
+  1         101                 87             139
+  2         100                216             460
+  3          99                329             940
+  4          98                447            1483
+  5          97                584            2236
+  6          96                702            3091
+  7          95                834            4085
+  8          94                968            5168
+  9          93               1095            6371
+ 10          92               1234            7904
+ 11          91               1413            9718

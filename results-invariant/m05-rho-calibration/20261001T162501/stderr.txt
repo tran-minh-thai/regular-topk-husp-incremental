@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.LinkedHashMap.newNode(LinkedHashMap.java:281)
+	at java.base/java.util.HashMap.putVal(HashMap.java:649)
+	at java.base/java.util.HashMap.putMapEntries(HashMap.java:523)
+	at java.base/java.util.LinkedHashMap.<init>(LinkedHashMap.java:481)
+	at preprocessing.model.SequenceDatabase.<init>(SequenceDatabase.java:22)
+	at preprocessing.SequenceBuilder.merge(SequenceBuilder.java:79)
+	at experiments.BatchSource$1.next(BatchSource.java:96)
+	at checks.RegularityCalibration.main(RegularityCalibration.java:153)

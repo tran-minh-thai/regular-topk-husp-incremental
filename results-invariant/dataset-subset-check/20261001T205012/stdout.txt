@@ -1,0 +1,7 @@
+untampered copy: exit 0 (must be 0)
+CAUGHT row-changed: exit 1; ["C40: 1 sequence(s) differ from the whole database, first ['S26']", "C20 in C40: 1 sequence(s) differ or are missing, first ['S26']"]
+CAUGHT outside-order: exit 1; ['C20: 1 sequence(s) outside the first 6453 of the order, 1 missing', "C20: 1 sequence(s) differ from the whole database, first ['S99999']"]
+CAUGHT line-order: exit 1; ["C20: sequences are not in the whole database's order"]
+CAUGHT order-swapped: exit 1; ['rows do not ascend strictly by digest']
+CAUGHT extended: exit 1; ['C20: not an initial part of 4453 and 100 increments of 20 new sequences']
+faults caught: 5 of 5; untampered copy passes

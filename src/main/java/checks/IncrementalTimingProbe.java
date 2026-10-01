@@ -18,8 +18,9 @@ import java.util.List;
  * they are not to be quoted as performance results, which come from the
  * measurement machine with the experiment runner.
  *
- * Usage: IncrementalTimingProbe SPLIT_DIRECTORY k maxReg [full|peu]
- * full: co-occurrence, look-ahead bound, regularity pruning (default); peu: the same with the PEU bound.
+ * Usage: IncrementalTimingProbe SPLIT_DIRECTORY k maxReg [full|peu|baseline]
+ * full: co-occurrence, look-ahead bound, regularity pruning (default); peu: the same with the PEU bound;
+ * baseline: the PEU bound without co-occurrence values, which the update then does not maintain.
  */
 public final class IncrementalTimingProbe {
 
@@ -28,14 +29,15 @@ public final class IncrementalTimingProbe {
 
     public static void main(String[] args) throws Exception {
         if (args.length != 3 && args.length != 4) {
-            System.err.println("usage: IncrementalTimingProbe SPLIT_DIRECTORY k maxReg [full|peu]");
+            System.err.println("usage: IncrementalTimingProbe SPLIT_DIRECTORY k maxReg [full|peu|baseline]");
             System.exit(2);
         }
         Path dir = Paths.get(args[0]);
         int k = Integer.parseInt(args[1]);
         long maxReg = Long.parseLong(args[2]);
-        FastCoreConfig config = args.length == 4 && args[3].equals("peu")
-                ? new FastCoreConfig(true, FastCoreConfig.Bound.PEU, true) : FastCoreConfig.full();
+        String name = args.length == 4 ? args[3] : "full";
+        FastCoreConfig config = name.equals("peu") ? new FastCoreConfig(true, FastCoreConfig.Bound.PEU, true)
+                : name.equals("baseline") ? FastCoreConfig.baseline() : FastCoreConfig.full();
         SplitReplay replay = new SplitReplay(dir);
         SequenceDatabase db = replay.current();
         System.out.printf("PROBE split=%s increments=%d k=%d maxReg=%d config=[%s] java=%s%n", dir.getFileName(),

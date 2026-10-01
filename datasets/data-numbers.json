@@ -1,270 +1,511 @@
 {
  "generated_by": "datasets/export_numbers.py",
  "inputs": {
-  "manifests/BIBLE/new-K100.json": "8784fe27a3129b734146da7cb163bf7d9a3f6381969fff78e3c317122b2ff300",
-  "manifests/BMS1/new-K100.json": "c498004a03a98ddbf6acc8bce0511bd186064472ba674cde28706992cc7f9f9b",
-  "manifests/C8T1S5I8N5K/new-K100.json": "773fbc1b00b57f5b8f4f806cf0cb944fa552695e2acffd6211cd8d0a9ff29bb7",
-  "manifests/COMPLETE_JOURNEY/profile-week.json": "1b5a880fc84b771bf201bfe089d003d6fc991b6960392a687257a3c7731e005b",
-  "manifests/COMPLETE_JOURNEY/week-W11.json": "4caaf658df04e4a1accc799aa2db80739d685653288ea4506af1a222cf18de01",
-  "manifests/FIFA/new-K100.json": "ff6c444aa4c1c79078e4bcff9b438c9422c6e81635cc686f7944d76dc71d8d0d",
-  "manifests/KOSARAK10K/new-K100.json": "61c858a558c5eec5faa9681370dcae9f10251e32c8143405db9e8cd41c018114",
-  "manifests/LEVIATHAN/new-K100.json": "43fcfd8a21c08d4fb7b55921205ffda2fad18e4ec1f4febfc62da084430f2e75",
-  "manifests/ONLINE_RETAIL_II/week-W5.json": "8ab2fea3df189480cc7bc42fbf00ac779723a07202f8b951ab65f82c37ac2545",
-  "manifests/SIGN/new-K100.json": "d63cb7e99cce0e6ed2285940630d2a9fb87f17ba3844a1a11298895175582381",
-  "manifests/TAFENG/day-D19-c100.json": "5d01f4a585a1d5d54169fb8ce0fc1ceadaa7d16af2c01947ec8cd67821d055b0",
-  "manifests/TAFENG/day-D19-c20.json": "5e87a54a5519b4e95d2fb148a54459896e8a57d42cade54593cf541e27a871bf",
-  "manifests/TAFENG/day-D19-c40.json": "843fb080efb11e7164325d16f63398876deadfcb254659806653152de2ec59c3",
-  "manifests/TAFENG/day-D19-c60.json": "8482cabbd5b366d247250f0f184a96faf9dd532190b4c29007f25bc3dfa139e7",
-  "manifests/TAFENG/day-D19-c80.json": "d2650e22a79bde6d907b08c412a92fefeab7b11181fb2dac625f43043315b630",
-  "manifests/TAFENG/day-D19.json": "f2158c265f20b630b68224b07a30d0a61beaae871a66d8a8c5286b3ae41bc1fe"
+  "manifests/BIBLE/new-K100.json": "57dd43d912fe6402f6d223f3f2d72a37abff015e02eedf75c259ae5cd17196e4",
+  "manifests/BMS1/new-K100.json": "730c27ada068096640aff7d8161c77fe11bbc8d0d4207d138ad84e8aea25476c",
+  "manifests/C8T1S5I8N5K/new-K100.json": "a657eecd90ce8bf3375e1cd46bbb4c874c0375f184059312a31a6a4947fcb2cf",
+  "manifests/FIFA/new-K100.json": "ba4866b593f4d696c34e41e77e3dd92cd03f4092982d733d046af722ee22b8a9",
+  "manifests/KOSARAK10K/new-K100.json": "f54cab5f838226a86fc2aa5dd7d612249bd201621ae1b2ed458ad15e2e85b4b1",
+  "manifests/LEVIATHAN/new-K100.json": "6c31f0426b0f6103dcf1474b6492b88ee4e806f9616a244174d58b28165f8fd9",
+  "manifests/ONLINE_RETAIL_II_ALL/new-K100.json": "11431bc5199eb8de21bec3921f11728b0f66b5b9973645029216f56137c9ade7",
+  "manifests/SIGN/new-K100.json": "7542aba4156581d19770837746146f182e38fd9410512db2e1b0894464113a5e",
+  "manifests/TAFENG/new-K100.json": "654445d48f5ae8d198647514295c6565590b42dc067c79001e5657bfd68cb1b1",
+  "manifests/TAFENG_C20/new-K100.json": "d277efb61e47d5eb8248cd77ed8663e37fbd2be580c96a878d29874f170b93ca",
+  "manifests/TAFENG_C40/new-K100.json": "f9319268af3b43ccd95d197b733fd8d2139af25abd770f49f47a6e827dd72481",
+  "manifests/TAFENG_C60/new-K100.json": "c4771a5b4f43ef17b6f3af3df99c073204c0e71d9ce3c328606d6266860398d9",
+  "manifests/TAFENG_C80/new-K100.json": "028b3f5ed8ea37c3c3b08c2e714001f8c686769bd48538872d14c071efc25068"
  },
  "numbers": {
-  "spmf": {
+  "split": "new-K100",
+  "datasets": {
    "SIGN": {
-    "initial_sequences": 230,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 730,
+    "events": 37958,
+    "item_occurrences": 37958,
+    "utility": 1796483,
+    "events_per_sequence": {
+     "num": 37958,
+     "den": 730
+    },
+    "items_per_event": {
+     "num": 37958,
+     "den": 37958
+    },
+    "distinct_items": 267,
+    "initial_sequences": 230,
+    "initial_events": 11961,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 5,
+    "new_sequences_per_increment_max": 5,
+    "initial_share": {
+     "num": 230,
+     "den": 730
+    },
+    "merged_repeated_items": 0
    },
    "LEVIATHAN": {
-    "initial_sequences": 2834,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 5834,
+    "events": 197251,
+    "item_occurrences": 197251,
+    "utility": 10502159,
+    "events_per_sequence": {
+     "num": 197251,
+     "den": 5834
+    },
+    "items_per_event": {
+     "num": 197251,
+     "den": 197251
+    },
+    "distinct_items": 9025,
+    "initial_sequences": 2834,
+    "initial_events": 95410,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 30,
+    "new_sequences_per_increment_max": 30,
+    "initial_share": {
+     "num": 2834,
+     "den": 5834
+    },
+    "merged_repeated_items": 0
    },
    "FIFA": {
-    "initial_sequences": 10450,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 20450,
+    "events": 741092,
+    "item_occurrences": 741092,
+    "utility": 42781841,
+    "events_per_sequence": {
+     "num": 741092,
+     "den": 20450
+    },
+    "items_per_event": {
+     "num": 741092,
+     "den": 741092
+    },
+    "distinct_items": 2990,
+    "initial_sequences": 10450,
+    "initial_events": 383081,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 100,
+    "new_sequences_per_increment_max": 100,
+    "initial_share": {
+     "num": 10450,
+     "den": 20450
+    },
+    "merged_repeated_items": 0
    },
    "BIBLE": {
-    "initial_sequences": 21369,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 36369,
+    "events": 787066,
+    "item_occurrences": 787066,
+    "utility": 35550162,
+    "events_per_sequence": {
+     "num": 787066,
+     "den": 36369
+    },
+    "items_per_event": {
+     "num": 787066,
+     "den": 787066
+    },
+    "distinct_items": 13905,
+    "initial_sequences": 21369,
+    "initial_events": 459575,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 150,
+    "new_sequences_per_increment_max": 150,
+    "initial_share": {
+     "num": 21369,
+     "den": 36369
+    },
+    "merged_repeated_items": 0
    },
    "BMS1": {
-    "initial_sequences": 39601,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 59601,
+    "events": 149638,
+    "item_occurrences": 149638,
+    "utility": 7229030,
+    "events_per_sequence": {
+     "num": 149638,
+     "den": 59601
+    },
+    "items_per_event": {
+     "num": 149638,
+     "den": 149638
+    },
+    "distinct_items": 497,
+    "initial_sequences": 39601,
+    "initial_events": 95986,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 200,
+    "new_sequences_per_increment_max": 200,
+    "initial_share": {
+     "num": 39601,
+     "den": 59601
+    },
+    "merged_repeated_items": 0
    },
    "KOSARAK10K": {
-    "initial_sequences": 1000,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 10000,
+    "events": 81407,
+    "item_occurrences": 81407,
+    "utility": 3975957,
+    "events_per_sequence": {
+     "num": 81407,
+     "den": 10000
+    },
+    "items_per_event": {
+     "num": 81407,
+     "den": 81407
+    },
+    "distinct_items": 10094,
+    "initial_sequences": 1000,
+    "initial_events": 8580,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
+    "new_sequences_per_increment_min": 90,
+    "new_sequences_per_increment_max": 90,
+    "initial_share": {
+     "num": 1000,
+     "den": 10000
+    },
+    "merged_repeated_items": 0
    },
    "C8T1S5I8N5K": {
-    "initial_sequences": 27133,
+    "release": "v1.2.1-measured-quantity",
     "sequences": 47132,
+    "events": 111324,
+    "item_occurrences": 887332,
+    "utility": 47416411,
+    "events_per_sequence": {
+     "num": 111324,
+     "den": 47132
+    },
+    "items_per_event": {
+     "num": 887332,
+     "den": 111324
+    },
+    "distinct_items": 68240,
+    "initial_sequences": 27133,
+    "initial_events": 64197,
     "increments": 100,
-    "release": "v1.2.1-measured-quantity"
-   }
-  },
-  "real": {
-   "ONLINE_RETAIL_II": {
-    "period": "week",
-    "first_period": 0,
-    "last_initial_period": 5,
-    "initial_periods": 6,
-    "increments": 100,
-    "empty_increments": 1,
-    "empty_increment_indices": [
-     51
-    ],
-    "initial_sequences": 1018,
-    "initial_events": 1684,
-    "sequences": 5861,
-    "events": 36629
+    "new_sequences_per_increment_min": 199,
+    "new_sequences_per_increment_max": 200,
+    "initial_share": {
+     "num": 27133,
+     "den": 47132
+    },
+    "merged_repeated_items": 0
    },
-   "COMPLETE_JOURNEY": {
-    "period": "week",
-    "first_period": 1,
-    "last_initial_period": 11,
-    "initial_periods": 11,
-    "increments": 91,
-    "empty_increments": 0,
-    "empty_increment_indices": [],
-    "initial_sequences": 1413,
-    "initial_events": 9718,
-    "sequences": 2500,
-    "events": 275539,
-    "with_100_increments": {
-     "increments": 100,
-     "w0": 2,
-     "initial_periods": 2,
-     "initial_sequences": 216,
-     "initial_events": 460,
-     "event_share": {
-      "num": 460,
-      "den": 275539
-     }
-    }
+   "ONLINE_RETAIL_II_ALL": {
+    "release": "v1.2.1-measured-quantity",
+    "sequences": 4383,
+    "events": 23489,
+    "item_occurrences": 522303,
+    "utility": 29545643,
+    "events_per_sequence": {
+     "num": 23489,
+     "den": 4383
+    },
+    "items_per_event": {
+     "num": 522303,
+     "den": 23489
+    },
+    "distinct_items": 41431,
+    "initial_sequences": 383,
+    "initial_events": 2051,
+    "increments": 100,
+    "new_sequences_per_increment_min": 40,
+    "new_sequences_per_increment_max": 40,
+    "initial_share": {
+     "num": 383,
+     "den": 4383
+    },
+    "merged_repeated_items": 12676
    },
    "TAFENG": {
-    "period": "day",
-    "first_period": 0,
-    "last_initial_period": 19,
-    "initial_periods": 20,
-    "increments": 100,
-    "empty_increments": 0,
-    "empty_increment_indices": [],
-    "initial_sequences": 12416,
-    "initial_events": 20272,
+    "release": "hausp-ub-v2-tafeng",
     "sequences": 32266,
-    "events": 119578
-   }
-  },
-  "tafeng_subsets": {
-   "customers": 32266,
-   "initial_days": 20,
-   "levels": [
-    {
-     "percent": 20,
-     "sequences": 6453,
-     "initial_sequences": 2500,
-     "initial_events": 4131,
-     "events": 24188,
-     "utility": 21626954,
-     "increments": 100,
-     "empty_increments": 0,
-     "min_increment_events": 14,
-     "max_increment_events": 440,
-     "event_share": {
-      "num": 24188,
-      "den": 119578
-     },
-     "increment_share_min": {
-      "num": 213,
-      "den": 1213
-     },
-     "increment_share_max": {
-      "num": 27,
-      "den": 105
-     },
-     "increments_wholly_inside": 0
+    "events": 119578,
+    "item_occurrences": 817741,
+    "utility": 108290594,
+    "events_per_sequence": {
+     "num": 119578,
+     "den": 32266
     },
-    {
-     "percent": 40,
-     "sequences": 12906,
-     "initial_sequences": 5040,
-     "initial_events": 8288,
-     "events": 48724,
-     "utility": 43234381,
-     "increments": 100,
-     "empty_increments": 0,
-     "min_increment_events": 24,
-     "max_increment_events": 897,
-     "event_share": {
-      "num": 48724,
-      "den": 119578
-     },
-     "increment_share_min": {
-      "num": 24,
-      "den": 73
-     },
-     "increment_share_max": {
-      "num": 39,
-      "den": 81
-     },
-     "increments_wholly_inside": 0
-    },
-    {
-     "percent": 60,
-     "sequences": 19359,
-     "initial_sequences": 7491,
-     "initial_events": 12288,
-     "events": 72316,
-     "utility": 64806529,
-     "increments": 100,
-     "empty_increments": 0,
-     "min_increment_events": 37,
-     "max_increment_events": 1338,
-     "event_share": {
-      "num": 72316,
-      "den": 119578
-     },
-     "increment_share_min": {
-      "num": 37,
-      "den": 73
-     },
-     "increment_share_max": {
-      "num": 146,
-      "den": 222
-     },
-     "increments_wholly_inside": 0
-    },
-    {
-     "percent": 80,
-     "sequences": 25812,
-     "initial_sequences": 9948,
-     "initial_events": 16246,
-     "events": 95862,
-     "utility": 86286724,
-     "increments": 100,
-     "empty_increments": 0,
-     "min_increment_events": 55,
-     "max_increment_events": 1804,
-     "event_share": {
-      "num": 95862,
-      "den": 119578
-     },
-     "increment_share_min": {
-      "num": 55,
-      "den": 73
-     },
-     "increment_share_max": {
-      "num": 186,
-      "den": 222
-     },
-     "increments_wholly_inside": 0
-    },
-    {
-     "percent": 100,
-     "sequences": 32266,
-     "initial_sequences": 12416,
-     "initial_events": 20272,
-     "events": 119578,
-     "utility": 108290594,
-     "increments": 100,
-     "empty_increments": 0,
-     "min_increment_events": 73,
-     "max_increment_events": 2232,
-     "event_share": {
-      "num": 119578,
-      "den": 119578
-     },
-     "increment_share_min": {
-      "num": 673,
-      "den": 673
-     },
-     "increment_share_max": {
-      "num": 673,
-      "den": 673
-     },
-     "increments_wholly_inside": 100
-    }
-   ],
-   "line_order": {
-    "percent": 20,
-    "sequences": 6453,
-    "events": 28736,
-    "event_share": {
-     "num": 28736,
+    "items_per_event": {
+     "num": 817741,
      "den": 119578
     },
-    "increment_share_min": {
-     "num": 129,
-     "den": 660
+    "distinct_items": 23812,
+    "initial_sequences": 22266,
+    "initial_events": 88476,
+    "increments": 100,
+    "new_sequences_per_increment_min": 100,
+    "new_sequences_per_increment_max": 100,
+    "initial_share": {
+     "num": 22266,
+     "den": 32266
     },
-    "increment_share_max": {
-     "num": 73,
-     "den": 73
-    },
-    "increments_wholly_inside": 7
+    "merged_repeated_items": 0
    }
-  }
+  },
+  "tafeng_subsets": [
+   {
+    "release": "hausp-ub-v2-tafeng",
+    "sequences": 6453,
+    "events": 24188,
+    "item_occurrences": 165464,
+    "utility": 21626954,
+    "events_per_sequence": {
+     "num": 24188,
+     "den": 6453
+    },
+    "items_per_event": {
+     "num": 165464,
+     "den": 24188
+    },
+    "distinct_items": 17421,
+    "initial_sequences": 4453,
+    "initial_events": 17828,
+    "increments": 100,
+    "new_sequences_per_increment_min": 20,
+    "new_sequences_per_increment_max": 20,
+    "initial_share": {
+     "num": 4453,
+     "den": 6453
+    },
+    "merged_repeated_items": 0,
+    "percent": 20,
+    "rule": "the first 6453 customers ordered by the SHA-256 hex digest of their customer code, kept in the line order of the release; sequences as in TAFENG",
+    "sequence_share": {
+     "num": 6453,
+     "den": 32266
+    },
+    "event_share": {
+     "num": 24188,
+     "den": 119578
+    },
+    "days": {
+     "initial": [
+      0,
+      119
+     ],
+     "last_increment": [
+      109,
+      119
+     ],
+     "first_lines_initial": [
+      0,
+      119
+     ],
+     "first_lines_last_increment": [
+      3,
+      119
+     ],
+     "whole_initial": [
+      0,
+      119
+     ],
+     "whole_last_increment": [
+      7,
+      119
+     ],
+     "day_0": "2000-11-01"
+    }
+   },
+   {
+    "release": "hausp-ub-v2-tafeng",
+    "sequences": 12906,
+    "events": 48724,
+    "item_occurrences": 331036,
+    "utility": 43234381,
+    "events_per_sequence": {
+     "num": 48724,
+     "den": 12906
+    },
+    "items_per_event": {
+     "num": 331036,
+     "den": 48724
+    },
+    "distinct_items": 20617,
+    "initial_sequences": 8906,
+    "initial_events": 36038,
+    "increments": 100,
+    "new_sequences_per_increment_min": 40,
+    "new_sequences_per_increment_max": 40,
+    "initial_share": {
+     "num": 8906,
+     "den": 12906
+    },
+    "merged_repeated_items": 0,
+    "percent": 40,
+    "rule": "the first 12906 customers ordered by the SHA-256 hex digest of their customer code, kept in the line order of the release; sequences as in TAFENG",
+    "sequence_share": {
+     "num": 12906,
+     "den": 32266
+    },
+    "event_share": {
+     "num": 48724,
+     "den": 119578
+    },
+    "days": {
+     "initial": [
+      0,
+      119
+     ],
+     "last_increment": [
+      7,
+      119
+     ],
+     "first_lines_initial": [
+      0,
+      119
+     ],
+     "first_lines_last_increment": [
+      2,
+      118
+     ],
+     "whole_initial": [
+      0,
+      119
+     ],
+     "whole_last_increment": [
+      7,
+      119
+     ],
+     "day_0": "2000-11-01"
+    }
+   },
+   {
+    "release": "hausp-ub-v2-tafeng",
+    "sequences": 19359,
+    "events": 72316,
+    "item_occurrences": 491516,
+    "utility": 64806529,
+    "events_per_sequence": {
+     "num": 72316,
+     "den": 19359
+    },
+    "items_per_event": {
+     "num": 491516,
+     "den": 72316
+    },
+    "distinct_items": 22181,
+    "initial_sequences": 13359,
+    "initial_events": 53320,
+    "increments": 100,
+    "new_sequences_per_increment_min": 60,
+    "new_sequences_per_increment_max": 60,
+    "initial_share": {
+     "num": 13359,
+     "den": 19359
+    },
+    "merged_repeated_items": 0,
+    "percent": 60,
+    "rule": "the first 19359 customers ordered by the SHA-256 hex digest of their customer code, kept in the line order of the release; sequences as in TAFENG",
+    "sequence_share": {
+     "num": 19359,
+     "den": 32266
+    },
+    "event_share": {
+     "num": 72316,
+     "den": 119578
+    },
+    "days": {
+     "initial": [
+      0,
+      119
+     ],
+     "last_increment": [
+      7,
+      119
+     ],
+     "first_lines_initial": [
+      0,
+      119
+     ],
+     "first_lines_last_increment": [
+      1,
+      119
+     ],
+     "whole_initial": [
+      0,
+      119
+     ],
+     "whole_last_increment": [
+      7,
+      119
+     ],
+     "day_0": "2000-11-01"
+    }
+   },
+   {
+    "release": "hausp-ub-v2-tafeng",
+    "sequences": 25812,
+    "events": 95862,
+    "item_occurrences": 653026,
+    "utility": 86286724,
+    "events_per_sequence": {
+     "num": 95862,
+     "den": 25812
+    },
+    "items_per_event": {
+     "num": 653026,
+     "den": 95862
+    },
+    "distinct_items": 23145,
+    "initial_sequences": 17812,
+    "initial_events": 70954,
+    "increments": 100,
+    "new_sequences_per_increment_min": 80,
+    "new_sequences_per_increment_max": 80,
+    "initial_share": {
+     "num": 17812,
+     "den": 25812
+    },
+    "merged_repeated_items": 0,
+    "percent": 80,
+    "rule": "the first 25812 customers ordered by the SHA-256 hex digest of their customer code, kept in the line order of the release; sequences as in TAFENG",
+    "sequence_share": {
+     "num": 25812,
+     "den": 32266
+    },
+    "event_share": {
+     "num": 95862,
+     "den": 119578
+    },
+    "days": {
+     "initial": [
+      0,
+      119
+     ],
+     "last_increment": [
+      7,
+      119
+     ],
+     "first_lines_initial": [
+      0,
+      119
+     ],
+     "first_lines_last_increment": [
+      0,
+      119
+     ],
+     "whole_initial": [
+      0,
+      119
+     ],
+     "whole_last_increment": [
+      7,
+      119
+     ],
+     "day_0": "2000-11-01"
+    }
+   }
+  ]
  }
 }

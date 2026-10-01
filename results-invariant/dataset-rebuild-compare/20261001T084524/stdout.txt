@@ -1,0 +1,8 @@
+ok TAFENG day-D19-c20: 100 increments, part 0 = 2500 sequences, 4131 events -> TAFENG/day-D19-c20.json
+ok TAFENG day-D19-c40: 100 increments, part 0 = 5040 sequences, 8288 events -> TAFENG/day-D19-c40.json
+ok TAFENG day-D19-c60: 100 increments, part 0 = 7491 sequences, 12288 events -> TAFENG/day-D19-c60.json
+ok TAFENG day-D19-c80: 100 increments, part 0 = 9948 sequences, 16246 events -> TAFENG/day-D19-c80.json
+ok TAFENG day-D19-c100: 100 increments, part 0 = 12416 sequences, 20272 events -> TAFENG/day-D19-c100.json
+ok TAFENG day-D19: 100 increments, part 0 = 12416 sequences, 20272 events -> TAFENG/day-D19.json
+customer order identical
+manifests compared: 6, parts compared: 606, manifests built by another tool version: 1, differences: 0

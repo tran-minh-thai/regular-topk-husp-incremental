@@ -1,0 +1,17 @@
+== row-changed (data files changed: 1)
+  c20 in c40: 1 sequence(s) differ or are missing, first ['S347']
+  c40 in c60: 1 sequence(s) differ or are missing, first ['S347']
+caught (exit 1)
+== outside-order (data files changed: 1)
+  c20: 1 sequence(s) outside the first 6453 of the order, 1 missing
+  c20 in c40: 1 sequence(s) differ or are missing, first ['S99999']
+caught (exit 1)
+== part-hash (data files changed: 0)
+levels: 5, nesting pairs: 4, parts compared with the whole split: 101, failures: 1
+  c100 part 50 differs from day-D19
+caught (exit 1)
+== order-swapped (data files changed: 1)
+levels: 5, nesting pairs: 4, parts compared with the whole split: 101, failures: 1
+  rows do not ascend strictly by digest
+caught (exit 1)
+faults caught: 4 of 4

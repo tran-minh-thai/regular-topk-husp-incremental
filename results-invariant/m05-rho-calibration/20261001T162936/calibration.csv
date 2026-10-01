@@ -1,0 +1,4 @@
+dataset,split,increments,k,rho,chain_status,rounds_run,rounds_not_full,first_round_not_full,smallest_topk,k_th_utility_falls,round0_regularity_cuts,round0_irregular_items,round0_items,scratch_samples_finished,scratch_samples
+COMPLETE_JOURNEY,week-W11,91,10,30,DNF_TIME,78,13,0,1,0,42884,22054,22055,4,5
+COMPLETE_JOURNEY,week-W11,91,10,50,SKIPPED,,,,,,,,,,
+COMPLETE_JOURNEY,week-W11,91,10,100,SKIPPED,,,,,,,,,,

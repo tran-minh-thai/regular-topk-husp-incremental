@@ -1,0 +1,23 @@
+{
+  "run_id": "20261001T084007",
+  "note": "TAFENG day-D19 rebuilt from a clean tree and compared with the repository manifest",
+  "command": [
+    "sh",
+    "-c",
+    "export PYTHONDONTWRITEBYTECODE=1; set -e; python3 datasets/build_batches.py tafeng --release-dir '<home>/My Drive/Researching/Project_HUSPM/02_HAUSP_IAUUB/HAUSP_IAUUB_Code/datasets' --release-manifest '<home>/data-local/regular-topk-husp-incremental/sources/hausp-ub-v2-tafeng/MANIFEST.sha256' --release hausp-ub-v2-tafeng --source '<home>/My Drive/Researching/Project_HUSPM/11_Next_Basket_Recommendation/HAU-CL Code/datasets/ta-feng/ta_feng_all_months_merged.csv' --provenance 'Kaggle mirror chiranjivdas09/ta-feng-grocery-dataset (CC0), file ta_feng_all_months_merged.csv' --out '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/splits' --manifest-dir '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/manifests' --w0 19; mkdir -p '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/repo/TAFENG'; cp datasets/manifests/TAFENG/day-D19.json '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/repo/TAFENG/'; python3 datasets/compare_manifests.py '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/repo' '<home>/data-local/regular-topk-husp-incremental/rerun-tafeng/manifests'"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 9,
+  "exit_code": 0,
+  "started_at": "2026-10-01T08:40:07",
+  "git_commit": "f915d00af79ae59cbea885d0cc7d2d4f88019c87",
+  "git_tree": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

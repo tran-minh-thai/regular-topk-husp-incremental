@@ -1,0 +1,2 @@
+ok TAFENG day-D19: 100 increments, part 0 = 12416 sequences, 20272 events -> TAFENG/day-D19.json
+manifests compared: 1, parts compared: 101, manifests built by another tool version: 1, differences: 0

@@ -1,0 +1,25 @@
+{
+  "run_id": "20261001T120246",
+  "note": "per-round counter summary of the runs before the record reset, for comparison",
+  "command": [
+    "python3",
+    "tools/summarize_incremental_counters.py",
+    "results-invariant/m04-real-data-differential-final",
+    "results-invariant/m04-unchanged-sequence-strategies-final"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-01T12:02:46",
+  "git_commit": "62d0920d16ab9066ce7de3bd9c70fcb7d05f4b63",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

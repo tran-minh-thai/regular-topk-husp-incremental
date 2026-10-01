@@ -1,0 +1,32 @@
+old tree results-invariant/m04-real-data-differential-v2: 13 runs, build be67145710f6
+old tree results-invariant/m05-l2-m04-code: 1 runs, build be67145710f6
+new tree results-invariant/m05-l2-differential: 28 runs, build 359e620c893f
+  LEVIATHAN new-K100 k=10 maxReg=50 k'=10 mask=7 config=full: re-expanded parents old=17778 new=14422 change=-18.9%
+  only in the new trees: LEVIATHAN new-K100 k=10 maxReg=50 k'=10 mask=7 config=lookahead
+  SIGN ext-K100 k=10 maxReg=10 k'=10 mask=7 config=full: re-expanded parents old=1800 new=604 change=-66.4%
+  only in the new trees: SIGN ext-K100 k=10 maxReg=10 k'=10 mask=7 config=lookahead
+  SIGN ext-K100 k=50 maxReg=10 k'=50 mask=7 config=full: re-expanded parents old=2206 new=2114 change=-4.2%
+  only in the new trees: SIGN ext-K100 k=50 maxReg=10 k'=50 mask=7 config=lookahead
+  SIGN ext-K100 k=50 maxReg=20 k'=50 mask=7 config=full: re-expanded parents old=17865 new=6602 change=-63.0%
+  only in the new trees: SIGN ext-K100 k=50 maxReg=20 k'=50 mask=7 config=lookahead
+  SIGN mix-K100 k=10 maxReg=10 k'=10 mask=7 config=full: re-expanded parents old=2703 new=616 change=-77.2%
+  only in the new trees: SIGN mix-K100 k=10 maxReg=10 k'=10 mask=7 config=lookahead
+  SIGN mix-K100 k=50 maxReg=10 k'=50 mask=7 config=full: re-expanded parents old=3357 new=2988 change=-11.0%
+  only in the new trees: SIGN mix-K100 k=50 maxReg=10 k'=50 mask=7 config=lookahead
+  SIGN mix-K100 k=50 maxReg=20 k'=50 mask=7 config=full: re-expanded parents old=28988 new=10045 change=-65.3%
+  only in the new trees: SIGN mix-K100 k=50 maxReg=20 k'=50 mask=7 config=lookahead
+  SIGN new-K100 k=10 maxReg=10 k'=10 mask=7 config=full: re-expanded parents old=4306 new=2814 change=-34.6%
+  only in the new trees: SIGN new-K100 k=10 maxReg=10 k'=10 mask=7 config=lookahead
+  SIGN new-K100 k=50 maxReg=10 k'=50 mask=7 config=full: re-expanded parents old=4460 new=3137 change=-29.7%
+  only in the new trees: SIGN new-K100 k=50 maxReg=10 k'=50 mask=7 config=lookahead
+  SIGN new-K100 k=50 maxReg=20 k'=50 mask=7 config=full: re-expanded parents old=59469 new=32268 change=-45.7%
+  only in the new trees: SIGN new-K100 k=50 maxReg=20 k'=50 mask=7 config=lookahead
+  TAFENG day-D19-c20 k=10 maxReg=400 k'=10 mask=7 config=full: re-expanded parents old=3942 new=513 change=-87.0%
+  only in the new trees: TAFENG day-D19-c20 k=10 maxReg=400 k'=10 mask=7 config=lookahead
+  TAFENG day-D19-c20 k=10 maxReg=800 k'=10 mask=7 config=full: re-expanded parents old=11725 new=3204 change=-72.7%
+  only in the new trees: TAFENG day-D19-c20 k=10 maxReg=800 k'=10 mask=7 config=lookahead
+  TAFENG day-D19-c20 k=50 maxReg=400 k'=50 mask=7 config=full: re-expanded parents old=4718 new=1075 change=-77.2%
+  only in the new trees: TAFENG day-D19-c20 k=50 maxReg=400 k'=50 mask=7 config=lookahead
+  TAFENG day-D19-c20 k=50 maxReg=800 k'=50 mask=7 config=full: re-expanded parents old=19409 new=2410 change=-87.6%
+  only in the new trees: TAFENG day-D19-c20 k=50 maxReg=800 k'=50 mask=7 config=lookahead
+re-expansion comparison: 14 pairs

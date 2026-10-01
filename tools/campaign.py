@@ -14,10 +14,10 @@ Commands:
       paired timing records, and chooses three thresholds per dataset by the
       rule fixed below. With --write, stores them in campaign.json.
 
-  plan SCENARIO [--datasets A,B] [--k K,...]
+  plan SCENARIO [--datasets A,B] [--k K,...] [--substitute DATASET]
       Prints the runs of a scenario, and any split missing on disk.
 
-  run SCENARIO --invariant-into DIR --timing-into DIR [--datasets A,B] [--k K,...]
+  run SCENARIO --invariant-into DIR --timing-into DIR [--datasets A,B] [--k K,...] [--substitute DATASET]
       [--reps N|auto] [--timeout-seconds S] [--heap 8g] [--warmup-rounds N] [--force] [--dry-run]
       Runs them through tools/run_and_record.py. A run whose file already
       exists under DIR for the current commit is skipped (--force runs it
@@ -180,9 +180,17 @@ def levels_of(campaign, dataset, which):
     sys.exit(f"refusing: unknown threshold choice '{which}'")
 
 
-def cells(campaign, scenario, datasets_filter=None, k_filter=None):
-    """(dataset, split path, k, rho) of a scenario, in order; missing thresholds are reported, not skipped."""
-    spec = campaign["scenarios"][scenario]
+def cells(campaign, scenario, datasets_filter=None, k_filter=None, substitute=None):
+    """(dataset, split path, k, rho) of a scenario, in order; missing thresholds are reported, not skipped.
+
+    With substitute, the scenario runs on that one dataset instead of its own (a trial run); a scenario of
+    time-split datasets only then uses protocol new on a dataset split by protocol.
+    """
+    spec = dict(campaign["scenarios"][scenario])
+    if substitute:
+        spec["datasets"] = [substitute]
+        if campaign["datasets"][substitute]["kind"] == "spmf" and not set(spec["protocols"]) & {"new", "ext", "mix"}:
+            spec["protocols"] = ["new"]
     out, problems = [], []
     for dataset in spec["datasets"]:
         if datasets_filter and dataset not in datasets_filter:
@@ -235,7 +243,7 @@ def existing(tree, name, commit):
 def plan(args):
     campaign = load_campaign()
     root = pathlib.Path(os.path.expanduser(campaign["data_root"]))
-    todo, problems = cells(campaign, args.scenario, args.datasets, args.k)
+    todo, problems = cells(campaign, args.scenario, args.datasets, args.k, args.substitute)
     arms = arm_order(campaign["scenarios"][args.scenario]["arms"])
     for p in problems:
         print("PROBLEM:", p)
@@ -251,7 +259,7 @@ def plan(args):
 def run(args):
     campaign = load_campaign()
     root = pathlib.Path(os.path.expanduser(campaign["data_root"]))
-    todo, problems = cells(campaign, args.scenario, args.datasets, args.k)
+    todo, problems = cells(campaign, args.scenario, args.datasets, args.k, args.substitute)
     if problems:
         for p in problems:
             print("PROBLEM:", p)
@@ -391,6 +399,7 @@ def main(argv):
         p.add_argument("scenario")
         p.add_argument("--datasets", type=lambda v: v.split(","), default=None)
         p.add_argument("--k", type=lambda v: [int(x) for x in v.split(",")], default=None)
+        p.add_argument("--substitute", default=None, help="run the scenario on this dataset instead (a trial)")
         if name == "run":
             p.add_argument("--invariant-into", required=True)
             p.add_argument("--timing-into", required=True)

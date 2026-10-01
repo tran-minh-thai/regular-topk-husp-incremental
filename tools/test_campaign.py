@@ -98,6 +98,18 @@ class Cells(unittest.TestCase):
         self.assertEqual(1, len(problems))
         self.assertIn("M", problems[0])
 
+    def test_a_substituted_dataset_takes_the_scenario_over(self):
+        # The scenario S on A alone: protocols new and mix (time does not apply), 2 values of K, 2 of k, level 20.
+        cells, problems = campaign.cells(self.CAMPAIGN, "S", substitute="A")
+        self.assertEqual([], problems)
+        self.assertEqual(8, len(cells))
+        self.assertTrue(all(c[0] == "A" for c in cells))
+        # A scenario of time splits only, on a dataset split by protocol, runs protocol new.
+        timed = dict(self.CAMPAIGN, scenarios={"T": {"datasets": ["R"], "protocols": ["time"], "K": [100], "k": [10],
+                                                     "rho": "mid", "arms": ["T1"]}})
+        cells, _ = campaign.cells(timed, "T", substitute="A")
+        self.assertEqual([("A", "A/new-K100", 10, 20)], cells)
+
     def test_mining_from_scratch_runs_first(self):
         self.assertEqual(["T1", "T3", "T2a"], campaign.arm_order(["T3", "T1", "T2a"]))
         self.assertEqual(["T1", "T3"], campaign.arm_order(["T3"]))

@@ -109,17 +109,16 @@ INJECTIONS = [
     {
         "name": "unread-bound-without-unchanged-utility",
         "file": MINER,
-        "find": "                unread += db.seqUtility[s];",
-        "replace": "                unread += 0;",
+        "find": "                unchangedUtility += db.seqUtility[s];",
+        "replace": "                unchangedUtility += 0;",
         "expected_matches": 1,
         "what": "bounds a candidate over the unread sequences without counting their utility",
     },
     {
         "name": "record-bound-without-the-extension-check",
         "file": MINER,
-        "find": "            long unchangedBound = gainedInAnExtendedSequence(touchedPart)\n"
-                "                    ? unchangedUtility : Math.min(unchangedUtility, priorRecord);",
-        "replace": "            long unchangedBound = Math.min(unchangedUtility, priorRecord);",
+        "find": "            boolean recordUsable = !gainedInAnExtendedSequence(touchedPart);",
+        "replace": "            boolean recordUsable = true;",
         "expected_matches": 1,
         "what": "bounds the unread sequences by the previous record even when the candidate gained an occurrence "
                 "in an extended sequence, where a candidate irregular before can have become regular",
@@ -143,8 +142,8 @@ INJECTIONS = [
     {
         "name": "reexpansion-needs-strictly-more",
         "file": MINER,
-        "find": "            if (entry.getValue() >= cut()) {",
-        "replace": "            if (entry.getValue() > cut()) {",
+        "find": "            if (reset || entry.getValue() >= cut()) {",
+        "replace": "            if (reset || entry.getValue() > cut()) {",
         "expected_matches": 1,
         "what": "re-expands a parent only when its record is strictly above the cut, losing exact ties",
     },

@@ -1,0 +1,6 @@
+ok ONLINE_RETAIL_II_ALL new-K100: 100 increments, part 0 = 383 sequences, 2051 events -> ONLINE_RETAIL_II_ALL/new-K100.json
+ok TAFENG new-K100: 100 increments, part 0 = 22266 sequences, 88476 events -> TAFENG/new-K100.json
+ok TAFENG_C20 new-K100: 100 increments, part 0 = 4453 sequences, 19617 events -> TAFENG_C20/new-K100.json
+ok TAFENG_C40 new-K100: 100 increments, part 0 = 8906 sequences, 38924 events -> TAFENG_C40/new-K100.json
+ok TAFENG_C60 new-K100: 100 increments, part 0 = 13359 sequences, 54851 events -> TAFENG_C60/new-K100.json
+ok TAFENG_C80 new-K100: 100 increments, part 0 = 17812 sequences, 71185 events -> TAFENG_C80/new-K100.json

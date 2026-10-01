@@ -1,0 +1,24 @@
+injections attempted: 9
+  CAUGHT                   increment-extending-a-sequence-accepted
+      failed: BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused
+      failed: BatchSourceGrowthTest.anIncrementExtendingTheInitialPartIsRefused
+  CAUGHT                   only-the-initial-part-counts-as-earlier
+      failed: BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused
+  CAUGHT                   row-written-under-another-arm
+      failed: ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun
+      failed: ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine
+      failed: ExperimentRunnerTest.loadingABatchIsNotTimed
+  CAUGHT                   static-arm-run-with-another-configuration
+      failed: ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine
+  CAUGHT                   arm-defined-with-the-wrong-options
+      failed: ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine
+  CAUGHT                   top-k-compared-as-a-set
+      failed: ExperimentRunnerTest.theTopKIsComparedInRankingOrder
+  CAUGHT                   round-zero-left-out
+      failed: ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine
+  CAUGHT                   loading-timed-with-the-round
+      failed: ExperimentRunnerTest.loadingABatchIsNotTimed
+  CAUGHT                   mismatch-of-an-exact-arm-not-failing-the-run
+      failed: ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun
+      failed: ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine
+report: results-invariant/runner-fault-injection/20261001T202143/report.json

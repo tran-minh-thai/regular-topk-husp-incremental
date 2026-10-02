@@ -1,0 +1,47 @@
+differential tree: 24 runs, one build 4c37a2885c15, all trees clean
+agreement: rounds=2424 differing=0
+step A: rounds with a non-empty batch=2400 (empty batches skipped=0); above |LDB|*touched=787; above |LDB|*(2*touched+1)=0; largest visits/(|LDB|*(2*touched+1))=0.644
+unchanged-sequence strategies: 4 groups from 24 runs
+  ONLINE_RETAIL_II_ALL new-K100 k=10 maxReg=80: same thresholds and matches in every round, every mask=True
+    mask 47 always read the candidate                            unchanged visits=     598707 re-expanded=    574 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=  10718
+    mask 31 selector (default)                                   unchanged visits=     324305 re-expanded=   1986 selector re-expand=  1490 read=   139 a=    54274 b=   129808 strategy-2 candidates=  17896
+    mask 23 selector, strategy 2 off                             unchanged visits=    1826472 re-expanded=   5565 selector re-expand=  5039 read=   498 a=   685482 b=   989462 strategy-2 candidates=      0
+    mask 15 always re-expand                                     unchanged visits=     345748 re-expanded=   2082 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=  18013
+    mask  7 always re-expand, strategy 2 off (code before M10)   unchanged visits=    1932626 re-expanded=   5871 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    mask  6 strategies off                                       unchanged visits=    3022817 re-expanded=    490 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    strategies on (7) against off (6): reduction=36.1%
+    selector (31) against off (6): reduction=89.3%
+    selector against the better pure path (mask 15): 324305 against 345748
+  SIGN new-K100 k=50 maxReg=10: same thresholds and matches in every round, every mask=True
+    mask 47 always read the candidate                            unchanged visits=    1551157 re-expanded=    915 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=  15602
+    mask 31 selector (default)                                   unchanged visits=    1300682 re-expanded=   1765 selector re-expand=  1195 read=   813 a=   512554 b=  1242862 strategy-2 candidates=  15411
+    mask 23 selector, strategy 2 off                             unchanged visits=    2343232 re-expanded=   2424 selector re-expand=  1838 read=   909 a=   774801 b=  2471570 strategy-2 candidates=      0
+    mask 15 always re-expand                                     unchanged visits=    1596690 re-expanded=   2563 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=  15077
+    mask  7 always re-expand, strategy 2 off (code before M10)   unchanged visits=    2461028 re-expanded=   3137 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    mask  6 strategies off                                       unchanged visits=    7721792 re-expanded=    522 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    strategies on (7) against off (6): reduction=68.1%
+    selector (31) against off (6): reduction=83.2%
+    selector against the better pure path (mask 47): 1300682 against 1551157
+  TAFENG new-K100 k=10 maxReg=1000: same thresholds and matches in every round, every mask=True
+    mask 47 always read the candidate                            unchanged visits=    5939668 re-expanded=    864 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=   2205
+    mask 31 selector (default)                                   unchanged visits=   16705316 re-expanded=   1931 selector re-expand=   905 read=   979 a=  2286608 b=  1748841 strategy-2 candidates=   2252
+    mask 23 selector, strategy 2 off                             unchanged visits=   16945618 re-expanded=   2053 selector re-expand=   954 read=  1027 a=  2365130 b=  1821688 strategy-2 candidates=      0
+    mask 15 always re-expand                                     unchanged visits=   30618590 re-expanded=   3308 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=   2252
+    mask  7 always re-expand, strategy 2 off (code before M10)   unchanged visits=   30942804 re-expanded=   3491 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    mask  6 strategies off                                       unchanged visits=   34321499 re-expanded=    101 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    strategies on (7) against off (6): reduction=9.8%
+    selector (31) against off (6): reduction=51.3%
+    selector against the better pure path (mask 47): 16705316 against 5939668
+  TAFENG_C20 new-K100 k=10 maxReg=200: same thresholds and matches in every round, every mask=True
+    mask 47 always read the candidate                            unchanged visits=      69883 re-expanded=     26 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=    159
+    mask 31 selector (default)                                   unchanged visits=     207132 re-expanded=    261 selector re-expand=   109 read=    69 a=    83289 b=    52354 strategy-2 candidates=    159
+    mask 23 selector, strategy 2 off                             unchanged visits=     229820 re-expanded=    306 selector re-expand=   124 read=    76 a=    89019 b=    57320 strategy-2 candidates=      0
+    mask 15 always re-expand                                     unchanged visits=     431685 re-expanded=    382 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=    159
+    mask  7 always re-expand, strategy 2 off (code before M10)   unchanged visits=     459698 re-expanded=    437 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    mask  6 strategies off                                       unchanged visits=     220065 re-expanded=     12 selector re-expand=     0 read=     0 a=        0 b=        0 strategy-2 candidates=      0
+    strategies on (7) against off (6): reduction=-108.9%
+    selector (31) against off (6): reduction=5.9%
+    selector against the better pure path (mask 47): 207132 against 69883
+groups where the selector reads more unchanged sequences than the better pure path: 2
+  TAFENG k=10 maxReg=1000: selector 16705316 > mask 47 5939668
+  TAFENG_C20 k=10 maxReg=200: selector 207132 > mask 47 69883

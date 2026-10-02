@@ -546,6 +546,7 @@ public final class FastIncrementalMiner {
                 long before = roundTree.size();
                 expand(parent, fullProjection(parent), true);
                 stats.createdInStepD += roundTree.size() - before;
+                stats.createdByResetWithoutRecord += roundTree.size() - before;
             }
         }
         endRound(roundTree, roundRecords);

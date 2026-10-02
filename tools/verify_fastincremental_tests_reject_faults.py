@@ -31,6 +31,14 @@ TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,G
 
 INJECTIONS = [
     {
+        "name": "created-by-reset-without-record-not-counted",
+        "file": MINER,
+        "find": "                stats.createdByResetWithoutRecord += roundTree.size() - before;\n",
+        "replace": "",
+        "expected_matches": 1,
+        "what": "re-expands a parent without a record but never counts the nodes it creates",
+    },
+    {
         "name": "reset-without-record-not-counted",
         "file": MINER,
         "find": "                stats.resetParentsWithoutRecord++;\n",

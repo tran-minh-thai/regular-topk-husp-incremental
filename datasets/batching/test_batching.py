@@ -143,6 +143,25 @@ class RealDatabaseTableTest(unittest.TestCase):
             self.assertEqual({len(p) for p in parts[1:]}, {percent})
 
 
+class FirstPurchaseDaysTest(unittest.TestCase):
+
+    def test_quartiles_by_nearest_rank(self):
+        # N = 8: ranks ceil(2) = 2, ceil(4) = 4, ceil(6) = 6 -> values 2, 4, 6.
+        self.assertEqual(build.quartiles([8, 1, 7, 2, 6, 3, 5, 4]), {"customers": 8, "q1": 2, "median": 4, "q3": 6})
+        # N = 5: ranks ceil(1.25) = 2, ceil(2.5) = 3, ceil(3.75) = 4.
+        self.assertEqual(build.quartiles([50, 10, 40, 20, 30]), {"customers": 5, "q1": 20, "median": 30, "q3": 40})
+        self.assertEqual(build.quartiles([7]), {"customers": 1, "q1": 7, "median": 7, "q3": 7})
+        self.assertIsNone(build.quartiles([]))
+
+    def test_initial_part_and_increments_read_the_first_day_of_each_customer(self):
+        e = lambda t: Event(t, None, ((1, 1, 1),))  # noqa: E731
+        parts = [[("A", e(1)), ("A", e(2)), ("B", e(1))], [("C", e(1))], [("D", e(1)), ("D", e(2))]]
+        days = {"A": [3, 9], "B": [5], "C": [0, 4], "D": [8, 8]}
+        got = build.first_purchase_days(parts, days)
+        self.assertEqual(got["initial"], {"customers": 2, "q1": 3, "median": 3, "q3": 5})
+        self.assertEqual(got["increments"], {"customers": 2, "q1": 0, "median": 0, "q3": 8})
+
+
 class WeeklySplitTest(unittest.TestCase):
 
     def test_weeks_go_to_their_increment_and_empty_weeks_stay(self):

@@ -312,6 +312,8 @@
         "T3-full-reexpansion",
         "T3-no-ldb-ndb",
         "T3-no-reset",
+        "T3-always-reexpand",
+        "T3-no-strategy-2",
         "T3-no-pair-filter",
         "T3-no-parent-filter",
         "T3-lookahead",

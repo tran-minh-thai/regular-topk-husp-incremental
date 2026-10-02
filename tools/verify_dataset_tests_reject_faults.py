@@ -36,6 +36,22 @@ EXPORT = "datasets/export_numbers.py"
 
 INJECTIONS = [
     {
+        "name": "quartile-rank-floored",
+        "file": "datasets/batching/build.py",
+        "find": "    pick = lambda num, den: v[max(0, -(-num * n // den) - 1)]",
+        "replace": "    pick = lambda num, den: v[max(0, num * n // den)]",
+        "expected_matches": 1,
+        "what": "takes the value at rank floor(p * N) + 1 instead of ceil(p * N)",
+    },
+    {
+        "name": "first-purchase-read-from-the-last-day",
+        "file": "datasets/batching/build.py",
+        "find": "            \"increments\": quartiles(days[c][0] for c in increments)}",
+        "replace": "            \"increments\": quartiles(days[c][-1] for c in increments)}",
+        "expected_matches": 1,
+        "what": "reads the day of a customer's last event for the increments instead of its first",
+    },
+    {
         "name": "extended-split-exported",
         "file": EXPORT,
         "find": '    if any(p["extended_sequences"] for p in parts):',

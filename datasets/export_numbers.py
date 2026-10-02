@@ -78,7 +78,7 @@ def subsets(inputs, whole):
         d.update({"percent": m["subset"]["percent"], "rule": m["subset"]["rule"],
                   "sequence_share": ratio(m["totals"]["sequences"], whole["totals"]["sequences"]),
                   "event_share": ratio(m["totals"]["events"], whole["totals"]["events"]),
-                  "days": m["days"]})
+                  "days": m["days"], "first_purchase_days": m["first_purchase_days"]})
         levels.append(d)
     return levels
 

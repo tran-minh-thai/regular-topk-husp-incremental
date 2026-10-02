@@ -230,6 +230,29 @@ def day_range(rows, days):
     return [min(held), max(held)] if held else None
 
 
+QUARTILE_RULE = ("nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, "
+                 "3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is "
+                 "the first date of the log")
+
+
+def quartiles(values):
+    """Q1, median and Q3 of the values by the nearest-rank rule, with their count."""
+    v = sorted(values)
+    if not v:
+        return None
+    n = len(v)
+    pick = lambda num, den: v[max(0, -(-num * n // den) - 1)]  # noqa: E731  rank ceil(num/den * n)
+    return {"customers": n, "q1": pick(1, 4), "median": pick(1, 2), "q3": pick(3, 4)}
+
+
+def first_purchase_days(parts, days):
+    """Quartiles of the first-purchase day of the customers of the initial part and of all increments."""
+    first = lambda rows: {c for c, _ in rows}  # noqa: E731
+    increments = set().union(*(first(p) for p in parts[1:]))
+    return {"initial": quartiles(days[c][0] for c in first(parts[0])),
+            "increments": quartiles(days[c][0] for c in increments)}
+
+
 def build_tafeng_subsets(a, out_root):
     """The Ta-Feng subsets: sequences as in the release (and as in TAFENG/new-K100), customers chosen
     by the hash order of their code, kept in release line order, split by new sequences."""
@@ -272,15 +295,20 @@ def build_tafeng_subsets(a, out_root):
                   "whole_initial": day_range(whole_parts[0], days),
                   "whole_last_increment": day_range(whole_parts[-1], days),
                   "day_0": dated_drops["day 0"]}
+        first_days = {"rule": QUARTILE_RULE, "day_0": dated_drops["day 0"],
+                      "hash": first_purchase_days(parts, days), "first_lines": first_purchase_days(by_lines, days),
+                      "whole": first_purchase_days(whole_parts, days)}
         extra = {"subset": {"percent": percent, "sequences": n, "of": len(database),
                             "rule": f"the first {n} customers ordered by the SHA-256 hex digest of their customer "
                                     "code, kept in the line order of the release; sequences as in TAFENG",
                             "order_file": order_file},
-                 "days": ranges}
+                 "days": ranges, "first_purchase_days": first_days}
         ok &= emit_split(name, subset, parts, "new", 100, initial, out_root,
                          dict(source, full=write_full(name, subset, out_root)), drops,
                          manifest_root=pathlib.Path(a.manifest_dir), extra=extra)
-        print(f"  {name} days: initial {ranges['initial']}, last increment {ranges['last_increment']}")
+        print(f"  {name} days: initial {ranges['initial']}, last increment {ranges['last_increment']}; first purchase "
+              f"of the increments, median: hash {first_days['hash']['increments']['median']}, first lines "
+              f"{first_days['first_lines']['increments']['median']}, whole {first_days['whole']['increments']['median']}")
     return 0 if ok else 1
 
 

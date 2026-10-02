@@ -30,8 +30,8 @@ import java.util.List;
  * full: look-ahead bound with co-occurrence values; baseline: PEU, no co-occurrence values;
  * lookahead: look-ahead bound, no co-occurrence values.
  * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences, 8: strategy 2,
- * 16: the cost selector (default 31; 7 is the code before both, which re-expands every parent whose record
- * no longer cuts).
+ * 16: the cost selector, 32: NO record reset, so a candidate the record no longer cuts is always read (default 31;
+ * 7 is the code before strategy 2 and the selector, which re-expands every parent whose record no longer cuts).
  */
 public final class IncrementalAgainstScratch {
 
@@ -72,7 +72,7 @@ public final class IncrementalAgainstScratch {
         int mask = args.length > 4 ? Integer.parseInt(args[4]) : 31;
         FastCoreConfig config = configNamed(args.length > 5 ? args[5] : "full");
         FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0,
-                (mask & 4) != 0, true, true, (mask & 8) != 0, (mask & 16) != 0);
+                (mask & 4) != 0, (mask & 32) == 0, true, (mask & 8) != 0, (mask & 16) != 0);
 
         SplitReplay replay = new SplitReplay(dir);
         SequenceDatabase db = replay.current();

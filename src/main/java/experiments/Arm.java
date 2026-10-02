@@ -34,6 +34,14 @@ public enum Arm {
     T3_NO_PARENT_FILTER("T3-no-parent-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             new FastIncrementalMiner.Options(true, true, false, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
+    /** T3 without the cost selector: a parent whose record no longer cuts is always re-expanded. */
+    T3_ALWAYS_REEXPAND("T3-always-reexpand", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, true, true, false), FastIncrementalMiner.Update.DROP_AWARE,
+            1.0, true),
+    /** T3 without strategy 2: a node without a record has its new children bounded on the unchanged sequences. */
+    T3_NO_STRATEGY_2("T3-no-strategy-2", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE,
+            1.0, true),
     T3_LOOKAHEAD("T3-lookahead", Kind.INCREMENTAL, new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 that mines from scratch any round whose batch touches more than a set fraction of the sequences. */

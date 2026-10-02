@@ -11,8 +11,14 @@ Three numbers are read straight from the records, so none is copied by hand:
   obeys: the root reads LDB once, and every touched node reads it twice, once
   to rebuild its projection and once to find its touched children). |LDB| is
   read from the manifest of the split, not from the run;
-* unchanged-sequence visits with the unchanged-sequence strategies on (option
-  mask 7) and off (mask 6), paired by dataset, split, k and regularity threshold.
+* unchanged-sequence visits under every option mask present, grouped by dataset,
+  split, k and regularity threshold: the strategies on and off (masks 7 and 6,
+  the code before strategy 2 and the cost selector), and since then the selector
+  (31), the selector without strategy 2 (23), always re-expanding (15) and always
+  reading the candidate (47). Every mask of a group must report the same
+  thresholds and match mining from scratch in every round. The selector is
+  compared with the better of the two pure paths (15, 47), and a group where it
+  reads more unchanged sequences than that one is listed.
 
 The records must come from one build: every run must carry the same hash of the
 compiled classes and a clean tree (clean code; result records of earlier runs
@@ -78,13 +84,30 @@ def load_runs(tree):
             "k": args[1],
             "max_reg": args[2],
             "k_prime": args[3] if len(args) > 3 else args[1],
-            "mask": args[4] if len(args) > 4 else "7",
+            "mask": args[4] if len(args) > 4 else default_mask(d),
             "config": args[5] if len(args) > 5 else "full",
             "rounds": rounds,
         })
     if not runs:
         sys.exit(f"refusing: {shown(tree)} holds no run")
     return runs
+
+
+def default_mask(d):
+    """The mask of a run that gave none: 7 before strategy 2 and the selector existed; after, refused."""
+    first = (d / "stdout.txt").read_text().splitlines()[:3]
+    if any("costSelector=" in line for line in first):
+        sys.exit(f"refusing: {shown(d)} gives no option mask, and the default is no longer 7; give it explicitly")
+    return "7"
+
+
+MODES = {"31": "selector (default)", "23": "selector, strategy 2 off", "15": "always re-expand",
+         "47": "always read the candidate", "7": "always re-expand, strategy 2 off (code before M10)",
+         "6": "strategies off"}
+
+
+def total(run, field):
+    return sum(int(kv[field]) for kv in run["rounds"] if kv["round"] != "0" and field in kv)
 
 
 def check_one_build(runs):
@@ -191,18 +214,43 @@ def main(argv):
         groups = {}
         for r in strat_runs:
             key = (r["dataset"], r["split"], r["k"], r["max_reg"])
+            if r["mask"] in groups.get(key, {}):
+                continue  # a repeated run of the same mask: the first one is read
             groups.setdefault(key, {})[r["mask"]] = r
-        print(f"unchanged-sequence strategies: {len(groups)} pairs from {len(strat_runs)} runs")
+        print(f"unchanged-sequence strategies: {len(groups)} groups from {len(strat_runs)} runs")
+        worse = []
         for key, by_mask in sorted(groups.items()):
-            if set(by_mask) != {"6", "7"}:
-                sys.exit(f"refusing: {key} has masks {sorted(by_mask)}, needs 6 and 7")
-            on, off = (sum(int(kv["ndbVisits"]) for kv in by_mask[m]["rounds"] if kv["round"] != "0")
-                       for m in ("7", "6"))
-            same = len(by_mask["7"]["rounds"]) == len(by_mask["6"]["rounds"]) and all(a.get("theta") == b.get("theta") and a.get("match") == b.get("match") == "true"
-                       for a, b in zip(by_mask["7"]["rounds"], by_mask["6"]["rounds"]))
-            print(f"  {key[0]} {key[1]} k={key[2]} maxReg={key[3]}: unchanged visits on={on} off={off} "
-                  f"reduction={(1 - on / off) * 100:.1f}% same thresholds and matches in every round={same}")
+            if len(by_mask) < 2:
+                sys.exit(f"refusing: {key} has only mask {sorted(by_mask)}")
+            reference = next(iter(by_mask.values()))
+            same = all(len(r["rounds"]) == len(reference["rounds"]) and all(
+                a.get("theta") == b.get("theta") and a.get("match") == b.get("match") == "true"
+                for a, b in zip(r["rounds"], reference["rounds"])) for r in by_mask.values())
+            print(f"  {key[0]} {key[1]} k={key[2]} maxReg={key[3]}: same thresholds and matches in every round, every "
+                  f"mask={same}")
             failures += not same
+            for m in sorted(by_mask, key=int, reverse=True):
+                r = by_mask[m]
+                print(f"    mask {m:>2} {MODES.get(m, ''):<52} unchanged visits={total(r, 'ndbVisits'):>11} "
+                      f"re-expanded={total(r, 'reexpanded'):>7} selector re-expand={total(r, 'selectorReexpand'):>6} "
+                      f"read={total(r, 'selectorPerCandidate'):>6} a={total(r, 'selectorA'):>9} "
+                      f"b={total(r, 'selectorB'):>9} strategy-2 candidates={total(r, 'strategy2Candidates'):>7}")
+            if {"6", "7"} <= set(by_mask):
+                on, off = total(by_mask["7"], "ndbVisits"), total(by_mask["6"], "ndbVisits")
+                print(f"    strategies on (7) against off (6): reduction={(1 - on / off) * 100:.1f}%")
+            if {"31", "6"} <= set(by_mask):
+                on, off = total(by_mask["31"], "ndbVisits"), total(by_mask["6"], "ndbVisits")
+                print(f"    selector (31) against off (6): reduction={(1 - on / off) * 100:.1f}%")
+            if {"31", "15", "47"} <= set(by_mask):
+                pure = {m: total(by_mask[m], "ndbVisits") for m in ("15", "47")}
+                best = min(pure, key=pure.get)
+                selector = total(by_mask["31"], "ndbVisits")
+                print(f"    selector against the better pure path (mask {best}): {selector} against {pure[best]}")
+                if selector > pure[best]:
+                    worse.append(f"{key[0]} k={key[2]} maxReg={key[3]}: selector {selector} > mask {best} {pure[best]}")
+        print(f"groups where the selector reads more unchanged sequences than the better pure path: {len(worse)}")
+        for w in worse:
+            print("  " + w)
     return 1 if failures else 0
 
 

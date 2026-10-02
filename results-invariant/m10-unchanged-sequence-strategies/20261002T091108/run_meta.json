@@ -1,0 +1,38 @@
+{
+  "run_id": "20261002T091108",
+  "note": "TAFENG_C20 new-K100 k=10 maxReg=200: unchanged-sequence visits with option mask 7 (M10)",
+  "command": [
+    "java",
+    "-Xmx6g",
+    "-cp",
+    "target/classes",
+    "checks.IncrementalAgainstScratch",
+    "<home>/data-local/regular-topk-husp-incremental/splits/TAFENG_C20/new-K100",
+    "10",
+    "200",
+    "10",
+    "7"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-02T09:11:08",
+  "git_commit": "53035f5ea27048e03fa073a64c7ea8cf0400a23b",
+  "git_tree": "clean (57 untracked result records)",
+  "compiled_classes_sha256": "4c37a2885c15e5e153bc0cd69d267773d0211552fd2edd9d9a7da3d7416d6188",
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (66 untracked result records)"
+}

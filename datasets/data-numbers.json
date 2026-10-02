@@ -10,10 +10,10 @@
   "manifests/ONLINE_RETAIL_II_ALL/new-K100.json": "11431bc5199eb8de21bec3921f11728b0f66b5b9973645029216f56137c9ade7",
   "manifests/SIGN/new-K100.json": "7542aba4156581d19770837746146f182e38fd9410512db2e1b0894464113a5e",
   "manifests/TAFENG/new-K100.json": "654445d48f5ae8d198647514295c6565590b42dc067c79001e5657bfd68cb1b1",
-  "manifests/TAFENG_C20/new-K100.json": "d277efb61e47d5eb8248cd77ed8663e37fbd2be580c96a878d29874f170b93ca",
-  "manifests/TAFENG_C40/new-K100.json": "f9319268af3b43ccd95d197b733fd8d2139af25abd770f49f47a6e827dd72481",
-  "manifests/TAFENG_C60/new-K100.json": "c4771a5b4f43ef17b6f3af3df99c073204c0e71d9ce3c328606d6266860398d9",
-  "manifests/TAFENG_C80/new-K100.json": "028b3f5ed8ea37c3c3b08c2e714001f8c686769bd48538872d14c071efc25068"
+  "manifests/TAFENG_C20/new-K100.json": "4e84f83d78022f5c8ccc8e636fabea798390a463f9eb49d8a46ed6085260b6f3",
+  "manifests/TAFENG_C40/new-K100.json": "3ee5f83f9c6ebf441eff65447fa9e30ed97db5516090ac8bc6757e83f76390e2",
+  "manifests/TAFENG_C60/new-K100.json": "1d33377e0389e4d83780d72f4d673108d4ca825c623808aef5ae76f23dc94982",
+  "manifests/TAFENG_C80/new-K100.json": "ee7cd9ea5294a9fb481a8a0a4bc073255f60b2c46772109b0f0b16d6a9b4d726"
  },
  "numbers": {
   "split": "new-K100",
@@ -315,6 +315,52 @@
       119
      ],
      "day_0": "2000-11-01"
+    },
+    "first_purchase_days": {
+     "rule": "nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, 3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is the first date of the log",
+     "day_0": "2000-11-01",
+     "hash": {
+      "initial": {
+       "customers": 4453,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 2000,
+       "q1": 11,
+       "median": 31,
+       "q3": 71
+      }
+     },
+     "first_lines": {
+      "initial": {
+       "customers": 4453,
+       "q1": 9,
+       "median": 26,
+       "q3": 60
+      },
+      "increments": {
+       "customers": 2000,
+       "q1": 8,
+       "median": 25,
+       "q3": 61
+      }
+     },
+     "whole": {
+      "initial": {
+       "customers": 22266,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 10000,
+       "q1": 12,
+       "median": 32,
+       "q3": 73
+      }
+     }
     }
    },
    {
@@ -378,6 +424,52 @@
       119
      ],
      "day_0": "2000-11-01"
+    },
+    "first_purchase_days": {
+     "rule": "nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, 3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is the first date of the log",
+     "day_0": "2000-11-01",
+     "hash": {
+      "initial": {
+       "customers": 8906,
+       "q1": 10,
+       "median": 25,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 4000,
+       "q1": 11,
+       "median": 31,
+       "q3": 72
+      }
+     },
+     "first_lines": {
+      "initial": {
+       "customers": 8906,
+       "q1": 9,
+       "median": 25,
+       "q3": 60
+      },
+      "increments": {
+       "customers": 4000,
+       "q1": 11,
+       "median": 28,
+       "q3": 65
+      }
+     },
+     "whole": {
+      "initial": {
+       "customers": 22266,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 10000,
+       "q1": 12,
+       "median": 32,
+       "q3": 73
+      }
+     }
     }
    },
    {
@@ -441,6 +533,52 @@
       119
      ],
      "day_0": "2000-11-01"
+    },
+    "first_purchase_days": {
+     "rule": "nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, 3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is the first date of the log",
+     "day_0": "2000-11-01",
+     "hash": {
+      "initial": {
+       "customers": 13359,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 6000,
+       "q1": 11,
+       "median": 31,
+       "q3": 73
+      }
+     },
+     "first_lines": {
+      "initial": {
+       "customers": 13359,
+       "q1": 9,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 6000,
+       "q1": 10,
+       "median": 25,
+       "q3": 61
+      }
+     },
+     "whole": {
+      "initial": {
+       "customers": 22266,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 10000,
+       "q1": 12,
+       "median": 32,
+       "q3": 73
+      }
+     }
     }
    },
    {
@@ -504,6 +642,52 @@
       119
      ],
      "day_0": "2000-11-01"
+    },
+    "first_purchase_days": {
+     "rule": "nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, 3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is the first date of the log",
+     "day_0": "2000-11-01",
+     "hash": {
+      "initial": {
+       "customers": 17812,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 8000,
+       "q1": 12,
+       "median": 31,
+       "q3": 73
+      }
+     },
+     "first_lines": {
+      "initial": {
+       "customers": 17812,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 8000,
+       "q1": 11,
+       "median": 28,
+       "q3": 61
+      }
+     },
+     "whole": {
+      "initial": {
+       "customers": 22266,
+       "q1": 10,
+       "median": 26,
+       "q3": 61
+      },
+      "increments": {
+       "customers": 10000,
+       "q1": 12,
+       "median": 32,
+       "q3": 73
+      }
+     }
     }
    }
   ]

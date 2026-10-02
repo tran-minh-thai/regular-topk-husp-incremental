@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/TAFENG_C20/new-K100, --dataset, TAFENG_C20, --k, 10, --rho, 200, --arm, T3-lookahead, --reps, 1, --no-timing, --reference, <repository root>/results-invariant/m09-regularity-gain-check/20261002T081537/TAFENG_C20__new-K100__k10__rho200__T1.csv]
+cell: TAFENG_C20__new-K100__k10__rho200__T3-lookahead.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=2 repetitions=1 warmupRounds=0

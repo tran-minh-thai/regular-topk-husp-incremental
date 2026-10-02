@@ -1,0 +1,4 @@
+R (new-K100, K=4):
+  rho=   100: PASS -- passes; irregular items in the initial part 1/5; k-th utility falls 0; scratch chain estimate 0.1 s [record 20260101T000001]
+  rho=   200: PASS -- passes; irregular items in the initial part 1/5; k-th utility falls 0; scratch chain estimate 0.1 s [record 20260101T000002]
+  levels: [100, 200]  ONLY 2 LEVEL(S)

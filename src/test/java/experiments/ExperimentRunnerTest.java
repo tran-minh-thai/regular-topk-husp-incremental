@@ -137,7 +137,7 @@ class ExperimentRunnerTest {
                     FastCoreConfig config = arm == Arm.T3_LOOKAHEAD
                             ? new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true)
                             : new FastCoreConfig(false, FastCoreConfig.Bound.PEU, true);
-                    boolean[] o = {true, true, true, true, true};
+                    boolean[] o = {true, true, true, true, true, true, true};
                     FastIncrementalMiner.Update update = FastIncrementalMiner.Update.DROP_AWARE;
                     int kPrime = k;
                     switch (arm) {
@@ -148,13 +148,15 @@ class ExperimentRunnerTest {
                         case T3_NO_PARENT_FILTER: o[2] = false; break;
                         case T3_NO_RESET: o[3] = false; break;
                         case T3_FULL_REEXPANSION: o[4] = false; break;
+                        case T3_NO_STRATEGY_2: o[5] = false; break;
+                        case T3_ALWAYS_REEXPAND: o[6] = false; break;
                         case T3_KPRIME_1_5K: kPrime = (int) Math.ceil(1.5 * k); break;
                         case T3_KPRIME_2K: kPrime = 2 * k; break;
                         default: break;
                     }
                     if (r == 0) {
                         inc = new FastIncrementalMiner(db, k, rho, kPrime, config,
-                                new FastIncrementalMiner.Options(o[0], o[1], o[2], o[3], o[4]), update, 0L, 0L);
+                                new FastIncrementalMiner.Options(o[0], o[1], o[2], o[3], o[4], o[5], o[6]), update, 0L, 0L);
                         if (arm == Arm.T3_HYBRID) {
                             inc.setRemineAboveTouchedFraction(HYBRID_THRESHOLD);
                         }

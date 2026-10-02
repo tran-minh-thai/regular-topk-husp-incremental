@@ -183,20 +183,31 @@ class FastIncrementalDifferentialTest {
         int k = 1 + rnd.nextInt(3);
         long maxReg = 2 + rnd.nextInt(4);
         FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
-        FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
-        FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, config, opts);
-        long reexpanded = 0;
+        // The options the case was found with: five switches drawn from 32, before strategy 2 and the cost
+        // selector existed (both off). Drawn the same way so the chain below is the same.
+        int mask = rnd.nextInt(32);
+        List<SequenceDatabase> chain = new ArrayList<>(List.of(db));
         for (int round = 1; round <= 2; round++) {
-            SequenceDatabase grown = growWithUnitUtilities(rnd, db, maxItem);
-            miner.update(grown);
-            reexpanded += miner.statistics().reexpandedParents();
-            assertEquals(FastCoreTestSupport.ranked(new FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull()),
-                    FastCoreTestSupport.ranked(miner.result()), "round " + round);
-            db = grown;
+            chain.add(growWithUnitUtilities(rnd, chain.get(round - 1), maxItem));
         }
-        assertEquals("[[5]=5.0, [1][5]=4.0]", FastCoreTestSupport.ranked(miner.result()).toString(),
-                "the case this test was built for is no longer the one generated");
-        assertTrue(reexpanded > 0, "no re-expansion happened, so the case does not test it");
+        for (boolean newer : new boolean[] {false, true}) {
+            FastIncrementalMiner.Options opts = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0,
+                    (mask & 4) != 0, (mask & 8) != 0, (mask & 16) != 0, newer, newer);
+            FastIncrementalMiner miner = new FastIncrementalMiner(chain.get(0), k, maxReg, k, config, opts);
+            long reexpanded = 0;
+            for (int round = 1; round <= 2; round++) {
+                miner.update(chain.get(round));
+                reexpanded += miner.statistics().reexpandedParents();
+                assertEquals(FastCoreTestSupport.ranked(new FastTopKMiner(chain.get(round), k, maxReg,
+                        FastCoreConfig.baseline()).mineFull()), FastCoreTestSupport.ranked(miner.result()),
+                        "round " + round + ", " + opts);
+            }
+            assertEquals("[[5]=5.0, [1][5]=4.0]", FastCoreTestSupport.ranked(miner.result()).toString(),
+                    "the case this test was built for is no longer the one generated");
+            if (!newer) {
+                assertTrue(reexpanded > 0, "no re-expansion happened, so the case does not test it");
+            }
+        }
     }
 
     /** One growth round of extensions and new customers in which every unit is worth 1. */

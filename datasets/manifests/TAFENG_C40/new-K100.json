@@ -75,6 +75,52 @@
   ],
   "day_0": "2000-11-01"
  },
+ "first_purchase_days": {
+  "rule": "nearest rank: of the N sorted first-purchase days, the one at rank ceil(p * N) for p = 1/4, 1/2, 3/4; a customer's first-purchase day is the day of the first event of its sequence; day 0 is the first date of the log",
+  "day_0": "2000-11-01",
+  "hash": {
+   "initial": {
+    "customers": 8906,
+    "q1": 10,
+    "median": 25,
+    "q3": 61
+   },
+   "increments": {
+    "customers": 4000,
+    "q1": 11,
+    "median": 31,
+    "q3": 72
+   }
+  },
+  "first_lines": {
+   "initial": {
+    "customers": 8906,
+    "q1": 9,
+    "median": 25,
+    "q3": 60
+   },
+   "increments": {
+    "customers": 4000,
+    "q1": 11,
+    "median": 28,
+    "q3": 65
+   }
+  },
+  "whole": {
+   "initial": {
+    "customers": 22266,
+    "q1": 10,
+    "median": 26,
+    "q3": 61
+   },
+   "increments": {
+    "customers": 10000,
+    "q1": 12,
+    "median": 32,
+    "q3": 73
+   }
+  }
+ },
  "parts": [
   {
    "part": 0,
@@ -1188,6 +1234,6 @@
    "sha256": "50eb01136649a8885b0077d6af10bcd37b62b451d5a70af102bfafc57e28398b"
   }
  ],
- "tool_sha256": "874710a7028b042d9d920cff3f07bb90be2e8dfa39a7953a6bc8d9c36066d244",
+ "tool_sha256": "db910ef1cd85cd7ae94f8a130537895ad33a1e1b3da942948763fdb0c30f4880",
  "row_format": "customer_id,timestamp,item_id,quantity,unit_profit"
 }

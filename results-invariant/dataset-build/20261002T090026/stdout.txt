@@ -1,0 +1,9 @@
+TAFENG new-K100 days: initial [0, 119], last increment [7, 119]
+ok TAFENG_C20 new-K100: 100 increments, part 0 = 4453 sequences, 17828 events -> TAFENG_C20/new-K100.json
+  TAFENG_C20 days: initial [0, 119], last increment [109, 119]; first purchase of the increments, median: hash 31, first lines 25, whole 32
+ok TAFENG_C40 new-K100: 100 increments, part 0 = 8906 sequences, 36038 events -> TAFENG_C40/new-K100.json
+  TAFENG_C40 days: initial [0, 119], last increment [7, 119]; first purchase of the increments, median: hash 31, first lines 28, whole 32
+ok TAFENG_C60 new-K100: 100 increments, part 0 = 13359 sequences, 53320 events -> TAFENG_C60/new-K100.json
+  TAFENG_C60 days: initial [0, 119], last increment [7, 119]; first purchase of the increments, median: hash 31, first lines 25, whole 32
+ok TAFENG_C80 new-K100: 100 increments, part 0 = 17812 sequences, 70954 events -> TAFENG_C80/new-K100.json
+  TAFENG_C80 days: initial [0, 119], last increment [7, 119]; first purchase of the increments, median: hash 31, first lines 28, whole 32

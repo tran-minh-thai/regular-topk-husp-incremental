@@ -1,0 +1,8 @@
+differential tree: 9 runs, one build 9d9b943ea05a, all trees clean
+agreement: rounds=909 differing=0
+step A: rounds with a non-empty batch=900 (empty batches skipped=0); above |LDB|*touched=342; above |LDB|*(2*touched+1)=0; largest visits/(|LDB|*(2*touched+1))=0.644
+unchanged-sequence strategies: 4 pairs from 9 runs
+  ONLINE_RETAIL_II_ALL new-K100 k=10 maxReg=80: unchanged visits on=1932626 off=3022817 reduction=36.1% same thresholds and matches in every round=True
+  SIGN new-K100 k=50 maxReg=10: unchanged visits on=2461028 off=7721792 reduction=68.1% same thresholds and matches in every round=True
+  TAFENG new-K100 k=10 maxReg=1000: unchanged visits on=30942804 off=34321499 reduction=9.8% same thresholds and matches in every round=True
+  TAFENG_C20 new-K100 k=10 maxReg=200: unchanged visits on=459698 off=220065 reduction=-108.9% same thresholds and matches in every round=True

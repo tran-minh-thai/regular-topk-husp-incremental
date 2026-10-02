@@ -34,7 +34,15 @@ package irhuspminer.fastcore;
  *       {@link #itemsTurnedRegular()}: items that held an occurrence before
  *       the round and turned from irregular to regular in it. When the
  *       database grows only by new sequences no pattern's largest gap can
- *       shrink, so this is always 0 there and the guard above never acts.</li>
+ *       shrink, so this is always 0 there and the guard above never acts.
+ *       {@link #strategy2Active()}: whether strategy 2 acted this round;
+ *       {@link #strategy2Candidates()}: candidates it looked for in the
+ *       touched sequences only; {@link #strategy2UnchangedVisits()}: the
+ *       unchanged-sequence visits made while doing so, 0 by design.
+ *       {@link #selectorReexpand()} and {@link #selectorPerCandidate()}: the
+ *       parents for which the cost selector chose each path, with
+ *       {@link #selectorA()} and {@link #selectorB()} the unchanged sequences
+ *       the two paths would read, summed over those decisions.</li>
  *   <li>{@link #discoveredInStepC()}: nodes that entered the tree during
  *       step C; {@link #reexpandedParents()} parents re-expanded in step D,
  *       of which {@link #resetParents()} because step C found their record
@@ -71,6 +79,13 @@ public final class IncrementalStatistics {
     long cutByUnreadBound;
     long cappedRecordsWithheld;
     long itemsTurnedRegular;
+    boolean strategy2Active;
+    long strategy2Candidates;
+    long strategy2UnchangedVisits;
+    long selectorReexpand;
+    long selectorPerCandidate;
+    long selectorA;
+    long selectorB;
     long cutByRegularity;
     long cutByNodeCondition;
     long stepBCutByBound;
@@ -104,6 +119,13 @@ public final class IncrementalStatistics {
     public long cutByUnreadBound() { return cutByUnreadBound; }
     public long cappedRecordsWithheld() { return cappedRecordsWithheld; }
     public long itemsTurnedRegular() { return itemsTurnedRegular; }
+    public boolean strategy2Active() { return strategy2Active; }
+    public long strategy2Candidates() { return strategy2Candidates; }
+    public long strategy2UnchangedVisits() { return strategy2UnchangedVisits; }
+    public long selectorReexpand() { return selectorReexpand; }
+    public long selectorPerCandidate() { return selectorPerCandidate; }
+    public long selectorA() { return selectorA; }
+    public long selectorB() { return selectorB; }
     public long cutByRegularity() { return cutByRegularity; }
     public long cutByNodeCondition() { return cutByNodeCondition; }
     public long stepBCutByBound() { return stepBCutByBound; }
@@ -127,7 +149,8 @@ public final class IncrementalStatistics {
                 + " stepAVisits=" + stepAVisits + " projected=" + projectedNodes + " expanded=" + expandedNodes
                 + " cutSwu=" + cutBySwu
                 + " cutEucs=" + cutByEucs + " cutPairReg=" + cutByPairRegularity + " cutParentOcc=" + cutByParentOccurrence
-                + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cappedWithheld=" + cappedRecordsWithheld + " turnedRegular=" + itemsTurnedRegular + " cutReg=" + cutByRegularity
+                + " cutBound=" + cutByBound + " cutUnreadBound=" + cutByUnreadBound + " cappedWithheld=" + cappedRecordsWithheld + " turnedRegular=" + itemsTurnedRegular + " strategy2=" + strategy2Active + " strategy2Candidates=" + strategy2Candidates
+                + " selectorReexpand=" + selectorReexpand + " selectorPerCandidate=" + selectorPerCandidate + " selectorA=" + selectorA + " selectorB=" + selectorB + " cutReg=" + cutByRegularity
                 + " cutNode=" + cutByNodeCondition + " bCutBound=" + stepBCutByBound + " bCutReg=" + stepBCutByRegularity
                 + " discoveredC=" + discoveredInStepC + " reexpandedD=" + reexpandedParents + " resetD=" + resetParents + " resetNoRecordD=" + resetParentsWithoutRecord + " createdNoRecordD=" + createdByResetWithoutRecord + " createdD=" + createdInStepD
                 + " carried=" + recordsCarried + " drop=" + thresholdDrop + " remined=" + remined + " tree=" + treeSize + " records=" + records;

@@ -48,9 +48,9 @@ class FastIncrementalDifferentialTest {
 
     static List<FastIncrementalMiner.Options> options() {
         List<FastIncrementalMiner.Options> out = new ArrayList<>();
-        for (int mask = 0; mask < 32; mask++) {
+        for (int mask = 0; mask < 128; mask++) {
             out.add(new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0,
-                    (mask & 8) != 0, (mask & 16) != 0));
+                    (mask & 8) != 0, (mask & 16) != 0, (mask & 32) != 0, (mask & 64) != 0));
         }
         return out;
     }

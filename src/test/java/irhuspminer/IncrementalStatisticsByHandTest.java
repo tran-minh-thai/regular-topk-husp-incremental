@@ -8,6 +8,7 @@ import preprocessing.model.Element;
 import preprocessing.model.QSequence;
 import preprocessing.model.SequenceDatabase;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -198,9 +199,14 @@ class IncrementalStatisticsByHandTest {
         assertEquals(1, m.statistics().expandedNodes(), "round 1 expanded: ac");
     }
 
+    /** Every option except the cost selector: a parent whose record no longer cuts is always re-expanded. */
+    private static final FastIncrementalMiner.Options ALWAYS_REEXPAND =
+            new FastIncrementalMiner.Options(true, true, true, true, true, true, false);
+
     /**
      * The record of a parent no longer cuts a candidate: the parent is re-expanded in step D instead of the
-     * candidate being read. k = 1, regularity threshold 2, PEU bound without co-occurrence, all options.
+     * candidate being read. k = 1, regularity threshold 2, PEU bound without co-occurrence, every option but
+     * the cost selector (see the next test for the selector on the same data).
      *
      * Round 0: S1 = (a:5)(b:1), S2 = (a:1)(c:1), S3 = (e:20)(a:1)(c:1). b {1} and e {3} are irregular (last or
      *   first gap 3). Root bounds (visits 1-3); b and e cut on regularity (2). a projected (1, visits 4-6): u 7,
@@ -223,7 +229,7 @@ class IncrementalStatisticsByHandTest {
         QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
         QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
         QSequence s3 = seq("S3", ev(1, 5, 20), ev(2, 1, 1), ev(3, 3, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, ALWAYS_REEXPAND);
         assertEquals("[[1]=7.0]", top(m));
         assertRound(m.statistics(), "round 0", 3, 0, 0, 0, 12, 0, 0, 2, 0, 0, 0, 0, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, false,
                 2, 2);
@@ -234,6 +240,39 @@ class IncrementalStatisticsByHandTest {
                 2, 1);
         assertEquals(1, m.statistics().resetParents(), "round 1: a re-expanded because its record no longer cut");
         assertEquals(2, m.statistics().expandedNodes(), "round 1 expanded: a, ac");
+        assertEquals(0, m.statistics().selectorReexpand() + m.statistics().selectorPerCandidate(), "no selector");
+    }
+
+    /**
+     * The same data with the cost selector. In round 1 the record of a (4) no longer cuts ac, as above. Re-expanding
+     * a would read the unchanged sequences of its projection: S1, S2, S3, so a = 3. Reading the candidate reads the
+     * unchanged sequences holding a and c: S2, S3, so b = 2. As 3 > 2 the candidate is read: ac is projected over
+     * S4 again (visit 7), S2 and S3 are matched (unchanged 1, 2): u 2 + 2 + 6 = 10, positions {2, 3, 4}, regular:
+     * discovered, threshold 10; its bounds over S2, S3 (unchanged 3, 4) and S4 (visit 8) find nothing after c.
+     * Step D: a is not re-expanded and its record 4, below 10, is carried. Expanded: ac. Tree {a, ac}, records
+     * {root (c, cut in step B), a}.
+     */
+    @Test
+    void theCostSelectorReadsTheCandidateWhenThatReadsFewerUnchangedSequences() {
+        QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
+        QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
+        QSequence s3 = seq("S3", ev(1, 5, 20), ev(2, 1, 1), ev(3, 3, 1));
+        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        List<FastIncrementalMiner.SelectorDecision> log = new ArrayList<>();
+        m.setSelectorLog(log);
+        m.update(db(s1, s2, s3, seq("S4", ev(1, 1, 1), ev(2, 3, 5))));
+        assertEquals("[[1][3]=10.0]", top(m));
+        assertRound(m.statistics(), "round 1", 1, 3, 2, 0, 8, 4, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, false,
+                2, 2);
+        assertEquals(1, log.size(), "one decision");
+        assertEquals(3, log.get(0).a, "a: S1, S2, S3");
+        assertEquals(2, log.get(0).b, "b: S2, S3");
+        assertEquals(false, log.get(0).reexpand);
+        assertEquals(1, m.statistics().selectorPerCandidate());
+        assertEquals(0, m.statistics().selectorReexpand());
+        assertEquals(3, m.statistics().selectorA());
+        assertEquals(2, m.statistics().selectorB());
+        assertEquals(1, m.statistics().expandedNodes(), "round 1 expanded: ac");
     }
 
     /**

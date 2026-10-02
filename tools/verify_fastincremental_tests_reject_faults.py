@@ -27,9 +27,56 @@ MINER = f"{FC}/FastIncrementalMiner.java"
 GDB = f"{FC}/GrowingDatabase.java"
 STATIC = f"{FC}/FastTopKMiner.java"
 TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
-                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest")
+                 "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest,"
+                 "StrategyTwoAndSelectorTest")
 
 INJECTIONS = [
+    # ----- strategy 2 and the cost selector (work order M10) -----
+    {
+        "name": "strategy-2-on-with-fewer-initial-sequences-than-maxreg",
+        "file": MINER,
+        "find": "        return options.unchangedSequenceStrategies && options.strategy2 && !extensionSeen\n"
+                "                && initialSequences >= maxReg;",
+        "replace": "        return options.unchangedSequenceStrategies && options.strategy2 && !extensionSeen;",
+        "expected_matches": 1,
+        "what": "lets strategy 2 act although the database started with fewer sequences than maxReg",
+    },
+    {
+        "name": "selector-comparison-reversed",
+        "file": MINER,
+        "find": "        boolean reexpand = a <= b;",
+        "replace": "        boolean reexpand = a > b;",
+        "expected_matches": 1,
+        "what": "re-expands the parent when that reads more unchanged sequences than reading the candidates",
+    },
+    {
+        "name": "selector-b-over-every-sequence",
+        "file": MINER,
+        "find": "            if (options.costSelector) {\n                return unchanged.length;",
+        "replace": "            if (options.costSelector) {\n                int every = unchanged.length;\n"
+                   "                for (int q = 0; q < touchedPart.size; q++) {\n"
+                   "                    if (q == 0 || touchedPart.sid[q] != touchedPart.sid[q - 1]) {\n"
+                   "                        every++;\n                    }\n                }\n"
+                   "                return every;",
+        "expected_matches": 1,
+        "what": "counts in b the touched sequences holding the parent and the item as well, not only unchanged ones",
+    },
+    {
+        "name": "strategy-2-reads-unchanged-sequences",
+        "file": MINER,
+        "find": "            acceptProjected(project(ldbProjection, x, iExt, false), x, iExt, t);\n"
+                "            stats.strategy2UnchangedVisits",
+        "replace": "            int[] unchangedToo = unchangedCandidates(t, x);\n"
+                   "            InstanceList unchangedPart = new InstanceList(unchangedToo.length);\n"
+                   "            int[][] childItemsets = extendItemsets(t.itemsets, x, iExt);\n"
+                   "            for (int s : unchangedToo) {\n                countVisit(s);\n"
+                   "                matchInto(childItemsets, s, unchangedPart);\n            }\n"
+                   "            acceptProjected(merge(project(ldbProjection, x, iExt, false), unchangedPart), x, iExt, t);\n"
+                   "            stats.strategy2UnchangedVisits",
+        "expected_matches": 1,
+        "what": "evaluates a strategy-2 candidate on the unchanged sequences too: the result is the same (the child is "
+                "irregular either way), only the unchanged-sequence visits show it",
+    },
     {
         "name": "created-by-reset-without-record-not-counted",
         "file": MINER,

@@ -29,7 +29,9 @@ import java.util.List;
  * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead]]]
  * full: look-ahead bound with co-occurrence values; baseline: PEU, no co-occurrence values;
  * lookahead: look-ahead bound, no co-occurrence values.
- * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences (default 7).
+ * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences, 8: strategy 2,
+ * 16: the cost selector (default 31; 7 is the code before both, which re-expands every parent whose record
+ * no longer cuts).
  */
 public final class IncrementalAgainstScratch {
 
@@ -67,9 +69,10 @@ public final class IncrementalAgainstScratch {
         int k = Integer.parseInt(args[1]);
         long maxReg = Long.parseLong(args[2]);
         int kPrime = args.length > 3 ? Integer.parseInt(args[3]) : k;
-        int mask = args.length > 4 ? Integer.parseInt(args[4]) : 7;
+        int mask = args.length > 4 ? Integer.parseInt(args[4]) : 31;
         FastCoreConfig config = configNamed(args.length > 5 ? args[5] : "full");
-        FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0, (mask & 4) != 0);
+        FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0,
+                (mask & 4) != 0, true, true, (mask & 8) != 0, (mask & 16) != 0);
 
         SplitReplay replay = new SplitReplay(dir);
         SequenceDatabase db = replay.current();
@@ -93,10 +96,12 @@ public final class IncrementalAgainstScratch {
             boolean drop = scratch.getThetaFinal() < previous;
             System.out.printf("round=%d sequences=%d theta=%d match=%s trueDrop=%s floorBelowPrevious=%s reexpanded=%d "
                             + "resetWithoutRecord=%d discovered=%d touched=%d untouched=%d ldbVisits=%d ndbVisits=%d stepAVisits=%d tree=%d "
-                            + "records=%d%n",
+                            + "records=%d strategy2=%s strategy2Candidates=%d selectorReexpand=%d selectorPerCandidate=%d "
+                            + "selectorA=%d selectorB=%d%n",
                     round, db.size(), (long) scratch.getThetaFinal(), expected.equals(actual), drop, st.thresholdDrop(),
                     st.reexpandedParents(), st.resetParentsWithoutRecord(), st.discoveredInStepC(), st.refreshedTouched(), st.refreshedUntouched(),
-                    st.ldbSequenceVisits(), st.ndbSequenceVisits(), st.stepAVisits(), st.treeSize(), st.records());
+                    st.ldbSequenceVisits(), st.ndbSequenceVisits(), st.stepAVisits(), st.treeSize(), st.records(), st.strategy2Active() ? "on" : "off",
+                    st.strategy2Candidates(), st.selectorReexpand(), st.selectorPerCandidate(), st.selectorA(), st.selectorB());
             if (!expected.equals(actual)) {
                 System.out.println("MISMATCH at round " + round + " of " + dir + " with k=" + k + " k'=" + kPrime
                         + " maxReg=" + maxReg + " optionMask=" + mask + " config=" + config);

@@ -85,6 +85,8 @@ final class GrowingDatabase {
     // ----- the current batch -----
     int round = -1;
     int oldNumSeq;
+    /** Old sequences the current batch extended; 0 when the batch only appends new sequences. */
+    int extendedSequences;
     private int[] ldb = new int[16];
     private int ldbCount;
     private boolean[] ldbMark = new boolean[64];
@@ -264,6 +266,7 @@ final class GrowingDatabase {
             ldbMark[ldb[i]] = false;
         }
         ldbCount = 0;
+        extendedSequences = 0;
         oldNumSeq = numSeq;
         batchSequences = 0;
         batchPositions = 0;
@@ -287,6 +290,7 @@ final class GrowingDatabase {
                 }
                 if (q.length() > oldEvents) {
                     checkPrefix(s, q);
+                    extendedSequences++;
                     long oldUtility = seqUtility[s];
                     int oldPositions = seqPosEnd[s] - seqPosStart[s];
                     livePositions -= oldPositions;

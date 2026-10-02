@@ -81,7 +81,8 @@ public final class ExperimentRunner {
     static final List<String> COUNTERS = List.of(
             "events", "touched_nodes", "sequence_visits", "ldb_visits", "ndb_visits", "step_a_visits", "projected_nodes",
             "expanded_nodes",
-            "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld", "items_turned_regular",
+            "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld", "items_turned_regular", "strategy_2", "strategy_2_candidates",
+            "selector_reexpand", "selector_per_candidate", "selector_a", "selector_b",
             "cut_by_pair_regularity", "cut_by_parent_occurrence", "discovered_in_step_c", "reexpanded_parents",
             "reset_parents", "reset_parents_without_record", "created_by_reset_without_record", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
 
@@ -210,6 +211,12 @@ public final class ExperimentRunner {
         c.put("cut_by_unread_bound", Long.toString(st.cutByUnreadBound()));
         c.put("capped_records_withheld", Long.toString(st.cappedRecordsWithheld()));
         c.put("items_turned_regular", Long.toString(st.itemsTurnedRegular()));
+        c.put("strategy_2", st.strategy2Active() ? "on" : "off");
+        c.put("strategy_2_candidates", Long.toString(st.strategy2Candidates()));
+        c.put("selector_reexpand", Long.toString(st.selectorReexpand()));
+        c.put("selector_per_candidate", Long.toString(st.selectorPerCandidate()));
+        c.put("selector_a", Long.toString(st.selectorA()));
+        c.put("selector_b", Long.toString(st.selectorB()));
         c.put("cut_by_pair_regularity", Long.toString(st.cutByPairRegularity()));
         c.put("cut_by_parent_occurrence", Long.toString(st.cutByParentOccurrence()));
         c.put("discovered_in_step_c", Long.toString(st.discoveredInStepC()));

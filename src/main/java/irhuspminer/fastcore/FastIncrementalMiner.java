@@ -103,6 +103,13 @@ public final class FastIncrementalMiner {
      *       strategies to have any effect);</li>
      *   <li>selectiveReexpansion: in step D, re-expand only the parents whose record reaches the cut;
      *       without it, every parent holding a record is re-expanded in a round whose floor fell.</li>
+     *   <li>strategy2: a node that holds no record has its new children looked for in the touched
+     *       sequences only (strategy 2 of IncUSP-Miner+); acts only with the strategies, and only while
+     *       the database has grown by new sequences alone from at least maxReg sequences (see
+     *       {@link #strategy2Active()});</li>
+     *   <li>costSelector: when a parent's record no longer cuts some candidates, re-expand the parent
+     *       or read the unchanged sequences of those candidates, whichever reads fewer unchanged
+     *       sequences (see discover); without it the parent is always re-expanded.</li>
      * </ul>
      */
     public static final class Options {
@@ -111,6 +118,8 @@ public final class FastIncrementalMiner {
         public final boolean parentOccurrenceFilter;
         public final boolean resetRecords;
         public final boolean selectiveReexpansion;
+        public final boolean strategy2;
+        public final boolean costSelector;
 
         public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter) {
             this(unchangedSequenceStrategies, pairRegularityFilter, parentOccurrenceFilter, true, true);
@@ -118,27 +127,36 @@ public final class FastIncrementalMiner {
 
         public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter,
                        boolean resetRecords, boolean selectiveReexpansion) {
+            this(unchangedSequenceStrategies, pairRegularityFilter, parentOccurrenceFilter, resetRecords,
+                    selectiveReexpansion, true, true);
+        }
+
+        public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter,
+                       boolean resetRecords, boolean selectiveReexpansion, boolean strategy2, boolean costSelector) {
             this.unchangedSequenceStrategies = unchangedSequenceStrategies;
             this.pairRegularityFilter = pairRegularityFilter;
             this.parentOccurrenceFilter = parentOccurrenceFilter;
             this.resetRecords = resetRecords;
             this.selectiveReexpansion = selectiveReexpansion;
+            this.strategy2 = strategy2;
+            this.costSelector = costSelector;
         }
 
         public static Options all() {
-            return new Options(true, true, true, true, true);
+            return new Options(true, true, true, true, true, true, true);
         }
 
         /** No strategies and no filters; record reset and selective re-expansion stay as they are by default. */
         public static Options none() {
-            return new Options(false, false, false, true, true);
+            return new Options(false, false, false, true, true, true, true);
         }
 
         @Override
         public String toString() {
             return "unchangedSequenceStrategies=" + unchangedSequenceStrategies + " pairRegularity=" + pairRegularityFilter
                     + " parentOccurrence=" + parentOccurrenceFilter + " resetRecords=" + resetRecords
-                    + " selectiveReexpansion=" + selectiveReexpansion;
+                    + " selectiveReexpansion=" + selectiveReexpansion + " strategy2=" + strategy2
+                    + " costSelector=" + costSelector;
         }
     }
 
@@ -206,6 +224,11 @@ public final class FastIncrementalMiner {
     private final long maxExpansions;
     private int deadlineCountdown;
     private final GrowingDatabase db;
+    /** Sequences of the initial database, n0. */
+    private final int initialSequences;
+    /** Whether some batch so far extended an old sequence. */
+    private boolean extensionSeen;
+    private List<SelectorDecision> selectorLog;
 
     private final Node root = new Node(Pattern.empty(), new int[0][], -1, false, 0, 0, null);
     private Map<Pattern, Node> tree = new LinkedHashMap<>();
@@ -327,6 +350,7 @@ public final class FastIncrementalMiner {
         this.deadlineNanos = deadlineNanos;
         this.maxExpansions = maxExpansions;
         this.db = new GrowingDatabase(initial, config.useEucs);
+        this.initialSequences = initial.size();
         firstRound();
     }
 
@@ -423,6 +447,7 @@ public final class FastIncrementalMiner {
     private void beginRound() {
         stats = new IncrementalStatistics();
         stats.itemsTurnedRegular = roundItemsTurnedRegular;
+        stats.strategy2Active = strategy2Active();
         stats.ldbSequences = db.ldbCount();
         stats.ndbSequences = db.numSeq - db.ldbCount();
         heap = new PriorityQueue<>(RANKING.reversed());
@@ -466,6 +491,9 @@ public final class FastIncrementalMiner {
      */
     public void update(SequenceDatabase grown) {
         db.applyRound(grown);
+        if (db.extendedSequences > 0) {
+            extensionSeen = true;
+        }
         noteRegularityGains();
         if (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) {
             beginRound();
@@ -770,6 +798,12 @@ public final class FastIncrementalMiner {
             ldbPeuS[j] = gPeuS[itemsS[j]];
         }
         resetGlobalAccumulators();
+        boolean hasRecord = priorRecords.containsKey(t);
+        long priorRecord = priorRecords.getOrDefault(t, 0L);
+        int priorCappedRound = priorCapped.getOrDefault(t, NOT_CAPPED);
+        // Candidates whose record no longer cuts them, with the unchanged sequences each would read.
+        List<long[]> loose = new ArrayList<>();
+        long b = 0;
         for (int pass = 0; pass < 2; pass++) {
             boolean iExt = pass == 0;
             int[] its = iExt ? itemsI : itemsS;
@@ -781,10 +815,94 @@ public final class FastIncrementalMiner {
                     continue; // tracked before: handled in step B
                 }
                 long before = roundTree.size();
-                evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j], priorRecords.getOrDefault(t, 0L),
-                        priorCapped.getOrDefault(t, NOT_CAPPED));
+                long unread = evaluateNew(t, x, iExt, ldbProjection, ldbPeu[j], priorRecord, priorCappedRound,
+                        hasRecord, false);
                 stats.discoveredInStepC += roundTree.size() - before;
+                if (unread >= 0) {
+                    loose.add(new long[] {x, iExt ? 1 : 0, ldbPeu[j], unread});
+                    b += unread;
+                }
             }
+        }
+        if (loose.isEmpty()) {
+            return;
+        }
+        // The record of t no longer cuts these candidates. Re-expanding t once in step D reads the unchanged
+        // sequences of its projection (a); reading them per candidate reads, for each, the unchanged
+        // sequences holding t and its item (b). The cheaper path is taken; a tie re-expands t, which also
+        // rebuilds its record from exact values. Both counts are exact at this point; no constant is tuned.
+        long a = unchangedInProjection(t);
+        boolean reexpand = a <= b;
+        stats.selectorA += a;
+        stats.selectorB += b;
+        if (selectorLog != null) {
+            int[] items = new int[loose.size()];
+            for (int i = 0; i < items.length; i++) {
+                items[i] = db.orig((int) loose.get(i)[0]);
+            }
+            selectorLog.add(new SelectorDecision(db.round, t.pattern, items, a, b, reexpand));
+        }
+        if (reexpand) {
+            stats.selectorReexpand++;
+            resetParents.add(t);
+            return;
+        }
+        stats.selectorPerCandidate++;
+        for (long[] l : loose) {
+            long before = roundTree.size();
+            evaluateNew(t, (int) l[0], l[1] == 1, ldbProjection, l[2], priorRecord, priorCappedRound, hasRecord, true);
+            stats.discoveredInStepC += roundTree.size() - before;
+        }
+    }
+
+    /** Unchanged sequences in the projection of the node: those that hold it, the batch not touching them. */
+    private long unchangedInProjection(Node t) {
+        if (t.isRoot()) {
+            return db.numSeq - db.ldbCount();
+        }
+        long n = 0;
+        for (int i = 0; i < t.occ.size(); i++) {
+            if (!db.isLdb(t.occ.get(i) - 1)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Whether strategy 2 acts this round: the strategies are on, the option is on, the database has grown by
+     * new sequences only, and it held at least maxReg sequences from the start. Then a node without a record
+     * had no child cut on a bound, so an untracked child was cut as irregular (and stays irregular: no gap
+     * shrinks when sequences are appended) or occurred in no old sequence (its first occurrence lies past
+     * the n >= maxReg old sequences, so its first gap exceeds maxReg). Either way it is irregular, and the
+     * touched sequences are all that need reading. Otherwise the strategy is off for the whole run.
+     */
+    boolean strategy2Active() {
+        return options.unchangedSequenceStrategies && options.strategy2 && !extensionSeen
+                && initialSequences >= maxReg;
+    }
+
+    /** Collects every decision of the cost selector, for tests that check it against the definitions. */
+    public void setSelectorLog(List<SelectorDecision> sink) {
+        this.selectorLog = sink;
+    }
+
+    /** One decision of the cost selector: the parent, the items of the candidates its record no longer cut. */
+    public static final class SelectorDecision {
+        public final int round;
+        public final Pattern parent;
+        public final int[] items;
+        public final long a;
+        public final long b;
+        public final boolean reexpand;
+
+        SelectorDecision(int round, Pattern parent, int[] items, long a, long b, boolean reexpand) {
+            this.round = round;
+            this.parent = parent;
+            this.items = items;
+            this.a = a;
+            this.b = b;
+            this.reexpand = reexpand;
         }
     }
 
@@ -819,14 +937,31 @@ public final class FastIncrementalMiner {
      * <p>A record capped by a look-ahead cut covers only extensions whose items
      * were regular at the cut (see the class comment); once an item that
      * existed then has become regular, it is not used here.
+     *
+     * <p>Returns -1 when the candidate is settled here. When the record no
+     * longer cuts it and record reset is on, the cost selector leaves it for the
+     * parent's decision and the number of unchanged sequences it would read is
+     * returned (see discover); without the selector the parent is marked for
+     * re-expansion and -1 is returned. With readUnchanged, the decision having
+     * been to read, the unchanged sequences are read in any case.
      */
-    private void evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord,
-                             int priorCappedRound) {
+    private long evaluateNew(Node t, int x, boolean iExt, InstanceList ldbProjection, long ldbBound, long priorRecord,
+                             int priorCappedRound, boolean hasRecord, boolean readUnchanged) {
         if (resetParents.contains(t)) {
-            return; // every untracked child of t is evaluated when t is re-expanded in step D
+            return -1; // every untracked child of t is evaluated when t is re-expanded in step D
         }
         if (!passesItemAndPairFilters(t, x, iExt)) {
-            return;
+            return -1;
+        }
+        if (!hasRecord && strategy2Active()) {
+            // Strategy 2 of IncUSP-Miner+: t holds no record, so the child is looked for in the touched
+            // sequences only (see strategy2Active for why that suffices).
+            stats.strategy2Candidates++;
+            stats.projectedNodes++;
+            long unchangedBefore = stats.ndbSequenceVisits;
+            acceptProjected(project(ldbProjection, x, iExt, false), x, iExt, t);
+            stats.strategy2UnchangedVisits += stats.ndbSequenceVisits - unchangedBefore;
+            return -1;
         }
         // The unchanged sequences that can hold the child: they hold the node and the item.
         int[] unchanged = unchangedCandidates(t, x);
@@ -836,7 +971,7 @@ public final class FastIncrementalMiner {
             // without building its projection.
             stats.cutByBound++;
             record(t, ldbBound);
-            return;
+            return -1;
         }
         InstanceList touchedPart = null;
         boolean recordTooLoose = false;
@@ -857,21 +992,25 @@ public final class FastIncrementalMiner {
             if (unread < cut()) {
                 stats.cutByUnreadBound++;
                 record(t, unread, recordBinds ? priorCappedRound : NOT_CAPPED);
-                return;
+                return -1;
             }
             recordTooLoose = recordBinds;
         }
         if (!passesParentOccurrenceFilter(t, x)) {
-            return;
+            return -1;
         }
-        if (recordTooLoose && options.resetRecords) {
+        if (recordTooLoose && options.resetRecords && !readUnchanged) {
             // The record of t, built up round after round from bounds over the touched sequences,
             // no longer cuts. Instead of reading the unchanged sequences for this candidate now and
-            // for others in later rounds, t is re-expanded once in step D: every untracked child is
+            // for others in later rounds, t may be re-expanded once in step D: every untracked child is
             // evaluated exactly and the record of t is rebuilt from exact values (strategy 6 of
-            // IncUSP-Miner+). Correctness is that of any re-expansion in step D.
+            // IncUSP-Miner+). Correctness is that of any re-expansion in step D. With the cost selector the
+            // choice is made once per parent, after all its candidates are seen.
+            if (options.costSelector) {
+                return unchanged.length;
+            }
             resetParents.add(t);
-            return;
+            return -1;
         }
         if (touchedPart == null) {
             touchedPart = project(ldbProjection, x, iExt, false);
@@ -890,6 +1029,7 @@ public final class FastIncrementalMiner {
         }
         stats.projectedNodes++;
         acceptProjected(full, x, iExt, t);
+        return -1;
     }
 
     /** Whether the projection holds an extended sequence whose old version it does not occur in. */

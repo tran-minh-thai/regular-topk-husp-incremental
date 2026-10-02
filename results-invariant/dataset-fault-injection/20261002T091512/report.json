@@ -1,0 +1,347 @@
+{
+  "generated_at": "20261002T091512",
+  "tool": "tools/verify_dataset_tests_reject_faults.py",
+  "tool_sha256": "a1796b0df660a837730265a0920ac8e09391830f3da702833a0a427dbd5e47ba",
+  "engine_sha256": "a7588922c72353bd0bf1392a06b10a37b74b98d24df9635fa0bc283fe60136ec",
+  "git_commit": "ec208e32d97a816c4fe57bca3d211a6a2872ae14",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "unavailable",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "datasets: python3 -m unittest batching.test_batching test_export_numbers",
+  "injections_attempted": 19,
+  "injections_caught": 19,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "quartile-rank-floored",
+      "file": "datasets/batching/build.py",
+      "what": "takes the value at rank floor(p * N) + 1 instead of ceil(p * N)",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FirstPurchaseDaysTest.test_initial_part_and_increments_read_the_first_day_of_each_customer",
+        "FirstPurchaseDaysTest.test_quartiles_by_nearest_rank"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_initial_part_and_increments_read_the_first_day_of_each_customer (batching.test_batching.FirstPurchaseDaysTest.test_initial_part_and_increments_read_the_first_day_of_each_customer)",
+        "FAIL: test_quartiles_by_nearest_rank (batching.test_batching.FirstPurchaseDaysTest.test_quartiles_by_nearest_rank)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "first-purchase-read-from-the-last-day",
+      "file": "datasets/batching/build.py",
+      "what": "reads the day of a customer's last event for the increments instead of its first",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FirstPurchaseDaysTest.test_initial_part_and_increments_read_the_first_day_of_each_customer"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_initial_part_and_increments_read_the_first_day_of_each_customer (batching.test_batching.FirstPurchaseDaysTest.test_initial_part_and_increments_read_the_first_day_of_each_customer)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "extended-split-exported",
+      "file": "datasets/export_numbers.py",
+      "what": "exports the numbers of a split that extends sequences",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "DatasetTest.test_a_split_that_extends_a_sequence_is_refused"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_split_that_extends_a_sequence_is_refused (test_export_numbers.DatasetTest.test_a_split_that_extends_a_sequence_is_refused)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "items-per-event-over-sequences",
+      "file": "datasets/export_numbers.py",
+      "what": "divides the item occurrences by the sequences instead of the events",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "DatasetTest.test_numbers_of_a_split"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_numbers_of_a_split (test_export_numbers.DatasetTest.test_numbers_of_a_split)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "initial-part-counted-as-an-increment",
+      "file": "datasets/export_numbers.py",
+      "what": "counts the initial part among the increments when reading their sizes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "DatasetTest.test_numbers_of_a_split"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_numbers_of_a_split (test_export_numbers.DatasetTest.test_numbers_of_a_split)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "repeated-item-keeps-the-last-quantity",
+      "file": "datasets/batching/sources.py",
+      "what": "keeps only the last line's quantity of an item repeated in one event, losing utility",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SpmfReaderTest.test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted (batching.test_batching.SpmfReaderTest.test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "repeated-item-not-counted",
+      "file": "datasets/batching/sources.py",
+      "what": "merges repeated items without counting them in the build's drops",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SpmfReaderTest.test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted (batching.test_batching.SpmfReaderTest.test_an_item_repeated_in_an_event_has_its_quantities_summed_and_counted)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "days-sorted-as-text",
+      "file": "datasets/batching/sources.py",
+      "what": "orders a customer's days by their text as the log writes it, so 11/10 comes before 11/9",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments",
+        "TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database",
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_reader_names_the_customer_code_of_every_line",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "ERROR: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "ERROR: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "ERROR: test_the_reader_names_the_customer_code_of_every_line (batching.test_batching.TafengTest.test_the_reader_names_the_customer_code_of_every_line)",
+        "ERROR: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "FAIL: test_a_release_that_the_log_does_not_rebuild_is_refused (batching.test_batching.TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1, errors=5)"
+      ]
+    },
+    {
+      "name": "release-bytes-not-compared",
+      "file": "datasets/batching/sources.py",
+      "what": "trusts the log's days without checking that the log rebuilds the released files",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_release_that_the_log_does_not_rebuild_is_refused (batching.test_batching.TafengTest.test_a_release_that_the_log_does_not_rebuild_is_refused)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "zero-profit-not-raised",
+      "file": "datasets/batching/sources.py",
+      "what": "drops the release's rule that a profit is at least 1",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database",
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_reader_names_the_customer_code_of_every_line",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "ERROR: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "ERROR: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "ERROR: test_the_reader_names_the_customer_code_of_every_line (batching.test_batching.TafengTest.test_the_reader_names_the_customer_code_of_every_line)",
+        "ERROR: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 29 tests in <duration>",
+        "FAILED (errors=5)"
+      ]
+    },
+    {
+      "name": "release-order-kept",
+      "file": "datasets/batching/sources.py",
+      "what": "keeps the release's sequence order instead of the order of first purchase",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database",
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "FAIL: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "FAIL: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "FAIL: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=4)"
+      ]
+    },
+    {
+      "name": "day-origin-shifted",
+      "file": "datasets/batching/sources.py",
+      "what": "counts days from the day before the first date of the log",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database",
+        "TafengTest.test_days_go_to_their_increment",
+        "TafengTest.test_the_release_is_read_with_the_day_of_every_event"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "FAIL: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "FAIL: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "FAIL: test_the_release_is_read_with_the_day_of_every_event (batching.test_batching.TafengTest.test_the_release_is_read_with_the_day_of_every_event)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=3, errors=1)"
+      ]
+    },
+    {
+      "name": "subset-by-first-purchase",
+      "file": "datasets/batching/sources.py",
+      "what": "takes the first n customers to buy instead of the first n of the hash order",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_subset_follows_the_hash_of_the_customer_code",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_subset_follows_the_hash_of_the_customer_code (batching.test_batching.TafengTest.test_a_subset_follows_the_hash_of_the_customer_code)",
+        "FAIL: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "subset-by-release-line",
+      "file": "datasets/batching/sources.py",
+      "what": "takes the first n release lines, the oldest customer codes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_subset_follows_the_hash_of_the_customer_code"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_subset_follows_the_hash_of_the_customer_code (batching.test_batching.TafengTest.test_a_subset_follows_the_hash_of_the_customer_code)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "subset-reordered-by-hash",
+      "file": "datasets/batching/sources.py",
+      "what": "puts the chosen customers in hash order instead of keeping the line order of the release",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_subset_follows_the_hash_of_the_customer_code",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_subset_follows_the_hash_of_the_customer_code (batching.test_batching.TafengTest.test_a_subset_follows_the_hash_of_the_customer_code)",
+        "FAIL: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "hash-of-the-sequence-id",
+      "file": "datasets/batching/sources.py",
+      "what": "hashes the sequence id S<line> instead of the customer code",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_subset_follows_the_hash_of_the_customer_code"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_subset_follows_the_hash_of_the_customer_code (batching.test_batching.TafengTest.test_a_subset_follows_the_hash_of_the_customer_code)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "subset-last-period-ignored",
+      "file": "datasets/batching/protocols.py",
+      "what": "ends a subset at its own last day, so its trailing empty increments disappear",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "empty-increments-dropped",
+      "file": "datasets/batching/protocols.py",
+      "what": "merges away the days without events instead of keeping them as empty increments",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments",
+        "TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database",
+        "TafengTest.test_days_go_to_their_increment",
+        "WeeklySplitTest.test_weeks_go_to_their_increment_and_empty_weeks_stay",
+        "WeeklySplitTest.test_weeks_numbered_from_one_start_their_range_at_one"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_a_subset_is_split_up_to_the_last_day_of_the_whole_database (batching.test_batching.TafengTest.test_a_subset_is_split_up_to_the_last_day_of_the_whole_database)",
+        "FAIL: test_a_given_last_period_keeps_the_trailing_empty_increments (batching.test_batching.TafengTest.test_a_given_last_period_keeps_the_trailing_empty_increments)",
+        "FAIL: test_days_go_to_their_increment (batching.test_batching.TafengTest.test_days_go_to_their_increment)",
+        "FAIL: test_weeks_go_to_their_increment_and_empty_weeks_stay (batching.test_batching.WeeklySplitTest.test_weeks_go_to_their_increment_and_empty_weeks_stay)",
+        "FAIL: test_weeks_numbered_from_one_start_their_range_at_one (batching.test_batching.WeeklySplitTest.test_weeks_numbered_from_one_start_their_range_at_one)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=4, errors=1)"
+      ]
+    },
+    {
+      "name": "periods-counted-from-zero",
+      "file": "datasets/batching/protocols.py",
+      "what": "starts every range of periods at 0, so weeks numbered from 1 gain a week that does not exist",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WeeklySplitTest.test_weeks_numbered_from_one_start_their_range_at_one"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_weeks_numbered_from_one_start_their_range_at_one (batching.test_batching.WeeklySplitTest.test_weeks_numbered_from_one_start_their_range_at_one)",
+        "Ran 29 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

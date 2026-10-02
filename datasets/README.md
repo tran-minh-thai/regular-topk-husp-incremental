@@ -66,7 +66,8 @@ dữ liệu (`SequenceBuilder.build` rồi `merge` từng lô). Phép kiểm đ�
 `datasets/export_numbers.py` đọc manifest các cách chia `new-K100` rồi ghi **mọi số mà mục dữ liệu của bài trích** vào
 `datasets/data-numbers.json`: số chuỗi, số mặt hàng phân biệt, số itemset, số lần mặt hàng xuất hiện, tổng utility, phần
 đầu, số chuỗi mỗi lô, số lần gộp mặt hàng lặp; với tập con Ta-Feng thêm tỉ lệ so với bộ đầy đủ và **ngày giao dịch đầu,
-cuối** của phần đầu và của lô cuối (cả của cách lấy theo dòng đầu, để so). Số nguyên và tỉ lệ dạng tử/mẫu, không làm
+cuối** của phần đầu và của lô cuối, cùng **tứ phân vị ngày mua đầu tiên** của khách phần đầu và khách phần tăng (theo
+hạng gần nhất: giá trị ở hạng ⌈p·N⌉), cho quy tắc mã băm, quy tắc dòng đầu (để so) và bộ đầy đủ. Số nguyên và tỉ lệ dạng tử/mẫu, không làm
 tròn, kèm mã băm của mọi tệp đầu vào. Công cụ từ chối cách chia có lô nối dài chuỗi. `--check` thoát khác 0 khi tệp đã
 cũ. Phía bài đọc tệp này bằng công cụ của mình (`paper/tools/`) để sinh macro và bảng; bài không gõ tay số nào.
 

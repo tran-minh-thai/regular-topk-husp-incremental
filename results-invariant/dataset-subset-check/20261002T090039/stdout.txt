@@ -1,0 +1,17 @@
+order   32266 customers; digests recomputed: 32266 of 32266 match
+members C20: 6453 sequences, manifest says 6453, 6453 among the first 6453 of the order
+rows    C20: 6453 of 6453 sequences identical to TAFENG; order kept
+shape   C20: initial 4453 (expected 4453), 100 increments; days {'initial': [0, 119], 'last_increment': [109, 119], 'first_lines_initial': [0, 119], 'first_lines_last_increment': [3, 119], 'whole_initial': [0, 119], 'whole_last_increment': [7, 119], 'day_0': '2000-11-01'}
+members C40: 12906 sequences, manifest says 12906, 12906 among the first 12906 of the order
+rows    C40: 12906 of 12906 sequences identical to TAFENG; order kept
+shape   C40: initial 8906 (expected 8906), 100 increments; days {'initial': [0, 119], 'last_increment': [7, 119], 'first_lines_initial': [0, 119], 'first_lines_last_increment': [2, 118], 'whole_initial': [0, 119], 'whole_last_increment': [7, 119], 'day_0': '2000-11-01'}
+members C60: 19359 sequences, manifest says 19359, 19359 among the first 19359 of the order
+rows    C60: 19359 of 19359 sequences identical to TAFENG; order kept
+shape   C60: initial 13359 (expected 13359), 100 increments; days {'initial': [0, 119], 'last_increment': [7, 119], 'first_lines_initial': [0, 119], 'first_lines_last_increment': [1, 119], 'whole_initial': [0, 119], 'whole_last_increment': [7, 119], 'day_0': '2000-11-01'}
+members C80: 25812 sequences, manifest says 25812, 25812 among the first 25812 of the order
+rows    C80: 25812 of 25812 sequences identical to TAFENG; order kept
+shape   C80: initial 17812 (expected 17812), 100 increments; days {'initial': [0, 119], 'last_increment': [7, 119], 'first_lines_initial': [0, 119], 'first_lines_last_increment': [0, 119], 'whole_initial': [0, 119], 'whole_last_increment': [7, 119], 'day_0': '2000-11-01'}
+nesting C20 in C40: 6453 of 6453 sequences identical
+nesting C40 in C60: 12906 of 12906 sequences identical
+nesting C60 in C80: 19359 of 19359 sequences identical
+levels: 4, nesting pairs: 3, whole database: 32266 sequences, failures: 0

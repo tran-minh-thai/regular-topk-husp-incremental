@@ -1,0 +1,30 @@
+{
+  "run_id": "20261004T165547",
+  "note": "M11: per-decision report, development data",
+  "command": [
+    "python3",
+    "tools/selector_decisions.py",
+    "results-invariant/m11-selector-development"
+  ],
+  "repository": "code",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-04T16:55:47",
+  "git_commit": "1ebd6999c71d664a3a13ca3931762a66e13b42c6",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

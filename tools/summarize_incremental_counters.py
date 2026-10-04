@@ -84,7 +84,9 @@ def load_runs(tree):
             "k": args[1],
             "max_reg": args[2],
             "k_prime": args[3] if len(args) > 3 else args[1],
-            "mask": (args[4] if len(args) > 4 else default_mask(d)) + (f" {args[6]}" if len(args) > 6 else ""),
+            # The rule matters only where the selector acts (masks 31 and 23); elsewhere the mask alone names the mode.
+            "mask": (args[4] if len(args) > 4 else default_mask(d))
+                    + (f" {args[6]}" if len(args) > 6 and (args[4] if len(args) > 4 else "") in ("31", "23") else ""),
             "config": args[5] if len(args) > 5 else "full",
             "rounds": rounds,
         })
@@ -219,6 +221,7 @@ def main(argv):
             groups.setdefault(key, {})[r["mask"]] = r
         print(f"unchanged-sequence strategies: {len(groups)} groups from {len(strat_runs)} runs")
         worse = []
+        compared = 0
         for key, by_mask in sorted(groups.items()):
             if len(by_mask) < 2:
                 sys.exit(f"refusing: {key} has only mask {sorted(by_mask)}")
@@ -231,7 +234,9 @@ def main(argv):
             failures += not same
             for m in sorted(by_mask, key=lambda x: (int(x.split()[0]), x), reverse=True):
                 r = by_mask[m]
-                print(f"    mask {m:>11} {MODES.get(m.split()[0], '') if ' ' not in m else 'selector, rule ' + m.split()[1]:<52} unchanged visits={total(r, 'ndbVisits'):>11} "
+                label = MODES.get(m, "") if " " not in m else f"selector, rule {m.split()[1]}" + (
+                    ", strategy 2 off" if m.startswith("23") else "")
+                print(f"    mask {m:>11} {label:<52} unchanged visits={total(r, 'ndbVisits'):>11} "
                       f"re-expanded={total(r, 'reexpanded'):>7} selector re-expand={total(r, 'selectorReexpand'):>6} "
                       f"read={total(r, 'selectorPerCandidate'):>6} a={total(r, 'selectorA'):>9} "
                       f"b={total(r, 'selectorB'):>9} strategy-2 candidates={total(r, 'strategy2Candidates'):>7}")
@@ -241,14 +246,17 @@ def main(argv):
             if {"31", "6"} <= set(by_mask):
                 on, off = total(by_mask["31"], "ndbVisits"), total(by_mask["6"], "ndbVisits")
                 print(f"    selector (31) against off (6): reduction={(1 - on / off) * 100:.1f}%")
-            if {"31", "15", "47"} <= set(by_mask):
-                pure = {m: total(by_mask[m], "ndbVisits") for m in ("15", "47")}
+            pure = {m: total(by_mask[m], "ndbVisits") for m in ("15", "47") if m in by_mask}
+            selectors = [m for m in by_mask if m == "31" or m.startswith("31 ")]
+            if len(pure) == 2 and selectors:
                 best = min(pure, key=pure.get)
-                selector = total(by_mask["31"], "ndbVisits")
-                print(f"    selector against the better pure path (mask {best}): {selector} against {pure[best]}")
-                if selector > pure[best]:
-                    worse.append(f"{key[0]} k={key[2]} maxReg={key[3]}: selector {selector} > mask {best} {pure[best]}")
-        print(f"groups where the selector reads more unchanged sequences than the better pure path: {len(worse)}")
+                for m in sorted(selectors):
+                    selector = total(by_mask[m], "ndbVisits")
+                    compared += 1
+                    print(f"    selector (mask {m}) against the better pure path (mask {best}): {selector} against {pure[best]}")
+                    if selector > pure[best]:
+                        worse.append(f"{key[0]} k={key[2]} maxReg={key[3]}: selector {m} {selector} > mask {best} {pure[best]}")
+        print(f"selector variants compared with the better pure path: {compared}; reading more than it: {len(worse)}")
         for w in worse:
             print("  " + w)
     return 1 if failures else 0

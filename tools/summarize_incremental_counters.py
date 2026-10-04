@@ -84,7 +84,7 @@ def load_runs(tree):
             "k": args[1],
             "max_reg": args[2],
             "k_prime": args[3] if len(args) > 3 else args[1],
-            "mask": args[4] if len(args) > 4 else default_mask(d),
+            "mask": (args[4] if len(args) > 4 else default_mask(d)) + (f" {args[6]}" if len(args) > 6 else ""),
             "config": args[5] if len(args) > 5 else "full",
             "rounds": rounds,
         })
@@ -229,9 +229,9 @@ def main(argv):
             print(f"  {key[0]} {key[1]} k={key[2]} maxReg={key[3]}: same thresholds and matches in every round, every "
                   f"mask={same}")
             failures += not same
-            for m in sorted(by_mask, key=int, reverse=True):
+            for m in sorted(by_mask, key=lambda x: (int(x.split()[0]), x), reverse=True):
                 r = by_mask[m]
-                print(f"    mask {m:>2} {MODES.get(m, ''):<52} unchanged visits={total(r, 'ndbVisits'):>11} "
+                print(f"    mask {m:>11} {MODES.get(m.split()[0], '') if ' ' not in m else 'selector, rule ' + m.split()[1]:<52} unchanged visits={total(r, 'ndbVisits'):>11} "
                       f"re-expanded={total(r, 'reexpanded'):>7} selector re-expand={total(r, 'selectorReexpand'):>6} "
                       f"read={total(r, 'selectorPerCandidate'):>6} a={total(r, 'selectorA'):>9} "
                       f"b={total(r, 'selectorB'):>9} strategy-2 candidates={total(r, 'strategy2Candidates'):>7}")

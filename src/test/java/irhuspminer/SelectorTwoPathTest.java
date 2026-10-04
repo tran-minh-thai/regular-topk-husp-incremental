@@ -105,16 +105,26 @@ class SelectorTwoPathTest {
         long rounds = -1;
         for (java.util.Map.Entry<String, FastIncrementalMiner.Options> v : variants.entrySet()) {
             FastIncrementalMiner[] miner = new FastIncrementalMiner[1];
-            long[] tally = new long[2];
+            long[] tally = new long[5];
+            List<SelectorDecision> log = new ArrayList<>();
             chains(20261007L, 300, (t, r, db, k, maxReg) -> {
                 if (r == 0) {
                     miner[0] = new FastIncrementalMiner(db, k, maxReg, k, FastCoreConfig.full(), v.getValue());
+                    miner[0].setSelectorLog(log);
                     return;
                 }
+                log.clear();
                 miner[0].update(db);
                 tally[0] += miner[0].statistics().ndbSequenceVisits();
                 tally[1]++;
+                for (SelectorDecision d : log) {
+                    tally[2]++;
+                    tally[3] += d.root ? 1 : 0;
+                    tally[4] += d.root && d.a <= d.b && d.b < 2 * d.a ? 1 : 0;
+                }
             });
+            line.append(" [").append(v.getKey()).append(": decisions ").append(tally[2]).append(", at the root ")
+                    .append(tally[3]).append(", of which a <= b < 2a ").append(tally[4]).append(']');
             if (rounds >= 0) {
                 assertEquals(rounds, tally[1], v.getKey() + ": rounds");
             }

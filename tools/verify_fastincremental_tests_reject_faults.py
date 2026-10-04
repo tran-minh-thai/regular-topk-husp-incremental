@@ -28,9 +28,36 @@ GDB = f"{FC}/GrowingDatabase.java"
 STATIC = f"{FC}/FastTopKMiner.java"
 TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
                  "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest,"
-                 "StrategyTwoAndSelectorTest")
+                 "StrategyTwoAndSelectorTest,SelectorTwoPathTest")
 
 INJECTIONS = [
+    # ----- the selector rules and the two-path measurement (work order M11) -----
+    {
+        "name": "selector-comparison-reversed",
+        "file": MINER,
+        "find": "                case A_LE_B:\n                    return a <= b;",
+        "replace": "                case A_LE_B:\n                    return a > b;",
+        "expected_matches": 1,
+        "what": "re-expands the parent when that reads more unchanged sequences than reading the candidates",
+    },
+    {
+        "name": "selector-a-of-another-node",
+        "file": MINER,
+        "find": "        long a = unchangedInProjection(t);",
+        "replace": "        long a = unchangedInProjection(root);",
+        "expected_matches": 1,
+        "what": "takes a from another node (the root) instead of the parent being decided",
+    },
+    {
+        "name": "measurement-records-the-path-not-taken",
+        "file": MINER,
+        "find": "        if (config.bound != FastCoreConfig.Bound.NONE && bound < cut()) {\n            return false;\n        }\n"
+                "        return !options.parentOccurrenceFilter",
+        "replace": "        if (config.bound != FastCoreConfig.Bound.NONE && bound < cut()) {\n            record(node, bound);\n"
+                   "            return false;\n        }\n        return !options.parentOccurrenceFilter",
+        "expected_matches": 1,
+        "what": "the count of the re-expansion not taken writes the bounds it finds into the parent's record",
+    },
     # ----- strategy 2 and the cost selector (work order M10) -----
     {
         "name": "strategy-2-on-with-fewer-initial-sequences-than-maxreg",
@@ -40,14 +67,6 @@ INJECTIONS = [
         "replace": "        return options.unchangedSequenceStrategies && options.strategy2 && !extensionSeen;",
         "expected_matches": 1,
         "what": "lets strategy 2 act although the database started with fewer sequences than maxReg",
-    },
-    {
-        "name": "selector-comparison-reversed",
-        "file": MINER,
-        "find": "        boolean reexpand = a <= b;",
-        "replace": "        boolean reexpand = a > b;",
-        "expected_matches": 1,
-        "what": "re-expands the parent when that reads more unchanged sequences than reading the candidates",
     },
     {
         "name": "selector-b-over-every-sequence",
@@ -248,10 +267,19 @@ INJECTIONS = [
     {
         "name": "candidate-skipped-without-marking-its-parent",
         "file": MINER,
-        "find": "            resetParents.add(t);\n            return;",
-        "replace": "            return;",
+        "find": "            resetParents.add(t);\n            return -1;",
+        "replace": "            return -1;",
         "expected_matches": 1,
-        "what": "skips a candidate whose parent's record no longer cuts, without re-expanding the parent",
+        "what": "without the cost selector, skips a candidate whose parent's record no longer cuts, without "
+                "re-expanding the parent",
+    },
+    {
+        "name": "selector-reexpand-without-marking-the-parent",
+        "file": MINER,
+        "find": "            stats.selectorReexpand++;\n            resetParents.add(t);\n",
+        "replace": "            stats.selectorReexpand++;\n",
+        "expected_matches": 1,
+        "what": "the selector decides to re-expand the parent but never marks it, so its loose candidates are lost",
     },
     {
         "name": "step-c-candidate-only-in-touched-sequences-not-bounded",

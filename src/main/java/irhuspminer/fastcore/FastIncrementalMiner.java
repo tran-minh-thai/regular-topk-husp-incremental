@@ -120,6 +120,7 @@ public final class FastIncrementalMiner {
         public final boolean selectiveReexpansion;
         public final boolean strategy2;
         public final boolean costSelector;
+        public final SelectorRule selectorRule;
 
         public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter) {
             this(unchangedSequenceStrategies, pairRegularityFilter, parentOccurrenceFilter, true, true);
@@ -133,6 +134,14 @@ public final class FastIncrementalMiner {
 
         public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter,
                        boolean resetRecords, boolean selectiveReexpansion, boolean strategy2, boolean costSelector) {
+            this(unchangedSequenceStrategies, pairRegularityFilter, parentOccurrenceFilter, resetRecords,
+                    selectiveReexpansion, strategy2, costSelector, SelectorRule.REGISTERED);
+        }
+
+        public Options(boolean unchangedSequenceStrategies, boolean pairRegularityFilter, boolean parentOccurrenceFilter,
+                       boolean resetRecords, boolean selectiveReexpansion, boolean strategy2, boolean costSelector,
+                       SelectorRule selectorRule) {
+            this.selectorRule = selectorRule;
             this.unchangedSequenceStrategies = unchangedSequenceStrategies;
             this.pairRegularityFilter = pairRegularityFilter;
             this.parentOccurrenceFilter = parentOccurrenceFilter;
@@ -156,7 +165,55 @@ public final class FastIncrementalMiner {
             return "unchangedSequenceStrategies=" + unchangedSequenceStrategies + " pairRegularity=" + pairRegularityFilter
                     + " parentOccurrence=" + parentOccurrenceFilter + " resetRecords=" + resetRecords
                     + " selectiveReexpansion=" + selectiveReexpansion + " strategy2=" + strategy2
-                    + " costSelector=" + costSelector;
+                    + " costSelector=" + costSelector + " selectorRule=" + selectorRule.label;
+        }
+    }
+
+    /**
+     * The comparison the cost selector makes, between the unchanged sequences re-expanding the parent reads and those
+     * reading the candidates reads (b, exact at the decision). Re-expanding reads the parent's projection: a unchanged
+     * sequences to build it (none for the root, whose projection is every sequence and is not matched), a again to
+     * bound its candidates, and then, for each candidate whose bound reaches the cut, the projection again up to the
+     * point where a gap exceeds maxReg. Only the first two terms are known when the choice is made.
+     * <ul>
+     *   <li>A_LE_B: re-expand when a &lt;= b;</li>
+     *   <li>TWO_A_LE_B: re-expand when 2a &lt;= b;</li>
+     *   <li>FIXED_PART_LE_B: re-expand when the part of re-expanding known at the decision, a for the root and 2a
+     *       otherwise, is &lt;= b.</li>
+     * </ul>
+     * REGISTERED is the rule fixed before the measurement on the held-out data.
+     */
+    public enum SelectorRule {
+        A_LE_B("a<=b"), TWO_A_LE_B("2a<=b"), FIXED_PART_LE_B("fixed<=b");
+
+        public static final SelectorRule REGISTERED = A_LE_B;
+
+        public final String label;
+
+        SelectorRule(String label) {
+            this.label = label;
+        }
+
+        /** Whether to re-expand the parent, under this rule. */
+        public boolean reexpand(long a, long b, boolean root) {
+            switch (this) {
+                case A_LE_B:
+                    return a <= b;
+                case TWO_A_LE_B:
+                    return 2 * a <= b;
+                default:
+                    return (root ? a : 2 * a) <= b;
+            }
+        }
+
+        /** The rule with this label; an unknown label is refused. */
+        public static SelectorRule byLabel(String label) {
+            for (SelectorRule r : values()) {
+                if (r.label.equals(label)) {
+                    return r;
+                }
+            }
+            throw new IllegalArgumentException("unknown selector rule '" + label + "'");
         }
     }
 
@@ -229,6 +286,19 @@ public final class FastIncrementalMiner {
     /** Whether some batch so far extended an old sequence. */
     private boolean extensionSeen;
     private List<SelectorDecision> selectorLog;
+    /** Two-path measurement: count, at every selector decision, the unchanged-sequence reads of both paths. */
+    private boolean twoPathMeasurement;
+    /** Recursion depth of expand: 0 outside it (steps A to D), 1 inside the expansion of a node, and so on. */
+    private int expandDepth;
+    /** While counting a path without taking it: reads go to dryReads, nothing else changes. */
+    private boolean dryRun;
+    private long dryReads;
+    /** While measuring a path taken: unchanged-sequence reads made at depth measureMaxDepth or less. */
+    private boolean measuring;
+    private int measureMaxDepth;
+    private long measuredReads;
+    /** Decisions to re-expand whose re-expansion in step D is still to be measured. */
+    private final Map<Node, SelectorDecision> pendingReexpansions = new HashMap<>();
 
     private final Node root = new Node(Pattern.empty(), new int[0][], -1, false, 0, 0, null);
     private Map<Pattern, Node> tree = new LinkedHashMap<>();
@@ -446,6 +516,7 @@ public final class FastIncrementalMiner {
 
     private void beginRound() {
         stats = new IncrementalStatistics();
+        pendingReexpansions.clear();
         stats.itemsTurnedRegular = roundItemsTurnedRegular;
         stats.strategy2Active = strategy2Active();
         stats.ldbSequences = db.ldbCount();
@@ -557,7 +628,7 @@ public final class FastIncrementalMiner {
                 }
                 stats.reexpandedParents++;
                 long before = roundTree.size();
-                expand(parent, fullProjection(parent), true);
+                reexpandMeasured(parent);
                 stats.createdInStepD += roundTree.size() - before;
             } else {
                 stats.recordsCarried++;
@@ -572,12 +643,28 @@ public final class FastIncrementalMiner {
                 stats.resetParentsWithoutRecord++;
                 stats.reexpandedParents++;
                 long before = roundTree.size();
-                expand(parent, fullProjection(parent), true);
+                reexpandMeasured(parent);
                 stats.createdInStepD += roundTree.size() - before;
                 stats.createdByResetWithoutRecord += roundTree.size() - before;
             }
         }
         endRound(roundTree, roundRecords);
+    }
+
+    /** Re-expands a parent in step D; under two-path measurement, a re-expansion the selector chose is also measured. */
+    private void reexpandMeasured(Node parent) {
+        SelectorDecision decision = twoPathMeasurement ? pendingReexpansions.remove(parent) : null;
+        if (decision == null) {
+            expand(parent, fullProjection(parent), true);
+            return;
+        }
+        decision.reexpandReadsCountedBeforeTaken = dryReexpansionReads(parent)[0];
+        startMeasuring(1);
+        try {
+            expand(parent, fullProjection(parent), true);
+        } finally {
+            decision.readsTaken = stopMeasuring();
+        }
     }
 
     /**
@@ -832,27 +919,174 @@ public final class FastIncrementalMiner {
         // sequences holding t and its item (b). The cheaper path is taken; a tie re-expands t, which also
         // rebuilds its record from exact values. Both counts are exact at this point; no constant is tuned.
         long a = unchangedInProjection(t);
-        boolean reexpand = a <= b;
+        boolean reexpand = options.selectorRule.reexpand(a, b, t.isRoot());
         stats.selectorA += a;
         stats.selectorB += b;
-        if (selectorLog != null) {
+        SelectorDecision decision = null;
+        if (selectorLog != null || twoPathMeasurement) {
             int[] items = new int[loose.size()];
             for (int i = 0; i < items.length; i++) {
                 items[i] = db.orig((int) loose.get(i)[0]);
             }
-            selectorLog.add(new SelectorDecision(db.round, t.pattern, items, a, b, reexpand));
+            decision = new SelectorDecision(db.round, t.pattern, items, a, b, reexpand);
+            decision.root = t.isRoot();
+            if (twoPathMeasurement) {
+                long[] dry = dryReexpansionReads(t);
+                decision.reexpandReadsCounted = dry[0];
+                decision.reexpandProjectedChildren = dry[1];
+                decision.readCandidatesCounted = b;
+            }
+            if (selectorLog != null) {
+                selectorLog.add(decision);
+            }
         }
         if (reexpand) {
             stats.selectorReexpand++;
             resetParents.add(t);
+            if (twoPathMeasurement) {
+                pendingReexpansions.put(t, decision);
+            }
             return;
         }
         stats.selectorPerCandidate++;
+        startMeasuring(0);
         for (long[] l : loose) {
             long before = roundTree.size();
             evaluateNew(t, (int) l[0], l[1] == 1, ldbProjection, l[2], priorRecord, priorCappedRound, hasRecord, true);
             stats.discoveredInStepC += roundTree.size() - before;
         }
+        if (decision != null && twoPathMeasurement) {
+            decision.readsTaken = stopMeasuring();
+        }
+    }
+
+    private void startMeasuring(int maxDepth) {
+        if (twoPathMeasurement) {
+            measuring = true;
+            measureMaxDepth = maxDepth;
+            measuredReads = 0;
+        }
+    }
+
+    private long stopMeasuring() {
+        measuring = false;
+        return measuredReads;
+    }
+
+    /**
+     * The unchanged-sequence reads a re-expansion of t would make at its own level, counted without changing anything:
+     * the matching of its projection (not for the root), the bound pass over it, and the projection of every candidate
+     * that passes the checks and the bound, stopped where the expansion stops it (a gap above maxReg). Returns
+     * {reads, candidates projected}. Mirrors expand and processExtension; the two-path tests compare it with the reads
+     * of the re-expansion itself.
+     */
+    private long[] dryReexpansionReads(Node t) {
+        long savedThreshold = laThreshold;
+        int savedLastItem = laLastItem;
+        int savedMode = laMode;
+        dryRun = true;
+        dryReads = 0;
+        long projectedChildren = 0;
+        try {
+            InstanceList projected;
+            if (t.isRoot()) {
+                projected = rootProjection();
+            } else {
+                projected = new InstanceList(t.occ.size());
+                for (int i = 0; i < t.occ.size(); i++) {
+                    int s = t.occ.get(i) - 1;
+                    countVisit(s);
+                    matchInto(t.itemsets, s, projected);
+                }
+            }
+            if (projected.size == 0) {
+                return new long[] {dryReads, 0};
+            }
+            boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
+            if (lookAhead) {
+                laThreshold = cut();
+                laLastItem = t.item;
+                if (config.bound == FastCoreConfig.Bound.TSU) {
+                    laMode = LA_SWU;
+                } else if (config.useEucs && t.item >= 0) {
+                    laMode = LA_NEIGHBOURS;
+                } else {
+                    laMode = LA_ALLOWED_SWU;
+                }
+                computeBoundsLookAhead(projected);
+            } else {
+                computeBoundsPeu(projected, false);
+            }
+            for (int pass = 0; pass < 2; pass++) {
+                boolean iExt = pass == 0;
+                long[] peu = iExt ? gPeuI : gPeuS;
+                long[] la = iExt ? gLaI : gLaS;
+                int[] sorted = iExt ? sortedActive(gActI, gNumI) : sortedActive(gActS, gNumS);
+                for (int it : sorted) {
+                    if (t.kids.containsKey(code(it, iExt)) || !wouldPassChecks(t, it, iExt, lookAhead ? la[it] : peu[it])) {
+                        continue;
+                    }
+                    projectedChildren++;
+                    int lastSid = -1;
+                    InstanceList scratch = new InstanceList(64);
+                    int i = 0;
+                    while (i < projected.size) {
+                        int s = projected.sid[i];
+                        int start = i;
+                        while (i < projected.size && projected.sid[i] == s) {
+                            i++;
+                        }
+                        int gap = (lastSid == -1) ? (s + 1) : (s - lastSid);
+                        if (gap > maxReg) {
+                            break;
+                        }
+                        countVisit(s);
+                        int before = scratch.size;
+                        projectSequence(projected, start, i, s, it, iExt, scratch);
+                        if (scratch.size > before) {
+                            lastSid = s;
+                        }
+                    }
+                }
+            }
+            return new long[] {dryReads, projectedChildren};
+        } finally {
+            dryRun = false;
+            resetGlobalAccumulators();
+            laThreshold = savedThreshold;
+            laLastItem = savedLastItem;
+            laMode = savedMode;
+        }
+    }
+
+    /** The checks collectCandidates and processExtension make before projecting a candidate, without their side effects. */
+    private boolean wouldPassChecks(Node node, int it, boolean iExt, long bound) {
+        if (!db.itemRegular(it, maxReg)) {
+            return false;
+        }
+        if (options.pairRegularityFilter) {
+            for (int[] itemset : node.itemsets) {
+                for (int y : itemset) {
+                    if (db.pairReg(y, it) > maxReg) {
+                        return false;
+                    }
+                }
+            }
+        }
+        if (config.usesItemFilter() && db.swu[it] < cut()) {
+            return false;
+        }
+        if (config.useEucs && node.item >= 0) {
+            long value = iExt ? db.pairSame(node.item, it) : db.pairLater(node.item, it);
+            if (value < cut()) {
+                return false;
+            }
+        }
+        if (config.bound != FastCoreConfig.Bound.NONE && bound < cut()) {
+            return false;
+        }
+        return !options.parentOccurrenceFilter || node.isRoot()
+                || intersectionRegularity(node.occ, db.itemOcc[it], db.numSeq, maxReg) <= maxReg;
     }
 
     /** Unchanged sequences in the projection of the node: those that hold it, the batch not touching them. */
@@ -882,6 +1116,16 @@ public final class FastIncrementalMiner {
                 && initialSequences >= maxReg;
     }
 
+    /**
+     * Two-path measurement, off by default: at every decision of the cost selector, the unchanged-sequence reads of
+     * re-expanding are counted without changing anything, b is the reads of reading the candidates, and the reads of the
+     * path taken are measured at the parent's level (the expansion of children it admits is common to both and left
+     * out). Results, tree and records are the same with it on or off.
+     */
+    public void setTwoPathMeasurement(boolean on) {
+        this.twoPathMeasurement = on;
+    }
+
     /** Collects every decision of the cost selector, for tests that check it against the definitions. */
     public void setSelectorLog(List<SelectorDecision> sink) {
         this.selectorLog = sink;
@@ -895,6 +1139,18 @@ public final class FastIncrementalMiner {
         public final long a;
         public final long b;
         public final boolean reexpand;
+        /** Whether the parent is the root, whose projection is not matched. */
+        public boolean root;
+        /** Under two-path measurement: the unchanged-sequence reads of re-expanding, counted at the decision. */
+        public long reexpandReadsCounted = -1;
+        /** Under two-path measurement: candidates the re-expansion would project, counted at the decision. */
+        public long reexpandProjectedChildren = -1;
+        /** Under two-path measurement: the reads of reading the candidates, b. */
+        public long readCandidatesCounted = -1;
+        /** Under two-path measurement: the unchanged-sequence reads of the path taken, at the parent's level. */
+        public long readsTaken = -1;
+        /** Under two-path measurement, a re-expansion taken: the dry count made right before it, in the same state. */
+        public long reexpandReadsCountedBeforeTaken = -1;
 
         SelectorDecision(int round, Pattern parent, int[] items, long a, long b, boolean reexpand) {
             this.round = round;
@@ -1252,6 +1508,15 @@ public final class FastIncrementalMiner {
     }
 
     private void countVisit(int s) {
+        if (dryRun) {
+            if (!db.isLdb(s)) {
+                dryReads++;
+            }
+            return;
+        }
+        if (measuring && expandDepth <= measureMaxDepth && !db.isLdb(s)) {
+            measuredReads++;
+        }
         if (db.isLdb(s)) {
             stats.ldbSequenceVisits++;
         } else {
@@ -1269,6 +1534,15 @@ public final class FastIncrementalMiner {
         if (projected.size == 0) {
             return;
         }
+        expandDepth++;
+        try {
+            expandAtDepth(node, projected, skipTracked);
+        } finally {
+            expandDepth--;
+        }
+    }
+
+    private void expandAtDepth(Node node, InstanceList projected, boolean skipTracked) {
         checkDeadline();
         if (maxExpansions != 0 && stats.expandedNodes >= maxExpansions) {
             throw new TimeLimitExceeded(stats);

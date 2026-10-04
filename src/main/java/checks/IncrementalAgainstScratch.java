@@ -26,7 +26,9 @@ import java.util.List;
  * round matched but the drop-aware part was not exercised, so the run does
  * not count as evidence for it.
  *
- * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead]]]
+ * Usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead [RULE [measure]]]]]
+ * RULE: the selector rule, a<=b, 2a<=b or fixed<=b (default: the registered one). With measure, the two-path
+ * measurement is on and every selector decision is written to selector-decisions.csv in RUN_RECORD_DIR.
  * full: look-ahead bound with co-occurrence values; baseline: PEU, no co-occurrence values;
  * lookahead: look-ahead bound, no co-occurrence values.
  * optionMask bit 1: unchanged-sequence strategies, 2: pair regularity, 4: parent occurrences, 8: strategy 2,
@@ -62,7 +64,8 @@ public final class IncrementalAgainstScratch {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 3) {
-            System.err.println("usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask [full|baseline|lookahead]]]");
+            System.err.println("usage: IncrementalAgainstScratch SPLIT_DIRECTORY k maxReg [k' [optionMask "
+                    + "[full|baseline|lookahead [RULE [measure]]]]]");
             System.exit(2);
         }
         Path dir = Paths.get(args[0]);
@@ -71,14 +74,28 @@ public final class IncrementalAgainstScratch {
         int kPrime = args.length > 3 ? Integer.parseInt(args[3]) : k;
         int mask = args.length > 4 ? Integer.parseInt(args[4]) : 31;
         FastCoreConfig config = configNamed(args.length > 5 ? args[5] : "full");
+        FastIncrementalMiner.SelectorRule rule = args.length > 6 ? FastIncrementalMiner.SelectorRule.byLabel(args[6])
+                : FastIncrementalMiner.SelectorRule.REGISTERED;
+        boolean measure = args.length > 7 && args[7].equals("measure");
+        if (args.length > 7 && !measure) {
+            throw new IllegalArgumentException("unknown eighth argument '" + args[7] + "'; expected measure");
+        }
         FastIncrementalMiner.Options options = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0,
-                (mask & 4) != 0, (mask & 32) == 0, true, (mask & 8) != 0, (mask & 16) != 0);
+                (mask & 4) != 0, (mask & 32) == 0, true, (mask & 8) != 0, (mask & 16) != 0, rule);
+        java.util.List<FastIncrementalMiner.SelectorDecision> decisions = new java.util.ArrayList<>();
+        StringBuilder decisionRows = new StringBuilder("round,parent_length,root,a,b,candidates,reexpand,"
+                + "reexpand_reads_counted,reexpand_projected_children,read_candidates_counted,reads_taken,"
+                + "reexpand_reads_counted_before_taken\n");
 
         SplitReplay replay = new SplitReplay(dir);
         SequenceDatabase db = replay.current();
         System.out.printf("split=%s increments=%d k=%d k'=%d maxReg=%d config=[%s] options=[%s]%n",
                 dir.getFileName(), replay.increments(), k, kPrime, maxReg, config, options);
         FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, options);
+        if (measure) {
+            miner.setTwoPathMeasurement(true);
+            miner.setSelectorLog(decisions);
+        }
         int rounds = 0;
         int trueDrops = 0;
         long reexpanded = 0;
@@ -102,6 +119,14 @@ public final class IncrementalAgainstScratch {
                     st.reexpandedParents(), st.resetParentsWithoutRecord(), st.discoveredInStepC(), st.refreshedTouched(), st.refreshedUntouched(),
                     st.ldbSequenceVisits(), st.ndbSequenceVisits(), st.stepAVisits(), st.treeSize(), st.records(), st.strategy2Active() ? "on" : "off",
                     st.strategy2Candidates(), st.selectorReexpand(), st.selectorPerCandidate(), st.selectorA(), st.selectorB());
+            for (FastIncrementalMiner.SelectorDecision d : decisions) {
+                decisionRows.append(d.round).append(',').append(d.parent.length()).append(',').append(d.root).append(',')
+                        .append(d.a).append(',').append(d.b).append(',').append(d.items.length).append(',')
+                        .append(d.reexpand).append(',').append(d.reexpandReadsCounted).append(',')
+                        .append(d.reexpandProjectedChildren).append(',').append(d.readCandidatesCounted).append(',')
+                        .append(d.readsTaken).append(',').append(d.reexpandReadsCountedBeforeTaken).append('\n');
+            }
+            decisions.clear();
             if (!expected.equals(actual)) {
                 System.out.println("MISMATCH at round " + round + " of " + dir + " with k=" + k + " k'=" + kPrime
                         + " maxReg=" + maxReg + " optionMask=" + mask + " config=" + config);
@@ -122,6 +147,14 @@ public final class IncrementalAgainstScratch {
         }
         System.out.printf("summary: roundsCompared=%d mismatches=0 roundsWithTrueDrop=%d reexpandedParents=%d discoveredInStepC=%d%n",
                 rounds, trueDrops, reexpanded, discovered);
+        if (measure) {
+            String into = System.getenv("RUN_RECORD_DIR");
+            if (into == null) {
+                throw new IllegalStateException("measure needs RUN_RECORD_DIR: run through tools/run_and_record.py");
+            }
+            java.nio.file.Files.writeString(Paths.get(into, "selector-decisions.csv"), decisionRows.toString());
+            System.out.println("selector decisions written: " + (decisionRows.toString().split("\n").length - 1));
+        }
         if (trueDrops == 0 || reexpanded == 0) {
             System.out.println("NOT EXERCISED: no true threshold drop or no re-expansion in this run");
             System.exit(3);

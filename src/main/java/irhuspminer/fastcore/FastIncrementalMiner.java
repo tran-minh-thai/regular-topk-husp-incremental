@@ -181,12 +181,14 @@ public final class FastIncrementalMiner {
      *   <li>FIXED_PART_LE_B: re-expand when the part of re-expanding known at the decision, a for the root and 2a
      *       otherwise, is &lt;= b.</li>
      * </ul>
-     * REGISTERED is the rule fixed before the measurement on the held-out data.
+     * REGISTERED is the rule fixed before the measurement on the held-out data, and is the rule named under
+     * "selector_rule" in experiments/campaign.json (a test holds the two equal). It was chosen on the development data
+     * only (SIGN, the 20% subset of Ta-Feng, random chains) and is not changed after that measurement.
      */
     public enum SelectorRule {
         A_LE_B("a<=b"), TWO_A_LE_B("2a<=b"), FIXED_PART_LE_B("fixed<=b");
 
-        public static final SelectorRule REGISTERED = A_LE_B;
+        public static final SelectorRule REGISTERED = TWO_A_LE_B;
 
         public final String label;
 

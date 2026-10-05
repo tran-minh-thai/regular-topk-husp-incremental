@@ -8,9 +8,14 @@ import irhuspminer.fastcore.FastTopKMiner;
 import org.junit.jupiter.api.Test;
 import preprocessing.model.SequenceDatabase;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -24,9 +29,31 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       included) and the tree and record sizes are the same in every round.</li>
  *   <li>Its count of a re-expansion is exact: counted right before a re-expansion the selector chose, it equals the
  *       reads that re-expansion makes at the parent's level. Reading the candidates reads at most b.</li>
+ *   <li>The registered rule is the one experiments/campaign.json names, and is 2a &lt;= b.</li>
  * </ul>
  */
 class SelectorTwoPathTest {
+
+    /**
+     * The rule was registered as 2a <= b (decision of 2026-10-04, before any run on the held-out data); the code and
+     * the campaign file must both say so, so a run of the campaign cannot use another rule without failing here.
+     */
+    @Test
+    void theRegisteredRuleIsTheOneTheCampaignNames() throws Exception {
+        String campaign = new String(Files.readAllBytes(Paths.get("experiments", "campaign.json")),
+                StandardCharsets.UTF_8);
+        Matcher m = Pattern.compile("\"selector_rule\"\\s*:\\s*\"([^\"]*)\"").matcher(campaign);
+        assertTrue(m.find(), "experiments/campaign.json has no selector_rule");
+        String named = m.group(1);
+        assertTrue(!m.find(), "experiments/campaign.json names selector_rule more than once");
+        assertEquals("2a<=b", named, "experiments/campaign.json selector_rule");
+        assertEquals(named, SelectorRule.REGISTERED.label, "SelectorRule.REGISTERED against experiments/campaign.json");
+        assertEquals(SelectorRule.REGISTERED, FastIncrementalMiner.Options.all().selectorRule,
+                "the default options use the registered rule");
+        assertTrue(SelectorRule.REGISTERED.reexpand(2, 4, false) && !SelectorRule.REGISTERED.reexpand(2, 3, false)
+                && SelectorRule.REGISTERED.reexpand(2, 4, true) && !SelectorRule.REGISTERED.reexpand(2, 3, true),
+                "2a <= b at the root and elsewhere, with its boundary");
+    }
 
     private static final int MAX_ITEM = 5;
     private static final int ROUNDS = 8;

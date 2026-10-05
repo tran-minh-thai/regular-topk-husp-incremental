@@ -5,6 +5,8 @@
   "timeout_seconds": 7200,
   "warmup_rounds": 5,
   "reps": "auto",
+  "selector_rule": "2a<=b",
+  "selector_rule_about": "The comparison of the cost selector in every incremental arm with the selector on: re-expand the parent when twice the unchanged sequences of its projection is at most the unchanged sequences holding it and a candidate's item, summed over the candidates. Registered before any run on ONLINE_RETAIL_II_ALL or the full TAFENG with this rule, chosen on SIGN, TAFENG_C20 and random chains; not changed after that measurement. Must equal FastIncrementalMiner.SelectorRule.REGISTERED.",
   "datasets": {
     "SIGN": {
       "kind": "spmf",

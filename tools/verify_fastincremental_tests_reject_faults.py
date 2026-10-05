@@ -41,6 +41,22 @@ INJECTIONS = [
         "what": "re-expands the parent when that reads more unchanged sequences than reading the candidates",
     },
     {
+        "name": "registered-rule-comparison-reversed",
+        "file": MINER,
+        "find": "                case TWO_A_LE_B:\n                    return 2 * a <= b;",
+        "replace": "                case TWO_A_LE_B:\n                    return 2 * a > b;",
+        "expected_matches": 1,
+        "what": "the registered rule re-expands the parent when twice its projection exceeds the candidates' reads",
+    },
+    {
+        "name": "registered-rule-not-the-campaign-rule",
+        "file": MINER,
+        "find": "        public static final SelectorRule REGISTERED = TWO_A_LE_B;",
+        "replace": "        public static final SelectorRule REGISTERED = A_LE_B;",
+        "expected_matches": 1,
+        "what": "the code runs another rule than the one experiments/campaign.json registers",
+    },
+    {
         "name": "selector-a-of-another-node",
         "file": MINER,
         "find": "        long a = unchangedInProjection(t);",

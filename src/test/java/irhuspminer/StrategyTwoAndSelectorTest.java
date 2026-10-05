@@ -152,7 +152,7 @@ class StrategyTwoAndSelectorTest {
                     String where = "trial " + t + " round " + r + " parent " + d.parent;
                     assertEquals(a, d.a, where + ": a");
                     assertEquals(b, d.b, where + ": b");
-                    assertEquals(a <= b, d.reexpand, where + ": decision");
+                    assertEquals(2 * a <= b, d.reexpand, where + ": decision under the registered rule 2a <= b");
                     decisions++;
                     reexpand += d.reexpand ? 1 : 0;
                 }

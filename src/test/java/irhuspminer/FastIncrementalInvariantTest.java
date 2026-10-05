@@ -110,6 +110,68 @@ class FastIncrementalInvariantTest {
         assertTrue(coveredUnderLookAhead > 0, "no missing extension relied on a record under the look-ahead bound");
     }
 
+    /**
+     * The record part of the invariant the correctness argument carries between rounds, in the form the look-ahead
+     * record needs, under the default options (record reset, selective re-expansion, strategy 2, the registered cost
+     * selector), which the test above never draws: after every round of chains that grow by new sequences only, for
+     * every tracked node B (or the root) and every one-step extension A of B missing from the tree, A occurs nowhere,
+     * or A is not regular, or every regular pattern at or below A has utility at most the record under B.
+     *
+     * <p>Each chain runs under the PEU bound, the look-ahead bound, and the look-ahead bound with co-occurrence values.
+     * The stronger form, record at least the node bound of A, is counted and not required, because the code does not
+     * keep it: the candidate bound PEU(B, i) recorded for a cut before projecting does not dominate the node bound of
+     * A = B + i, which may take a later, larger occurrence of i into the utility of A and count it again in the utility
+     * remaining after the earliest end; and a look-ahead record min(PEU, c) can lie below both. That count must be
+     * positive under every configuration, so the cases the weaker form exists for are met, and so must the number of
+     * missing extensions covered by a record at all.
+     */
+    @Test
+    void everyRegularPatternBelowACutBranchIsBoundedByTheRecord_defaultOptionsNewSequencesOnly() {
+        List<FastCoreConfig> configs = List.of(FastCoreConfig.baseline(),
+                new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true), FastCoreConfig.full());
+        int[] rounds = new int[configs.size()];
+        int[] covered = new int[configs.size()];
+        int[] coveredOnlyByTheWeakerForm = new int[configs.size()];
+        Random rnd = new Random(20261005L);
+        for (int t = 0; t < 300; t++) {
+            int maxItem = (t % 3 == 2) ? 12 : 5;
+            SequenceDatabase initial = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(6), maxItem);
+            int k = 1 + rnd.nextInt(5);
+            long maxReg = 2 + rnd.nextInt(4);
+            List<SequenceDatabase> chain = new ArrayList<>();
+            chain.add(initial);
+            for (int round = 1; round <= 6; round++) {
+                chain.add(GrowthScenarios.grow(rnd, chain.get(round - 1), maxItem,
+                        GrowthScenarios.Protocol.NEW_CUSTOMERS_ONLY));
+            }
+            for (int c = 0; c < configs.size(); c++) {
+                FastCoreConfig config = configs.get(c);
+                FastIncrementalMiner miner = new FastIncrementalMiner(initial, k, maxReg, k, config,
+                        FastIncrementalMiner.Options.all());
+                String setup = "trial " + t + ", k=" + k + ", maxReg=" + maxReg + ", " + config;
+                for (int round = 0; round < chain.size(); round++) {
+                    if (round > 0) {
+                        miner.update(chain.get(round));
+                    }
+                    Checker checker = new Checker(chain.get(round), maxReg);
+                    covered[c] += checker.check(miner.result(), setup + ", round " + round);
+                    coveredOnlyByTheWeakerForm[c] += checker.coveredOnlyByTheWeakerForm;
+                    rounds[c]++;
+                }
+            }
+        }
+        for (int c = 0; c < configs.size(); c++) {
+            System.out.println("record bounds every regular pattern below a cut branch, default options, new "
+                    + "sequences only, " + configs.get(c) + ": rounds=" + rounds[c] + " missingExtensionsCoveredByRecord="
+                    + covered[c] + " ofWhichTheRecordIsBelowTheExtensionsNodeBound=" + coveredOnlyByTheWeakerForm[c]);
+            assertTrue(covered[c] > 0, configs.get(c) + ": no missing extension relied on a record");
+        }
+        for (int c = 0; c < configs.size(); c++) {
+            assertTrue(coveredOnlyByTheWeakerForm[c] > 0, configs.get(c) + ": no record lay below the node bound of "
+                    + "the extension it covers, so the case the weaker form exists for was never met");
+        }
+    }
+
     /** Recomputes everything from the definitions, by enumeration over the given database. */
     static final class Checker {
         final SequenceDatabase db;
@@ -117,6 +179,8 @@ class FastIncrementalInvariantTest {
         final GlobalDatabaseSize n;
         final List<Integer> items;
         final Map<Pattern, Double> subtreeMax = new HashMap<>();
+        /** Missing extensions of the last check whose record lies below their node bound (the stronger form fails). */
+        int coveredOnlyByTheWeakerForm;
 
         Checker(SequenceDatabase db, long maxReg) {
             this.db = db;
@@ -134,6 +198,7 @@ class FastIncrementalInvariantTest {
         }
 
         int check(MiningResult r, String where) {
+            coveredOnlyByTheWeakerForm = 0;
             Map<Pattern, CandidateNode> tree = r.getSurvivingTree();
             Map<Pattern, Double> records = r.getPrunedMax();
             for (Map.Entry<Pattern, CandidateNode> e : tree.entrySet()) {
@@ -161,6 +226,9 @@ class FastIncrementalInvariantTest {
                     assertTrue(record != null && record >= needed, where + ": " + child + " is regular and missing, "
                             + "its subtree reaches " + needed + ", the record under " + parent + " is " + record);
                     covered++;
+                    if (record < nodeBound(child)) {
+                        coveredOnlyByTheWeakerForm++;
+                    }
                 }
             }
             return covered;

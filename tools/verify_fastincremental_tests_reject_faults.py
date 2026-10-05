@@ -28,7 +28,7 @@ GDB = f"{FC}/GrowingDatabase.java"
 STATIC = f"{FC}/FastTopKMiner.java"
 TEST_SELECTOR = ("FastIncrementalDifferentialTest,FastIncrementalInvariantTest,GrowingDatabaseTest,"
                  "IncrementalStatisticsByHandTest,FastCoreStatisticsByHandTest,LookAheadRecordTest,GrowthModelRegularityTest,"
-                 "StrategyTwoAndSelectorTest,SelectorTwoPathTest")
+                 "StrategyTwoAndSelectorTest,SelectorTwoPathTest,ManuscriptWorkedExampleTest")
 
 INJECTIONS = [
     # ----- the selector rules and the two-path measurement (work order M11) -----
@@ -304,6 +304,59 @@ INJECTIONS = [
         "replace": "        if (false) {",
         "expected_matches": 1,
         "what": "builds the projection of every step C candidate occurring only in touched sequences, however low its PEU",
+    },
+    # ----- every record must bound the utility of every regular pattern below the branch it covers (work order
+    # M12). Each value below is one less than, or below, the value the code records; the record is the only cover of
+    # the branch, so a regular pattern below it with utility equal to the true value breaks the invariant. A look-ahead
+    # cap one below the cut is not among them: no regular pattern below such a cut reaches the cut, so with integer
+    # utilities c - 1 still bounds them, and only the value tests (look-ahead-record-one-below-the-cut) see it. -----
+    {
+        "name": "look-ahead-record-half-the-cut",
+        "file": MINER,
+        "find": "                        record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "replace": "                        record(node, laThreshold / 2, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "expected_matches": 1,
+        "what": "records half the cut for a candidate the look-ahead bound cut at cut c",
+    },
+    {
+        "name": "look-ahead-cut-not-recorded",
+        "file": MINER,
+        "find": "                        record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);",
+        "replace": "                        stats.cutByBound += 0;",
+        "expected_matches": 1,
+        "what": "records nothing for a candidate the look-ahead bound cut",
+    },
+    {
+        "name": "candidate-bound-recorded-one-below",
+        "file": MINER,
+        "find": "                    } else {\n                        record(node, peu[it]);",
+        "replace": "                    } else {\n                        record(node, peu[it] - 1);",
+        "expected_matches": 1,
+        "what": "records PEU(t, i) - 1 for a candidate cut on its bound before projection",
+    },
+    {
+        "name": "node-condition-record-one-below",
+        "file": MINER,
+        "find": "            record(child, nodeBound); // covers every child of this node",
+        "replace": "            record(child, nodeBound - 1); // covers every child of this node",
+        "expected_matches": 1,
+        "what": "records the node bound - 1 under a node kept in the tree but cut on its node bound",
+    },
+    {
+        "name": "step-b-record-one-below",
+        "file": MINER,
+        "find": "            stats.stepBCutByBound++;\n            record(parent, node.bound);",
+        "replace": "            stats.stepBCutByBound++;\n            record(parent, node.bound - 1);",
+        "expected_matches": 1,
+        "what": "records the node bound - 1 under the parent of a tracked node step B cuts on its bound",
+    },
+    {
+        "name": "unread-bound-record-one-below",
+        "file": MINER,
+        "find": "                record(t, unread, recordBinds ? priorCappedRound : NOT_CAPPED);",
+        "replace": "                record(t, unread - 1, recordBinds ? priorCappedRound : NOT_CAPPED);",
+        "expected_matches": 1,
+        "what": "records the bound over the unread unchanged sequences - 1 for a candidate step C cuts on it",
     },
     # ----- the look-ahead record (min(PEU, c)) and its guard in step C -----
     {

@@ -94,8 +94,12 @@ def failing_tests(log):
 
 
 def command_output(args):
+    """The first line a command prints, read from standard error when standard output is empty: `java -version`
+    prints there, and reading standard output alone recorded every Java version as unavailable."""
     try:
-        return subprocess.run(args, capture_output=True, text=True).stdout.strip().splitlines()[0]
+        result = subprocess.run(args, capture_output=True, text=True)
+        text = (result.stdout or result.stderr).strip()
+        return text.splitlines()[0] if text else "unavailable"
     except Exception:
         return "unavailable"
 

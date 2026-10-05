@@ -91,6 +91,10 @@ thoát mã 4 và chiến dịch dừng.
 Một kịch bản một lệnh, cùng một cặp cây kết quả. Lệnh nào đã có hồ sơ ở commit
 hiện tại thì tự bỏ qua, nên chạy lại sau khi bị ngắt là an toàn.
 
+**Số dùng cho bài lấy từ các nhánh của chiến dịch** (`campaign.py run`, cấu hình T3: cận PEU, không EUCS), **không** lấy từ
+công cụ vi sai `checks.IncrementalAgainstScratch` ở cấu hình mặc định của nó (`full`: EUCS và cận nhìn trước). Công cụ ấy
+để kiểm tính đúng và đếm; một số đếm của nó chỉ vào bài khi lượt chạy ghi rõ cấu hình `baseline` trong dòng lệnh.
+
 ```bash
 python3 tools/campaign.py plan KB1
 caffeinate -dims python3 tools/campaign.py run KB1 --invariant-into results-invariant/m05-campaign --timing-into results/m05-campaign

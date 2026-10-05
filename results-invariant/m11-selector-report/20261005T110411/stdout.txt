@@ -1,0 +1,6 @@
+run | dataset | rule | decisions | known part exact (no candidate projected) | within candidates x a | re-expand taken | read taken (= b) | re-expanding cheaper by count | reads chosen | reads of the cheaper path
+20261005T101513 | SIGN | 2a<=b | 1950 | 912 | 1038 of 1038 | 727 | 1223 (1223) | 566 | 951233 | 918073
+20261005T101513-2 | ONLINE_RETAIL_II_ALL | 2a<=b | 2410 | 155 | 2255 of 2255 | 870 | 1540 (1540) | 303 | 333919 | 225434
+20261005T101513-3 | TAFENG | 2a<=b | 1669 | 972 | 697 of 697 | 144 | 1525 (1525) | 62 | 2355795 | 1569957
+20261005T101513-4 | TAFENG_C20 | 2a<=b | 145 | 102 | 43 of 43 | 5 | 140 (140) | 2 | 41445 | 41445
+violations: 0

@@ -12,7 +12,7 @@ Three numbers are read straight from the records, so none is copied by hand:
   to rebuild its projection and once to find its touched children). |LDB| is
   read from the manifest of the split, not from the run;
 * unchanged-sequence visits under every option mask present, grouped by dataset,
-  split, k and regularity threshold: the strategies on and off (masks 7 and 6,
+  split, k, regularity threshold and configuration: the strategies on and off (masks 7 and 6,
   the code before strategy 2 and the cost selector), and since then the selector
   (31), the selector without strategy 2 (23), always re-expanding (15) and always
   reading the candidate (47). Every mask of a group must report the same
@@ -215,9 +215,16 @@ def main(argv):
             sys.exit("refusing: the two trees come from different builds")
         groups = {}
         for r in strat_runs:
-            key = (r["dataset"], r["split"], r["k"], r["max_reg"])
-            if r["mask"] in groups.get(key, {}):
-                continue  # a repeated run of the same mask: the first one is read
+            # The configuration is part of the group: runs of one mask under two configurations are two modes, and
+            # comparing masks across configurations would compare two different searches.
+            key = (r["dataset"], r["split"], r["k"], r["max_reg"], r["config"])
+            first = groups.get(key, {}).get(r["mask"])
+            if first is not None:
+                if total(first, "ndbVisits") != total(r, "ndbVisits"):
+                    sys.exit(f"refusing: {first['dir']} and {r['dir']} are runs of one mode, {key} mask {r['mask']}, "
+                             f"with different unchanged visits")
+                print(f"  repeated run of {key} mask {r['mask']}: {r['dir']} read as {first['dir']}, same counts")
+                continue
             groups.setdefault(key, {})[r["mask"]] = r
         print(f"unchanged-sequence strategies: {len(groups)} groups from {len(strat_runs)} runs")
         worse = []
@@ -229,8 +236,8 @@ def main(argv):
             same = all(len(r["rounds"]) == len(reference["rounds"]) and all(
                 a.get("theta") == b.get("theta") and a.get("match") == b.get("match") == "true"
                 for a, b in zip(r["rounds"], reference["rounds"])) for r in by_mask.values())
-            print(f"  {key[0]} {key[1]} k={key[2]} maxReg={key[3]}: same thresholds and matches in every round, every "
-                  f"mask={same}")
+            print(f"  {key[0]} {key[1]} k={key[2]} maxReg={key[3]} config={key[4]}: same thresholds and matches in "
+                  f"every round, every mask={same}")
             failures += not same
             for m in sorted(by_mask, key=lambda x: (int(x.split()[0]), x), reverse=True):
                 r = by_mask[m]
@@ -243,9 +250,11 @@ def main(argv):
             if {"6", "7"} <= set(by_mask):
                 on, off = total(by_mask["7"], "ndbVisits"), total(by_mask["6"], "ndbVisits")
                 print(f"    strategies on (7) against off (6): reduction={(1 - on / off) * 100:.1f}%")
-            if {"31", "6"} <= set(by_mask):
-                on, off = total(by_mask["31"], "ndbVisits"), total(by_mask["6"], "ndbVisits")
-                print(f"    selector (31) against off (6): reduction={(1 - on / off) * 100:.1f}%")
+            if "6" in by_mask:
+                off = total(by_mask["6"], "ndbVisits")
+                for m in sorted(x for x in by_mask if x == "31" or x.startswith("31 ")):
+                    on = total(by_mask[m], "ndbVisits")
+                    print(f"    selector (mask {m}) against off (6): reduction={(1 - on / off) * 100:.1f}%")
             pure = {m: total(by_mask[m], "ndbVisits") for m in ("15", "47") if m in by_mask}
             selectors = [m for m in by_mask if m == "31" or m.startswith("31 ")]
             if len(pure) == 2 and selectors:
@@ -255,7 +264,8 @@ def main(argv):
                     compared += 1
                     print(f"    selector (mask {m}) against the better pure path (mask {best}): {selector} against {pure[best]}")
                     if selector > pure[best]:
-                        worse.append(f"{key[0]} k={key[2]} maxReg={key[3]}: selector {m} {selector} > mask {best} {pure[best]}")
+                        worse.append(f"{key[0]} k={key[2]} maxReg={key[3]} config={key[4]}: selector {m} {selector} > "
+                                     f"mask {best} {pure[best]}")
         print(f"selector variants compared with the better pure path: {compared}; reading more than it: {len(worse)}")
         for w in worse:
             print("  " + w)

@@ -72,6 +72,16 @@ class ManuscriptWorkedExampleTest {
         return out.toString();
     }
 
+    /** Every tracked node as utility / node bound / occurrences. */
+    private static String nodes(FastIncrementalMiner m) {
+        Map<String, String> out = new TreeMap<>();
+        for (Map.Entry<Pattern, CandidateNode> e : m.result().getSurvivingTree().entrySet()) {
+            CandidateNode n = e.getValue();
+            out.put(e.getKey().toString(), n.getUSD() + "/" + n.getTsuSD() + "/" + n.getRegularity().occurrences());
+        }
+        return out.toString();
+    }
+
     private static String records(FastIncrementalMiner m) {
         Map<String, Double> out = new TreeMap<>();
         for (Map.Entry<Pattern, Double> e : m.result().getPrunedMax().entrySet()) {
@@ -92,6 +102,8 @@ class ManuscriptWorkedExampleTest {
                 FastIncrementalMiner.Options.all());
         assertEquals("[[1]=20.0]", FastCoreTestSupport.ranked(m.result()).toString());
         assertEquals("{[1]=20.0, [2]=2.0}", tree(m), "static round: both a and b tracked");
+        assertEquals("{[1]=20.0/21.0/[1, 2], [2]=2.0/2.0/[1, 3]}", nodes(m),
+                "static round: u / node bound / occurrences; the node bounds equal PEU(root, a) = 21 and PEU(root, b) = 2");
         assertEquals("{[2]=2.0}", records(m), "static round: the node bound of b recorded under b, none under the root");
         IncrementalStatistics st = m.statistics();
         assertEquals(1, st.cutByPairRegularity(), "{a, b} cut by the pair filter");
@@ -102,6 +114,7 @@ class ManuscriptWorkedExampleTest {
         assertEquals(3, floor(m), "the floor: b, tracked and regular on the grown database, u 3");
         assertEquals("[[2]=3.0]", FastCoreTestSupport.ranked(m.result()).toString());
         assertEquals("{[2]=3.0}", tree(m));
+        assertEquals("{[2]=3.0/3.0/[1, 3, 4]}", nodes(m), "b after step A: u 3, occurrences {1, 3, 4}");
         assertEquals("{[2]=2.0}", records(m), "the record of b carried");
         st = m.statistics();
         assertEquals(1, st.stepBCutByRegularity(), "a cut in step B for regularity");

@@ -160,7 +160,24 @@ measurement machine. The gate in use: a scenario runs only once the principal in
 estimate. After the first real run on the measurement machine, compare its measured time with the estimate of
 the same cell to get the machine factor, then estimate the remaining scenarios again.
 
-<!-- estimate: filled from the recorded estimate run -->
+Current estimate (development machine, 2026-10-08, at commit `f76b83d`; the timing records it reads are kept with the
+project's working records, not in this repository, because times of a machine other than the measurement machine
+never go under `results/`):
+
+| scenario | runs | predicted DNF | hours |
+|---|---|---|---|
+| KB1 | 30 | 0 | 8.32 |
+| KB2 | 84 | 0 | 10.04 |
+| KB3 | 240 | 5 | 76.73 |
+| KB4 | 0 (every run shared with KB2 or KB3) | 0 | 0.00 |
+| KB5 | 41 | 0 | 1.70 |
+| KB6 | 10 | 0 | 0.58 |
+| KB7 | 9 | 0 | 0.01 |
+| total | 414 | 5 | 97.38 |
+
+No run is uncosted. The arm factors it used (largest ratio to the base arm over the trial cells) were: remine ×0.76 of
+T1, T3-no-floor ×1.00 of T3; T3-always-reexpand and T3-no-strategy-2 have no trial timing and are costed as T3. KB3
+(k up to 1000 at all three ρ levels) is three quarters of the total: run it last.
 
 ## After running
 

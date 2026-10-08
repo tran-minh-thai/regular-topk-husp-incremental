@@ -291,15 +291,17 @@ class ArmCostModel(unittest.TestCase):
         with self.assertRaises(SystemExit):
             campaign.arm_factors({("S", "new-K100", 10, 20, "T9"): 1.0})
 
-    def test_a_cell_in_two_trial_directories_is_refused(self):
+    def test_a_cell_timed_twice_costs_the_larger_time(self):
         with tempfile.TemporaryDirectory() as d:
-            for sub in ("a", "b"):
+            for sub, ms in (("a", 9000), ("b", 5000)):
                 rec = pathlib.Path(d) / sub / "20261001T000000"
                 rec.mkdir(parents=True)
-                (rec / "c.csv").write_text("dataset,split,k,rho,arm,rep,round_ms\nS,new-K100,10,20,T1,1,5\n")
-            self.assertEqual(1, len(campaign.trial_chain_seconds([pathlib.Path(d) / "a"])))
-            with self.assertRaises(SystemExit):
-                campaign.trial_chain_seconds([pathlib.Path(d) / "a", pathlib.Path(d) / "b"])
+                (rec / "c.csv").write_text(f"dataset,split,k,rho,arm,rep,round_ms\nS,new-K100,10,20,T1,1,{ms}\n")
+            key = ("S", "new-K100", 10, 20, "T1")
+            self.assertEqual({key: 9.0}, campaign.trial_chain_seconds([pathlib.Path(d) / "a"]))
+            # Both orders: the larger time whichever directory comes first.
+            self.assertEqual({key: 9.0}, campaign.trial_chain_seconds([pathlib.Path(d) / "a", pathlib.Path(d) / "b"]))
+            self.assertEqual({key: 9.0}, campaign.trial_chain_seconds([pathlib.Path(d) / "b", pathlib.Path(d) / "a"]))
 
 
 class RegularityFilterProbeScenario(unittest.TestCase):

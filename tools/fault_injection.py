@@ -105,18 +105,20 @@ def command_output(args):
 
 
 def tree_state():
-    """The tree state as the run recorder writes it.
+    """The tree state as the run recorder writes it, by the recorder's own function.
 
     This used to compare command_output() of `git status --porcelain` with the
     empty string. command_output() returns "unavailable" for an empty output,
-    so a clean tree was reported as MODIFIED, always. The lines are counted
-    here instead, and a failing git call is reported as such.
+    so a clean tree was reported as MODIFIED, always. It then counted every
+    line of the status, so records of earlier runs not yet committed made a
+    clean source tree read MODIFIED, while the recorder calls the same tree
+    "clean (N untracked result records)". One function now serves both.
     """
     status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True)
     if status.returncode != 0:
         return "unavailable (git status failed)"
-    changed = len([line for line in status.stdout.splitlines() if line.strip()])
-    return "clean" if changed == 0 else f"MODIFIED ({changed} files)"
+    import run_and_record
+    return run_and_record.tree_state(pathlib.Path.cwd())
 
 
 def verify(injections, selector, report_dir, tool_path, runner=None):

@@ -573,9 +573,12 @@ def repetitions_for(seconds):
 def trial_chain_seconds(trial_timing_dirs):
     """Median over repetitions of the summed round times, per (dataset, split, k, rho, arm), from timing files.
 
-    A cell found in two directories is refused: which of the two times to use would be a choice.
+    A cell timed in more than one record (two trials, or a trial run again at a later commit) costs the larger
+    of its times, the reading least favourable to the campaign's duration; how many such cells there were is
+    printed, so the rule is visible rather than silent.
     """
     out = {}
+    timed_twice = set()
     if isinstance(trial_timing_dirs, (str, pathlib.Path)):
         trial_timing_dirs = [trial_timing_dirs]
     files = [f for d in trial_timing_dirs for f in sorted(pathlib.Path(d).glob("*/*.csv"))]
@@ -589,9 +592,13 @@ def trial_chain_seconds(trial_timing_dirs):
         sums = sorted(per_rep.values())
         r0 = rows[0]
         key = (r0["dataset"], r0["split"], int(r0["k"]), int(r0["rho"]), r0["arm"])
+        median = sums[len(sums) // 2]
         if key in out:
-            sys.exit(f"refusing: two trial timing files for {key}")
-        out[key] = sums[len(sums) // 2]
+            timed_twice.add(key)
+            median = max(median, out[key])
+        out[key] = median
+    if timed_twice:
+        print(f"# {len(timed_twice)} trial cells timed more than once; each costs the larger time")
     return out
 
 

@@ -403,8 +403,8 @@ INJECTIONS = [
     {
         "name": "adaptive-threshold-ignored",
         "file": MINER,
-        "find": "        if (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) {",
-        "replace": "        if (false) {",
+        "find": "                || (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction)) {",
+        "replace": "                || false) {",
         "expected_matches": 1,
         "what": "never mines a round from scratch, whatever fraction of the sequences the batch touches",
     },

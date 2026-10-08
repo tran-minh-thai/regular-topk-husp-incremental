@@ -88,8 +88,13 @@ class FastIncrementalDifferentialTest {
         tally.discoveries += st.discoveredInStepC();
     }
 
+    /** The drop-aware update and the same update without a floor, run on the same chains by the main tests. */
+    static final FastIncrementalMiner.Update[] DROP_AWARE_RULES = {
+            FastIncrementalMiner.Update.DROP_AWARE, FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR};
+
     @Test
     void everyRoundMatchesMiningFromScratch_threeProtocols() {
+        for (FastIncrementalMiner.Update rule : DROP_AWARE_RULES)
         for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
             Random rnd = new Random(20261001L + 400 + protocol.ordinal());
             Tally tally = new Tally();
@@ -101,9 +106,9 @@ class FastIncrementalDifferentialTest {
                 List<FastCoreConfig> configs = configs();
                 FastCoreConfig config = configs.get(rnd.nextInt(configs.size()));
                 FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
-                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
-                String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
-                        + config + ", " + opts;
+                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts, rule, 0L, 0L);
+                String setup = rule + ", " + protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg
+                        + ", " + config + ", " + opts;
                 compareRound(miner, db, k, maxReg, Double.NEGATIVE_INFINITY, tally, setup + ", round 0");
                 for (int round = 1; round <= 8; round++) {
                     double previous = miner.result().getThetaFinal();
@@ -116,12 +121,12 @@ class FastIncrementalDifferentialTest {
             if (protocol == GrowthScenarios.Protocol.EXTEND_ONLY) {
                 // The number of sequences never changes, so no trailing gap widens and the threshold cannot
                 // fall; a fall counted here would mean the count itself is wrong.
-                System.out.println("fast incremental " + protocol + ": rounds=" + tally.rounds + " trueDrops="
+                System.out.println("fast incremental " + rule + " " + protocol + ": rounds=" + tally.rounds + " trueDrops="
                         + tally.trueDrops + " reexpandedParents=" + tally.reexpansions);
                 assertTrue(tally.rounds > 0);
                 assertEquals(0, tally.trueDrops, "the threshold fell under extension only");
             } else {
-                tally.require("fast incremental " + protocol);
+                tally.require("fast incremental " + rule + " " + protocol);
             }
         }
     }
@@ -250,6 +255,12 @@ class FastIncrementalDifferentialTest {
 
     @Test
     void hundredRoundChainsWithDriftMatchMiningFromScratch() {
+        for (FastIncrementalMiner.Update rule : DROP_AWARE_RULES) {
+            driftChains(rule);
+        }
+    }
+
+    private static void driftChains(FastIncrementalMiner.Update rule) {
         Random rnd = new Random(20261001L + 410);
         Tally tally = new Tally();
         for (int t = 0; t < 12; t++) {
@@ -259,9 +270,9 @@ class FastIncrementalDifferentialTest {
             int kPrime = rnd.nextBoolean() ? k : 2 * k;
             FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
             FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
-            FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts);
-            String setup = "drift trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", " + config + ", "
-                    + opts;
+            FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts, rule, 0L, 0L);
+            String setup = rule + ", drift trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", " + config
+                    + ", " + opts;
             compareRound(miner, db, k, maxReg, Double.NEGATIVE_INFINITY, tally, setup + ", round 0");
             for (int round = 1; round <= 100; round++) {
                 double previous = miner.result().getThetaFinal();
@@ -271,7 +282,7 @@ class FastIncrementalDifferentialTest {
                 db = grown;
             }
         }
-        tally.require("fast incremental drift, 100-round chains");
+        tally.require("fast incremental " + rule + " drift, 100-round chains");
     }
 
     /**

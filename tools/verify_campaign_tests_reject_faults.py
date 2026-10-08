@@ -222,6 +222,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "a code directory whose name starts like a result tree is ignored when comparing code",
     },
+    {
+        "name": "cell-timed-twice-costs-the-smaller-time",
+        "file": CAMPAIGN,
+        "find": "            median = max(median, out[key])",
+        "replace": "            median = min(median, out[key])",
+        "expected_matches": 1,
+        "what": "a trial cell timed twice costs the smaller of its times",
+    },
+    {
+        "name": "cell-timed-twice-costs-the-last-time",
+        "file": CAMPAIGN,
+        "find": "            median = max(median, out[key])",
+        "replace": "            pass",
+        "expected_matches": 1,
+        "what": "a trial cell timed twice costs whichever time was read last",
+    },
 ]
 
 

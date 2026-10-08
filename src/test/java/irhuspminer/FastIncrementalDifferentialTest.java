@@ -482,4 +482,49 @@ class FastIncrementalDifferentialTest {
         System.out.println("no floor: roundsWithAPositiveFloor=" + floorPositive + " ofWhichTheWorkDiffers=" + workDiffers);
         assertTrue(workDiffers > 0, "the floor never changed the work, so the ablation measures nothing");
     }
+
+    /**
+     * The parent test cuts every candidate the pair test cuts: for every item y of a node t, Occ(t) is a subset
+     * of Occ(y), so the occurrences t shares with a candidate item x are a subset of those y shares with x, and
+     * by the monotone lemma their regularity is at least as large. With the parent test on, adding the pair test
+     * must therefore leave the projections built by a static mining unchanged (and the nodes expanded and the
+     * top-k), while it still cuts candidates earlier. Counted and required: mines where the pair test cut
+     * something with the parent test on, and mines where the pair test alone saved a projection, or the
+     * statement was tested only where the pair test does nothing.
+     */
+    @Test
+    void thePairTestSavesNoProjectionThatTheParentTestDoesNotSave() {
+        Random rnd = new Random(20261010L);
+        int pairCutWithParent = 0;
+        int pairAloneSaved = 0;
+        int mines = 0;
+        for (int t = 0; t < 600; t++) {
+            SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(12), MAX_ITEM);
+            int k = 1 + rnd.nextInt(5);
+            long maxReg = 1 + rnd.nextInt(5);
+            FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+            int mask = rnd.nextInt(128);
+            IncrementalStatistics both = mine(db, k, maxReg, config, mask | 2 | 4);
+            IncrementalStatistics parentOnly = mine(db, k, maxReg, config, (mask | 4) & ~2);
+            IncrementalStatistics pairOnly = mine(db, k, maxReg, config, (mask | 2) & ~4);
+            IncrementalStatistics neither = mine(db, k, maxReg, config, mask & ~2 & ~4);
+            String where = "trial " + t + ", k=" + k + ", maxReg=" + maxReg + ", " + config + ", options mask " + mask;
+            assertEquals(parentOnly.projectedNodes(), both.projectedNodes(), where + ": projections");
+            assertEquals(parentOnly.expandedNodes(), both.expandedNodes(), where + ": expansions");
+            assertEquals(neither.expandedNodes(), both.expandedNodes(), where + ": expansions without the tests");
+            mines++;
+            pairCutWithParent += both.cutByPairRegularity() > 0 ? 1 : 0;
+            pairAloneSaved += pairOnly.projectedNodes() < neither.projectedNodes() ? 1 : 0;
+        }
+        System.out.println("pair test against parent test: mines=" + mines + " pairTestCutWithTheParentTestOn="
+                + pairCutWithParent + " pairTestAloneSavedAProjection=" + pairAloneSaved);
+        assertTrue(pairCutWithParent > 0, "the pair test never cut a candidate with the parent test on");
+        assertTrue(pairAloneSaved > 0, "the pair test alone never saved a projection");
+    }
+
+    private static IncrementalStatistics mine(SequenceDatabase db, int k, long maxReg, FastCoreConfig config, int mask) {
+        FastIncrementalMiner.Options opts = new FastIncrementalMiner.Options((mask & 1) != 0, (mask & 2) != 0,
+                (mask & 4) != 0, (mask & 8) != 0, (mask & 16) != 0, (mask & 32) != 0, (mask & 64) != 0);
+        return new FastIncrementalMiner(db, k, maxReg, k, config, opts).statistics();
+    }
 }

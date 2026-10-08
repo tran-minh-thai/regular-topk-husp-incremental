@@ -10,10 +10,9 @@
   <packaging>jar</packaging>
 
   <!--
-    Mo-dun 1 (tien xu ly) cua de tai "Khai thac gia tang Top-k mau chuoi va
-    luat huu ich cao deu dan cho phan tich khach hang". Muc tieu bytecode
-    dat 11 vi may do/may phat trien cua nguoi dung chi co san JDK 11 (khong
-    co Maven cai san). Xem code/README.md va RUNBOOK.md.
+    Incremental mining of the Top-k regular high-utility sequential patterns and the sequential rules
+    generated from them. The bytecode targets Java 11, the oldest JDK a measurement or development
+    machine is expected to have. See README.md and RUNBOOK.md.
   -->
 
   <properties>

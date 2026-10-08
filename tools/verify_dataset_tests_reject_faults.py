@@ -12,7 +12,8 @@ sequence id instead of the code, a subset ending at its own last day, and days
 without events merged away. One more starts ranges of periods at 0 although
 The Complete Journey numbers its weeks from 1. Four more concern the number
 export: the line-order boundary, the initial part's events, the extreme of a
-list of ratios, and a part read without checking its digest. Each is injected in turn and the unit tests must fail.
+list of ratios, and a part read without checking its digest. Two concern the comparison of a rebuild with the
+repository's manifests. Each is injected in turn and the unit tests must fail.
 
 The engine -- landing checks, restoring the sources, the report -- is the one
 the Java suites use (fault_injection.py), with the Python tests as runner.
@@ -187,11 +188,28 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "starts every range of periods at 0, so weeks numbered from 1 gain a week that does not exist",
     },
+    {
+        "name": "rebuilt-only-ignores-an-extra-rebuilt-split",
+        "file": "datasets/compare_manifests.py",
+        "find": "    only = sorted((set(a) ^ set(b)) - set(not_rebuilt))",
+        "replace": "    only = sorted(set(a) & set(b) & set(not_rebuilt))",
+        "expected_matches": 1,
+        "what": "a rebuilt split the repository does not hold passes the comparison",
+    },
+    {
+        "name": "rebuilt-only-skips-the-parts",
+        "file": "datasets/compare_manifests.py",
+        "find": "                if px[key] != py[key]:",
+        "replace": "                if rebuilt_only is None and px[key] != py[key]:",
+        "expected_matches": 1,
+        "what": "the parts of two builds are never compared",
+    },
 ]
 
 
 def run_unit_tests():
-    process = subprocess.run([sys.executable, "-m", "unittest", "batching.test_batching", "test_export_numbers", "-v"],
+    process = subprocess.run([sys.executable, "-m", "unittest", "batching.test_batching", "test_export_numbers",
+                              "test_compare_manifests", "-v"],
                              cwd="datasets", capture_output=True, text=True,
                              env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     return process.returncode, process.stdout + process.stderr

@@ -1,159 +1,172 @@
-# RUNBOOK — lệnh cho máy đo
+# RUNBOOK — commands for the measurement machine
 
-Tệp này liệt kê CHÍNH XÁC các lệnh cần chạy trên máy đo để tái tạo mọi con số
-trong `results/`. Nó tới máy đo **bằng git**, không bằng chép tay: chép tay
-không để lại dấu vết nào nói lượt chạy đã dùng bản lệnh nào, nên con số sinh
-ra sẽ không tra ngược được về đúng lần chạy đã báo cáo.
+This file lists EXACTLY the commands to run on the measurement machine to reproduce every number in
+`results/`. It reaches the measurement machine **by git**, not by copying by hand: a hand copy leaves no
+trace of which version of the commands a run used, so the numbers it produces could not be traced back to the
+run that was reported.
 
-Mọi lượt chạy được **sinh** từ `experiments/campaign.json` bởi `tools/campaign.py`;
-không viết tay danh sách lượt chạy. Muốn đổi bộ dữ liệu, mức ρ hay kịch bản thì
-sửa tệp ấy (và commit), không sửa lệnh.
+Every run is **generated** from `experiments/campaign.json` by `tools/campaign.py`; the list of runs is never
+written by hand. To change a dataset, a ρ level or a scenario, edit that file (and commit), not the commands.
 
-## Máy đo đã khai báo
+## Declared measurement machine
 
-**Dự kiến (chủ nhiệm khai 2026-10-01): Apple M2, 16 GB RAM.** Máy chạy lượt thực
-nghiệm đầu tiên là máy đo của dự án và mọi lượt sau dùng đúng máy đó.
+**Planned (declared by the principal investigator, 2026-10-01): Apple M2, 16 GB RAM.** The machine that runs
+the first experimental run is the project's measurement machine, and every later run uses that same machine.
 
-Khai một lần, trên chính máy đo:
+Declare it once, on the measurement machine itself:
 
 ```bash
 python3 tools/run_and_record.py --print-host-id
 ```
 
-Ghi chuỗi 12 ký tự in ra vào `results/MEASUREMENT_MACHINE.txt` (một dòng), commit
-và đẩy. Bộ ghi **từ chối** ghi bất cứ thứ gì vào `results/` trên máy có mã khác,
-và nói rõ ca nào: tệp không có, tệp rỗng, hay máy khác. Tên máy không được ghi
-ra đâu cả, chỉ mã băm của nó. Bộ ghi tự ghi loại CPU, dung lượng RAM, hệ điều
-hành và phiên bản Java vào `run_meta.json` của mỗi lượt.
+Write the 12 characters it prints into `results/MEASUREMENT_MACHINE.txt` (one line; lines starting with `#` are
+comments), commit and push. The recorder **refuses** to write anything into `results/` on a machine with
+another id, and says which case it is: no file, an empty file, or another machine. The host name is written
+nowhere, only its hash. The recorder writes the CPU model, the RAM, the operating system and the Java version
+into the `run_meta.json` of every run.
 
-Số liệu thời gian và bộ nhớ PHỤ THUỘC MÁY; các đại lượng dạng BỘ ĐẾM (top-k, số
-nút, số lượt quét, số vòng khớp) thì không. Mỗi lượt chạy ghi HAI hồ sơ cùng mã
-lượt chạy: bộ đếm vào `results-invariant/`, thời gian và bộ nhớ vào `results/`.
+Time and memory numbers DEPEND ON THE MACHINE; COUNTER quantities (top-k, nodes, sequence visits, matching
+rounds) do not. Every run writes TWO records under the same run id: the counters into `results-invariant/`,
+the time and memory into `results/`.
 
-## Chuẩn bị (mỗi lần trước khi chạy)
+## Preparation (every time before running)
 
 ```bash
 git pull
 mvn -o -q compile
 ```
 
-Dữ liệu dựng theo `datasets/README.md` (mục "Chạy") vào
-`~/data-local/regular-topk-husp-incremental/splits`, rồi kiểm từng byte với
-manifest trong kho:
+The data are built as in `datasets/README.md` (section "Running") into
+`~/data-local/regular-topk-husp-incremental/splits`; the rebuilt manifests are compared part by part with the
+manifests in the repository, and every split is checked on the Java path the experiments take:
 
 ```bash
 python3 datasets/check_splits.py --out ~/data-local/regular-topk-husp-incremental/splits
 ```
 
-Trong lúc đo: **không chạy gì khác song song** (một lệnh `campaign.py run` tại một
-thời điểm), cắm điện, và chạy dưới `caffeinate -dims` để máy không ngủ. Không
-commit, không `git pull` giữa chừng: bộ điều phối dừng nếu commit đổi trong lúc
-chạy, vì các lượt của một chiến dịch phải cùng một bản mã.
+While measuring: **run nothing else in parallel** (one `campaign.py run` at a time), keep the machine plugged
+in, and run under `caffeinate -dims` so it does not sleep. Do not commit or `git pull` in the middle of a
+scenario: the driver stops if the code changes during a run, because the runs of one campaign must share one
+version of the code. Committing records **between two scenarios** is fine: two commits that differ only under
+`results/`, `results-invariant/` and `results-probe/` count as the same code, so recorded runs are still skipped
+and still serve as references for the next scenario.
 
-## Làm nóng môi trường
+## Warm-up
 
-Trong mỗi tiến trình (một nhánh trên một ô), trước lần lặp đầu tiên, bộ chạy
-chạy **đúng nhánh ấy trên vòng 0..5 của đúng chuỗi ấy** rồi bỏ kết quả, gọi
-`System.gc()`, rồi mới đo. Số vòng làm nóng ở `experiments/campaign.json`
-(`warmup_rounds`), và được ghi vào dòng tóm tắt của mỗi lượt (`warmupRounds=`).
-Trước mỗi lần lặp, bộ chạy gọi `System.gc()` và ghi heap đang dùng
+In every process (one arm on one cell), before the first repetition, the runner runs **that same arm on rounds
+0..5 of that same chain**, discards the result, calls `System.gc()`, and only then measures. The number of
+warm-up rounds is `warmup_rounds` in `experiments/campaign.json`, and it is written into the summary line of
+every run (`warmupRounds=`). Before every repetition the runner calls `System.gc()` and records the heap in use
 (`baseline_heap_mb`).
 
-Thời gian một vòng chỉ gồm việc của nhánh: với khai thác lại, dựng cấu trúc từ
-cơ sở dữ liệu tích luỹ và khai thác; với nhánh gia tăng, bước cập nhật. Đọc và
-gộp lô dữ liệu là việc dữ liệu tới, không tính giờ; mọi phần được đọc vào bộ
-nhớ trước vòng 0. Bộ nhớ là đỉnh heap đang dùng, lấy mẫu mỗi 20 ms.
+The time of a round covers only the arm's own work: for mining from scratch, building the structures from the
+accumulated database and mining; for an incremental arm, the update step. Reading and merging a batch is the
+data arriving and is not timed; every part is read into memory before round 0. Memory is the peak heap in use,
+sampled every 20 ms.
 
-## Số lần lặp tối thiểu
+## Minimum number of repetitions
 
-Chọn tự động theo thời gian của lần lặp đầu (cả chuỗi), `--reps auto`:
+Chosen automatically from the time of the first repetition (the whole chain), `--reps auto`:
 
-| Thời gian một lần chạy | Số lần lặp |
+| Time of one run | Repetitions |
 |---|---|
-| < 1 giây | 15 |
-| 1–10 giây | 10 |
-| 10–120 giây | 5 |
-| > 120 giây | 3 (phải nêu lý do trong bài) |
+| < 1 second | 15 |
+| 1–10 seconds | 10 |
+| 10–120 seconds | 5 |
+| > 120 seconds | 3 (the reason must be stated where the number is reported) |
 
-Các lần lặp sau phải ra **đúng** bộ đếm của lần đầu ở mọi vòng; lệch thì lượt chạy
-thoát mã 4 và chiến dịch dừng.
+Later repetitions must give **exactly** the counters of the first in every round; otherwise the run exits with
+code 4 and the campaign stops.
 
-## Trần thời gian và bộ nhớ
+## Time and memory limits
 
-- Trần mỗi lần lặp (cả chuỗi 100 lô): `timeout_seconds` trong `campaign.json`. Quá
-  trần thì vòng đang chạy ghi `DNF_TIME`, chuỗi dừng ở đó, lượt chạy thoát mã 3 và
-  chiến dịch **chạy tiếp** ô sau. Ô DNF không bị bỏ khỏi bảng.
-- Heap Java: `heap` trong `campaign.json` (12 GB cho máy 16 GB). Hết bộ nhớ thì vòng
-  ấy ghi `DNF_MEMORY`.
+- Limit per repetition (the whole chain of 100 batches): `timeout_seconds` in `campaign.json`. Past the limit the
+  current round is written as `DNF_TIME`, the chain stops there, the run exits with code 3 and the campaign
+  **goes on** with the next cell. A DNF cell is not dropped from the tables.
+- Java heap: `heap` in `campaign.json` (12 GB for a 16 GB machine). Running out of memory writes that round as
+  `DNF_MEMORY`.
 
-## Lệnh chạy
+## Commands
 
-Một kịch bản một lệnh, cùng một cặp cây kết quả. Lệnh nào đã có hồ sơ ở commit
-hiện tại thì tự bỏ qua, nên chạy lại sau khi bị ngắt là an toàn.
+One command per scenario, with one pair of result trees. A run already recorded by the same code is skipped,
+so running a command again after an interruption is safe.
 
-**Số dùng cho bài lấy từ các nhánh của chiến dịch** (`campaign.py run`, cấu hình T3: cận PEU, không EUCS), **không** lấy từ
-công cụ vi sai `checks.IncrementalAgainstScratch` ở cấu hình mặc định của nó (`full`: EUCS và cận nhìn trước). Công cụ ấy
-để kiểm tính đúng và đếm; một số đếm của nó chỉ vào bài khi lượt chạy ghi rõ cấu hình `baseline` trong dòng lệnh.
+**The numbers for the paper come from the campaign's arms** (`campaign.py run`, configuration T3: the PEU bound,
+no EUCS), **not** from the differential tool `checks.IncrementalAgainstScratch` in its default configuration
+(`full`: EUCS and the look-ahead bound). That tool checks correctness and counts; one of its counts is used
+only when the run states the `baseline` configuration on its command line.
 
 ```bash
 python3 tools/campaign.py plan KB1
 caffeinate -dims python3 tools/campaign.py run KB1 --invariant-into results-invariant/m05-campaign --timing-into results/m05-campaign
 ```
 
-| kịch bản | trả lời câu hỏi | sẽ thành |
+| scenario | answers | becomes |
 |---|---|---|
-| KB1 | ngưỡng Top-k có thật sự giảm trên dữ liệu thật không (Online Retail II của nhóm, Ta-Feng), T2a sai bao nhiêu vòng, và thời gian T3 so với T2b | bảng số vòng ngưỡng giảm, số vòng sai và thời gian, theo bộ và ρ |
-| KB2 | chi phí theo số lô K, giữ nguyên phần gốc và tổng phần tăng | hình thời gian theo K, mỗi bộ một khung |
-| KB3 | ảnh hưởng của k và ρ | hình thời gian theo k, mỗi ρ một đường |
-| KB4 | chi phí theo từng lô qua 100 lô | hình thời gian, bộ nhớ, cỡ cây, số bản ghi theo lô |
-| KB5 | mỗi thành phần của cơ chế đóng góp bao nhiêu | bảng ablation |
-| KB6 | khả năng mở rộng theo cỡ dữ liệu | hình thời gian theo phần trăm chuỗi đầu tệp Ta-Feng |
+| KB1 | does the Top-k threshold really fall on real data (the group's Online Retail II, Ta-Feng), in how many rounds T2a is wrong, and the time of T3 against T2b and re-mining | a table of rounds where the threshold falls, wrong rounds and times, by dataset and ρ |
+| KB2 | the cost against the number of batches K, with the initial part and the total growth fixed | a figure of time against K, one panel per dataset |
+| KB3 | the effect of k and ρ | a figure of time against k, one line per ρ |
+| KB4 | the cost batch by batch over 100 batches | figures of time, memory, tree size and records per batch |
+| KB5 | how much each part of the mechanism contributes | the ablation table |
+| KB6 | scalability with the data size | a figure of time against the share of Ta-Feng customers |
+| KB7 | how many projections the two regularity tests save before projecting, at configuration T3 | a table of projections per dataset: no test, each test, both |
 
-Thay `KB1` bằng `KB2` … `KB6`. Mọi kịch bản chỉ dùng cách chia thêm chuỗi mới (`new-K…`); bộ chạy từ chối lô nối
-thêm vào chuỗi đã có.
+Replace `KB1` by `KB2` … `KB7`. KB7 counts only (counters do not depend on the machine, there is no timing
+file) and runs in minutes; its command still takes `--timing-into` like the others.
 
-Nhánh T3-hybrid **không** thuộc chiến dịch đợt này (quyết định sau M07): mô hình chi phí đăng ký trước không khớp. Mã
-và phép kiểm của nó giữ nguyên; muốn chạy thì gọi bộ chạy bằng tay với `--arm T3-hybrid --hybrid-threshold τ`. The
-Complete Journey đã bị loại; lý do ghi trong `campaign.json` và `datasets/README.md`.
+**The main time comparison is `remine` against `T3`**: `remine` mines from scratch after every batch on the
+implementation of IRHUSP-Miner itself (the same data structures, the same PEU bound), so the gap comes from the
+update algorithm alone. `T1` (the static core `FastTopKMiner`) still runs in every cell as the **correctness
+reference** for every other arm; its times do not go into the main time table. `T3-no-floor` (KB5) is the
+floor ablation: it only sets the floor θ_lb to 0. Every scenario uses only the splits that add new sequences
+(`new-K…`); the runner refuses a batch that extends an existing sequence.
 
-### Điểm giao chi phí (sau KB2 và KB4)
+Arm T3-hybrid is **not** part of this campaign: its registered cost model did not match. Its code and tests are
+kept; to run it, call the runner by hand with `--arm T3-hybrid --hybrid-threshold τ`. The Complete Journey is
+excluded; the reason is recorded in `campaign.json` and `datasets/README.md`.
 
-Từ hồ sơ của nhánh T1 và T3, công cụ xuất theo từng vòng tỉ lệ chuỗi bị lô chạm |LDB|/n cùng thời gian hai nhánh, và
-điểm giao theo quy tắc ghi đầu `tools/crossover.py` (viết trước chiến dịch). Kết quả có số thời gian của máy đo nên
-ghi vào `results/`:
+### Cost crossover (after KB2 and KB4)
+
+From the records of arms T1 and T3, the tool writes, round by round, the share of sequences touched by the
+batch |LDB|/n with the times of both arms, and the crossover by the rule written at the top of
+`tools/crossover.py` (written before the campaign). The result holds times of the measurement machine, so it
+goes under `results/`:
 
 ```bash
 python3 tools/run_and_record.py --into results/m05-crossover --note "crossover, measurement campaign" -- python3 tools/crossover.py results-invariant/m05-campaign results/m05-campaign
-``` Số hiệu bảng, hình trong bài do phía nội dung đặt;
-tệp này gọi chúng bằng nội dung.
-
-Một lượt của nhánh chính xác (mọi nhánh trừ T2a) mà khác khai thác lại ở bất kỳ
-vòng nào thì lượt ấy thoát mã 1 và **chiến dịch dừng**: báo ngay, kèm hồ sơ của
-lượt ấy (nó ghi vòng sai đầu tiên).
-
-Một lượt của nhánh gia tăng có vòng mà một mặt hàng chuyển từ không đều đặn sang
-đều đặn (cột `items_turned_regular` khác 0) thì thoát mã 5 và **chiến dịch dừng**:
-chỉ thêm chuỗi mới vào cuối thì không khoảng cách nào ngắn lại, nên vòng ấy nghĩa
-là mô hình tăng trưởng hoặc phần tính độ đều đặn sai ở đâu đó. Báo ngay.
-
-## Cổng chi phí
-
-Trước mỗi kịch bản, xem ước tính:
-
-```bash
-python3 tools/campaign.py estimate results-invariant/m05-rho-calibration ĐƯỜNG_DẪN_HỒ_SƠ_THỜI_GIAN_HIỆU_CHỈNH --trial-timing ĐƯỜNG_DẪN_HỒ_SƠ_THỜI_GIAN_CHẠY_THỬ
 ```
 
-Ước tính dựng từ thời gian **đo trên máy phát triển** khi hiệu chỉnh ρ, theo mô
-hình ghi trong hàm `estimate` của `tools/campaign.py`; nó chưa quy đổi về máy đo.
-Cổng đang dùng: một kịch bản chỉ chạy khi chủ nhiệm đã duyệt ước tính của nó.
-Sau lượt thật đầu tiên trên máy đo, đối chiếu thời gian đo được với ước tính của
-đúng ô ấy để biết hệ số máy, rồi ước tính lại các kịch bản còn lại.
+Table and figure numbers in the paper are set by the manuscript; this file names them by their content.
 
-## Sau khi chạy
+A run of an exact arm (every arm but T2a) that differs from mining from scratch in any round exits with code 1
+and **the campaign stops**: report it at once, with the record of that run (it holds the first wrong round).
 
-Kiểm độ phủ trước khi commit: mọi lượt kịch bản sinh ra phải có hồ sơ, mỗi tệp đủ vòng 0..K và đủ cột, tệp thời gian đi
-cặp đủ số lần lặp. Lệnh thoát khác 0 nếu thiếu.
+A run of an incremental arm with a round in which an item turns from irregular to regular (column
+`items_turned_regular` non-zero) exits with code 5 and **the campaign stops**: when only new sequences are
+appended at the end no gap gets shorter, so such a round means the growth model or the regularity computation
+is wrong somewhere. Report it at once.
+
+## Cost gate
+
+Before every scenario, look at the estimate:
+
+```bash
+python3 tools/campaign.py estimate results-invariant/m05-rho-calibration CALIBRATION_TIMING_RECORDS --trial-timing TRIAL_TIMING_RECORDS
+```
+
+The estimate is built from times **measured on the development machine** during the ρ calibration and the
+trials, by the model written in the `estimate` function of `tools/campaign.py`; it is not converted to the
+measurement machine. The gate in use: a scenario runs only once the principal investigator has approved its
+estimate. After the first real run on the measurement machine, compare its measured time with the estimate of
+the same cell to get the machine factor, then estimate the remaining scenarios again.
+
+<!-- estimate: filled from the recorded estimate run -->
+
+## After running
+
+Check the coverage before committing: every run the scenario generates must be recorded, every file must hold
+rounds 0..K and every column, and the paired timing file every repetition. The command exits non-zero when
+something is missing.
 
 ```bash
 python3 tools/campaign.py status KB1 --invariant-into results-invariant/m05-campaign --timing-into results/m05-campaign
@@ -161,6 +174,6 @@ python3 tools/campaign.py status KB1 --invariant-into results-invariant/m05-camp
 
 ```bash
 git add results results-invariant
-git commit -m "Record: <kịch bản>"
+git commit -m "Record: <scenario>"
 git push
 ```

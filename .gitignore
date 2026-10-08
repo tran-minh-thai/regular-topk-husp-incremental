@@ -1,15 +1,15 @@
-# Dữ liệu lớn không nằm trong kho mã — xem 4.2.3 cẩm nang
+# Large data are not kept in the repository; datasets/README.md says how to build them
 datasets/raw/
 datasets/*.csv
 datasets/*.zip
 datasets/*.tsv
 
-# Sổ ghi chép nội bộ KHÔNG thuộc kho công bố — nó ghi quá trình làm việc,
-# không phải thứ người đọc cần để chạy lại. Hiện vật đo thì NGƯỢC LẠI: chúng
-# nằm trong kho, vì không có chúng thì con số trong bài không tra ngược được.
+# The internal working log is NOT part of the published repository: it records the work, not what a reader
+# needs to run things again. Measurement artifacts are the OPPOSITE: they are in the repository, because
+# without them a number in the paper cannot be traced back.
 CHANGELOG.md
 
-# Sản phẩm biên dịch
+# Build output
 *.class
 target/
 build/
@@ -17,7 +17,7 @@ build/
 .idea/
 .vscode/
 
-# Rác hệ điều hành
+# Operating system files
 .DS_Store
 Thumbs.db
 

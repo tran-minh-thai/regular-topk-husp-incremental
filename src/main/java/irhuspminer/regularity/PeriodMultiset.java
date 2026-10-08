@@ -34,7 +34,7 @@ public final class PeriodMultiset {
         }
     }
 
-    /** Gia tri chu ky noi bo lon nhat, hoac 0 neu multiset rong (khong co chu ky noi bo nao). */
+    /** The largest inner period, or 0 when the multiset is empty (no inner period at all). */
     public long max() {
         return counts.isEmpty() ? 0L : counts.lastKey();
     }

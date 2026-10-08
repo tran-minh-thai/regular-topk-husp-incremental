@@ -182,6 +182,46 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "runs the probe on a split directory instead of the whole database",
     },
+    {
+        "name": "own-trial-chain-ignored",
+        "file": CAMPAIGN,
+        "find": "    own = chains.get((dataset, split_name, k, rho, arm))\n",
+        "replace": "    own = None\n",
+        "expected_matches": 1,
+        "what": "costs a run from its base even when the arm itself was timed at that cell",
+    },
+    {
+        "name": "uncosted-run-read-as-a-dnf",
+        "file": CAMPAIGN,
+        "find": "            notes.add(f\"no calibration at rho={rho}\")\n            return UNCOSTED",
+        "replace": "            notes.add(f\"no calibration at rho={rho}\")\n            return None",
+        "expected_matches": 1,
+        "what": "costs a run nothing can cost as a full timeout instead of reporting it uncosted",
+    },
+    {
+        "name": "arm-factor-skipped",
+        "file": CAMPAIGN,
+        "find": "        if arm in factors:\n            t *= factors[arm]",
+        "replace": "        if arm in factors:\n            pass",
+        "expected_matches": 1,
+        "what": "costs an arm as its base although its factor was measured",
+    },
+    {
+        "name": "a-records-commit-read-as-other-code",
+        "file": CAMPAIGN,
+        "find": "        _same_code[key] = subprocess.run(command, cwd=repo, capture_output=True).returncode == 0",
+        "replace": "        _same_code[key] = False",
+        "expected_matches": 1,
+        "what": "a commit that only adds records counts as other code, so every recorded run runs again",
+    },
+    {
+        "name": "result-tree-matched-as-a-prefix",
+        "file": CAMPAIGN,
+        "find": "[f\":(exclude){t}\" for t in RESULT_TREES]",
+        "replace": "[f\":(exclude){t}*\" for t in RESULT_TREES]",
+        "expected_matches": 1,
+        "what": "a code directory whose name starts like a result tree is ignored when comparing code",
+    },
 ]
 
 

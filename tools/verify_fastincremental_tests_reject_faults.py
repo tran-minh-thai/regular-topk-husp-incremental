@@ -505,6 +505,14 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "the update without a floor never re-expands a parent whose record reaches the cut",
     },
+    {
+        "name": "parent-test-off-when-the-pair-test-is-on",
+        "file": MINER,
+        "find": "        if (!options.parentOccurrenceFilter || node.isRoot()) {",
+        "replace": "        if (!options.parentOccurrenceFilter || node.isRoot() || options.pairRegularityFilter) {",
+        "expected_matches": 1,
+        "what": "with both regularity tests on, only the pair test acts, so it no longer saves what the parent test saves",
+    },
 ]
 
 

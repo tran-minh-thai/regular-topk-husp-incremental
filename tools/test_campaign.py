@@ -348,5 +348,93 @@ class RegularityFilterProbeScenario(unittest.TestCase):
             self.assertTrue(campaign.check_probe_file(self.write(fault(self.complete())))[0], what)
 
 
+class ChainCost(unittest.TestCase):
+    """One run's cost: its own trial chain, else its base's trial chain or the calibration, times its factor."""
+
+    CAL = {"scratch_chain_estimate_s": 100.0, "drop_aware_chain_ms": 20000.0}
+
+    def cost(self, arm, cell, cal=None, chains=None, factors=None, by_k=None, by_split=None):
+        notes, unmeasured = set(), set()
+        t = campaign.chain_seconds(arm, cell, True, cal, chains or {}, factors or {}, by_k, by_split, notes, unmeasured)
+        return t, notes, unmeasured
+
+    def test_each_source_in_order(self):
+        cell = ("S", "new-K100", 10, 20)
+        # The calibration: T1 by the scratch estimate, T3 by the drop-aware chain.
+        self.assertEqual(100.0, self.cost("T1", cell, self.CAL)[0])
+        self.assertEqual(20.0, self.cost("T3", cell, self.CAL)[0])
+        # An arm without a factor costs its base, flagged.
+        t, _, unmeasured = self.cost("remine", cell, self.CAL)
+        self.assertEqual((100.0, {"remine"}), (t, unmeasured))
+        # With a factor: 100 x 0.5.
+        self.assertEqual(50.0, self.cost("remine", cell, self.CAL, factors={"remine": 0.5})[0])
+        # The base's trial chain at the cell replaces the calibration: 30 x 0.5.
+        chains = {("S", "new-K100", 10, 20, "T1"): 30.0}
+        self.assertEqual(15.0, self.cost("remine", cell, self.CAL, chains, {"remine": 0.5})[0])
+        # The arm's own trial chain at the cell wins over everything.
+        chains[("S", "new-K100", 10, 20, "remine")] = 7.0
+        self.assertEqual(7.0, self.cost("remine", cell, self.CAL, chains, {"remine": 0.5})[0])
+
+    def test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell(self):
+        cell = ("C20", "new-K100", 10, 200)
+        self.assertEqual(campaign.UNCOSTED, self.cost("T3", cell)[0])
+        self.assertEqual(campaign.UNCOSTED, self.cost("T3-no-floor", cell)[0])
+        chains = {("C20", "new-K100", 10, 200, "T3"): 8.0}
+        self.assertEqual(8.0, self.cost("T3", cell, None, chains)[0])
+        self.assertEqual(10.0, self.cost("T3-no-floor", cell, None, chains, {"T3-no-floor": 1.25})[0])
+
+    def test_a_calibration_that_did_not_finish_is_a_predicted_dnf(self):
+        cal = {"scratch_chain_estimate_s": None, "drop_aware_chain_ms": None}
+        self.assertIsNone(self.cost("T1", ("S", "new-K100", 10, 20), cal)[0])
+
+    def test_k_factors_apply_to_the_calibration_only(self):
+        by_k = {"scratch": {50: 2.0}, "incremental": {}}
+        by_split = {"scratch": {}, "incremental": {}}
+        self.assertEqual(200.0, self.cost("T1", ("S", "new-K100", 50, 20), self.CAL, by_k=by_k, by_split=by_split)[0])
+        chains = {("S", "new-K100", 50, 20, "T1"): 30.0}
+        self.assertEqual(30.0, self.cost("T1", ("S", "new-K100", 50, 20), self.CAL, chains, by_k=by_k,
+                                         by_split=by_split)[0])
+
+
+class SameCode(unittest.TestCase):
+    """Two commits run the same code when they differ only in the result trees."""
+
+    def git(self, repo, *args):
+        import subprocess
+        out = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True)
+        return out.stdout.strip()
+
+    def commit(self, repo, path, text):
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+        self.git(repo, "add", "-A")
+        self.git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--no-verify", "-m", path)
+        return self.git(repo, "rev-parse", "HEAD")
+
+    def test_records_only_is_the_same_code_and_a_source_change_is_not(self):
+        repo = pathlib.Path(tempfile.mkdtemp())
+        self.git(repo, "init", "-q")
+        c0 = self.commit(repo, "src/A.java", "class A {}")
+        c1 = self.commit(repo, "results/r1/x.csv", "1")
+        c2 = self.commit(repo, "results-invariant/r1/x.csv", "1")
+        c3 = self.commit(repo, "src/A.java", "class A { int x; }")
+        c4 = self.commit(repo, "results-probe/r2/x.csv", "2")
+        self.assertTrue(campaign.same_code(c0, c0, repo))
+        self.assertTrue(campaign.same_code(c0, c2, repo))
+        self.assertTrue(campaign.same_code(c2, c0, repo))
+        self.assertFalse(campaign.same_code(c2, c3, repo))
+        self.assertTrue(campaign.same_code(c3, c4, repo))
+        self.assertFalse(campaign.same_code(c0, c4, repo))
+        self.assertFalse(campaign.same_code(c0, "0" * 40, repo))
+        self.assertFalse(campaign.same_code(None, c0, repo))
+
+    def test_a_tree_whose_name_only_starts_like_a_result_tree_is_code(self):
+        repo = pathlib.Path(tempfile.mkdtemp())
+        self.git(repo, "init", "-q")
+        c0 = self.commit(repo, "src/A.java", "class A {}")
+        c1 = self.commit(repo, "results-tools/t.py", "x = 1")
+        self.assertFalse(campaign.same_code(c0, c1, repo))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -313,8 +313,28 @@ def head_commit():
     return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
 
 
+# Trees that hold records, not code: a commit that only adds records there runs the same code.
+RESULT_TREES = ("results", "results-invariant", "results-probe")
+_same_code = {}
+
+
+def same_code(a, b, repo=ROOT):
+    """Whether two commits hold the same code: equal, or differing only under the result trees. Committing the
+    records of one scenario moves HEAD; without this, every run recorded before that commit would count as made
+    by other code, and a run shared with the next scenario would run again. An unknown commit is not the same."""
+    if a == b:
+        return True
+    if not a or not b:
+        return False
+    key = (a, b, str(repo))
+    if key not in _same_code:
+        command = ["git", "diff", "--quiet", a, b, "--", "."] + [f":(exclude){t}" for t in RESULT_TREES]
+        _same_code[key] = subprocess.run(command, cwd=repo, capture_output=True).returncode == 0
+    return _same_code[key]
+
+
 def existing(tree, name, commit):
-    """Files with this name under tree/<run id>/ written at this commit, newest first."""
+    """Files with this name under tree/<run id>/ written by the code of this commit, newest first."""
     found = []
     tree = pathlib.Path(tree)
     if not tree.is_dir():
@@ -322,7 +342,7 @@ def existing(tree, name, commit):
     for record in sorted((p for p in tree.iterdir() if p.is_dir()), reverse=True):
         meta = record / "run_meta.json"
         if (record / name).is_file() and meta.is_file():
-            if json.loads(meta.read_text(encoding="utf-8")).get("git_commit") == commit:
+            if same_code(json.loads(meta.read_text(encoding="utf-8")).get("git_commit"), commit):
                 found.append(record / name)
     return found
 
@@ -365,9 +385,9 @@ def run(args):
             print(f"MISSING SPLIT {split}: stopping")
             return 2
         for arm in arms:
-            if head_commit() != commit:
-                print(f"STOP: the commit changed during the campaign (started at {commit[:7]}, now "
-                      f"{head_commit()[:7]}); runs of one campaign must share one commit, so the files they compare with "
+            if not same_code(head_commit(), commit):
+                print(f"STOP: the code changed during the campaign (started at {commit[:7]}, now "
+                      f"{head_commit()[:7]}); runs of one campaign must share one code, so the files they compare with "
                       f"are found. Run the rest from a checkout that does not move.")
                 return 2
             name = cell_file(dataset, split, k, rho, arm)
@@ -613,22 +633,72 @@ def trial_factors(chains, dataset, calibrated_split):
     return by_k, by_split
 
 
+UNCOSTED = "uncosted"
+
+
+def chain_seconds(arm, cell, spmf, cal, chains, factors, by_k, by_split, notes, unmeasured):
+    """Estimated seconds of one repetition of an arm's chain at one cell (dataset, split name, k, rho); None when
+    the calibration that costs it did not finish (a predicted DNF); UNCOSTED when nothing costs it. In order: the arm's own trial chain at exactly this cell; else its base arm's
+    (ARM_COST) trial chain at this cell, or the calibration of the cell's threshold scaled by the k and split
+    factors; then times the arm's factor, unless the arm is its own base."""
+    dataset, split_name, k, rho = cell
+    own = chains.get((dataset, split_name, k, rho, arm))
+    if own is not None:
+        notes.add("runs with a trial chain at their cell costed by it")
+        return own
+    kind = ARM_COST[arm]
+    base_arm = MEASURED_BASE[kind]
+    t = chains.get((dataset, split_name, k, rho, base_arm))
+    if t is not None:
+        notes.add(f"base arm {base_arm} costed by its trial chain at the cell")
+    else:
+        if cal is None:
+            notes.add(f"no calibration at rho={rho}")
+            return UNCOSTED
+        if kind == "scratch":
+            t = cal["scratch_chain_estimate_s"]
+        else:
+            t = cal["drop_aware_chain_ms"] / 1000.0 if cal["drop_aware_chain_ms"] else None
+        if t is not None and by_k is not None:
+            if k != 10:
+                if k in by_k[kind]:
+                    t *= by_k[kind][k]
+                else:
+                    notes.add(f"no factor for k={k}")
+            if spmf and split_name != "new-K100":
+                short = "-".join(split_name.split("-")[:2])
+                if short in by_split[kind]:
+                    t *= by_split[kind][short]
+                else:
+                    notes.add(f"no factor for {short}")
+        elif by_k is None and (k != 10 or (spmf and split_name != "new-K100")):
+            notes.add("k and split costed as the calibrated cell")
+    if t is not None and arm != base_arm:
+        if arm in factors:
+            t *= factors[arm]
+        else:
+            unmeasured.add(arm)
+    return t
+
+
 def estimate(args):
     """Hours per scenario and dataset on the machine the timings come from (the development machine).
 
     Model, stated so it can be checked against the campaign's own records:
     * one run at a calibrated cell (dataset, threshold, k = 10, the calibrated split) costs: mining from scratch,
-      the calibration's trapezoid estimate over the chain; the drop-aware chain, its measured time. Every other
-      arm is costed from one of the two, as ARM_COST says, times its factor measured in the trial timing
-      (largest ratio to its base over the trial cells), or as its base when it has none, flagged; an arm
-      ARM_COST does not know is refused;
+      the calibration's trapezoid estimate over the chain; the drop-aware chain, its measured time;
+    * with --trial-timing, a run whose arm has a trial chain at exactly its cell costs that chain, and a run
+      whose base arm (ARM_COST) has one costs it; other values of k and other splits (protocol, number of
+      batches) are costed by the factors measured on the trial dataset (printed), and never below the
+      calibrated cell; without it, as the calibrated cell, flagged;
+    * an arm other than T1 and T3 costs its base times its factor measured in the trial timing (largest ratio
+      to its base over the trial cells holding both), or its base when it has none, flagged; an arm ARM_COST
+      does not know is refused;
     * a probe run costs four static minings of the whole database, each the calibration's last sampled round
       of mining from scratch, with no repetitions;
-    * with --trial-timing, other values of k and other splits (protocol, number of batches) are costed by the
-      factors measured on the trial dataset (printed), and never below the calibrated cell; without it, as the
-      calibrated cell, flagged;
     * a run costs (repetitions by the run book + 5 warm-up rounds of 100) x its time; one whose time exceeds the
-      timeout is a predicted DNF and costs one timeout;
+      timeout is a predicted DNF and costs one timeout; a run nothing costs is counted as uncosted and adds
+      nothing to the hours, which are then a lower bound (flagged);
     * a run shared by several scenarios is costed once, under the first.
     """
     campaign = load_campaign()
@@ -640,6 +710,7 @@ def estimate(args):
         sys.exit("refusing: " + "; ".join(problems))
     by_k = by_split = None
     factors = {}
+    chains = {}
     if args.trial_timing:
         chains = trial_chain_seconds(args.trial_timing)
         factors = arm_factors(chains)
@@ -655,25 +726,23 @@ def estimate(args):
             print(f"#   {kind}: {ks} | {splits}")
     seen = set()
     grand = 0.0
-    print("scenario,dataset,cells,runs,shared_runs,predicted_dnf_runs,hours,assumptions")
+    grand_uncosted = 0
+    print("scenario,dataset,cells,runs,shared_runs,predicted_dnf_runs,uncosted_runs,hours,assumptions")
     for scenario, spec in campaign["scenarios"].items():
         for dataset in spec["datasets"]:
             source = campaign["datasets"][dataset].get("rho_from", dataset)
             todo, problems = cells(campaign, scenario, [dataset])
             if problems:
-                print(f"{scenario},{dataset},,,,,,{'; '.join(problems)}")
+                print(f"{scenario},{dataset},,,,,,,{'; '.join(problems)}")
                 continue
             seconds = 0.0
-            runs = shared = dnf = 0
+            runs = shared = dnf = uncosted = 0
             notes = set()
             spmf = campaign["datasets"][dataset]["kind"] == "spmf"
             unmeasured = set()
             for _, split, k, rho in todo:
                 cal = calibrated.get((source, rho))
-                if cal is None:
-                    notes.add(f"no calibration at rho={rho}")
-                    continue
-                if source != dataset:
+                if source != dataset and cal is not None:
                     notes.add(f"costed as {source}")
                 split_name = pathlib.PurePosixPath(split).name
                 for arm in scenario_arms(spec):
@@ -682,9 +751,13 @@ def estimate(args):
                         shared += 1
                         continue
                     seen.add(key)
+                    runs += 1
                     if arm == PROBE_ARM:
-                        runs += 1
-                        last = cal["scratch_last_round_s"]
+                        last = cal["scratch_last_round_s"] if cal else None
+                        if cal is None:
+                            notes.add(f"no calibration at rho={rho}")
+                            uncosted += 1
+                            continue
                         notes.add("costed as 4 static minings, each the last sampled round of mining from scratch")
                         if last is None or 4 * last > spec["time_limit_seconds"]:
                             dnf += 1
@@ -692,31 +765,11 @@ def estimate(args):
                         else:
                             seconds += 4 * last
                         continue
-                    kind = ARM_COST[arm]
-                    if kind == "scratch":
-                        t = cal["scratch_chain_estimate_s"]
-                    else:
-                        t = cal["drop_aware_chain_ms"] / 1000.0 if cal["drop_aware_chain_ms"] else None
-                    if t is not None and arm != MEASURED_BASE[kind]:
-                        if arm in factors:
-                            t *= factors[arm]
-                        else:
-                            unmeasured.add(arm)
-                    runs += 1
-                    if t is not None and by_k is not None:
-                        if k != 10:
-                            if k in by_k[kind]:
-                                t *= by_k[kind][k]
-                            else:
-                                notes.add(f"no factor for k={k}")
-                        if spmf and split_name != "new-K100":
-                            short = "-".join(split_name.split("-")[:2])
-                            if short in by_split[kind]:
-                                t *= by_split[kind][short]
-                            else:
-                                notes.add(f"no factor for {short}")
-                    elif by_k is None and (k != 10 or (spmf and split_name != "new-K100")):
-                        notes.add("k and split costed as the calibrated cell")
+                    t = chain_seconds(arm, (dataset, split_name, k, rho), spmf, cal, chains, factors, by_k, by_split,
+                                      notes, unmeasured)
+                    if t == UNCOSTED:
+                        uncosted += 1
+                        continue
                     if t is None or t > timeout:
                         dnf += 1
                         seconds += timeout
@@ -724,9 +777,13 @@ def estimate(args):
                     seconds += (repetitions_for(t) + 0.05) * t
             if unmeasured:
                 notes.add("costed as their base arm, no trial timing: " + " ".join(sorted(unmeasured)))
+            if uncosted:
+                notes.add("hours are a lower bound: uncosted runs add nothing")
             grand += seconds
-            print(f"{scenario},{dataset},{len(todo)},{runs},{shared},{dnf},{seconds / 3600:.2f},{'; '.join(sorted(notes))}")
-    print(f"total,,,,,,{grand / 3600:.2f},")
+            grand_uncosted += uncosted
+            print(f"{scenario},{dataset},{len(todo)},{runs},{shared},{dnf},{uncosted},{seconds / 3600:.2f},"
+                  f"{'; '.join(sorted(notes))}")
+    print(f"total,,,,,,{grand_uncosted},{grand / 3600:.2f},{'lower bound' if grand_uncosted else ''}")
     return 0
 
 

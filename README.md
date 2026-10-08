@@ -1,247 +1,239 @@
 # IRHUSP-Miner & IRHUSP-Rule
 
-Khai thác **Top-k mẫu chuỗi hữu ích cao ĐỀU ĐẶN** và **luật tuần tự** sinh từ
-các mẫu ấy, có **cập nhật gia tăng** khi cơ sở dữ liệu lớn lên.
+Mining the **Top-k REGULAR high-utility sequential patterns** and the **sequential rules** generated from
+them, with **incremental updates** as the database grows.
 
-Kho này chứa **mã nguồn**, **phần dựng dữ liệu**, **hiện vật đo** và **hướng
-dẫn thiết lập** — đủ để một người khác chạy lại và đối chiếu từng con số. Sổ
-ghi chép quá trình làm việc và bản thảo nằm ngoài kho.
+This repository holds the **source code**, the **dataset build**, the **measurement artifacts** and the
+**setup instructions**: enough for someone else to run everything again and check every number. The
+working notes and the manuscript are kept outside the repository.
 
-## Bài toán
+## The problem
 
-Cơ sở dữ liệu là tập **chuỗi giao dịch theo từng khách hàng**: mỗi khách hàng
-một chuỗi, mỗi phần tử của chuỗi là các mặt hàng mua tại **một mốc thời gian**,
-kèm số lượng và đơn giá.
+The database is a set of **transaction sequences, one per customer**: each element of a sequence is the
+set of items bought at **one point in time**, with their quantities and unit prices.
 
-Một mẫu chuỗi được chấm theo hai tiêu chí cùng lúc:
+A sequential pattern is scored on two criteria at once:
 
-- **hữu ích** — tổng giá trị nó mang lại trên toàn cơ sở dữ liệu;
-- **đều đặn** — nó xuất hiện **rải đều** dọc cơ sở dữ liệu chứ không dồn cục.
-  Cụ thể: khoảng cách lớn nhất giữa hai lần xuất hiện liên tiếp, tính cả khoảng
-  từ đầu cơ sở dữ liệu tới lần đầu và từ lần cuối tới cuối cơ sở dữ liệu.
+- **utility**: the total value it brings over the whole database;
+- **regularity**: it occurs **spread evenly** along the database rather than in a cluster. Precisely: the
+  largest gap between two consecutive occurrences, counting the gap from the start of the database to the
+  first occurrence and from the last occurrence to the end of the database.
 
-Cơ sở dữ liệu **chỉ được chèn thêm** (append-only): mỗi lô cập nhật nối dài
-chuỗi có sẵn hoặc thêm khách hàng mới, không bao giờ sửa hay xoá giao dịch cũ.
-Toàn bộ phần gia tăng dựa trên giả định này.
+The database is **append-only**: an update batch extends existing sequences or adds new customers, and
+never changes or deletes an old transaction. The whole incremental part rests on this assumption. The
+experiments use the narrower model in which a batch only adds new sequences at the end (see
+`datasets/README.md`).
 
-## Hai thuật toán
+## Two algorithms
 
 ### IRHUSP-Miner — `src/main/java/irhuspminer/`
 
-Tìm Top-k mẫu bằng duyệt sâu trên cây ứng viên, cắt tỉa kết hợp **cận trên
-utility** và **đều đặn**. Bản gia tăng cập nhật kết quả từ vòng trước:
+Finds the Top-k patterns by depth-first search over the candidate tree, pruning with both a **utility upper
+bound** and **regularity**. The incremental version updates the result of the previous round:
 
-- mẫu **không bị chạm** bởi lô cập nhật giữ nguyên utility và cận trên **chính
-  xác**, không quét lại — chỉ hỏi lại độ đều đặn với cỡ cơ sở dữ liệu mới;
-- mẫu **bị chạm** được quét lại trên cơ sở dữ liệu đã lớn;
-- ứng viên **mới** chỉ tìm trong các mặt hàng mà lô cập nhật mang vào, nhưng
-  một khi tìm thấy nút mới thì **toàn bộ cây con dưới nó** được duyệt đầy đủ;
-- ngưỡng Top-k **có thể giảm** giữa hai vòng: một mẫu trong Top-k không xuất
-  hiện thêm lần nào sẽ có khoảng biên cuối giãn ra khi thêm chuỗi, có thể mất
-  tính đều đặn và rời Top-k. Vì vậy sàn cắt tỉa **không** lấy ngưỡng vòng
-  trước, mà lấy utility lớn thứ k' (mặc định k' = k) trong các nút đang theo
-  dõi còn đều đặn trên cơ sở dữ liệu mới — không bao giờ vượt ngưỡng thật;
-- mỗi nút (và gốc) ghi **cận lớn nhất của các con bị cắt theo cận utility**.
-  Khi sàn hạ xuống tới giá trị ấy, các con chưa theo dõi của nút được mở rộng
-  lại trên toàn bộ tập mặt hàng; nếu chưa tới thì giá trị được mang sang vòng
-  sau.
+- a pattern **not touched** by the batch keeps its utility and its upper bound **exactly**, without a
+  rescan; only its regularity is asked again against the new database size;
+- a pattern that **is touched** is rescanned on the grown database;
+- **new** candidates are searched only among the items the batch brings in, but once a new node is found,
+  **its whole subtree** is searched in full;
+- the Top-k threshold **can fall** between two rounds: a Top-k pattern that does not occur again has its
+  trailing gap widen as sequences are added, can lose regularity and leave the Top-k. The pruning floor is
+  therefore **not** the previous round's threshold but the k'-th largest utility (k' = k by default) among
+  the tracked nodes still regular on the new database, which never exceeds the true threshold;
+- every node (and the root) records **the largest bound among its children cut by the utility bound**.
+  When the cut falls to that value, the untracked children of the node are expanded again over the whole
+  item set; until then the value is carried to the next round.
 
-**Ngưỡng đều đặn là một số chuỗi cố định**, giống nhau ở mọi vòng (không tính
-theo tỉ lệ số chuỗi). Mọi lập luận gia tăng về độ đều đặn dựa vào điều này, nên
-bản gia tăng **từ chối** kết quả vòng trước được khai thác với ngưỡng khác.
+**The regularity threshold is a fixed number of sequences**, the same in every round (not a fraction of the
+number of sequences). Every incremental argument about regularity relies on this, so the incremental version
+**refuses** a previous result mined under another threshold.
 
-Độ đều đặn được tính **lười** — tính lại tại thời điểm hỏi, không đóng băng —
-vì một mẫu có thể xấu đi chỉ do cơ sở dữ liệu dài thêm, dù nó không xuất hiện
-thêm lần nào.
+Regularity is computed **lazily**, at the time it is asked rather than frozen, because a pattern can get
+worse only because the database got longer, without occurring again.
 
-**Hai lõi tĩnh.** `IrhuspMinerStatic` tính mọi đại lượng thẳng từ định nghĩa
-(liệt kê mọi cách nhúng), nên kiểm được nhưng chậm; nó là **bộ đối chiếu**.
-`fastcore/FastTopKMiner` chuyển từ lõi ngưỡng cố định của
-[rhuspm-miner](https://github.com/tran-minh-thai/rhuspm-miner) (bố trí CSR, cơ
-sở dữ liệu chiếu ba mảng, EUCS, cận PEU/TSU/LA-PEU) sang Top-k với ngưỡng
-tăng dần: mọi phép so dùng ngưỡng hiện hành, không lọc toàn cục theo ngưỡng,
-và mọi lần cắt ghi dưới nút cha một cận **không phụ thuộc ngưỡng**, để vòng
-gia tăng sau dùng được. Mười sáu tổ hợp cờ đều phải trả về cùng Top-k với bộ
-đối chiếu.
+**Two static cores.** `IrhuspMinerStatic` computes every quantity straight from the definitions
+(enumerating every embedding), so it can be checked but is slow; it is the **reference**.
+`fastcore/FastTopKMiner` ports the fixed-threshold core of
+[rhuspm-miner](https://github.com/tran-minh-thai/rhuspm-miner) (CSR layout, a projected database in three
+arrays, EUCS, the PEU/TSU/LA-PEU bounds) to Top-k with a rising threshold: every comparison uses the current
+threshold, nothing is filtered globally by a threshold, and every cut records under its parent a bound that
+**does not depend on the threshold**, for the next incremental round to use. All sixteen combinations of
+switches must return the same Top-k as the reference.
 
-**Bản gia tăng nhanh.** `fastcore/FastIncrementalMiner` chạy đúng bốn bước của
-bản gia tăng định nghĩa trên bố trí của lõi nhanh, và giữ trạng thái qua các
-vòng: cơ sở dữ liệu tăng dần (`GrowingDatabase`: hàng của chuỗi ghi nối, mã mặt
-hàng dày đặc, chỉ mục ngược, SWU và giá trị đồng xuất hiện duy trì theo lô), cây
-theo dõi với utility, cận và danh sách xuất hiện của từng nút, và các bản ghi
-nhánh bị cắt. Mỗi bước chỉ đọc phần lập luận cần:
+**The fast incremental version.** `fastcore/FastIncrementalMiner` runs the four steps of the definition-based
+incremental version on the layout of the fast core, and keeps its state across rounds: a growing database
+(`GrowingDatabase`: sequence rows written by appending, dense item ids, an inverted index, SWU and
+co-occurrence values maintained per batch), the tracked tree with the utility, bound and occurrence list of
+every node, and the records of the cut branches. Each step reads only what its argument needs:
 
-- bước A đi xuống cây mang theo phép chiếu **trên chuỗi bị chạm**; nút có phép
-  chiếu rỗng thì cả cây con không bị chạm, không đọc gì; nút bị chạm được cập
-  nhật bằng hiệu số (bỏ đóng góp của bản cũ, cộng của bản mới — bản cũ là tiền
-  tố của bản mới nên đọc được từ cùng các hàng);
-- bước C chỉ đọc chuỗi không đổi khi chỉ mục ngược cho thấy có chuỗi chứa cả mẫu
-  cha lẫn mặt hàng mới, và cận tính không cần đọc chúng chưa đủ để cắt;
-- trước mọi phép chiếu, ứng viên bị cắt nếu tập chuỗi có thể chứa nó đã không
-  đều đặn: tập chuỗi chứa hai mặt hàng của nó, hoặc chứa nút cha và mặt hàng mới.
+- step A walks down the tree carrying the projection **on the touched sequences**; a node whose projection
+  is empty has an untouched subtree and nothing is read; a touched node is updated by a difference (remove
+  the old version's contribution, add the new one's; the old version is a prefix of the new one, so both are
+  read from the same rows);
+- step C reads unchanged sequences only when the inverted index shows a sequence holding both the parent
+  pattern and the new item, and the bound computed without reading them is not enough to cut;
+- before any projection, a candidate is cut if the set of sequences that could hold it is already not
+  regular: the sequences holding two of its items, or holding the parent node and the new item.
 
-Mọi lựa chọn trong `FastIncrementalMiner.Options` không làm đổi Top-k; điều đó
-được kiểm sau từng vòng.
+No choice in `FastIncrementalMiner.Options` changes the Top-k; this is checked after every round.
 
-Dưới cận nhìn trước, nhánh bị cắt tại ngưỡng cắt c được ghi min(PEU, c): cận
-nhìn trước chỉ tính mặt hàng đều đặn có SWU ≥ c, nên c chặn trên mọi hậu duệ mà
-mọi mặt hàng đều đặn lúc cắt. Bước D dựa vào giá trị ấy được; bước C chỉ dùng nó
-làm cận phần chuỗi không đổi khi chưa có mặt hàng nào chuyển từ không đều đặn sang
-đều đặn kể từ lúc cắt (phản ví dụ khi bỏ điều kiện này: `LookAheadRecordTest`).
+Under the look-ahead bound, a branch cut at the cut value c is recorded as min(PEU, c): the look-ahead bound
+counts only regular items with SWU >= c, so c bounds every descendant all of whose items were regular at the
+cut. Step D can rely on that value; step C uses it as the bound of the unchanged sequences only while no item
+has turned from irregular to regular since the cut (counterexample without that condition:
+`LookAheadRecordTest`).
 
-`FastIncrementalMiner.Update` chọn quy tắc cập nhật: nhận biết ngưỡng giảm (mặc
-định, chính xác ở mọi vòng), giữ ngưỡng vòng trước (phương án so sánh ngây thơ,
-sai được khi ngưỡng giảm), hoặc giữ ngưỡng vòng trước nhưng khai thác lại từ đầu
-khi một mẫu Top-k cũ mất tính đều đặn (chính xác). Ba quy tắc dùng chung một mã,
-chỉ khác ở sàn cắt và bước D. `setRemineAboveTouchedFraction(τ)` làm bộ khai thác thích nghi (nhánh T3-hybrid): vòng
-nào có tỉ lệ chuỗi bị lô chạm trên số chuỗi sau lô vượt τ thì khai thác lại từ đầu bằng phép tìm của vòng 0 (dựng lại
-cây và bản ghi), các vòng khác cập nhật; cả hai đường đều chính xác.
+`FastIncrementalMiner.Update` chooses the update rule: drop-aware (the default, exact in every round); keep
+the previous threshold (the naive comparison method, wrong when the threshold falls); keep the previous
+threshold but mine from scratch when a pattern of the previous Top-k loses regularity (exact); mine from
+scratch every round with the search of the first round, on the same implementation (exact; the re-mining
+baseline of the time comparison); drop-aware with the floor set to zero (exact; the floor ablation). The rules
+share one code and differ only in the floor, in step D, and in whether a round is mined from scratch.
+`setRemineAboveTouchedFraction(τ)` makes the miner adaptive (arm T3-hybrid): a round whose share of sequences
+touched by the batch, over the sequences after the batch, exceeds τ is mined from scratch with the search of
+round 0 (rebuilding the tree and the records), and the other rounds are updated; both ways are exact.
 
-**Bộ chạy thực nghiệm.** `experiments/ExperimentRunner` chạy một nhánh (`Arm`)
-trên một chuỗi lô và ghi hai tệp: một dòng bộ đếm mỗi vòng (Top-k, mã băm Top-k
-theo thứ tự xếp hạng, có khớp khai thác lại không) vào hồ sơ trong
-`results-invariant/`, và một dòng thời gian, bộ nhớ mỗi vòng mỗi lần lặp vào hồ sơ
-đi cặp. Chỉ việc của nhánh được tính giờ; đọc và gộp lô thì không. Danh sách lượt
-chạy sinh từ `experiments/campaign.json` bởi `tools/campaign.py`; lệnh cho máy đo ở
-`RUNBOOK.md`.
+**The experiment runner.** `experiments/ExperimentRunner` runs one arm (`Arm`) on one chain of batches and
+writes two files: one row of counters per round (the Top-k, a hash of the Top-k in ranking order, whether it
+matches mining from scratch) into a record under `results-invariant/`, and one row of time and memory per
+round and repetition into the paired record. Only the arm's own work is timed; reading and merging the
+batches is not. The list of runs is generated from `experiments/campaign.json` by `tools/campaign.py`; the
+commands for the measurement machine are in `RUNBOOK.md`.
 
 ### IRHUSP-Rule — `src/main/java/irhusprule/`
 
-Từ mỗi mẫu Top-k có từ hai itemset trở lên, tách tại mọi **vị trí tách** để
-sinh luật `X ⇒ Y`, giữ `X` và `Y` dưới dạng **mẫu con** (không gộp phẳng).
+From every Top-k pattern with two or more itemsets, splits at every **split point** to generate rules
+`X ⇒ Y`, keeping `X` and `Y` as **sub-patterns** (not flattened).
 
-Mỗi luật giữ bốn **đại lượng đếm** — số chuỗi chứa mẫu nguồn, chứa `X`, chứa
-`Y`, và utility của mẫu nguồn — và **bảy độ đo đều là công thức O(1)** trên bốn
-số ấy: support, confidence, utility, lift, conviction, all-confidence,
-Kulczynski. Nhờ vậy duy trì gia tăng chỉ còn là duy trì các con số đếm.
+Every rule keeps four **counts** (the sequences holding the source pattern, holding `X`, holding `Y`, and the
+utility of the source pattern) and **seven measures, each an O(1) formula** over those four numbers: support,
+confidence, utility, lift, conviction, all-confidence, Kulczynski. Incremental maintenance therefore reduces
+to maintaining the counts.
 
-Khi cơ sở dữ liệu lớn lên: utility và số chuỗi chứa mẫu nguồn cùng `X` đọc
-thẳng từ cây đã cập nhật; chỉ số chuỗi chứa `Y` phải tự duy trì, bằng cách quét
-**riêng các chuỗi được nối dài** và cộng thêm **xuất hiện thực sự mới** — một
-chuỗi vừa được nối dài vừa đã chứa `Y` từ trước không được đếm lần thứ hai.
+As the database grows, the utility and the number of sequences holding the source pattern and `X` are read
+straight from the updated tree; only the number of sequences holding `Y` is maintained on its own, by scanning
+**only the extended sequences** and adding **truly new occurrences**: a sequence that was extended and already
+held `Y` is not counted twice.
 
-## Xây dựng và chạy kiểm thử
+## Building and running the tests
 
-Cần JDK 11 trở lên và Maven.
+Needs JDK 11 or later and Maven.
 
 ```bash
 mvn test
 ```
 
-Bộ kiểm gồm bốn lớp bằng chứng, cố ý khác nhau về nguồn đối chiếu:
+The tests are four kinds of evidence, deliberately different in what they compare against:
 
-| kiểu | đối chiếu với cái gì |
+| kind | compared against |
 |---|---|
-| số liệu công bố | tái hiện các giá trị in trong công trình được kế thừa |
-| ví dụ tính tay | dựng cơ sở dữ liệu sao cho kết quả trùng ví dụ đã tính tay |
-| đối chiếu vi sai | bản có cắt tỉa so với bản vét cạn; bản gia tăng so với sinh lại từ đầu, **so chính xác, không dung sai** |
-| theo định nghĩa | tính lại đối tượng từ định nghĩa rồi so — bắt được lỗi nằm trên **đường đi chung** mà đối chiếu vi sai không bắt được |
+| published numbers | the values printed in the work being built on |
+| hand-worked examples | databases built so that the result is an example worked out by hand |
+| differential | the pruned version against exhaustive search; the incremental version against mining from scratch, **compared exactly, no tolerance** |
+| by definition | the object recomputed from its definition, which catches faults on a **shared path** that a differential comparison cannot |
 
-## Cấu trúc
+## Layout
 
 ```
 .
 ├── pom.xml                       Maven, Java 11, JUnit 5
 ├── src/main/java/
-│   ├── preprocessing/            đọc giao dịch, dựng chuỗi theo khách hàng, chia lô
+│   ├── preprocessing/            reading transactions, building per-customer sequences, splitting into batches
 │   │   ├── io/                   TransactionRecord, TransactionReader
 │   │   ├── model/                ItemUtility, Element, QSequence, SequenceDatabase
-│   │   ├── SequenceBuilder       build() từ đầu và merge() gia tăng
-│   │   └── BatchSplitter         chia lô theo tỉ lệ hoặc theo mốc thời gian
+│   │   ├── SequenceBuilder       build() from scratch and incremental merge()
+│   │   └── BatchSplitter         batches by share or by point in time
 │   ├── irhuspminer/
-│   │   ├── regularity/           Occ(P) và độ đều đặn tính lười
-│   │   ├── utility/              Pattern, SequenceUtility (utility, cận trên, PEU)
-│   │   ├── IrhuspMinerStatic     khai thác tĩnh + Expand
-│   │   ├── IrhuspMinerIncremental  cập nhật gia tăng
-│   │   ├── MiningResult          Top-k + ngưỡng cuối + cây sống sót + cận nhánh bị cắt
-│   │   ├── MinerWorkCounters     bộ đếm công việc, không phụ thuộc máy
-│   │   ├── fastcore/             lõi Top-k nhanh: tĩnh (FastTopKMiner) và gia tăng (FastIncrementalMiner,
+│   │   ├── regularity/           Occ(P) and lazily computed regularity
+│   │   ├── utility/              Pattern, SequenceUtility (utility, upper bounds, PEU)
+│   │   ├── IrhuspMinerStatic     static mining + Expand
+│   │   ├── IrhuspMinerIncremental  incremental update
+│   │   ├── MiningResult          Top-k + final threshold + surviving tree + bounds of cut branches
+│   │   ├── MinerWorkCounters     work counters, machine-independent
+│   │   ├── fastcore/             the fast Top-k core: static (FastTopKMiner) and incremental (FastIncrementalMiner,
 │   │   │                         GrowingDatabase, IncrementalStatistics)
 │   │   ├── CandidateNode, LdbPartition
-│   ├── checks/                   công cụ đọc dữ liệu đã chia lô: so từng vòng với khai thác lại, thăm dò bộ lọc,
-│   │                             hiệu chỉnh ngưỡng đều đặn (RegularityCalibration)
-│   ├── experiments/              bộ chạy thực nghiệm: một nhánh trên một chuỗi lô, hai tệp kết quả
+│   ├── checks/                   tools that read split data: round-by-round comparison with mining from scratch,
+│   │                             the regularity filter probe, regularity threshold calibration (RegularityCalibration)
+│   ├── experiments/              the experiment runner: one arm on one chain of batches, two result files
 │   └── irhusprule/
-│       ├── SequentialRule        luật + bốn đại lượng đếm + bảy độ đo
-│       ├── IrhuspRuleMiner       sinh toàn bộ tập luật từ đầu
-│       ├── IrhuspRuleIncremental duy trì khi cơ sở dữ liệu lớn lên
+│       ├── SequentialRule        a rule + four counts + seven measures
+│       ├── IrhuspRuleMiner       generating the whole rule set from scratch
+│       ├── IrhuspRuleIncremental maintenance as the database grows
 │       ├── RuleId, RuleSet, RuleWorkCounters
 │       └── RuleThresholds, RuleFilter, RuleReport
-├── src/test/java/                JUnit 5, phản chiếu cấu trúc trên
-├── datasets/                     script dựng dữ liệu + manifest checksum
-├── experiments/campaign.json     bộ dữ liệu, mức ρ đã hiệu chỉnh, kịch bản KB1–KB6
-├── tools/                        công cụ kiểm tra và ghi lại lượt chạy
-├── RUNBOOK.md                    lệnh chạy trên máy đo, đi theo git
-├── results/                      đo THỜI GIAN — chỉ ghi từ máy đo đã khai
-├── results-probe/                đo thăm dò trên máy phát triển
-└── results-invariant/            đại lượng dạng BỘ ĐẾM — máy nào đo cũng dùng được
+├── src/test/java/                JUnit 5, mirroring the layout above
+├── datasets/                     dataset build scripts + checksum manifests
+├── experiments/campaign.json     datasets, calibrated ρ levels, scenarios KB1–KB7
+├── tools/                        checking tools and the run recorder
+├── RUNBOOK.md                    commands for the measurement machine, delivered by git
+├── results/                      TIME measurements, written only on the declared measurement machine
+├── results-probe/                probes on the development machine
+└── results-invariant/            COUNTER quantities, valid from any machine
 ```
 
-### Ba cây kết quả, tách bằng THƯ MỤC
+### Three result trees, separated by DIRECTORY
 
-Tách bằng thư mục chứ không bằng một cột `is_probe`: cột thì lọc được, mà lọc
-thì quên được.
+Separated by directory rather than by an `is_probe` column: a column can be filtered, and a filter can be
+forgotten.
 
-| cây | chạy ở đâu | có cột thời gian |
+| tree | runs where | has time columns |
 |---|---|---|
-| `results-probe/` | máy nào cũng được | **không** — thiếu cột thì không ai trích nhầm được |
-| `results/` | **chỉ máy đo đã khai trong RUNBOOK.md** | có |
-| `results-invariant/` | máy nào cũng được | không — bộ đếm không phụ thuộc máy |
+| `results-probe/` | any machine | **no**: without the column nobody can quote it by mistake |
+| `results/` | **only the measurement machine declared in RUNBOOK.md** | yes |
+| `results-invariant/` | any machine | no: counters do not depend on the machine |
 
-Mỗi lượt chạy ghi kèm `run_meta.json`: lệnh nguyên văn, commit, **trạng thái
-cây làm việc**, môi trường. Một mã băm commit ghi từ cây còn sửa dở mô tả mã
-**chưa từng chạy**, nên trạng thái ấy được ghi ra chứ không giả định là sạch.
+Every run writes a `run_meta.json`: the command verbatim, the commit, **the state of the working tree**, the
+environment. A commit hash recorded from a tree with uncommitted edits describes code that **never ran**, so
+that state is recorded rather than assumed clean.
 
-## Định dạng dữ liệu vào
+## Input data format
 
-Mọi script chuyển đổi phải xuất ra CSV đúng các cột sau trước khi đưa vào
-`SequenceBuilder` (dòng đầu là header, tự nhận biết và bỏ qua):
+Every conversion script must write a CSV with exactly these columns before the data goes to
+`SequenceBuilder` (the first line is a header, recognised and skipped):
 
 ```
 customer_id,timestamp,item_id,quantity,unit_profit
 ```
 
-`unit_profit` phải **dương**. Cận trên utility dùng để cắt tỉa (TSU) coi phần
-utility còn lại bằng 0 là "không còn gì để mở rộng"; khi có mặt hàng đơn giá 0,
-cận ấy có thể nhỏ hơn utility của chính mẫu, và việc cắt tỉa — tĩnh lẫn gia
-tăng — không còn chính xác.
+`unit_profit` must be **positive**. The utility upper bound used for pruning (TSU) reads a remaining utility
+of 0 as "nothing left to extend"; with an item of unit price 0 that bound can fall below the utility of the
+pattern itself, and pruning, static and incremental alike, is no longer exact.
 
 ## `tools/`
 
-| công cụ | việc |
+| tool | does |
 |---|---|
-| `check_source_language.py` | tệp mã phải tiếng Anh; không tệp nào được trích tới tài liệu ngoài kho. Thoát khác 0 khi vi phạm |
-| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py`, `verify_fastincremental_tests_reject_faults.py`, `verify_dataset_tests_reject_faults.py` | tiêm lỗi vào chính mã sản xuất (phần luật, phần khai thác mẫu) và đòi bộ kiểm phải đỏ ở từng ca; báo tên các phép kiểm đã đỏ. Phần chung nằm ở `fault_injection.py` |
-| `run_and_record.py` | chạy một lệnh và ghi lại lệnh, commit, trạng thái cây, môi trường (kèm mã băm tên máy, CPU, RAM), đầu ra. Với `--timing-into`, ghi thêm một hồ sơ thời gian đi cặp cùng mã lượt chạy; cây `results/` chỉ nhận khi máy là máy đo đã khai trong `results/MEASUREMENT_MACHINE.txt`. **Từ chối chạy** ngoài kho git; **che số thời gian** khi ghi vào cây bất biến theo máy; **không ghi đường dẫn tuyệt đối** của máy (thay bằng chỗ giữ chỗ, có đếm) |
-| `summarize_incremental_counters.py` | tóm tắt bộ đếm theo vòng của các lượt `IncrementalAgainstScratch` đã ghi: số vòng khác khai thác lại, lượt đọc của bước A so với cỡ phần bị chạm (cỡ LDB lấy từ manifest), lượt đọc chuỗi không đổi khi bật và tắt chiến lược LDB/NDB. **Từ chối** hồ sơ từ nhiều bản biên dịch hoặc từ cây bẩn. Thoát khác 0 khi có vòng khác hoặc vượt cận |
-| `campaign.py` | chọn ba mức ρ mỗi bộ từ hồ sơ hiệu chỉnh theo quy tắc ghi trong mã, in và chạy các lượt của một kịch bản (khai thác lại chạy trước trong mỗi ô; bỏ qua lượt đã có hồ sơ ở cùng commit; dừng khi nhánh chính xác khác khai thác lại, khi kết quả không lặp lại được, hoặc khi commit đổi giữa chừng), ước tính chi phí. Kiểm bằng `test_campaign.py`, tiêm lỗi bằng `verify_campaign_tests_reject_faults.py` |
-| `verify_runner_tests_reject_faults.py` | tiêm lỗi vào bộ chạy thực nghiệm: ghi nhầm nhánh, so Top-k chỉ theo tập, bỏ vòng 0, tính cả thời gian nạp dữ liệu, và ba lỗi khác |
-| `check_artifact_provenance.py` | mọi hiện vật phải trỏ tới một commit **có thật và còn tồn tại**, khai trạng thái cây, và cây bất biến theo máy **không chứa số thời gian**. Thoát khác 0 khi vi phạm |
+| `check_source_language.py` | every published file must be English; no file may refer into a document outside the repository; source files carry no manuscript numbering. Exits non-zero on a violation |
+| `verify_rule_tests_reject_faults.py`, `verify_miner_tests_reject_faults.py`, `verify_fastcore_tests_reject_faults.py`, `verify_fastincremental_tests_reject_faults.py`, `verify_dataset_tests_reject_faults.py` | inject faults into the production code itself (the rule part, the pattern miner) and require the tests to fail in every case; report which tests failed. The shared part is `fault_injection.py` |
+| `run_and_record.py` | runs a command and records the command, the commit, the tree state, the environment (with a hash of the host name, the CPU, the RAM) and the output. With `--timing-into`, also writes a paired timing record under the same run id; the `results/` tree accepts it only on the measurement machine declared in `results/MEASUREMENT_MACHINE.txt`. **Refuses to run** outside a git repository; **redacts timing numbers** when writing into a machine-independent tree; **records no absolute path** of the machine (replaced by placeholders, counted) |
+| `summarize_incremental_counters.py` | summarises the per-round counters of recorded `IncrementalAgainstScratch` runs: rounds that differ from mining from scratch, the reads of step A against the size of the touched part (the LDB size from the manifest), the unchanged-sequence reads with the LDB/NDB strategies on and off. **Refuses** records from several builds or from a modified tree. Exits non-zero when a round differs or a bound is exceeded |
+| `campaign.py` | chooses three ρ levels per dataset from the calibration records by the rule written in the code, prints and runs the runs of a scenario (mining from scratch first in every cell; skips a run already recorded by the same code; stops when an exact arm differs from mining from scratch, when a result does not repeat, or when the code changes during the run), and estimates the cost. Tested by `test_campaign.py`, fault-injected by `verify_campaign_tests_reject_faults.py` |
+| `verify_runner_tests_reject_faults.py` | injects faults into the experiment runner: the wrong arm written, the Top-k compared as a set only, round 0 dropped, loading time counted, and others |
+| `check_artifact_provenance.py` | every artifact must point to a commit that **exists**, declare its tree state, and a machine-independent tree must **hold no time numbers**. Exits non-zero on a violation |
 
 ```bash
-python3 tools/check_source_language.py --path .
+python3 tools/check_source_language.py
 python3 tools/check_artifact_provenance.py
 python3 tools/verify_rule_tests_reject_faults.py
 python3 tools/run_and_record.py --into results-invariant/test-suite -- mvn -o test
 ```
 
-Chạy mọi thứ qua `run_and_record.py`, **kể cả lượt chạy thử nhanh** — đó chính
-là lượt hay sinh ra con số được trích lại về sau. Sau bất kỳ lần viết lại lịch
-sử git nào, chạy `check_artifact_provenance.py`: mã băm commit ghi trong hiện
-vật **không tự cập nhật**, và một hiện vật trỏ tới commit không còn tồn tại thì
-không tra ngược được.
+Run everything through `run_and_record.py`, **including a quick trial run**: that is the run whose number
+gets quoted later. After any rewrite of the git history, run `check_artifact_provenance.py`: a commit hash
+recorded in an artifact **does not update itself**, and an artifact pointing to a commit that no longer exists
+cannot be traced back.
 
-`.gitattributes` tắt chuẩn hoá xuống dòng cho cả ba cây kết quả, để byte của
-hiện vật giữ nguyên qua checkout trên mọi hệ điều hành.
+`.gitattributes` turns off line-ending normalisation for all three result trees, so the bytes of an artifact
+stay the same through a checkout on any operating system.
 
-## Phạm vi có chủ định
+## Deliberate scope
 
-Cả hai thuật toán ưu tiên **đúng đắn kiểm chứng được** trước, tối ưu sau:
+Both algorithms put **verifiable correctness** first and optimisation second:
 
-- các đại lượng utility liệt kê **mọi phép nhúng** của mẫu trong chuỗi, đúng
-  định nghĩa nhưng chưa dùng cách mang vị trí mở rộng tiến dần qua từng bước;
-- khi phát hiện một nút mới, toàn bộ cây con dưới nó được quét lại đầy đủ,
-  thay vì dùng các trường phụ để tránh quét phần không đổi.
+- the utility quantities enumerate **every embedding** of a pattern in a sequence, as the definition says,
+  without yet carrying the extension positions forward step by step;
+- when a new node is found, its whole subtree is rescanned in full, instead of using extra fields to avoid
+  scanning the unchanged part.
 
-Kết quả **đúng** trong cả hai trường hợp, và có kiểm chứng; phần tối ưu là bước
-kế tiếp.
+The result is **correct** in both cases, and checked; the optimisation is the next step.

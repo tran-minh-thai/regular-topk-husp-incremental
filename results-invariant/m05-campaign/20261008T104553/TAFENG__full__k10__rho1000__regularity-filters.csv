@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+TAFENG,10,1000,baseline,0,no_filter,done,741,67177,0,0,3885672,521185,740,first
+TAFENG,10,1000,baseline,0,pair_regularity,done,741,2070,585501,0,3820565,791,740,yes
+TAFENG,10,1000,baseline,0,parent_occurrences,done,741,1642,0,65535,3820137,521185,740,yes
+TAFENG,10,1000,baseline,0,both,done,741,1642,585501,428,3820137,791,740,yes

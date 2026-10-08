@@ -1,0 +1,10 @@
+database=LEVIATHAN sequences=5834 k=10 maxReg=200 limitSeconds=300 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=6480 projected=11960 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=9039749 cutBound=550815 cutEucs=0 cutSwu=0 cutNode=51 tree=6530
+  top-k: [[8][18]=305072, [206]=302868, [40]=294441, [8][18][8]=292922, [18][8][18]=272822, [17]=268576, [18][8]=263526, [8][18][8][18]=260680, [29]=259550, [3]=257400]
+pair regularity: status=done expanded=6480 projected=11035 cutPairRegularity=290242 cutParentOccurrence=0 cutRegularity=9038824 cutBound=261498 cutEucs=0 cutSwu=0 cutNode=51 tree=6530
+  top-k: [[8][18]=305072, [206]=302868, [40]=294441, [8][18][8]=292922, [18][8][18]=272822, [17]=268576, [18][8]=263526, [8][18][8][18]=260680, [29]=259550, [3]=257400]
+parent occurrences: status=done expanded=6480 projected=9941 cutPairRegularity=0 cutParentOccurrence=2019 cutRegularity=9037730 cutBound=550815 cutEucs=0 cutSwu=0 cutNode=51 tree=6530
+  top-k: [[8][18]=305072, [206]=302868, [40]=294441, [8][18][8]=292922, [18][8][18]=272822, [17]=268576, [18][8]=263526, [8][18][8][18]=260680, [29]=259550, [3]=257400]
+both: status=done expanded=6480 projected=9941 cutPairRegularity=290242 cutParentOccurrence=1094 cutRegularity=9037730 cutBound=261498 cutEucs=0 cutSwu=0 cutNode=51 tree=6530
+  top-k: [[8][18]=305072, [206]=302868, [40]=294441, [8][18][8]=292922, [18][8][18]=272822, [17]=268576, [18][8]=263526, [8][18][8][18]=260680, [29]=259550, [3]=257400]
+projections saved against no filter: pair 925 (0.0773), parent occurrences 2019 (0.1688), both 2019 (0.1688)

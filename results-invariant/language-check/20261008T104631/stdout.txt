@@ -1,0 +1,1 @@
+self-test: 12 files planted, 8 with a fault, 0 not handled as expected

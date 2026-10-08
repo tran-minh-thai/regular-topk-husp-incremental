@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/C8T1S5I8N5K/new-K100, --dataset, C8T1S5I8N5K, --k, 10, --rho, 3000, --arm, remine, --no-timing, --timeout-seconds, 7200, --reference, results-invariant/m16-floor-ablation-counts/20261008T105628/C8T1S5I8N5K__new-K100__k10__rho3000__T1.csv]
+cell: C8T1S5I8N5K__new-K100__k10__rho3000__remine.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=1 warmupRounds=0

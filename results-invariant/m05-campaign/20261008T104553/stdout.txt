@@ -1,0 +1,11 @@
+database=TAFENG sequences=32266 k=10 maxReg=1000 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=741 projected=67177 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=3885672 cutBound=521185 cutEucs=0 cutSwu=0 cutNode=0 tree=740
+  top-k: [[22827]=1208050, [6744]=432588, [7861]=331654, [5311]=330310, [22607]=320694, [7929]=292502, [19372]=287742, [22608]=283065, [13158]=268707, [19371]=238702]
+pair regularity: status=done expanded=741 projected=2070 cutPairRegularity=585501 cutParentOccurrence=0 cutRegularity=3820565 cutBound=791 cutEucs=0 cutSwu=0 cutNode=0 tree=740
+  top-k: [[22827]=1208050, [6744]=432588, [7861]=331654, [5311]=330310, [22607]=320694, [7929]=292502, [19372]=287742, [22608]=283065, [13158]=268707, [19371]=238702]
+parent occurrences: status=done expanded=741 projected=1642 cutPairRegularity=0 cutParentOccurrence=65535 cutRegularity=3820137 cutBound=521185 cutEucs=0 cutSwu=0 cutNode=0 tree=740
+  top-k: [[22827]=1208050, [6744]=432588, [7861]=331654, [5311]=330310, [22607]=320694, [7929]=292502, [19372]=287742, [22608]=283065, [13158]=268707, [19371]=238702]
+both: status=done expanded=741 projected=1642 cutPairRegularity=585501 cutParentOccurrence=428 cutRegularity=3820137 cutBound=791 cutEucs=0 cutSwu=0 cutNode=0 tree=740
+  top-k: [[22827]=1208050, [6744]=432588, [7861]=331654, [5311]=330310, [22607]=320694, [7929]=292502, [19372]=287742, [22608]=283065, [13158]=268707, [19371]=238702]
+projections saved against no filter: pair 65107 (0.9692), parent occurrences 65535 (0.9756), both 65535 (0.9756)
+wrote TAFENG__full__k10__rho1000__regularity-filters.csv (4 rows)

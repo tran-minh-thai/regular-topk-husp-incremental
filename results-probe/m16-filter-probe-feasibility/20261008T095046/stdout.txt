@@ -1,0 +1,10 @@
+database=SIGN sequences=730 k=10 maxReg=20 limitSeconds=300 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=630 projected=7239 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=103727 cutBound=32229 cutEucs=0 cutSwu=0 cutNode=4 tree=633
+  top-k: [[143][245]=189818, [245]=185592, [17][245]=184734, [17][143][245]=180762, [26][245]=179119, [26][143][245]=178617, [8][245]=176840, [1][143][245]=176463, [1][245]=172808, [35][245]=172626]
+pair regularity: status=done expanded=630 projected=4021 cutPairRegularity=22267 cutParentOccurrence=0 cutRegularity=100509 cutBound=13180 cutEucs=0 cutSwu=0 cutNode=4 tree=633
+  top-k: [[143][245]=189818, [245]=185592, [17][245]=184734, [17][143][245]=180762, [26][245]=179119, [26][143][245]=178617, [8][245]=176840, [1][143][245]=176463, [1][245]=172808, [35][245]=172626]
+parent occurrences: status=done expanded=630 projected=2087 cutPairRegularity=0 cutParentOccurrence=5152 cutRegularity=98575 cutBound=32229 cutEucs=0 cutSwu=0 cutNode=4 tree=633
+  top-k: [[143][245]=189818, [245]=185592, [17][245]=184734, [17][143][245]=180762, [26][245]=179119, [26][143][245]=178617, [8][245]=176840, [1][143][245]=176463, [1][245]=172808, [35][245]=172626]
+both: status=done expanded=630 projected=2087 cutPairRegularity=22267 cutParentOccurrence=1934 cutRegularity=98575 cutBound=13180 cutEucs=0 cutSwu=0 cutNode=4 tree=633
+  top-k: [[143][245]=189818, [245]=185592, [17][245]=184734, [17][143][245]=180762, [26][245]=179119, [26][143][245]=178617, [8][245]=176840, [1][143][245]=176463, [1][245]=172808, [35][245]=172626]
+projections saved against no filter: pair 3218 (0.4445), parent occurrences 5152 (0.7117), both 5152 (0.7117)

@@ -1,0 +1,43 @@
+{
+  "run_id": "20261008T104527",
+  "note": "KB7 LEVIATHAN full k=10 rho=200 regularity-filters",
+  "command": [
+    "java",
+    "-Xmx12g",
+    "-cp",
+    "target/classes",
+    "checks.RegularityFilterProbe",
+    "--config",
+    "baseline",
+    "--dataset",
+    "LEVIATHAN",
+    "--csv",
+    "LEVIATHAN__full__k10__rho200__regularity-filters.csv",
+    "<home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/full.csv",
+    "10",
+    "200",
+    "1800"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-08T10:45:27",
+  "git_commit": "c21193c45387ad2651e88fff630fd6f1a7c2555f",
+  "git_tree": "clean (110 untracked result records)",
+  "compiled_classes_sha256": "4fa79916406ed903153dccf4dc31c57326791fa99e1c2790b8bef6097804edf6",
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (111 untracked result records)"
+}

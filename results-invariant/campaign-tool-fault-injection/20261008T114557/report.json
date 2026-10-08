@@ -1,0 +1,431 @@
+{
+  "generated_at": "20261008T114557",
+  "tool": "tools/verify_campaign_tests_reject_faults.py",
+  "tool_sha256": "f61710de1beb4a67b2be8a0443f67b71daabd5d7319c3e3631e4f3191a132444",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "f76b83d4c365dbc397623faebeef49b67a0ed802",
+  "git_tree_state": "clean (310 untracked result records)",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_campaign",
+  "injections_attempted": 27,
+  "injections_caught": 27,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "calibrations-of-several-splits-mixed",
+      "file": "tools/campaign.py",
+      "what": "selects thresholds for a dataset from records of different splits together",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SelectRho.test_records_of_one_dataset_on_two_splits_are_refused"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_records_of_one_dataset_on_two_splits_are_refused (test_campaign.SelectRho.test_records_of_one_dataset_on_two_splits_are_refused)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "trapezoid-without-the-end-rounds",
+      "file": "tools/campaign.py",
+      "what": "sums the trapezoids only, counting K rounds instead of K + 1",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ScratchChainEstimate.test_constant_time_sums_over_every_round",
+        "ScratchChainEstimate.test_linear_time_is_exact"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_constant_time_sums_over_every_round (test_campaign.ScratchChainEstimate.test_constant_time_sums_over_every_round)",
+        "FAIL: test_linear_time_is_exact (test_campaign.ScratchChainEstimate.test_linear_time_is_exact)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "estimate-from-unfinished-samples",
+      "file": "tools/campaign.py",
+      "what": "estimates the chain from samples that ran out of time",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ScratchChainEstimate.test_a_sample_that_did_not_finish_gives_no_estimate"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_sample_that_did_not_finish_gives_no_estimate (test_campaign.ScratchChainEstimate.test_a_sample_that_did_not_finish_gives_no_estimate)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "full-top-k-not-required",
+      "file": "tools/campaign.py",
+      "what": "lets a threshold pass whose top-k is not full in some round",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_each_condition_fails_on_its_own"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_condition_fails_on_its_own (test_campaign.ThresholdRule.test_each_condition_fails_on_its_own)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "budget-exceeded-by-one-allowed",
+      "file": "tools/campaign.py",
+      "what": "lets a threshold pass whose estimated chain is over the budget",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_each_condition_fails_on_its_own"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_condition_fails_on_its_own (test_campaign.ThresholdRule.test_each_condition_fails_on_its_own)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "middle-level-by-arithmetic-mean",
+      "file": "tools/campaign.py",
+      "what": "takes the middle level nearest the arithmetic mean of the ends",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ThresholdRule.test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean (test_campaign.ThresholdRule.test_levels_are_the_ends_and_the_one_nearest_their_geometric_mean)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "dataset-without-thresholds-skipped-silently",
+      "file": "tools/campaign.py",
+      "what": "leaves out a dataset that has no thresholds without saying so",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_a_dataset_without_thresholds_is_reported"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_dataset_without_thresholds_is_reported (test_campaign.Cells.test_a_dataset_without_thresholds_is_reported)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "mining-from-scratch-not-first",
+      "file": "tools/campaign.py",
+      "what": "runs the arms in the scenario's order, so an arm can run before the file it is compared with",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_mining_from_scratch_runs_first"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_mining_from_scratch_runs_first (test_campaign.Cells.test_mining_from_scratch_runs_first)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "repetitions-boundary-moved",
+      "file": "tools/campaign.py",
+      "what": "gives 3 repetitions to a run of exactly 120 s",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_repetitions_follow_the_run_book"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_repetitions_follow_the_run_book (test_campaign.Cells.test_repetitions_follow_the_run_book)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-accepts-rounds-not-starting-at-zero",
+      "file": "tools/campaign.py",
+      "what": "accepts a run whose rows lack round 0, as long as the last round is K",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_round_zero_missing"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_round_zero_missing (test_campaign.RecordedFiles.test_round_zero_missing)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-ignores-empty-fields",
+      "file": "tools/campaign.py",
+      "what": "accepts a row with an empty field",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_an_empty_field"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_empty_field (test_campaign.RecordedFiles.test_an_empty_field)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "status-accepts-a-missing-timing-file",
+      "file": "tools/campaign.py",
+      "what": "accepts a run whose paired timing file is missing",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RecordedFiles.test_no_paired_timing_file"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_no_paired_timing_file (test_campaign.RecordedFiles.test_no_paired_timing_file)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "scenario-threshold-override-ignored",
+      "file": "tools/campaign.py",
+      "what": "runs every calibrated threshold of a dataset whose scenario names its own",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_fixed_levels_overrides_and_exclusions"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_fixed_levels_overrides_and_exclusions (test_campaign.Cells.test_fixed_levels_overrides_and_exclusions)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "excluded-dataset-planned",
+      "file": "tools/campaign.py",
+      "what": "plans runs on a dataset excluded from the experiments",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cells.test_fixed_levels_overrides_and_exclusions"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_fixed_levels_overrides_and_exclusions (test_campaign.Cells.test_fixed_levels_overrides_and_exclusions)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "unknown-arm-costed-silently",
+      "file": "tools/campaign.py",
+      "what": "accepts a scenario naming an arm the cost model does not know",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ArmCostModel.test_an_unknown_arm_or_a_bad_probe_is_refused"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_unknown_arm_or_a_bad_probe_is_refused (test_campaign.ArmCostModel.test_an_unknown_arm_or_a_bad_probe_is_refused)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "remine-costed-as-the-incremental-chain",
+      "file": "tools/campaign.py",
+      "what": "costs re-mining every round as the drop-aware chain",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ArmCostModel.test_arm_factors_take_the_largest_ratio_to_the_base",
+        "ArmCostModel.test_the_new_arms_are_costed_from_the_right_base",
+        "ChainCost.test_each_source_in_order"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_arm_factors_take_the_largest_ratio_to_the_base (test_campaign.ArmCostModel.test_arm_factors_take_the_largest_ratio_to_the_base)",
+        "FAIL: test_the_new_arms_are_costed_from_the_right_base (test_campaign.ArmCostModel.test_the_new_arms_are_costed_from_the_right_base)",
+        "FAIL: test_each_source_in_order (test_campaign.ChainCost.test_each_source_in_order)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=3)"
+      ]
+    },
+    {
+      "name": "arm-factor-not-the-largest",
+      "file": "tools/campaign.py",
+      "what": "keeps the last ratio of an arm to its base instead of the largest",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ArmCostModel.test_arm_factors_take_the_largest_ratio_to_the_base"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_arm_factors_take_the_largest_ratio_to_the_base (test_campaign.ArmCostModel.test_arm_factors_take_the_largest_ratio_to_the_base)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "probe-accepts-a-stopped-run",
+      "file": "tools/campaign.py",
+      "what": "reports a probe whose run stopped at a limit as complete",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RegularityFilterProbeScenario.test_a_complete_probe_and_each_fault"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_complete_probe_and_each_fault (test_campaign.RegularityFilterProbeScenario.test_a_complete_probe_and_each_fault)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "probe-accepts-runs-at-different-points",
+      "file": "tools/campaign.py",
+      "what": "reports a probe whose four runs expanded different numbers of nodes as complete",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RegularityFilterProbeScenario.test_a_complete_probe_and_each_fault"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_complete_probe_and_each_fault (test_campaign.RegularityFilterProbeScenario.test_a_complete_probe_and_each_fault)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "probe-on-a-split-instead-of-the-whole-database",
+      "file": "tools/campaign.py",
+      "what": "runs the probe on a split directory instead of the whole database",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RegularityFilterProbeScenario.test_one_cell_per_dataset_on_the_whole_database"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_one_cell_per_dataset_on_the_whole_database (test_campaign.RegularityFilterProbeScenario.test_one_cell_per_dataset_on_the_whole_database)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "own-trial-chain-ignored",
+      "file": "tools/campaign.py",
+      "what": "costs a run from its base even when the arm itself was timed at that cell",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ChainCost.test_each_source_in_order"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_source_in_order (test_campaign.ChainCost.test_each_source_in_order)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "uncosted-run-read-as-a-dnf",
+      "file": "tools/campaign.py",
+      "what": "costs a run nothing can cost as a full timeout instead of reporting it uncosted",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ChainCost.test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell (test_campaign.ChainCost.test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "arm-factor-skipped",
+      "file": "tools/campaign.py",
+      "what": "costs an arm as its base although its factor was measured",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ChainCost.test_each_source_in_order",
+        "ChainCost.test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_each_source_in_order (test_campaign.ChainCost.test_each_source_in_order)",
+        "FAIL: test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell (test_campaign.ChainCost.test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "a-records-commit-read-as-other-code",
+      "file": "tools/campaign.py",
+      "what": "a commit that only adds records counts as other code, so every recorded run runs again",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SameCode.test_records_only_is_the_same_code_and_a_source_change_is_not"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_records_only_is_the_same_code_and_a_source_change_is_not (test_campaign.SameCode.test_records_only_is_the_same_code_and_a_source_change_is_not)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "result-tree-matched-as-a-prefix",
+      "file": "tools/campaign.py",
+      "what": "a code directory whose name starts like a result tree is ignored when comparing code",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SameCode.test_a_tree_whose_name_only_starts_like_a_result_tree_is_code"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_tree_whose_name_only_starts_like_a_result_tree_is_code (test_campaign.SameCode.test_a_tree_whose_name_only_starts_like_a_result_tree_is_code)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "cell-timed-twice-costs-the-smaller-time",
+      "file": "tools/campaign.py",
+      "what": "a trial cell timed twice costs the smaller of its times",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ArmCostModel.test_a_cell_timed_twice_costs_the_larger_time"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_cell_timed_twice_costs_the_larger_time (test_campaign.ArmCostModel.test_a_cell_timed_twice_costs_the_larger_time)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "cell-timed-twice-costs-the-last-time",
+      "file": "tools/campaign.py",
+      "what": "a trial cell timed twice costs whichever time was read last",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ArmCostModel.test_a_cell_timed_twice_costs_the_larger_time"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_cell_timed_twice_costs_the_larger_time (test_campaign.ArmCostModel.test_a_cell_timed_twice_costs_the_larger_time)",
+        "Ran 35 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

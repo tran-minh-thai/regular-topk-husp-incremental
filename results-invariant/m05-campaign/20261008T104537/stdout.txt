@@ -1,0 +1,11 @@
+database=BIBLE sequences=36369 k=10 maxReg=1000 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=958 projected=3135 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=3037966 cutBound=137693 cutEucs=0 cutSwu=0 cutNode=192 tree=1149
+  top-k: [[10][46]=2313599, [10][46][10]=2009229, [356][10][46]=1968916, [46]=1927952, [46][10]=1827564, [356][10][46][10]=1738747, [46][10][46]=1722712, [10][46][10][46]=1707637, [356][46]=1677451, [10][10][46]=1619825]
+pair regularity: status=done expanded=958 projected=1845 cutPairRegularity=81908 cutParentOccurrence=0 cutRegularity=3036676 cutBound=57075 cutEucs=0 cutSwu=0 cutNode=192 tree=1149
+  top-k: [[10][46]=2313599, [10][46][10]=2009229, [356][10][46]=1968916, [46]=1927952, [46][10]=1827564, [356][10][46][10]=1738747, [46][10][46]=1722712, [10][46][10][46]=1707637, [356][46]=1677451, [10][10][46]=1619825]
+parent occurrences: status=done expanded=958 projected=1705 cutPairRegularity=0 cutParentOccurrence=1430 cutRegularity=3036536 cutBound=137693 cutEucs=0 cutSwu=0 cutNode=192 tree=1149
+  top-k: [[10][46]=2313599, [10][46][10]=2009229, [356][10][46]=1968916, [46]=1927952, [46][10]=1827564, [356][10][46][10]=1738747, [46][10][46]=1722712, [10][46][10][46]=1707637, [356][46]=1677451, [10][10][46]=1619825]
+both: status=done expanded=958 projected=1705 cutPairRegularity=81908 cutParentOccurrence=140 cutRegularity=3036536 cutBound=57075 cutEucs=0 cutSwu=0 cutNode=192 tree=1149
+  top-k: [[10][46]=2313599, [10][46][10]=2009229, [356][10][46]=1968916, [46]=1927952, [46][10]=1827564, [356][10][46][10]=1738747, [46][10][46]=1722712, [10][46][10][46]=1707637, [356][46]=1677451, [10][10][46]=1619825]
+projections saved against no filter: pair 1290 (0.4115), parent occurrences 1430 (0.4561), both 1430 (0.4561)
+wrote BIBLE__full__k10__rho1000__regularity-filters.csv (4 rows)

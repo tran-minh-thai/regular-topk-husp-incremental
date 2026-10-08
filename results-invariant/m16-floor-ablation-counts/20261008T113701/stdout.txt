@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/TAFENG/new-K100, --dataset, TAFENG, --k, 10, --rho, 1000, --arm, T3-no-floor, --no-timing, --timeout-seconds, 7200, --reference, results-invariant/m16-floor-ablation-counts/20261008T113052/TAFENG__new-K100__k10__rho1000__T1.csv]
+cell: TAFENG__new-K100__k10__rho1000__T3-no-floor.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=2 repetitions=1 warmupRounds=0

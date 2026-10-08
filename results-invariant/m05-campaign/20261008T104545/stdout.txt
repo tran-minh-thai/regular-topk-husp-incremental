@@ -1,0 +1,11 @@
+database=BMS1 sequences=59601 k=10 maxReg=2000 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=179 projected=4047 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=41195 cutBound=6798 cutEucs=0 cutSwu=0 cutNode=14 tree=192
+  top-k: [[10315]=229996, [10311]=161500, [18787]=154960, [12767]=154956, [12815]=142196, [10295]=136370, [12555]=123291, [12867]=122696, [12621]=120156, [12751]=118932]
+pair regularity: status=done expanded=179 projected=265 cutPairRegularity=10572 cutParentOccurrence=0 cutRegularity=37413 cutBound=8 cutEucs=0 cutSwu=0 cutNode=14 tree=192
+  top-k: [[10315]=229996, [10311]=161500, [18787]=154960, [12767]=154956, [12815]=142196, [10295]=136370, [12555]=123291, [12867]=122696, [12621]=120156, [12751]=118932]
+parent occurrences: status=done expanded=179 projected=192 cutPairRegularity=0 cutParentOccurrence=3855 cutRegularity=37340 cutBound=6798 cutEucs=0 cutSwu=0 cutNode=14 tree=192
+  top-k: [[10315]=229996, [10311]=161500, [18787]=154960, [12767]=154956, [12815]=142196, [10295]=136370, [12555]=123291, [12867]=122696, [12621]=120156, [12751]=118932]
+both: status=done expanded=179 projected=192 cutPairRegularity=10572 cutParentOccurrence=73 cutRegularity=37340 cutBound=8 cutEucs=0 cutSwu=0 cutNode=14 tree=192
+  top-k: [[10315]=229996, [10311]=161500, [18787]=154960, [12767]=154956, [12815]=142196, [10295]=136370, [12555]=123291, [12867]=122696, [12621]=120156, [12751]=118932]
+projections saved against no filter: pair 3782 (0.9345), parent occurrences 3855 (0.9526), both 3855 (0.9526)
+wrote BMS1__full__k10__rho2000__regularity-filters.csv (4 rows)

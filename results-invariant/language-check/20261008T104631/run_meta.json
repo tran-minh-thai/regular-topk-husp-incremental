@@ -1,0 +1,30 @@
+{
+  "run_id": "20261008T104631",
+  "note": "M16: language check, self-test",
+  "command": [
+    "python3",
+    "tools/check_source_language.py",
+    "--self-test"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-08T10:46:31",
+  "git_commit": "c21193c45387ad2651e88fff630fd6f1a7c2555f",
+  "git_tree": "clean (151 untracked result records)",
+  "compiled_classes_sha256": null,
+  "host_id": "3c560103fa9b",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

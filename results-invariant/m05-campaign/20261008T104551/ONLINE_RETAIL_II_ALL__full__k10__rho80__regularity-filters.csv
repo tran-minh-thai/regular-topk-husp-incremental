@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+ONLINE_RETAIL_II_ALL,10,80,baseline,0,no_filter,done,70,6742,0,0,1009705,58,69,first
+ONLINE_RETAIL_II_ALL,10,80,baseline,0,pair_regularity,done,70,154,6646,0,1003117,0,69,yes
+ONLINE_RETAIL_II_ALL,10,80,baseline,0,parent_occurrences,done,70,152,0,6590,1003115,58,69,yes
+ONLINE_RETAIL_II_ALL,10,80,baseline,0,both,done,70,152,6646,2,1003115,0,69,yes

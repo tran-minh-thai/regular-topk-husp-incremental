@@ -1,0 +1,11 @@
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 0, differences: 1
+  S/new-K100.json: part 0 sha256 aa vs bb
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 0, differences: 1, not rebuilt: 0 ()
+  S/new-K100.json: part 0 sha256 aa vs bb
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 0, differences: 1, not rebuilt: 0 ()
+  S/new-K7.json: present on one side only
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 0, differences: 1
+  S/day-D19.json: present on one side only
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 0, differences: 0, not rebuilt: 1 (S/day-D19.json)
+manifests compared: 1, parts compared: 1, manifests built by another tool version: 1, differences: 0
+manifests compared: 0, parts compared: 0, manifests built by another tool version: 0, differences: 0, not rebuilt: 1 (S/day-D19.json)

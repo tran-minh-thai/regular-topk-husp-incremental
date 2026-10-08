@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+BMS1,10,2000,baseline,0,no_filter,done,179,4047,0,0,41195,6798,192,first
+BMS1,10,2000,baseline,0,pair_regularity,done,179,265,10572,0,37413,8,192,yes
+BMS1,10,2000,baseline,0,parent_occurrences,done,179,192,0,3855,37340,6798,192,yes
+BMS1,10,2000,baseline,0,both,done,179,192,10572,73,37340,8,192,yes

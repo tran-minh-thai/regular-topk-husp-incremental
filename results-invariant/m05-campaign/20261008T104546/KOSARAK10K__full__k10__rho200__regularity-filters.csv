@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+KOSARAK10K,10,200,baseline,0,no_filter,done,74,269,0,0,173139,129,73,first
+KOSARAK10K,10,200,baseline,0,pair_regularity,done,74,80,317,0,172950,1,73,yes
+KOSARAK10K,10,200,baseline,0,parent_occurrences,done,74,73,0,196,172943,129,73,yes
+KOSARAK10K,10,200,baseline,0,both,done,74,73,317,7,172943,1,73,yes

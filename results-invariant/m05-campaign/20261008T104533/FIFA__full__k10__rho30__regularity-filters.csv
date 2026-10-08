@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+FIFA,10,30,baseline,0,no_filter,done,249,5475,0,0,346214,4485,248,first
+FIFA,10,30,baseline,0,pair_regularity,done,249,3908,3567,0,344647,2485,248,yes
+FIFA,10,30,baseline,0,parent_occurrences,done,249,2849,0,2626,343588,4485,248,yes
+FIFA,10,30,baseline,0,both,done,249,2849,3567,1059,343588,2485,248,yes

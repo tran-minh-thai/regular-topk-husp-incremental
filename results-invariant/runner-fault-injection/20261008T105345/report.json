@@ -1,0 +1,312 @@
+{
+  "generated_at": "20261008T105345",
+  "tool": "tools/verify_runner_tests_reject_faults.py",
+  "tool_sha256": "e0c9c085422f405f20300958f8210561d5e0611c3dbcce177711df42801f7aef",
+  "engine_sha256": "b62f45d43d234175c00befcd9669de89ff581334ea384285cadffc83cce1c8a9",
+  "git_commit": "c21193c45387ad2651e88fff630fd6f1a7c2555f",
+  "git_tree_state": "MODIFIED (7 files)",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "ExperimentRunnerTest,BatchSourceGrowthTest",
+  "injections_attempted": 12,
+  "injections_caught": 12,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "regularity-gain-does-not-stop-the-run",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "lets a round in which an item turned regular pass, so a broken growth model goes unreported",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun:290 expected: <5> but was: <0>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "increment-extending-a-sequence-accepted",
+      "file": "src/main/java/experiments/BatchSource.java",
+      "what": "accepts a split whose increment extends a sequence of an earlier part",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused",
+        "BatchSourceGrowthTest.anIncrementExtendingTheInitialPartIsRefused"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.BatchSourceGrowthTest.anIncrementExtendingTheInitialPartIsRefused --",
+        "[ERROR] experiments.BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused --",
+        "[ERROR] Failures:",
+        "[ERROR]   BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused:44 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+        "[ERROR]   BatchSourceGrowthTest.anIncrementExtendingTheInitialPartIsRefused:34 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+        "[ERROR] Tests run: 11, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "only-the-initial-part-counts-as-earlier",
+      "file": "src/main/java/experiments/BatchSource.java",
+      "what": "refuses extensions of the initial part only, not of a sequence an earlier increment added",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused --",
+        "[ERROR] Failures:",
+        "[ERROR]   BatchSourceGrowthTest.anIncrementExtendingAnEarlierIncrementIsRefused:44 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "row-written-under-another-arm",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "writes every invariant row under the label T3, whatever arm produced it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun",
+        "ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun",
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine",
+        "ExperimentRunnerTest.loadingABatchIsNotTimed"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 0, Errors: 4, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] experiments.ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun --",
+        "[ERROR] experiments.ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun --",
+        "[ERROR] experiments.ExperimentRunnerTest.loadingABatchIsNotTimed --",
+        "[ERROR] Errors:",
+        "[ERROR]   ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun:290 \u00bb IllegalArgument reference <temporary directory>/junit13988598664013343598/inv-regain-ref/RANDOM__ext-K1__k1__rho1__T1.csv is not mining from scratch for this cell: arm is 'T3', expected 'T1'",
+        "[ERROR]   ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun:314 \u00bb IllegalArgument reference <temporary directory>/junit5611962432564571466/altered.csv is not mining from scratch for this cell: arm is 'T3', expected 'T1'",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:200 \u00bb IllegalArgument reference <temporary directory>/junit1591914402276291559/inv-t0/RANDOM__new-K8-t0__k2__rho3__T1.csv is not mining from scratch for this cell: arm is 'T3', expected 'T1'",
+        "[ERROR]   ExperimentRunnerTest.loadingABatchIsNotTimed:365 \u00bb IllegalArgument reference <temporary directory>/junit11819974382016644651/inv-slow-T1/RANDOM__new-K4__k2__rho3__T1.csv is not mining from scratch for this cell: arm is 'T3', expected 'T1'",
+        "[ERROR] Tests run: 11, Failures: 0, Errors: 4, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code:"
+      ]
+    },
+    {
+      "name": "static-arm-run-with-another-configuration",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "runs every mining-from-scratch arm with the configuration of T1, so T1-EUCS rows come from T1",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:213 trial 0, arm T1-EUCS, round 0: counters of the arm's engine ==> expected: <3/31> but was: <3/59>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "arm-defined-with-the-wrong-options",
+      "file": "src/main/java/experiments/Arm.java",
+      "what": "defines the arm without record reset with every option on, so its rows are those of T3",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:213 trial 3, arm T3-no-reset, round 2: counters of the arm's engine ==> expected: <0/14> but was: <0/15>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "top-k-compared-as-a-set",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "digests the top-k after sorting it, so two rankings of the same patterns compare equal",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.theTopKIsComparedInRankingOrder"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.theTopKIsComparedInRankingOrder --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.theTopKIsComparedInRankingOrder:246 expected: not equal but was: <9c79e397bd87ec5c>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "round-zero-left-out",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "writes no invariant row for round 0, the mining of the initial database",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun",
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] experiments.ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.aRoundInWhichAnItemTurnsRegularStopsTheRun:293 expected: <0> but was: <1>",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:206 T3: rows ==> expected: <9> but was: <8>",
+        "[ERROR] Tests run: 11, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "loading-timed-with-the-round",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "starts the clock before the batch is read and merged, so a round's time includes loading it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.loadingABatchIsNotTimed"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.loadingABatchIsNotTimed --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.loadingABatchIsNotTimed:369 T1, round 0: <duration> includes loading ==> expected: <true> but was: <false>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "mismatch-of-an-exact-arm-not-failing-the-run",
+      "file": "src/main/java/experiments/ExperimentRunner.java",
+      "what": "lets an exact arm that differs from mining from scratch finish with exit code 0",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun",
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] experiments.ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.anExactArmThatDiffersFromMiningFromScratchFailsTheRun:314 expected: <1> but was: <0>",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:201 trial 20, arm T2a ==> expected: <0> but was: <1>",
+        "[ERROR] Tests run: 11, Failures: 2, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]"
+      ]
+    },
+    {
+      "name": "remine-arm-runs-the-drop-aware-update",
+      "file": "src/main/java/experiments/Arm.java",
+      "what": "the arm written as re-mining every round runs the drop-aware update",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:213 trial 0, arm remine, round 1: counters of the arm's engine ==> expected: <2/26> but was: <0/7>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    },
+    {
+      "name": "no-floor-arm-runs-the-drop-aware-update",
+      "file": "src/main/java/experiments/Arm.java",
+      "what": "the arm written as the update without a floor runs the drop-aware update",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine"
+      ],
+      "failing_test_lines": [
+        "[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] experiments.ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine --",
+        "[ERROR] Failures:",
+        "[ERROR]   ExperimentRunnerTest.everyArmWritesEveryRoundUnderItsOwnLabelWithItsOwnEngine:213 trial 6, arm T3-no-floor, round 2: counters of the arm's engine ==> expected: <1/24> but was: <1/30>",
+        "[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project irhusp-code: There are test failures.",
+        "[ERROR]",
+        "[ERROR] Please refer to <repository root>/target/surefire-reports for the individual test results.",
+        "[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR]",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch."
+      ]
+    }
+  ]
+}

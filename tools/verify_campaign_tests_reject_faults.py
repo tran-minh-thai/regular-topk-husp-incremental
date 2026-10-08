@@ -133,6 +133,55 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "plans runs on a dataset excluded from the experiments",
     },
+    # ----- the arm cost table and the probe scenario (work order M16) -----
+    {
+        "name": "unknown-arm-costed-silently",
+        "file": CAMPAIGN,
+        "find": "            unknown = [a for a in spec[\"arms\"] if a not in ARM_COST]",
+        "replace": "            unknown = []",
+        "expected_matches": 1,
+        "what": "accepts a scenario naming an arm the cost model does not know",
+    },
+    {
+        "name": "remine-costed-as-the-incremental-chain",
+        "file": CAMPAIGN,
+        "find": "    \"T1\": \"scratch\", \"T1-EUCS\": \"scratch\", \"remine\": \"scratch\",",
+        "replace": "    \"T1\": \"scratch\", \"T1-EUCS\": \"scratch\", \"remine\": \"incremental\",",
+        "expected_matches": 1,
+        "what": "costs re-mining every round as the drop-aware chain",
+    },
+    {
+        "name": "arm-factor-not-the-largest",
+        "file": CAMPAIGN,
+        "find": "            out[arm] = max(out.get(arm, 0.0), t / base)",
+        "replace": "            out[arm] = t / base",
+        "expected_matches": 1,
+        "what": "keeps the last ratio of an arm to its base instead of the largest",
+    },
+    {
+        "name": "probe-accepts-a-stopped-run",
+        "file": CAMPAIGN,
+        "find": "    if any(s != \"done\" for s in statuses):",
+        "replace": "    if False:",
+        "expected_matches": 1,
+        "what": "reports a probe whose run stopped at a limit as complete",
+    },
+    {
+        "name": "probe-accepts-runs-at-different-points",
+        "file": CAMPAIGN,
+        "find": "    if len({r[\"expanded\"] for r in rows}) != 1:",
+        "replace": "    if False:",
+        "expected_matches": 1,
+        "what": "reports a probe whose four runs expanded different numbers of nodes as complete",
+    },
+    {
+        "name": "probe-on-a-split-instead-of-the-whole-database",
+        "file": CAMPAIGN,
+        "find": "            splits = [f\"{dataset}/full.csv\"]",
+        "replace": "            splits = [d[\"split\"].format(protocol=\"new\", K=100)]",
+        "expected_matches": 1,
+        "what": "runs the probe on a split directory instead of the whole database",
+    },
 ]
 
 

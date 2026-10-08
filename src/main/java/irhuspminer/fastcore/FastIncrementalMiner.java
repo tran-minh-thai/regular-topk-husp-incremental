@@ -220,8 +220,9 @@ public final class FastIncrementalMiner {
     }
 
     /**
-     * How a round's floor is taken; only DROP_AWARE is exact in every round. The other two are the
-     * comparison methods of the experiments and differ from it in exactly the places named.
+     * How a round's floor is taken. DROP_AWARE is the method; the others are the comparison methods and
+     * ablations of the experiments and differ from it in exactly the places named. Every rule but
+     * PREVIOUS_THRESHOLD is exact in every round.
      * <ul>
      *   <li>DROP_AWARE: the floor is the k'-th utility among the tracked nodes regular on the grown
      *       database, and step D re-expands the parents whose record reaches the cut.</li>
@@ -234,9 +235,19 @@ public final class FastIncrementalMiner {
      *       from scratch with the same search as the first round. Utilities never fall under append-only
      *       growth, so the threshold can fall only when a previous top-k pattern stops being regular:
      *       this variant is exact.</li>
+     *   <li>REMINE_EVERY_ROUND: every round after the first drops the tree and the records and mines the
+     *       grown database from scratch with the search of the first round, on the same database
+     *       representation and with the same bounds and filters. The tree and the records it builds are
+     *       never used by the next round.</li>
+     *   <li>DROP_AWARE_NO_FLOOR: as DROP_AWARE, with the floor set to zero, so steps B to D cut against
+     *       the admission threshold alone as it rises during the round. Exact, since the admission
+     *       threshold never exceeds the final threshold; the floor only lets the cut start high. The
+     *       floor-drop counter of such a round reads yes whenever the previous pruning threshold is
+     *       positive, by its definition (floor below the previous pruning threshold).</li>
      * </ul>
      */
-    public enum Update { DROP_AWARE, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE }
+    public enum Update { DROP_AWARE, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE, REMINE_EVERY_ROUND,
+        DROP_AWARE_NO_FLOOR }
 
     /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
     static final class Node {
@@ -568,7 +579,8 @@ public final class FastIncrementalMiner {
             extensionSeen = true;
         }
         noteRegularityGains();
-        if (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) {
+        if (updateRule == Update.REMINE_EVERY_ROUND
+                || (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction)) {
             beginRound();
             remineFromScratch();
             return;
@@ -597,7 +609,14 @@ public final class FastIncrementalMiner {
         refreshBelow(root, rootLdb, touched);
         stats.refreshedTouched = touched.size();
         stats.refreshedUntouched = priorTree.size() - touched.size();
-        floor = updateRule == Update.DROP_AWARE ? safeFloor(priorTree.values()) : pruningThreshold;
+        if (updateRule == Update.DROP_AWARE) {
+            floor = safeFloor(priorTree.values());
+        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {
+            floor = 0;
+        } else {
+            floor = pruningThreshold;
+        }
+        stats.floor = floor;
         stats.thresholdDrop = floor < pruningThreshold;
         if (updateRule == Update.PREVIOUS_THRESHOLD_OR_REMINE && previousTopKLostRegularity()) {
             remineFromScratch();
@@ -695,7 +714,7 @@ public final class FastIncrementalMiner {
 
     /** Whether step D re-expands a parent for its record, under the update rule and the options. */
     private boolean reexpandsForRecord(long recordValue) {
-        if (updateRule != Update.DROP_AWARE) {
+        if (updateRule != Update.DROP_AWARE && updateRule != Update.DROP_AWARE_NO_FLOOR) {
             return false;
         }
         if (recordValue >= cut()) {

@@ -203,6 +203,7 @@
       "rho": "all",
       "arms": [
         "T1",
+        "remine",
         "T3",
         "T2a",
         "T2b"
@@ -233,6 +234,7 @@
       "rho": "mid",
       "arms": [
         "T1",
+        "remine",
         "T3"
       ]
     },
@@ -261,6 +263,7 @@
       "rho": "all",
       "arms": [
         "T1",
+        "remine",
         "T3"
       ]
     },
@@ -288,6 +291,7 @@
       "rho": "mid",
       "arms": [
         "T1",
+        "remine",
         "T3"
       ]
     },
@@ -311,6 +315,7 @@
         "T1",
         "T3",
         "T2b",
+        "T3-no-floor",
         "T3-full-reexpansion",
         "T3-no-ldb-ndb",
         "T3-no-reset",
@@ -344,8 +349,30 @@
       "rho": "mid",
       "arms": [
         "T1",
+        "remine",
         "T3"
       ]
+    },
+    "KB7": {
+      "kind": "regularity-filter-probe",
+      "about": "Projections the two regularity tests save before projecting, at the configuration of T3 (PEU, no co-occurrence values): one static mining of each dataset's whole database, four times (neither test, each one, both); counts only, so any machine gives the same file.",
+      "datasets": [
+        "SIGN",
+        "LEVIATHAN",
+        "FIFA",
+        "BIBLE",
+        "BMS1",
+        "KOSARAK10K",
+        "C8T1S5I8N5K",
+        "ONLINE_RETAIL_II_ALL",
+        "TAFENG"
+      ],
+      "k": [
+        10
+      ],
+      "rho": "mid",
+      "config": "baseline",
+      "time_limit_seconds": 1800
     }
   }
 }

@@ -117,6 +117,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "lets an exact arm that differs from mining from scratch finish with exit code 0",
     },
+    {
+        "name": "remine-arm-runs-the-drop-aware-update",
+        "file": ARMS,
+        "find": "            FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 1.0, true),",
+        "replace": "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "expected_matches": 1,
+        "what": "the arm written as re-mining every round runs the drop-aware update",
+    },
+    {
+        "name": "no-floor-arm-runs-the-drop-aware-update",
+        "file": ARMS,
+        "find": "            FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 1.0, true);",
+        "replace": "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true);",
+        "expected_matches": 1,
+        "what": "the arm written as the update without a floor runs the drop-aware update",
+    },
 ]
 
 

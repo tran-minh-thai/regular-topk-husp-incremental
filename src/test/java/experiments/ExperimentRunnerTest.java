@@ -143,6 +143,8 @@ class ExperimentRunnerTest {
                     switch (arm) {
                         case T2A: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD; break;
                         case T2B: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE; break;
+                        case REMINE: update = FastIncrementalMiner.Update.REMINE_EVERY_ROUND; break;
+                        case T3_NO_FLOOR: update = FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR; break;
                         case T3_NO_LDB_NDB: o[0] = false; break;
                         case T3_NO_PAIR_FILTER: o[1] = false; break;
                         case T3_NO_PARENT_FILTER: o[2] = false; break;

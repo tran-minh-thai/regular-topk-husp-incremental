@@ -373,4 +373,113 @@ class FastIncrementalDifferentialTest {
         assertTrue(remined > 0, "no round was mined from scratch");
         assertTrue(updated > 0, "no round was updated");
     }
+
+    /**
+     * Re-mining every round on the incremental miner itself: every round after the first must be mined from
+     * scratch, match the fast core mining the grown database, and do exactly the work of a new incremental
+     * miner's first round on that database (expansions, sequence visits, tree, records). The last part is what
+     * makes it the first-round search of the same implementation, and not a search that keeps something from
+     * the rounds before. Rounds with a non-empty top-k are counted and required, or nothing was compared.
+     */
+    @Test
+    void remineEveryRoundIsTheFirstRoundSearchOnTheGrownDatabase() {
+        int rounds = 0;
+        int nonEmpty = 0;
+        for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
+            Random rnd = new Random(20261008L + protocol.ordinal());
+            for (int t = 0; t < 120; t++) {
+                SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(6), MAX_ITEM);
+                int k = 1 + rnd.nextInt(5);
+                long maxReg = 2 + rnd.nextInt(4);
+                int kPrime = rnd.nextBoolean() ? k : 2 * k;
+                FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
+                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
+                        FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 0L, 0L);
+                String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
+                        + config + ", " + opts;
+                for (int round = 1; round <= 8; round++) {
+                    SequenceDatabase grown = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
+                    miner.update(grown);
+                    String where = setup + ", round " + round;
+                    MiningResult scratch = new FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull();
+                    assertEquals(FastCoreTestSupport.ranked(scratch), FastCoreTestSupport.ranked(miner.result()), where);
+                    IncrementalStatistics st = miner.statistics();
+                    assertTrue(st.remined(), where + ": the round was not mined from scratch");
+                    IncrementalStatistics first = new FastIncrementalMiner(grown, k, maxReg, kPrime, config, opts,
+                            FastIncrementalMiner.Update.DROP_AWARE, 0L, 0L).statistics();
+                    assertEquals(first.expandedNodes(), st.expandedNodes(), where + ": expansions");
+                    assertEquals(first.ldbSequenceVisits() + first.ndbSequenceVisits(),
+                            st.ldbSequenceVisits() + st.ndbSequenceVisits(), where + ": sequence visits");
+                    assertEquals(first.treeSize(), st.treeSize(), where + ": tree");
+                    assertEquals(first.records(), st.records(), where + ": records");
+                    assertEquals(0, st.reexpandedParents() + st.discoveredInStepC() + st.recordsCarried(),
+                            where + ": a step of the update ran");
+                    rounds++;
+                    nonEmpty += scratch.getTopK().isEmpty() ? 0 : 1;
+                    db = grown;
+                }
+            }
+        }
+        System.out.println("re-mining every round: rounds=" + rounds + " roundsWithPatterns=" + nonEmpty);
+        assertTrue(nonEmpty > 0, "no round had a pattern, so nothing was compared");
+    }
+
+    /**
+     * The update with the floor set to zero against the fast core after every round, beside the drop-aware
+     * update on the same chain. The floor must read zero in every update round; the chains must contain true
+     * threshold falls, re-expansions and step C discoveries (except under extension only, where the threshold
+     * cannot fall); and the floor must matter: some round where the drop-aware floor is positive and the two
+     * updates do different work, or the ablation measures nothing.
+     */
+    @Test
+    void noFloorMatchesMiningFromScratchAndTheFloorChangesTheWork() {
+        int floorPositive = 0;
+        int workDiffers = 0;
+        for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
+            Random rnd = new Random(20261009L + protocol.ordinal());
+            Tally tally = new Tally();
+            for (int t = 0; t < 120; t++) {
+                SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(6), MAX_ITEM);
+                int k = 1 + rnd.nextInt(5);
+                long maxReg = 2 + rnd.nextInt(4);
+                int kPrime = rnd.nextBoolean() ? k : 2 * k;
+                FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
+                FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
+                FastIncrementalMiner noFloor = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
+                        FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 0L, 0L);
+                FastIncrementalMiner withFloor = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
+                        FastIncrementalMiner.Update.DROP_AWARE, 0L, 0L);
+                String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
+                        + config + ", " + opts;
+                for (int round = 1; round <= 8; round++) {
+                    double previous = noFloor.result().getThetaFinal();
+                    SequenceDatabase grown = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
+                    noFloor.update(grown);
+                    withFloor.update(grown);
+                    String where = setup + ", round " + round;
+                    compareRound(noFloor, grown, k, maxReg, previous, tally, where);
+                    IncrementalStatistics a = noFloor.statistics();
+                    IncrementalStatistics b = withFloor.statistics();
+                    assertEquals(0, a.floor(), where + ": the floor is not zero");
+                    if (b.floor() > 0) {
+                        floorPositive++;
+                        if (a.expandedNodes() != b.expandedNodes()
+                                || a.ldbSequenceVisits() + a.ndbSequenceVisits() != b.ldbSequenceVisits() + b.ndbSequenceVisits()) {
+                            workDiffers++;
+                        }
+                    }
+                    db = grown;
+                }
+            }
+            if (protocol == GrowthScenarios.Protocol.EXTEND_ONLY) {
+                assertTrue(tally.rounds > 0);
+                assertEquals(0, tally.trueDrops, "the threshold fell under extension only");
+            } else {
+                tally.require("no floor " + protocol);
+            }
+        }
+        System.out.println("no floor: roundsWithAPositiveFloor=" + floorPositive + " ofWhichTheWorkDiffers=" + workDiffers);
+        assertTrue(workDiffers > 0, "the floor never changed the work, so the ablation measures nothing");
+    }
 }

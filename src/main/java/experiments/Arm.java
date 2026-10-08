@@ -17,6 +17,14 @@ public enum Arm {
     T1("T1", Kind.STATIC, FastCoreConfig.baseline(), null, null, 1.0, true),
     /** As T1 with the look-ahead bound and co-occurrence values. */
     T1_EUCS("T1-EUCS", Kind.STATIC, FastCoreConfig.full(), null, null, 1.0, true),
+    /**
+     * Mining the accumulated database from scratch after every batch on the incremental miner itself: the
+     * search of its first round, same database representation, bounds and filters as T3, so a time gap to
+     * T3 comes from the update alone. It also builds the tree and the records of that search, which no
+     * later round reads.
+     */
+    REMINE("remine", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 1.0, true),
     /** Incremental, keeping the previous round's threshold as the floor; not exact when the threshold falls. */
     T2A("T2a", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD, 1.0, false),
@@ -33,7 +41,6 @@ public enum Arm {
             new FastIncrementalMiner.Options(true, false, true, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     T3_NO_PARENT_FILTER("T3-no-parent-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             new FastIncrementalMiner.Options(true, true, false, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
-    /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
     /** T3 without the cost selector: a parent whose record no longer cuts is always re-expanded. */
     T3_ALWAYS_REEXPAND("T3-always-reexpand", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             new FastIncrementalMiner.Options(true, true, true, true, true, true, false), FastIncrementalMiner.Update.DROP_AWARE,
@@ -42,6 +49,7 @@ public enum Arm {
     T3_NO_STRATEGY_2("T3-no-strategy-2", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             new FastIncrementalMiner.Options(true, true, true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE,
             1.0, true),
+    /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
     T3_LOOKAHEAD("T3-lookahead", Kind.INCREMENTAL, new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 that mines from scratch any round whose batch touches more than a set fraction of the sequences. */
@@ -50,7 +58,10 @@ public enum Arm {
     T3_KPRIME_1_5K("T3-kprime-1.5k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.5, true),
     T3_KPRIME_2K("T3-kprime-2k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
-            FastIncrementalMiner.Update.DROP_AWARE, 2.0, true);
+            FastIncrementalMiner.Update.DROP_AWARE, 2.0, true),
+    /** T3 with the floor set to zero: steps B to D cut against the admission threshold alone. */
+    T3_NO_FLOOR("T3-no-floor", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 1.0, true);
 
     public enum Kind { STATIC, INCREMENTAL }
 

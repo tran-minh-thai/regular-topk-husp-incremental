@@ -243,5 +243,110 @@ class TrialFactors(unittest.TestCase):
         self.assertAlmostEqual(1.0, by_split["incremental"]["mix-K100"])
 
 
+class ArmCostModel(unittest.TestCase):
+    """The estimate costs every arm from a table; an arm the table does not hold is refused."""
+
+    ARM_SOURCE = pathlib.Path(__file__).resolve().parent.parent / "src/main/java/experiments/Arm.java"
+
+    def java_labels(self):
+        import re
+        labels = re.findall(r'^\s+[A-Z0-9_]+\("([^"]+)", Kind\.', self.ARM_SOURCE.read_text(encoding="utf-8"), re.M)
+        self.assertGreater(len(labels), 10, "the arm labels were not found in Arm.java")
+        return labels
+
+    def test_the_table_holds_every_arm_of_the_runner_and_nothing_else(self):
+        labels = self.java_labels()
+        self.assertEqual(sorted(labels), sorted(campaign.ARM_COST))
+
+    def test_the_new_arms_are_costed_from_the_right_base(self):
+        self.assertEqual("scratch", campaign.ARM_COST["remine"])
+        self.assertEqual("incremental", campaign.ARM_COST["T3-no-floor"])
+
+    def test_the_campaign_file_has_no_problem(self):
+        self.assertEqual([], campaign.scenario_problems(campaign.load_campaign()))
+
+    def test_an_unknown_arm_or_a_bad_probe_is_refused(self):
+        bad = {"scenarios": {
+            "U": {"datasets": ["A"], "arms": ["T1", "T9"]},
+            "P": {"kind": campaign.PROBE_KIND, "config": "fast", "time_limit_seconds": 0, "arms": ["T1"]},
+            "K": {"kind": "other"},
+            "OK": {"kind": campaign.PROBE_KIND, "config": "baseline", "time_limit_seconds": 60},
+        }}
+        problems = campaign.scenario_problems(bad)
+        self.assertEqual(5, len(problems), problems)
+        self.assertTrue(any("T9" in p for p in problems))
+        self.assertFalse(any(p.startswith("OK") for p in problems))
+
+    def test_arm_factors_take_the_largest_ratio_to_the_base(self):
+        # The larger ratio comes first, so keeping the last ratio instead of the largest gives another value.
+        chains = {
+            ("S", "new-K100", 10, 100, "T1"): 20.0, ("S", "new-K100", 10, 100, "remine"): 30.0,
+            ("S", "new-K100", 10, 20, "T1"): 10.0, ("S", "new-K100", 10, 20, "remine"): 13.0,
+            ("S", "new-K100", 10, 20, "T3"): 4.0, ("S", "new-K100", 10, 20, "T3-no-floor"): 5.0,
+            ("S", "new-K100", 10, 50, "T3-no-floor"): 9.0,
+        }
+        f = campaign.arm_factors(chains)
+        # remine: 13/10 = 1.3 and 30/20 = 1.5; T3-no-floor: 5/4 = 1.25, the rho 50 cell has no T3.
+        self.assertEqual({"remine": 1.5, "T3-no-floor": 1.25}, f)
+        with self.assertRaises(SystemExit):
+            campaign.arm_factors({("S", "new-K100", 10, 20, "T9"): 1.0})
+
+    def test_a_cell_in_two_trial_directories_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("a", "b"):
+                rec = pathlib.Path(d) / sub / "20261001T000000"
+                rec.mkdir(parents=True)
+                (rec / "c.csv").write_text("dataset,split,k,rho,arm,rep,round_ms\nS,new-K100,10,20,T1,1,5\n")
+            self.assertEqual(1, len(campaign.trial_chain_seconds([pathlib.Path(d) / "a"])))
+            with self.assertRaises(SystemExit):
+                campaign.trial_chain_seconds([pathlib.Path(d) / "a", pathlib.Path(d) / "b"])
+
+
+class RegularityFilterProbeScenario(unittest.TestCase):
+
+    CAMPAIGN = {
+        "datasets": {"A": {"kind": "spmf", "split": "A/{protocol}-K{K}"}, "B": {"kind": "spmf", "split": "B/{protocol}-K{K}"}},
+        "rho_levels": {"A": {"levels": [10, 20, 50]}, "B": {"levels": [7]}},
+        "scenarios": {"P": {"kind": campaign.PROBE_KIND, "datasets": ["A", "B"], "k": [10], "rho": "mid",
+                            "config": "baseline", "time_limit_seconds": 60}},
+    }
+
+    def test_one_cell_per_dataset_on_the_whole_database(self):
+        cells, problems = campaign.cells(self.CAMPAIGN, "P")
+        self.assertEqual([], problems)
+        self.assertEqual([("A", "A/full.csv", 10, 20), ("B", "B/full.csv", 10, 7)], cells)
+        self.assertEqual([campaign.PROBE_ARM], campaign.scenario_arms(self.CAMPAIGN["scenarios"]["P"]))
+        self.assertEqual("A__full__k10__rho20__regularity-filters.csv",
+                         campaign.cell_file("A", "A/full.csv", 10, 20, campaign.PROBE_ARM))
+
+    HEADER = ("dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,"
+              "cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees")
+
+    def write(self, rows):
+        f = pathlib.Path(tempfile.mkdtemp()) / "p.csv"
+        f.write_text(self.HEADER + "\n" + "\n".join(rows) + "\n")
+        return f
+
+    def row(self, variant, status="done", expanded=630, projected=100, agrees="yes"):
+        return f"A,10,20,baseline,0,{variant},{status},{expanded},{projected},1,2,3,4,633,{agrees}"
+
+    def complete(self):
+        return [self.row("no_filter", agrees="first"), self.row("pair_regularity"), self.row("parent_occurrences"),
+                self.row("both")]
+
+    def test_a_complete_probe_and_each_fault(self):
+        self.assertEqual([], campaign.check_probe_file(self.write(self.complete()))[0])
+        faults = {
+            "a run stopped": lambda r: r[:1] + [self.row("pair_regularity", status="time_limit")] + r[2:],
+            "expansions differ": lambda r: r[:3] + [self.row("both", expanded=631)],
+            "top-k differ": lambda r: r[:3] + [self.row("both", agrees="no")],
+            "a variant missing": lambda r: r[:3],
+            "variants out of order": lambda r: [r[1], r[0]] + r[2:],
+            "an empty field": lambda r: r[:3] + [self.row("both").replace(",633,", ",,")],
+        }
+        for what, fault in faults.items():
+            self.assertTrue(campaign.check_probe_file(self.write(fault(self.complete())))[0], what)
+
+
 if __name__ == "__main__":
     unittest.main()

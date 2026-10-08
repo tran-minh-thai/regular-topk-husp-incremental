@@ -472,6 +472,39 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "the static core does not count the visits made while bounding with PEU",
     },
+    # ----- re-mining every round and the update without a floor (work order M16) -----
+    {
+        "name": "remine-every-round-updates-instead",
+        "file": MINER,
+        "find": "        if (updateRule == Update.REMINE_EVERY_ROUND\n                || (db.numSeq",
+        "replace": "        if (false\n                || (db.numSeq",
+        "expected_matches": 1,
+        "what": "the arm that re-mines every round runs the drop-aware update instead",
+    },
+    {
+        "name": "no-floor-takes-the-drop-aware-floor",
+        "file": MINER,
+        "find": "        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {\n            floor = 0;",
+        "replace": "        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {\n            floor = safeFloor(priorTree.values());",
+        "expected_matches": 1,
+        "what": "the update without a floor still takes the k'-th utility of the tracked regular nodes",
+    },
+    {
+        "name": "no-floor-takes-the-previous-threshold",
+        "file": MINER,
+        "find": "        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {\n            floor = 0;",
+        "replace": "        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {\n            floor = pruningThreshold;",
+        "expected_matches": 1,
+        "what": "the update without a floor takes the previous round's pruning threshold as its floor",
+    },
+    {
+        "name": "no-floor-skips-the-record-reexpansion",
+        "file": MINER,
+        "find": "        if (updateRule != Update.DROP_AWARE && updateRule != Update.DROP_AWARE_NO_FLOOR) {",
+        "replace": "        if (updateRule != Update.DROP_AWARE) {",
+        "expected_matches": 1,
+        "what": "the update without a floor never re-expands a parent whose record reaches the cut",
+    },
 ]
 
 

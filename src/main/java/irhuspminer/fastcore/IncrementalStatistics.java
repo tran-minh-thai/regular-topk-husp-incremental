@@ -52,10 +52,11 @@ package irhuspminer.fastcore;
  *       and {@link #createdInStepD()} nodes that entered the tree then;
  *       {@link #recordsCarried()} pruned-branch records carried to the next
  *       round without re-expansion.</li>
- *   <li>{@link #thresholdDrop()}: the floor taken in step A is below the
+ *   <li>{@link #floor()}: the floor taken in step A, 0 in a round mined from
+ *       scratch. {@link #thresholdDrop()}: that floor is below the
  *       previous round's pruning threshold. {@link #remined()}: the round was
- *       abandoned after step A and the database mined from scratch (only
- *       under the update rule that does so).</li>
+ *       mined from scratch instead of updated (only under the update rules
+ *       and the setting that do so).</li>
  *   <li>{@link #treeSize()} and {@link #records()}: sizes after the
  *       round.</li>
  * </ul>
@@ -97,6 +98,7 @@ public final class IncrementalStatistics {
     long createdByResetWithoutRecord;
     long createdInStepD;
     long recordsCarried;
+    long floor;
     boolean thresholdDrop;
     boolean remined;
     long treeSize;
@@ -137,6 +139,7 @@ public final class IncrementalStatistics {
     public long createdByResetWithoutRecord() { return createdByResetWithoutRecord; }
     public long createdInStepD() { return createdInStepD; }
     public long recordsCarried() { return recordsCarried; }
+    public long floor() { return floor; }
     public boolean thresholdDrop() { return thresholdDrop; }
     public boolean remined() { return remined; }
     public long treeSize() { return treeSize; }

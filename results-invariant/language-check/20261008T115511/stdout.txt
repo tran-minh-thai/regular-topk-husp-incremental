@@ -1,0 +1,3 @@
+files scanned: source 123, doc 6, data 103, record 2313 (total 2545); binary files skipped: 0
+files with findings: 0
+findings: 0

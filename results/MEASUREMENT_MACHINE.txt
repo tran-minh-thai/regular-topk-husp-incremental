@@ -1,0 +1,8 @@
+ed02f6cf74a5
+# declared 2026-10-16T21:00:41+07:00 by tools/declare_measurement_machine.py
+# cpu: Apple M2 | physical cores: 8 | logical processors: 8
+# memory: 16.0 GiB (17179869184 bytes)
+# os: macOS 14.2 (build 23C64) | system: Darwin | architecture: arm64
+# gpu: Apple M2
+# python: 3.15.0 | maven: Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+# java: openjdk version "27" 2026-09-15 | java.runtime.version: 27+35 | java.vendor: Eclipse Adoptium

@@ -13,14 +13,17 @@ written by hand. To change a dataset, a ρ level or a scenario, edit that file (
 **Planned (declared by the principal investigator, 2026-10-01): Apple M2, 16 GB RAM.** The machine that runs
 the first experimental run is the project's measurement machine, and every later run uses that same machine.
 
-Declare it once, on the measurement machine itself:
+Declare it once, on the measurement machine itself, then commit and push the file it writes:
 
 ```bash
-python3 tools/run_and_record.py --print-host-id
+python3 tools/declare_measurement_machine.py --write
+git add results/MEASUREMENT_MACHINE.txt && git commit -m "Declare the measurement machine" && git push
 ```
 
-Write the 12 characters it prints into `results/MEASUREMENT_MACHINE.txt` (one line; lines starting with `#` are
-comments), commit and push. The recorder **refuses** to write anything into `results/` on a machine with
+`results/MEASUREMENT_MACHINE.txt` then holds the machine's host id (one line) and, as comment lines, its CPU,
+physical cores and logical processors, memory, operating system, architecture, GPU, and the Python, Java (exact
+runtime version and vendor) and Maven versions. The tool refuses to overwrite a declaration of another machine.
+The recorder **refuses** to write anything into `results/` on a machine with
 another id, and says which case it is: no file, an empty file, or another machine. The host name is written
 nowhere, only its hash. The recorder writes the CPU model, the RAM, the operating system and the Java version
 into the `run_meta.json` of every run.

@@ -1,0 +1,112 @@
+{
+  "generated_at": "20261016T091336",
+  "tool": "tools/verify_machine_declaration_tests_reject_faults.py",
+  "tool_sha256": "4b20bb88069810703eb3c3b4d571ef15eea99394a5630cb3dafa0ffa9f6c159f",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "35bc0c59cc43555a15e1c8b25a772515719d75f6",
+  "git_tree_state": "clean (3 untracked result records)",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_declare_measurement_machine",
+  "injections_attempted": 6,
+  "injections_caught": 6,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "host-name-instead-of-host-id",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "declares the host name, which the recorder does not match, instead of its hash",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WithTheRecorder.test_written_declaration_admits_this_machine_under_results"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_written_declaration_admits_this_machine_under_results (test_declare_measurement_machine.WithTheRecorder.test_written_declaration_admits_this_machine_under_results)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "another-machine-overwritten",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "overwrites the declaration of another measurement machine",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_write_rules",
+        "WithTheRecorder.test_a_declaration_of_another_machine_is_not_overwritten"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_write_rules (test_declare_measurement_machine.Declaration.test_write_rules)",
+        "FAIL: test_a_declaration_of_another_machine_is_not_overwritten (test_declare_measurement_machine.WithTheRecorder.test_a_declaration_of_another_machine_is_not_overwritten)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "replaced-id-kept-as-a-host-id",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "keeps the replaced declaration as live lines, so the old machine stays admitted",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_write_rules"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_write_rules (test_declare_measurement_machine.Declaration.test_write_rules)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "linux-cores-counted-as-threads",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "reports logical processors as physical cores",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_proc_cpuinfo_counts_distinct_cores_not_threads",
+        "Parsers.test_proc_cpuinfo_without_topology_gives_no_core_count"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_proc_cpuinfo_counts_distinct_cores_not_threads (test_declare_measurement_machine.Parsers.test_proc_cpuinfo_counts_distinct_cores_not_threads)",
+        "FAIL: test_proc_cpuinfo_without_topology_gives_no_core_count (test_declare_measurement_machine.Parsers.test_proc_cpuinfo_without_topology_gives_no_core_count)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "meminfo-kibibytes-read-as-bytes",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "reads MemTotal, which is in kibibytes, as bytes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_meminfo_is_in_kibibytes"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_meminfo_is_in_kibibytes (test_declare_measurement_machine.Parsers.test_meminfo_is_in_kibibytes)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "cim-type-line-read-as-the-header",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "takes the #TYPE line of Windows PowerShell 5.1 output as the CSV header",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_cim_csv_skips_the_type_line"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_cim_csv_skips_the_type_line (test_declare_measurement_machine.Parsers.test_cim_csv_skips_the_type_line)",
+        "Ran 13 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

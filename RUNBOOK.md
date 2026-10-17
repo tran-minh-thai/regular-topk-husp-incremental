@@ -179,7 +179,7 @@ measurement machine. The gate in use: a scenario runs only once the principal in
 estimate. After the first real run on the measurement machine, compare its measured time with the estimate of
 the same cell to get the machine factor, then estimate the remaining scenarios again.
 
-Current estimate (development machine, 2026-10-08, at commit `f76b83d`; the timing records it reads are kept with the
+Current estimate (development machine, 2026-10-17, at commit `fd2fc28`; the timing records it reads are kept with the
 project's working records, not in this repository, because times of a machine other than the measurement machine
 never go under `results/`):
 
@@ -189,14 +189,41 @@ never go under `results/`):
 | KB2 | 84 | 0 | 10.04 |
 | KB3 | 240 | 5 | 76.73 |
 | KB4 | 0 (every run shared with KB2 or KB3) | 0 | 0.00 |
-| KB5 | 41 | 0 | 1.70 |
+| KB5 | 41 | 0 | 1.71 |
 | KB6 | 10 | 0 | 0.58 |
 | KB7 | 9 | 0 | 0.01 |
-| total | 414 | 5 | 97.38 |
+| total | 414 | 5 | 97.39 |
 
-No run is uncosted. The arm factors it used (largest ratio to the base arm over the trial cells) were: remine ×0.76 of
-T1, T3-no-floor ×1.00 of T3; T3-always-reexpand and T3-no-strategy-2 have no trial timing and are costed as T3. KB3
-(k up to 1000 at all three ρ levels) is three quarters of the total: run it last.
+No run is uncosted. The trial timings were measured before the floor left the method: the trial `T3` then ran with the
+floor, so it costs both the new `T3` and `T3-floor`, and the trial timings labelled `T3-no-floor` are not read
+(`--ignore-trial-arm T3-no-floor`). On those trials the arm without the floor took at most x1.00 of the arm with it,
+so this reading does not make the estimate smaller. The trial `remine` kept a tree and records; the campaign's
+`remine` keeps none. Arm factors used: remine x0.76 of T1; T3-floor, T3-always-reexpand and T3-no-strategy-2 have no
+trial timing of their own and are costed as T3. KB3 (k up to 1000 at all three ρ levels) is three quarters of the
+total: run it last.
+
+The cost of every run is written by `--write-runs` to `experiments/run_estimates.json`, which the batches read.
+
+## Batches of about five hours
+
+The campaign is run in batches, one command each time, the same command every time:
+
+```bash
+cd ~/work/regular-topk-husp-incremental && python3 tools/campaign.py batch --hours 5
+```
+
+A batch pulls (fast-forward only), refuses a working tree with changes other than new result records, refuses on a
+machine other than the declared one or with another Java runtime, compiles, keeps a Mac awake while it runs, and
+runs the next runs of the campaign in the order of `batch_order` in `campaign.json` (KB7, KB6, KB5, KB1, KB2, KB4,
+KB3), skipping every run already recorded. A run starts only while the time elapsed plus its predicted time stays
+within the budget; the first run of a batch always starts. The predicted time is the run's estimate
+(`experiments/run_estimates.json`) times the factor of this machine, measured over the runs already recorded on it
+and printed at the start. At the end the batch commits the complete records of `results-invariant/m05-campaign` and
+`results/m05-campaign` and pushes them, and prints how many runs and hours are left.
+
+The first batch writes the commit it runs into `results-invariant/m05-campaign/CAMPAIGN_CODE.txt`; every later batch
+refuses code that differs from it outside the result trees. A run that must stop the campaign ends the batch, and
+what was recorded is still pushed: report it. `--dry-run` prints the runs a batch would start and runs nothing.
 
 ## After running
 

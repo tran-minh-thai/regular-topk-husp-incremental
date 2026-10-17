@@ -22,11 +22,23 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  * Items a = 1, b = 2, c = 3; each unit bought once, so a utility is the
  * profit. Regularity threshold 2; PEU bound without the item filter, unless
- * said otherwise. "Visit n" numbers the sequence visits of the round.
+ * said otherwise. "Visit n" numbers the sequence visits of the round. A trace
+ * that states a floor runs the variant with a floor (withFloor).
  */
 class IncrementalStatisticsByHandTest {
 
     private static final FastCoreConfig PEU = new FastCoreConfig(false, FastCoreConfig.Bound.PEU, true);
+
+    /**
+     * The miner under the variant with a floor (the k'-th utility among the tracked nodes regular after step A),
+     * which the traces that state a floor were derived for. The method itself has no floor; the differential
+     * tests run both rules on the same chains.
+     */
+    private static FastIncrementalMiner withFloor(SequenceDatabase d, int k, long maxReg, int kPrime,
+                                                  FastIncrementalMiner.Options options) {
+        return new FastIncrementalMiner(d, k, maxReg, kPrime, PEU, options,
+                FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 0L, 0L);
+    }
 
     private static Element ev(long ts, int... itemProfit) {
         int[] spec = new int[itemProfit.length / 2 * 3];
@@ -151,7 +163,7 @@ class IncrementalStatisticsByHandTest {
         QSequence s2 = seq("S2", ev(1, 2, 3), ev(2, 3, 1));
         QSequence s3 = seq("S3", ev(1, 3, 1));
         QSequence s4 = seq("S4", ev(1, 1, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        FastIncrementalMiner m = withFloor(db(s1, s2), 1, 2, 1, FastIncrementalMiner.Options.all());
         assertEquals("[[2]=5.0]", top(m));
         assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, false,
                 4, 2);
@@ -187,7 +199,7 @@ class IncrementalStatisticsByHandTest {
     void discoveryReadsAnUnchangedSequence() {
         QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
         QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        FastIncrementalMiner m = withFloor(db(s1, s2), 1, 2, 1, FastIncrementalMiner.Options.all());
         assertEquals("[[1]=6.0]", top(m));
         assertRound(m.statistics(), "round 0", 2, 0, 0, 0, 13, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, false,
                 4, 3);
@@ -229,7 +241,7 @@ class IncrementalStatisticsByHandTest {
         QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
         QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
         QSequence s3 = seq("S3", ev(1, 5, 20), ev(2, 1, 1), ev(3, 3, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, ALWAYS_REEXPAND);
+        FastIncrementalMiner m = withFloor(db(s1, s2, s3), 1, 2, 1, ALWAYS_REEXPAND);
         assertEquals("[[1]=7.0]", top(m));
         assertRound(m.statistics(), "round 0", 3, 0, 0, 0, 12, 0, 0, 2, 0, 0, 0, 0, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, false,
                 2, 2);
@@ -257,7 +269,7 @@ class IncrementalStatisticsByHandTest {
         QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
         QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
         QSequence s3 = seq("S3", ev(1, 5, 20), ev(2, 1, 1), ev(3, 3, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2, s3), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        FastIncrementalMiner m = withFloor(db(s1, s2, s3), 1, 2, 1, FastIncrementalMiner.Options.all());
         List<FastIncrementalMiner.SelectorDecision> log = new ArrayList<>();
         m.setSelectorLog(log);
         m.update(db(s1, s2, s3, seq("S4", ev(1, 1, 1), ev(2, 3, 5))));
@@ -287,7 +299,7 @@ class IncrementalStatisticsByHandTest {
     void anUnchangedSequenceIsNotReadWhenItsUtilityCannotLiftTheCandidate() {
         QSequence s1 = seq("S1", ev(1, 1, 5), ev(2, 2, 1));
         QSequence s2 = seq("S2", ev(1, 1, 1), ev(2, 3, 1));
-        FastIncrementalMiner m = new FastIncrementalMiner(db(s1, s2), 1, 2, 1, PEU, FastIncrementalMiner.Options.all());
+        FastIncrementalMiner m = withFloor(db(s1, s2), 1, 2, 1, FastIncrementalMiner.Options.all());
         m.update(db(s1, s2, seq("S3", ev(1, 1, 1), ev(2, 3, 1))));
         assertEquals("[[1]=7.0]", top(m));
         assertRound(m.statistics(), "round 1", 1, 2, 2, 2, 7, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, false,

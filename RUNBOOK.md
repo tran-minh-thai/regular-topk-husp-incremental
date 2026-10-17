@@ -131,9 +131,13 @@ file) and runs in minutes; its command still takes `--timing-into` like the othe
 
 **The main time comparison is `remine` against `T3`**: `remine` mines from scratch after every batch on the
 implementation of IRHUSP-Miner itself (the same data structures, the same PEU bound), so the gap comes from the
-update algorithm alone. `T1` (the static core `FastTopKMiner`) still runs in every cell as the **correctness
-reference** for every other arm; its times do not go into the main time table. `T3-no-floor` (KB5) is the
-floor ablation: it only sets the floor θ_lb to 0. Every scenario uses only the splits that add new sequences
+update algorithm alone; it keeps no tree and no records in any round, so it does not pay for bookkeeping that no
+later round reads. `T3` is IRHUSP-Miner: no floor, every round cuts against the threshold of its own Top-k queue,
+which starts at 0. `T1` (the static core `FastTopKMiner`) still runs in every cell as the **correctness
+reference** for every other arm; its times do not go into the main time table. `T3-floor` (KB5) is the floor
+ablation: it cuts against max(θ_lb, threshold), θ_lb being the k'-th utility among the tracked nodes regular on the
+grown database, an evaluated variant that is not part of the method. Every scenario uses only the splits that add
+new sequences
 (`new-K…`); the runner refuses a batch that extends an existing sequence.
 
 Arm T3-hybrid is **not** part of this campaign: its registered cost model did not match. Its code and tests are

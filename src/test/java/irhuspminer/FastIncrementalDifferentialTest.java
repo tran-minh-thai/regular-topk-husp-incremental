@@ -90,7 +90,7 @@ class FastIncrementalDifferentialTest {
 
     /** The drop-aware update and the same update without a floor, run on the same chains by the main tests. */
     static final FastIncrementalMiner.Update[] DROP_AWARE_RULES = {
-            FastIncrementalMiner.Update.DROP_AWARE, FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR};
+            FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, FastIncrementalMiner.Update.DROP_AWARE};
 
     @Test
     void everyRoundMatchesMiningFromScratch_threeProtocols() {
@@ -392,10 +392,25 @@ class FastIncrementalDifferentialTest {
      * makes it the first-round search of the same implementation, and not a search that keeps something from
      * the rounds before. Rounds with a non-empty top-k are counted and required, or nothing was compared.
      */
+    /**
+     * Both forms of re-mining every round run the search of the first round on the grown database: the same top-k as
+     * the fast core, the same expansions and sequence visits as a miner built on the grown database. The form that
+     * keeps state also builds that miner's tree and records; the stateless form, the campaign's arm, keeps neither in
+     * any round, its first included, so it does not pay for bookkeeping no later round reads.
+     */
     @Test
     void remineEveryRoundIsTheFirstRoundSearchOnTheGrownDatabase() {
+        for (FastIncrementalMiner.Update rule : new FastIncrementalMiner.Update[] {
+                FastIncrementalMiner.Update.REMINE_EVERY_ROUND, FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS}) {
+            remineEveryRound(rule);
+        }
+    }
+
+    private static void remineEveryRound(FastIncrementalMiner.Update rule) {
+        boolean stateless = rule == FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS;
         int rounds = 0;
         int nonEmpty = 0;
+        int withTree = 0;
         for (GrowthScenarios.Protocol protocol : GrowthScenarios.Protocol.values()) {
             Random rnd = new Random(20261008L + protocol.ordinal());
             for (int t = 0; t < 120; t++) {
@@ -405,10 +420,13 @@ class FastIncrementalDifferentialTest {
                 int kPrime = rnd.nextBoolean() ? k : 2 * k;
                 FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
                 FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
-                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
-                        FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 0L, 0L);
-                String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
-                        + config + ", " + opts;
+                FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts, rule, 0L, 0L);
+                String setup = rule + ", " + protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg="
+                        + maxReg + ", " + config + ", " + opts;
+                if (stateless) {
+                    assertEquals(0, miner.statistics().treeSize() + miner.statistics().records(),
+                            setup + ", round 0: the stateless form kept a tree or records");
+                }
                 for (int round = 1; round <= 8; round++) {
                     SequenceDatabase grown = GrowthScenarios.grow(rnd, db, MAX_ITEM, protocol);
                     miner.update(grown);
@@ -422,8 +440,9 @@ class FastIncrementalDifferentialTest {
                     assertEquals(first.expandedNodes(), st.expandedNodes(), where + ": expansions");
                     assertEquals(first.ldbSequenceVisits() + first.ndbSequenceVisits(),
                             st.ldbSequenceVisits() + st.ndbSequenceVisits(), where + ": sequence visits");
-                    assertEquals(first.treeSize(), st.treeSize(), where + ": tree");
-                    assertEquals(first.records(), st.records(), where + ": records");
+                    assertEquals(stateless ? 0 : first.treeSize(), st.treeSize(), where + ": tree");
+                    assertEquals(stateless ? 0 : first.records(), st.records(), where + ": records");
+                    withTree += first.treeSize() > 0 ? 1 : 0;
                     assertEquals(0, st.reexpandedParents() + st.discoveredInStepC() + st.recordsCarried(),
                             where + ": a step of the update ran");
                     rounds++;
@@ -432,8 +451,10 @@ class FastIncrementalDifferentialTest {
                 }
             }
         }
-        System.out.println("re-mining every round: rounds=" + rounds + " roundsWithPatterns=" + nonEmpty);
+        System.out.println("re-mining every round, " + rule + ": rounds=" + rounds + " roundsWithPatterns=" + nonEmpty
+                + " roundsWhoseSearchBuildsATree=" + withTree);
         assertTrue(nonEmpty > 0, "no round had a pattern, so nothing was compared");
+        assertTrue(withTree > 0, "no search built a tree, so keeping none was not tested");
     }
 
     /**
@@ -458,9 +479,9 @@ class FastIncrementalDifferentialTest {
                 FastCoreConfig config = configs().get(rnd.nextInt(configs().size()));
                 FastIncrementalMiner.Options opts = options().get(rnd.nextInt(options().size()));
                 FastIncrementalMiner noFloor = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
-                        FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 0L, 0L);
-                FastIncrementalMiner withFloor = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
                         FastIncrementalMiner.Update.DROP_AWARE, 0L, 0L);
+                FastIncrementalMiner withFloor = new FastIncrementalMiner(db, k, maxReg, kPrime, config, opts,
+                        FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 0L, 0L);
                 String setup = protocol + ", trial " + t + ", k=" + k + ", k'=" + kPrime + ", maxReg=" + maxReg + ", "
                         + config + ", " + opts;
                 for (int round = 1; round <= 8; round++) {

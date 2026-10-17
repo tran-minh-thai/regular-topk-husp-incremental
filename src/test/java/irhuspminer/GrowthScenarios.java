@@ -102,6 +102,40 @@ final class GrowthScenarios {
     }
 
     /**
+     * One round of one to four new customers whose unit profits are drawn from 1 .. maxProfit; a chain raises
+     * maxProfit round after round, so a pattern first seen in a batch can outrank the patterns already held and
+     * the threshold rises while step C reads candidates. That is what makes the per-candidate path of the cost
+     * selector cut a candidate it first left for reading; the stationary generator above, with profits up to 5,
+     * met it in none of 32 000 rounds.
+     */
+    static SequenceDatabase growWithRisingProfits(Random rnd, SequenceDatabase db, int maxItem, int maxProfit) {
+        Map<String, QSequence> m = new LinkedHashMap<>(db.asMap());
+        int added = 1 + rnd.nextInt(4);
+        for (int a = 0; a < added; a++) {
+            String cid = "c" + (m.size() + 1);
+            int numElements = 1 + rnd.nextInt(3);
+            List<Element> elements = new ArrayList<>();
+            for (int e = 0; e < numElements; e++) {
+                int n = 1 + rnd.nextInt(3);
+                int[] spec = new int[3 * n];
+                Set<Integer> used = new HashSet<>();
+                for (int i = 0; i < n; i++) {
+                    int item;
+                    do {
+                        item = 1 + rnd.nextInt(maxItem);
+                    } while (!used.add(item));
+                    spec[3 * i] = item;
+                    spec[3 * i + 1] = 1;
+                    spec[3 * i + 2] = 1 + rnd.nextInt(maxProfit);
+                }
+                elements.add(element(e + 1, spec));
+            }
+            m.put(cid, new QSequence(cid, elements));
+        }
+        return new SequenceDatabase(m);
+    }
+
+    /**
      * One round of new customers whose items DRIFT: this round's items are
      * drawn from ids 1 + shift .. maxItem + shift. Items bought early stop
      * appearing, so patterns built from them gain nothing while sequences keep

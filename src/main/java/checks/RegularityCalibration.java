@@ -115,7 +115,7 @@ public final class RegularityCalibration {
                     SequenceDatabase db = r == 0 ? source.restart() : source.next();
                     if (r == 0) {
                         miner = new FastIncrementalMiner(db, k, rho, k, FastCoreConfig.baseline(),
-                                FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, deadline, 0L);
+                                FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, deadline, 0L);
                         IncrementalStatistics st = miner.statistics();
                         round0Cuts = st.cutByRegularity() + st.cutByPairRegularity() + st.cutByParentOccurrence();
                     } else {

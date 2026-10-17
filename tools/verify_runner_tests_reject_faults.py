@@ -71,8 +71,8 @@ INJECTIONS = [
     {
         "name": "arm-defined-with-the-wrong-options",
         "file": ARMS,
-        "find": "            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
-        "replace": "            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "find": "            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true),",
+        "replace": "            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true),",
         "expected_matches": 1,
         "what": "defines the arm without record reset with every option on, so its rows are those of T3",
     },
@@ -120,18 +120,36 @@ INJECTIONS = [
     {
         "name": "remine-arm-runs-the-drop-aware-update",
         "file": ARMS,
-        "find": "            FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 1.0, true),",
+        "find": "            FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS, 1.0, true),",
         "replace": "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
         "expected_matches": 1,
         "what": "the arm written as re-mining every round runs the drop-aware update",
     },
     {
-        "name": "no-floor-arm-runs-the-drop-aware-update",
+        "name": "remine-arm-keeps-state",
         "file": ARMS,
-        "find": "            FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 1.0, true);",
+        "find": "            FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS, 1.0, true),",
+        "replace": "            FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 1.0, true),",
+        "expected_matches": 1,
+        "what": "the re-mining arm keeps the tree and the records, paying for bookkeeping no later round reads",
+    },
+    {
+        "name": "t3-arm-takes-the-floor",
+        "file": ARMS,
+        "find": "    T3(\"T3\", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),\n"
+                "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "replace": "    T3(\"T3\", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),\n"
+                   "            FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true),",
+        "expected_matches": 1,
+        "what": "the main arm runs the variant with a floor instead of the method",
+    },
+    {
+        "name": "floor-arm-runs-the-method",
+        "file": ARMS,
+        "find": "            FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true);",
         "replace": "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true);",
         "expected_matches": 1,
-        "what": "the arm written as the update without a floor runs the drop-aware update",
+        "what": "the arm written as the variant with a floor runs the method without one",
     },
 ]
 

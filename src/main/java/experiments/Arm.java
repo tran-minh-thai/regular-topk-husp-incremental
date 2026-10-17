@@ -10,7 +10,7 @@ import irhuspminer.fastcore.FastIncrementalMiner;
  * fields given here.
  */
 public enum Arm {
-    /** The drop-aware update: PEU, no co-occurrence values, every option. */
+    /** The drop-aware update of IRHUSP-Miner: no floor, PEU, no co-occurrence values, every option. */
     T3("T3", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** Mining the accumulated database from scratch after every batch, same pruning configuration as T3. */
@@ -20,11 +20,11 @@ public enum Arm {
     /**
      * Mining the accumulated database from scratch after every batch on the incremental miner itself: the
      * search of its first round, same database representation, bounds and filters as T3, so a time gap to
-     * T3 comes from the update alone. It also builds the tree and the records of that search, which no
-     * later round reads.
+     * T3 comes from the update alone. It keeps no tree and no records, which no later round would read, so
+     * it does not pay for bookkeeping it does not use.
      */
     REMINE("remine", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
-            FastIncrementalMiner.Update.REMINE_EVERY_ROUND, 1.0, true),
+            FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS, 1.0, true),
     /** Incremental, keeping the previous round's threshold as the floor; not exact when the threshold falls. */
     T2A("T2a", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD, 1.0, false),
@@ -59,9 +59,13 @@ public enum Arm {
             FastIncrementalMiner.Update.DROP_AWARE, 1.5, true),
     T3_KPRIME_2K("T3-kprime-2k", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 2.0, true),
-    /** T3 with the floor set to zero: steps B to D cut against the admission threshold alone. */
-    T3_NO_FLOOR("T3-no-floor", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
-            FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR, 1.0, true);
+    /**
+     * T3 with the floor of T-HUDS: steps B to D cut against max(floor, admission threshold), the floor being
+     * the k'-th utility among the tracked nodes regular on the grown database. An evaluated variant, not
+     * part of the method: on the counters of every real dataset it never reduced the work.
+     */
+    T3_FLOOR("T3-floor", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true);
 
     public enum Kind { STATIC, INCREMENTAL }
 

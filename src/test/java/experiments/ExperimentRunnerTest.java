@@ -143,8 +143,8 @@ class ExperimentRunnerTest {
                     switch (arm) {
                         case T2A: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD; break;
                         case T2B: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE; break;
-                        case REMINE: update = FastIncrementalMiner.Update.REMINE_EVERY_ROUND; break;
-                        case T3_NO_FLOOR: update = FastIncrementalMiner.Update.DROP_AWARE_NO_FLOOR; break;
+                        case REMINE: update = FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS; break;
+                        case T3_FLOOR: update = FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR; break;
                         case T3_NO_LDB_NDB: o[0] = false; break;
                         case T3_NO_PAIR_FILTER: o[1] = false; break;
                         case T3_NO_PARENT_FILTER: o[2] = false; break;
@@ -165,8 +165,11 @@ class ExperimentRunnerTest {
                     } else {
                         inc.update(db);
                     }
+                    // The tree and the records too: the stateless re-mining arm runs the same search as the one
+                    // keeping state, and differs from it only there.
                     out.add(inc.statistics().expandedNodes() + "/"
-                            + (inc.statistics().ldbSequenceVisits() + inc.statistics().ndbSequenceVisits()));
+                            + (inc.statistics().ldbSequenceVisits() + inc.statistics().ndbSequenceVisits()) + "/"
+                            + inc.statistics().treeSize() + "/" + inc.statistics().records());
                 }
             }
         }
@@ -210,8 +213,9 @@ class ExperimentRunnerTest {
                     String where = "trial " + trial + ", arm " + arm.label + ", round " + r;
                     assertEquals(Integer.toString(r), row.get("round"), where + ": round number");
                     assertEquals(arm.label, row.get("arm"), where + ": arm label");
-                    assertEquals(expected.get(r), row.get("expanded_nodes") + "/" + row.get("sequence_visits"),
-                            where + ": counters of the arm's engine");
+                    String counted = row.get("expanded_nodes") + "/" + row.get("sequence_visits")
+                            + (arm.kind == Arm.Kind.INCREMENTAL ? "/" + row.get("tree_size") + "/" + row.get("records") : "");
+                    assertEquals(expected.get(r), counted, where + ": counters of the arm's engine");
                     String m = row.get("match_t1");
                     if (arm == Arm.T1) {
                         assertEquals("reference", m, where);

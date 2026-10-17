@@ -260,7 +260,7 @@ class ArmCostModel(unittest.TestCase):
 
     def test_the_new_arms_are_costed_from_the_right_base(self):
         self.assertEqual("scratch", campaign.ARM_COST["remine"])
-        self.assertEqual("incremental", campaign.ARM_COST["T3-no-floor"])
+        self.assertEqual("incremental", campaign.ARM_COST["T3-floor"])
 
     def test_the_campaign_file_has_no_problem(self):
         self.assertEqual([], campaign.scenario_problems(campaign.load_campaign()))
@@ -282,12 +282,12 @@ class ArmCostModel(unittest.TestCase):
         chains = {
             ("S", "new-K100", 10, 100, "T1"): 20.0, ("S", "new-K100", 10, 100, "remine"): 30.0,
             ("S", "new-K100", 10, 20, "T1"): 10.0, ("S", "new-K100", 10, 20, "remine"): 13.0,
-            ("S", "new-K100", 10, 20, "T3"): 4.0, ("S", "new-K100", 10, 20, "T3-no-floor"): 5.0,
-            ("S", "new-K100", 10, 50, "T3-no-floor"): 9.0,
+            ("S", "new-K100", 10, 20, "T3"): 4.0, ("S", "new-K100", 10, 20, "T3-floor"): 5.0,
+            ("S", "new-K100", 10, 50, "T3-floor"): 9.0,
         }
         f = campaign.arm_factors(chains)
-        # remine: 13/10 = 1.3 and 30/20 = 1.5; T3-no-floor: 5/4 = 1.25, the rho 50 cell has no T3.
-        self.assertEqual({"remine": 1.5, "T3-no-floor": 1.25}, f)
+        # remine: 13/10 = 1.3 and 30/20 = 1.5; T3-floor: 5/4 = 1.25, the rho 50 cell has no T3.
+        self.assertEqual({"remine": 1.5, "T3-floor": 1.25}, f)
         with self.assertRaises(SystemExit):
             campaign.arm_factors({("S", "new-K100", 10, 20, "T9"): 1.0})
 
@@ -380,10 +380,10 @@ class ChainCost(unittest.TestCase):
     def test_no_calibration_is_uncosted_unless_a_trial_chain_covers_the_cell(self):
         cell = ("C20", "new-K100", 10, 200)
         self.assertEqual(campaign.UNCOSTED, self.cost("T3", cell)[0])
-        self.assertEqual(campaign.UNCOSTED, self.cost("T3-no-floor", cell)[0])
+        self.assertEqual(campaign.UNCOSTED, self.cost("T3-floor", cell)[0])
         chains = {("C20", "new-K100", 10, 200, "T3"): 8.0}
         self.assertEqual(8.0, self.cost("T3", cell, None, chains)[0])
-        self.assertEqual(10.0, self.cost("T3-no-floor", cell, None, chains, {"T3-no-floor": 1.25})[0])
+        self.assertEqual(10.0, self.cost("T3-floor", cell, None, chains, {"T3-floor": 1.25})[0])
 
     def test_a_calibration_that_did_not_finish_is_a_predicted_dnf(self):
         cal = {"scratch_chain_estimate_s": None, "drop_aware_chain_ms": None}

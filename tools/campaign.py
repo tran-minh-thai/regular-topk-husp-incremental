@@ -73,7 +73,7 @@ ARM_COST = {
     "T3-no-ldb-ndb": "incremental", "T3-no-reset": "incremental", "T3-no-pair-filter": "incremental",
     "T3-no-parent-filter": "incremental", "T3-always-reexpand": "incremental", "T3-no-strategy-2": "incremental",
     "T3-lookahead": "incremental", "T3-hybrid": "incremental", "T3-kprime-1.5k": "incremental",
-    "T3-kprime-2k": "incremental", "T3-no-floor": "incremental",
+    "T3-kprime-2k": "incremental", "T3-floor": "incremental",
 }
 MEASURED_BASE = {"scratch": "T1", "incremental": "T3"}
 PROBE_KIND = "regularity-filter-probe"

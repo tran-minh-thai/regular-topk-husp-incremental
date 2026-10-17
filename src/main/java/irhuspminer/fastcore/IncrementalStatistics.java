@@ -42,7 +42,11 @@ package irhuspminer.fastcore;
  *       {@link #selectorReexpand()} and {@link #selectorPerCandidate()}: the
  *       parents for which the cost selector chose each path, with
  *       {@link #selectorA()} and {@link #selectorB()} the unchanged sequences
- *       the two paths would read, summed over those decisions.</li>
+ *       the two paths would read, summed over those decisions;
+ *       {@link #perCandidateCutByBound()}: candidates the per-candidate path
+ *       cut on their bound over unread sequences after all, the cut having
+ *       risen since the candidate was first evaluated (the bound is the same
+ *       both times), each recorded under its parent.</li>
  *   <li>{@link #discoveredInStepC()}: nodes that entered the tree during
  *       step C; {@link #reexpandedParents()} parents re-expanded in step D,
  *       of which {@link #resetParents()} because step C found their record
@@ -78,6 +82,7 @@ public final class IncrementalStatistics {
     long cutByParentOccurrence;
     long cutByBound;
     long cutByUnreadBound;
+    long perCandidateCutByBound;
     long cappedRecordsWithheld;
     long itemsTurnedRegular;
     boolean strategy2Active;
@@ -119,6 +124,7 @@ public final class IncrementalStatistics {
     public long cutByParentOccurrence() { return cutByParentOccurrence; }
     public long cutByBound() { return cutByBound; }
     public long cutByUnreadBound() { return cutByUnreadBound; }
+    public long perCandidateCutByBound() { return perCandidateCutByBound; }
     public long cappedRecordsWithheld() { return cappedRecordsWithheld; }
     public long itemsTurnedRegular() { return itemsTurnedRegular; }
     public boolean strategy2Active() { return strategy2Active; }

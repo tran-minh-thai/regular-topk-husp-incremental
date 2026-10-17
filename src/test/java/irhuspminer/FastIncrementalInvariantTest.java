@@ -123,7 +123,8 @@ class FastIncrementalInvariantTest {
      * A = B + i, which may take a later, larger occurrence of i into the utility of A and count it again in the utility
      * remaining after the earliest end; and a look-ahead record min(PEU, c) can lie below both. That count must be
      * positive under every configuration, so the cases the weaker form exists for are met, and so must the number of
-     * missing extensions covered by a record at all.
+     * missing extensions covered by a record at all. The number of candidates the per-candidate path cut is printed;
+     * these chains do not meet that case, which the next test is built for.
      */
     @Test
     void everyRegularPatternBelowACutBranchIsBoundedByTheRecord_defaultOptionsNewSequencesOnly() {
@@ -132,6 +133,7 @@ class FastIncrementalInvariantTest {
         int[] rounds = new int[configs.size()];
         int[] covered = new int[configs.size()];
         int[] coveredOnlyByTheWeakerForm = new int[configs.size()];
+        long[] perCandidateCuts = new long[configs.size()];
         Random rnd = new Random(20261005L);
         for (int t = 0; t < 300; t++) {
             int maxItem = (t % 3 == 2) ? 12 : 5;
@@ -152,6 +154,7 @@ class FastIncrementalInvariantTest {
                 for (int round = 0; round < chain.size(); round++) {
                     if (round > 0) {
                         miner.update(chain.get(round));
+                        perCandidateCuts[c] += miner.statistics().perCandidateCutByBound();
                     }
                     Checker checker = new Checker(chain.get(round), maxReg);
                     covered[c] += checker.check(miner.result(), setup + ", round " + round);
@@ -163,13 +166,63 @@ class FastIncrementalInvariantTest {
         for (int c = 0; c < configs.size(); c++) {
             System.out.println("record bounds every regular pattern below a cut branch, default options, new "
                     + "sequences only, " + configs.get(c) + ": rounds=" + rounds[c] + " missingExtensionsCoveredByRecord="
-                    + covered[c] + " ofWhichTheRecordIsBelowTheExtensionsNodeBound=" + coveredOnlyByTheWeakerForm[c]);
+                    + covered[c] + " ofWhichTheRecordIsBelowTheExtensionsNodeBound=" + coveredOnlyByTheWeakerForm[c]
+                    + " perCandidateCutsRecorded=" + perCandidateCuts[c]);
             assertTrue(covered[c] > 0, configs.get(c) + ": no missing extension relied on a record");
         }
+
         for (int c = 0; c < configs.size(); c++) {
             assertTrue(coveredOnlyByTheWeakerForm[c] > 0, configs.get(c) + ": no record lay below the node bound of "
                     + "the extension it covers, so the case the weaker form exists for was never met");
         }
+    }
+
+    /**
+     * The per-candidate path of the cost selector (the update's step C, after the selector chose to read a parent's
+     * loose candidates one by one): a candidate is evaluated once, left for reading because its bound over the unread
+     * sequences reaches the cut, and evaluated again when its turn comes. Reading the parent's earlier candidates can
+     * raise the threshold in between, and the same bound may then lie below the cut; the candidate is cut, and the
+     * bound must be recorded under the parent, or the candidate's subtree is missing from the tree with no record
+     * covering it. Chains of new sequences whose profits rise round after round meet the case; after every round the
+     * invariant is checked from the definitions and the top-k compared with mining from scratch, and the case must be
+     * met, or the record written there was never checked.
+     */
+    @Test
+    void aCandidateCutOnThePerCandidatePathIsRecordedUnderItsParent() {
+        long rounds = 0;
+        long perCandidatePaths = 0;
+        long perCandidateCuts = 0;
+        long roundsWithACut = 0;
+        long covered = 0;
+        for (long seed = 0; seed < 1500; seed++) {
+            Random rnd = new Random(20261017L + seed);
+            int maxItem = 3 + rnd.nextInt(8);
+            SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 6 + rnd.nextInt(20), maxItem);
+            int k = 1 + rnd.nextInt(6);
+            long maxReg = 3 + rnd.nextInt(10);
+            FastIncrementalMiner miner = new FastIncrementalMiner(db, k, maxReg, k, FastCoreConfig.baseline(),
+                    FastIncrementalMiner.Options.all());
+            String setup = "seed " + seed + ", k=" + k + ", maxReg=" + maxReg;
+            for (int round = 1; round <= 10; round++) {
+                SequenceDatabase grown = GrowthScenarios.growWithRisingProfits(rnd, db, maxItem, 5 + 10 * round);
+                miner.update(grown);
+                String where = setup + ", round " + round;
+                covered += new Checker(grown, maxReg).check(miner.result(), where);
+                assertEquals(FastCoreTestSupport.ranked(
+                                new irhuspminer.fastcore.FastTopKMiner(grown, k, maxReg, FastCoreConfig.baseline()).mineFull()),
+                        FastCoreTestSupport.ranked(miner.result()), where + ": against mining from scratch");
+                long cuts = miner.statistics().perCandidateCutByBound();
+                perCandidateCuts += cuts;
+                roundsWithACut += cuts > 0 ? 1 : 0;
+                perCandidatePaths += miner.statistics().selectorPerCandidate();
+                rounds++;
+                db = grown;
+            }
+        }
+        System.out.println("per-candidate path: rounds=" + rounds + " perCandidatePaths=" + perCandidatePaths
+                + " candidatesCutThere=" + perCandidateCuts + " roundsWithSuchACut=" + roundsWithACut
+                + " missingExtensionsCoveredByRecord=" + covered);
+        assertTrue(perCandidateCuts > 0, "the per-candidate path never cut a candidate, so its record was not checked");
     }
 
     /** Recomputes everything from the definitions, by enumeration over the given database. */

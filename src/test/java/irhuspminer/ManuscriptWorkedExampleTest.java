@@ -32,10 +32,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * expanded and the bound is recorded under b itself, covering its children. Tree {a, b}, records {b: 2}.
  *
  * <p>The round adding c4. Step A: n = 4; a is not touched and keeps u 20, but its trailing gap is 5 - 2 = 3 > 2; b is
- * touched: u 3, bound 3, occurrences {1, 3, 4}, regular. The floor is the largest utility of a tracked node regular on
- * the grown database: 3. Step B cuts a for regularity (nothing recorded) and keeps b, admitted, threshold 3. Step C
- * finds nothing new (b is tracked; c4 holds nothing after b), so no unchanged sequence is read. Step D carries the
- * record of b (2 &lt; 3). Answer b, u 3, as mining from scratch.
+ * touched: u 3, bound 3, occurrences {1, 3, 4}, regular. There is no floor: the keep-or-cut step starts with the
+ * threshold 0, cuts a for regularity (nothing recorded) and keeps b, admitted, threshold 3. Step C finds nothing new
+ * (b is tracked; c4 holds nothing after b), so no unchanged sequence is read. Step D carries the record of b
+ * (2 &lt; 3). Answer b, u 3, as mining from scratch. The variant with a floor takes the floor 3 (the largest utility
+ * of a tracked node regular on the grown database) and gives the same answer with the same counts.
  *
  * <p>With both regularity filters off, {a, b} is cut by its candidate bound PEU(a, b) = 11 &lt; 20 instead, and 11 is
  * recorded under a. The update keeping the previous threshold 20 as its floor cuts b in step B (3 &lt; 20) and returns
@@ -111,8 +112,9 @@ class ManuscriptWorkedExampleTest {
         assertEquals(1, st.cutByNodeCondition(), "b cut on its node bound after its projection");
 
         m.update(db(C1, C2, C3, C4));
-        assertEquals(3, floor(m), "the floor: b, tracked and regular on the grown database, u 3");
+        assertEquals(0, floor(m), "no floor: the keep-or-cut step starts with the threshold 0");
         assertEquals("[[2]=3.0]", FastCoreTestSupport.ranked(m.result()).toString());
+        assertEquals(3, m.result().getThetaFinal(), 0.0, "b admitted, threshold 3");
         assertEquals("{[2]=3.0}", tree(m));
         assertEquals("{[2]=3.0/3.0/[1, 3, 4]}", nodes(m), "b after step A: u 3, occurrences {1, 3, 4}");
         assertEquals("{[2]=2.0}", records(m), "the record of b carried");
@@ -123,6 +125,20 @@ class ManuscriptWorkedExampleTest {
         assertEquals(0, st.ndbSequenceVisits(), "no unchanged sequence read");
         assertEquals(0, st.reexpandedParents());
         assertEquals(1, st.recordsCarried());
+    }
+
+    @Test
+    void theVariantWithAFloorTakesTheFloorThreeAndGivesTheSameRound() throws Exception {
+        FastIncrementalMiner m = new FastIncrementalMiner(db(C1, C2, C3), 1, 2, 1, FastCoreConfig.baseline(),
+                FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 0L, 0L);
+        m.update(db(C1, C2, C3, C4));
+        assertEquals(3, floor(m), "the floor: b, tracked and regular on the grown database, u 3");
+        assertEquals("[[2]=3.0]", FastCoreTestSupport.ranked(m.result()).toString());
+        assertEquals("{[2]=2.0}", records(m));
+        IncrementalStatistics st = m.statistics();
+        assertEquals(1, st.stepBCutByRegularity());
+        assertEquals(0, st.stepBCutByBound());
+        assertEquals(0, st.ndbSequenceVisits());
     }
 
     @Test

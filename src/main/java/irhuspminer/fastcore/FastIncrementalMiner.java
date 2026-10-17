@@ -82,8 +82,9 @@ import java.util.Set;
  *       regularity there by an item that became regular since; such a
  *       capped record is therefore not used in step C once an item that
  *       existed at the cut has turned from irregular to regular;</li>
- *   <li>cutting uses max(floor, admission threshold), admission uses the
- *       admission threshold of THIS round, which starts at zero;</li>
+ *   <li>cutting and admission use the admission threshold of THIS round,
+ *       which starts at zero (the variant with a floor cuts with
+ *       max(floor, admission threshold));</li>
  *   <li>nothing is recorded for a cut on regularity or for an extension that
  *       occurs nowhere;</li>
  *   <li>the regularity threshold is fixed for the life of the miner.</li>
@@ -220,12 +221,18 @@ public final class FastIncrementalMiner {
     }
 
     /**
-     * How a round's floor is taken. DROP_AWARE is the method; the others are the comparison methods and
+     * How a round's cut is taken. DROP_AWARE is the method; the others are the comparison methods and
      * ablations of the experiments and differ from it in exactly the places named. Every rule but
      * PREVIOUS_THRESHOLD is exact in every round.
      * <ul>
-     *   <li>DROP_AWARE: the floor is the k'-th utility among the tracked nodes regular on the grown
-     *       database, and step D re-expands the parents whose record reaches the cut.</li>
+     *   <li>DROP_AWARE: no floor. Steps B to D cut against the admission threshold of the round, which
+     *       starts at zero and rises as the queue fills; it never exceeds the final threshold, so the
+     *       round is exact. Step D re-expands the parents whose record reaches the cut. The floor-drop
+     *       counter of such a round reads yes whenever the previous pruning threshold is positive, by its
+     *       definition (floor below the previous pruning threshold).</li>
+     *   <li>DROP_AWARE_WITH_FLOOR: as DROP_AWARE, cutting against max(floor, admission threshold), the
+     *       floor being the k'-th utility among the tracked nodes regular on the grown database (the floor
+     *       of T-HUDS). An evaluated variant: the floor lets the cut start high.</li>
      *   <li>PREVIOUS_THRESHOLD: the floor is the previous round's pruning threshold, and step D re-expands
      *       no parent for its record (parents marked for a record reset still are). Exact while the
      *       threshold does not fall; when it falls, patterns between the new and the old threshold can be
@@ -239,15 +246,13 @@ public final class FastIncrementalMiner {
      *       grown database from scratch with the search of the first round, on the same database
      *       representation and with the same bounds and filters. The tree and the records it builds are
      *       never used by the next round.</li>
-     *   <li>DROP_AWARE_NO_FLOOR: as DROP_AWARE, with the floor set to zero, so steps B to D cut against
-     *       the admission threshold alone as it rises during the round. Exact, since the admission
-     *       threshold never exceeds the final threshold; the floor only lets the cut start high. The
-     *       floor-drop counter of such a round reads yes whenever the previous pruning threshold is
-     *       positive, by its definition (floor below the previous pruning threshold).</li>
+     *   <li>REMINE_EVERY_ROUND_STATELESS: as REMINE_EVERY_ROUND, keeping no tree and no records in any
+     *       round, the first included: the search is the same, only the bookkeeping that no later round
+     *       reads is not done.</li>
      * </ul>
      */
-    public enum Update { DROP_AWARE, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE, REMINE_EVERY_ROUND,
-        DROP_AWARE_NO_FLOOR }
+    public enum Update { DROP_AWARE, DROP_AWARE_WITH_FLOOR, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE,
+        REMINE_EVERY_ROUND, REMINE_EVERY_ROUND_STATELESS }
 
     /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
     static final class Node {
@@ -332,6 +337,8 @@ public final class FastIncrementalMiner {
     private PriorityQueue<Node> heap;
     private long theta;
     private long floor;
+    /** False when no round keeps a tree or records (REMINE_EVERY_ROUND_STATELESS). */
+    private final boolean keepsState;
 
     // ----- buffers reused across recursion levels, sized by the number of items -----
     private int bufferItems;
@@ -430,6 +437,7 @@ public final class FastIncrementalMiner {
         this.config = config;
         this.options = options;
         this.updateRule = updateRule;
+        this.keepsState = updateRule != Update.REMINE_EVERY_ROUND_STATELESS;
         this.deadlineNanos = deadlineNanos;
         this.maxExpansions = maxExpansions;
         this.db = new GrowingDatabase(initial, config.useEucs);
@@ -579,7 +587,7 @@ public final class FastIncrementalMiner {
             extensionSeen = true;
         }
         noteRegularityGains();
-        if (updateRule == Update.REMINE_EVERY_ROUND
+        if (updateRule == Update.REMINE_EVERY_ROUND || updateRule == Update.REMINE_EVERY_ROUND_STATELESS
                 || (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction)) {
             beginRound();
             remineFromScratch();
@@ -609,9 +617,9 @@ public final class FastIncrementalMiner {
         refreshBelow(root, rootLdb, touched);
         stats.refreshedTouched = touched.size();
         stats.refreshedUntouched = priorTree.size() - touched.size();
-        if (updateRule == Update.DROP_AWARE) {
+        if (updateRule == Update.DROP_AWARE_WITH_FLOOR) {
             floor = safeFloor(priorTree.values());
-        } else if (updateRule == Update.DROP_AWARE_NO_FLOOR) {
+        } else if (updateRule == Update.DROP_AWARE) {
             floor = 0;
         } else {
             floor = pruningThreshold;
@@ -714,7 +722,7 @@ public final class FastIncrementalMiner {
 
     /** Whether step D re-expands a parent for its record, under the update rule and the options. */
     private boolean reexpandsForRecord(long recordValue) {
-        if (updateRule != Update.DROP_AWARE && updateRule != Update.DROP_AWARE_NO_FLOOR) {
+        if (updateRule != Update.DROP_AWARE_WITH_FLOOR && updateRule != Update.DROP_AWARE) {
             return false;
         }
         if (recordValue >= cut()) {
@@ -876,6 +884,9 @@ public final class FastIncrementalMiner {
     }
 
     private void attach(Node node, Node parent) {
+        if (!keepsState) {
+            return;
+        }
         roundTree.put(node.pattern, node);
         parent.kids.put(code(node.item, node.iExt), node);
     }
@@ -1267,7 +1278,14 @@ public final class FastIncrementalMiner {
             long unchangedBound = recordBinds ? priorRecord : unchangedUtility;
             long unread = ldbBound + unchangedBound;
             if (unread < cut()) {
+                // Also on the per-candidate path (readUnchanged): the cut may have risen while the parent's
+                // earlier candidates were read, so the same bound is compared again before reading, and a
+                // candidate cut here is recorded like any other, or its subtree would be missing from the tree
+                // with no record covering it.
                 stats.cutByUnreadBound++;
+                if (readUnchanged) {
+                    stats.perCandidateCutByBound++;
+                }
                 record(t, unread, recordBinds ? priorCappedRound : NOT_CAPPED);
                 return -1;
             }
@@ -1520,7 +1538,7 @@ public final class FastIncrementalMiner {
 
     /** As above; cappedRound is the round of a look-ahead cap the value rests on, or NOT_CAPPED. */
     private void record(Node parent, long bound, int cappedRound) {
-        if (bound > 0 && (parent.isRoot() || roundTree.get(parent.pattern) == parent)) {
+        if (keepsState && bound > 0 && (parent.isRoot() || roundTree.get(parent.pattern) == parent)) {
             roundRecords.merge(parent, bound, Math::max);
             if (cappedRound != NOT_CAPPED) {
                 roundCappedSince.merge(parent, cappedRound, Math::min);

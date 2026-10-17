@@ -238,6 +238,63 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "a trial cell timed twice costs whichever time was read last",
     },
+    # ----- batches (work order M17: the campaign in batches of a few hours) -----
+    {
+        "name": "batch-budget-never-stops",
+        "file": CAMPAIGN,
+        "find": "    return started_here == 0 or elapsed + predicted <= budget",
+        "replace": "    return True",
+        "expected_matches": 1,
+        "what": "a batch keeps starting runs past its budget",
+    },
+    {
+        "name": "batch-first-run-not-forced",
+        "file": CAMPAIGN,
+        "find": "    return started_here == 0 or elapsed + predicted <= budget",
+        "replace": "    return elapsed + predicted <= budget",
+        "expected_matches": 1,
+        "what": "a run longer than the budget never starts, so the campaign never ends",
+    },
+    {
+        "name": "machine-factor-as-the-smallest-ratio",
+        "file": CAMPAIGN,
+        "find": "    return sum(m for m, _ in pairs) / sum(e for _, e in pairs), len(pairs)",
+        "replace": "    return min(m / e for m, e in pairs), len(pairs)",
+        "expected_matches": 1,
+        "what": "the factor of the machine is its most favourable run, so batches overrun",
+    },
+    {
+        "name": "shared-run-planned-twice",
+        "file": CAMPAIGN,
+        "find": "                if key not in seen:\n                    seen.add(key)\n                    out.append((scenario,) + key)",
+        "replace": "                out.append((scenario,) + key)",
+        "expected_matches": 1,
+        "what": "a run shared by two scenarios is planned twice",
+    },
+    {
+        "name": "batch-scratch-not-first",
+        "file": CAMPAIGN,
+        "find": "            for arm in scenario_arms(spec):\n                key = (dataset, split, k, rho, arm)\n                if key not in seen:",
+        "replace": "            for arm in spec.get(\"arms\", [PROBE_ARM]):\n                key = (dataset, split, k, rho, arm)\n                if key not in seen:",
+        "expected_matches": 1,
+        "what": "a batch runs arms in the order of campaign.json, so an arm can run before mining from scratch",
+    },
+    {
+        "name": "batch-order-unchecked",
+        "file": CAMPAIGN,
+        "find": "    if sorted(order) != sorted(campaign[\"scenarios\"]):",
+        "replace": "    if False:",
+        "expected_matches": 1,
+        "what": "a scenario left out of batch_order is never run by the batches",
+    },
+    {
+        "name": "run-without-estimate-costs-nothing",
+        "file": CAMPAIGN,
+        "find": "        predicted = factor * (estimate_s if estimate_s is not None else timeout)\n        if not fits(elapsed, predicted, budget, len(start)):",
+        "replace": "        predicted = factor * (estimate_s if estimate_s is not None else 0)\n        if not fits(elapsed, predicted, budget, len(start)):",
+        "expected_matches": 1,
+        "what": "a run nothing costs is planned as free, so a batch overruns",
+    },
 ]
 
 

@@ -7,6 +7,16 @@
   "reps": "auto",
   "selector_rule": "2a<=b",
   "selector_rule_about": "The comparison of the cost selector in every incremental arm with the selector on: re-expand the parent when twice the unchanged sequences of its projection is at most the unchanged sequences holding it and a candidate's item, summed over the candidates. Registered before any run on ONLINE_RETAIL_II_ALL or the full TAFENG with this rule, chosen on SIGN, TAFENG_C20 and random chains; not changed after that measurement. Must equal FastIncrementalMiner.SelectorRule.REGISTERED.",
+  "batch_order": [
+    "KB7",
+    "KB6",
+    "KB5",
+    "KB1",
+    "KB2",
+    "KB4",
+    "KB3"
+  ],
+  "batch_order_about": "The order tools/campaign.py batch runs the scenarios in: short ones first, so the factor of the measurement machine is measured early; KB3, three quarters of the campaign, last.",
   "datasets": {
     "SIGN": {
       "kind": "spmf",

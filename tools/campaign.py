@@ -30,9 +30,18 @@ Commands:
       hold the same rounds for every repetition, did it finish, did it agree with mining from scratch.
       Exits non-zero when a run is missing or a file is incomplete.
 
-  estimate CALIBRATION_TREE TIMING_DIR [--trial-timing DIR ... --trial-dataset NAME]
+  estimate CALIBRATION_TREE TIMING_DIR [--trial-timing DIR ... --trial-dataset NAME] [--ignore-trial-arm ARM ...]
+      [--write-runs]
       The cost of every scenario on the machine the timings come from, from
       the calibration (and trial) timings; see the function for the model.
+      With --write-runs, also writes the cost of every run to
+      experiments/run_estimates.json, which batch reads.
+
+  batch [--hours 5] [--dry-run] [--no-git]
+      Runs the next runs of the whole campaign, scenario by scenario in the
+      order of batch_order in campaign.json, for about the given hours, then
+      commits the records and pushes them. Run the same command again for the
+      next batch; recorded runs are skipped. See the function for the rules.
 
 A scenario of kind regularity-filter-probe runs checks.RegularityFilterProbe instead of the arms: one static
 mining of each dataset's whole database, four times (neither regularity filter applied before the projection,
@@ -88,8 +97,15 @@ def load_campaign():
 
 def scenario_problems(campaign):
     """Why scenarios of the campaign cannot be planned: an arm the cost model does not know, a probe scenario
-    without its settings. Empty when every scenario can."""
+    without its settings, a batch order that does not name every scenario exactly once. Empty when every scenario
+    can."""
     out = []
+    order = campaign.get("batch_order", [])
+    if sorted(order) != sorted(campaign["scenarios"]):
+        missing = sorted(set(campaign["scenarios"]) - set(order))
+        extra = sorted(set(order) - set(campaign["scenarios"]))
+        twice = sorted({s for s in order if order.count(s) > 1})
+        out.append(f"batch_order must name every scenario once: missing {missing}, unknown {extra}, twice {twice}")
     for name, spec in campaign["scenarios"].items():
         if spec.get("kind") == PROBE_KIND:
             if spec.get("config") not in PROBE_CONFIGS:
@@ -363,101 +379,113 @@ def plan(args):
     return 1 if problems or missing else 0
 
 
+def run_settings(campaign, args):
+    """Repetitions, time limit, heap and warm-up rounds of a run: the command line's, else campaign.json's."""
+    return {"reps": getattr(args, "reps", None) or campaign["reps"],
+            "timeout": getattr(args, "timeout_seconds", None) or campaign["timeout_seconds"],
+            "heap": getattr(args, "heap", None) or campaign["heap"],
+            "warmup": campaign["warmup_rounds"] if getattr(args, "warmup_rounds", None) is None else args.warmup_rounds}
+
+
+def run_one(campaign, scenario, key, settings, commit, invariant_into, timing_into, force=False, dry_run=False):
+    """One run of a scenario, key = (dataset, split, k, rho, arm): (outcome, exit code).
+
+    The outcome is "skipped" (recorded by this code already), "would-run" (dry run), "done", "dnf" (did not finish:
+    the campaign goes on), or "stop" (the campaign must stop; the reason is printed). Runs through
+    tools/run_and_record.py, with the paired timing record under timing_into unless the scenario is a probe.
+    """
+    dataset, split, k, rho, arm = key
+    spec = campaign["scenarios"][scenario]
+    root = pathlib.Path(os.path.expanduser(campaign["data_root"]))
+    split_dir = root / split
+    if not split_dir.exists():
+        print(f"MISSING SPLIT {split}: stopping")
+        return "stop", 2
+    name = cell_file(dataset, split, k, rho, arm)
+    if existing(invariant_into, name, commit) and not force:
+        print(f"SKIP {name}: already recorded at this commit")
+        return "skipped", 0
+    heap, reps, warmup, timeout = settings["heap"], settings["reps"], settings["warmup"], settings["timeout"]
+    if arm == PROBE_ARM:
+        command = ["java", f"-Xmx{heap}", "-cp", "target/classes", "checks.RegularityFilterProbe",
+                   "--config", spec["config"], "--dataset", dataset, "--csv", name, str(split_dir), str(k),
+                   str(rho), str(spec["time_limit_seconds"])]
+        wrapped = [sys.executable, str(ROOT / "tools" / "run_and_record.py"), "--into", str(invariant_into),
+                   "--note", f"{scenario} {dataset} full k={k} rho={rho} {PROBE_ARM}", "--"] + command
+    else:
+        command = ["java", f"-Xmx{heap}", "-cp", "target/classes", "experiments.ExperimentRunner",
+                   "--split", str(split_dir), "--dataset", dataset, "--k", str(k), "--rho", str(rho),
+                   "--arm", arm, "--reps", str(reps), "--warmup-rounds", str(warmup),
+                   "--timeout-seconds", str(timeout)]
+        if arm == "T3-hybrid":
+            if campaign.get("hybrid_threshold") is None:
+                print("STOP: campaign.json has no hybrid_threshold; it is fixed from the cost model before a campaign")
+                return "stop", 2
+            command += ["--hybrid-threshold", str(campaign["hybrid_threshold"])]
+        if arm != "T1":
+            references = existing(invariant_into, cell_file(dataset, split, k, rho, "T1"), commit)
+            if not references:
+                if dry_run:
+                    references = [pathlib.Path(invariant_into) / "<run id of T1>" / cell_file(dataset, split, k, rho, "T1")]
+                else:
+                    print(f"STOP: no file of mining from scratch for {name} at this commit")
+                    return "stop", 2
+            command += ["--reference", str(references[0])]
+        wrapped = [sys.executable, str(ROOT / "tools" / "run_and_record.py"), "--into", str(invariant_into),
+                   "--timing-into", str(timing_into),
+                   "--note", f"{scenario} {dataset} {pathlib.PurePosixPath(split).name} k={k} rho={rho} arm={arm}",
+                   "--"] + command
+    if dry_run:
+        print("WOULD RUN", " ".join(wrapped))
+        return "would-run", 0
+    print(f"RUN {name}", flush=True)
+    code = subprocess.run(wrapped, cwd=ROOT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")).returncode
+    if code == 0:
+        return "done", 0
+    if code == DNF:
+        return "dnf", code
+    if arm == PROBE_ARM and code == EXACT_FAILURE:
+        print(f"STOP: in {name} the four runs report different top-k")
+    elif arm == PROBE_ARM and code == NOT_AT_THE_SAME_POINT:
+        print(f"STOP: in {name} the four runs stopped at different numbers of expansions")
+    elif code == EXACT_FAILURE:
+        print(f"STOP: {name} differs from mining from scratch; the record says in which round")
+    elif code == NONDETERMINISTIC:
+        print(f"STOP: {name} is not deterministic across repetitions")
+    elif code == REGULARITY_GAIN:
+        print(f"STOP: in {name} an item turned regular, which appending new sequences cannot do; report it")
+    else:
+        print(f"STOP: {name} exited {code}")
+    return "stop", code
+
+
 def run(args):
     campaign = load_campaign()
-    root = pathlib.Path(os.path.expanduser(campaign["data_root"]))
     todo, problems = cells(campaign, args.scenario, args.datasets, args.k, args.substitute)
     if problems:
         for p in problems:
             print("PROBLEM:", p)
         return 2
     commit = head_commit()
-    spec = campaign["scenarios"][args.scenario]
-    arms = scenario_arms(spec)
-    reps = args.reps or campaign["reps"]
-    timeout = args.timeout_seconds or campaign["timeout_seconds"]
-    heap = args.heap or campaign["heap"]
-    warmup = campaign["warmup_rounds"] if args.warmup_rounds is None else args.warmup_rounds
+    arms = scenario_arms(campaign["scenarios"][args.scenario])
+    settings = run_settings(campaign, args)
     done = skipped = dnf = 0
     for dataset, split, k, rho in todo:
-        split_dir = root / split
-        if not split_dir.exists():
-            print(f"MISSING SPLIT {split}: stopping")
-            return 2
         for arm in arms:
             if not same_code(head_commit(), commit):
                 print(f"STOP: the code changed during the campaign (started at {commit[:7]}, now "
                       f"{head_commit()[:7]}); runs of one campaign must share one code, so the files they compare with "
                       f"are found. Run the rest from a checkout that does not move.")
                 return 2
-            name = cell_file(dataset, split, k, rho, arm)
-            if existing(args.invariant_into, name, commit) and not args.force:
-                print(f"SKIP {name}: already recorded at this commit")
+            outcome, code = run_one(campaign, args.scenario, (dataset, split, k, rho, arm), settings, commit,
+                                    args.invariant_into, args.timing_into, args.force, args.dry_run)
+            if outcome == "skipped":
                 skipped += 1
-                continue
-            if arm == PROBE_ARM:
-                command = ["java", f"-Xmx{heap}", "-cp", "target/classes", "checks.RegularityFilterProbe",
-                           "--config", spec["config"], "--dataset", dataset, "--csv", name, str(split_dir), str(k),
-                           str(rho), str(spec["time_limit_seconds"])]
-                wrapped = [sys.executable, str(ROOT / "tools" / "run_and_record.py"), "--into", args.invariant_into,
-                           "--note", f"{args.scenario} {dataset} full k={k} rho={rho} {PROBE_ARM}", "--"] + command
-                if args.dry_run:
-                    print("WOULD RUN", " ".join(wrapped))
-                    continue
-                print(f"RUN {name}", flush=True)
-                code = subprocess.run(wrapped, cwd=ROOT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")).returncode
+            elif outcome in ("done", "dnf"):
                 done += 1
-                if code == DNF:
-                    dnf += 1
-                elif code == EXACT_FAILURE:
-                    print(f"STOP: in {name} the four runs report different top-k")
-                    return 1
-                elif code == NOT_AT_THE_SAME_POINT:
-                    print(f"STOP: in {name} the four runs stopped at different numbers of expansions")
-                    return 1
-                elif code != 0:
-                    print(f"STOP: {name} exited {code}")
-                    return code
-                continue
-            command = ["java", f"-Xmx{heap}", "-cp", "target/classes", "experiments.ExperimentRunner",
-                       "--split", str(split_dir), "--dataset", dataset, "--k", str(k), "--rho", str(rho),
-                       "--arm", arm, "--reps", str(reps), "--warmup-rounds", str(warmup),
-                       "--timeout-seconds", str(timeout)]
-            if arm == "T3-hybrid":
-                if campaign.get("hybrid_threshold") is None:
-                    print("STOP: campaign.json has no hybrid_threshold; it is fixed from the cost model before a campaign")
-                    return 2
-                command += ["--hybrid-threshold", str(campaign["hybrid_threshold"])]
-            if arm != "T1":
-                references = existing(args.invariant_into, cell_file(dataset, split, k, rho, "T1"), commit)
-                if not references:
-                    print(f"STOP: no file of mining from scratch for {name} at this commit")
-                    return 2
-                command += ["--reference", str(references[0])]
-            wrapped = [sys.executable, str(ROOT / "tools" / "run_and_record.py"), "--into", args.invariant_into,
-                       "--timing-into", args.timing_into,
-                       "--note", f"{args.scenario} {dataset} {pathlib.PurePosixPath(split).name} k={k} rho={rho} arm={arm}",
-                       "--"] + command
-            if args.dry_run:
-                print("WOULD RUN", " ".join(wrapped))
-                continue
-            print(f"RUN {name}", flush=True)
-            code = subprocess.run(wrapped, cwd=ROOT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")).returncode
-            done += 1
-            if code == DNF:
-                dnf += 1
-            elif code == EXACT_FAILURE:
-                print(f"STOP: {name} differs from mining from scratch; the record says in which round")
-                return 1
-            elif code == NONDETERMINISTIC:
-                print(f"STOP: {name} is not deterministic across repetitions")
-                return 1
-            elif code == REGULARITY_GAIN:
-                print(f"STOP: in {name} an item turned regular, which appending new sequences cannot do; report it")
-                return 1
-            elif code != 0:
-                print(f"STOP: {name} exited {code}")
-                return code
+                dnf += outcome == "dnf"
+            elif outcome == "stop":
+                return code if code != 0 else 2
     print(f"{args.scenario}: runs done {done}, skipped {skipped}, did not finish {dnf}")
     return 0
 
@@ -570,7 +598,7 @@ def repetitions_for(seconds):
     return 3
 
 
-def trial_chain_seconds(trial_timing_dirs):
+def trial_chain_seconds(trial_timing_dirs, ignore_arms=()):
     """Median over repetitions of the summed round times, per (dataset, split, k, rho, arm), from timing files.
 
     A cell timed in more than one record (two trials, or a trial run again at a later commit) costs the larger
@@ -582,9 +610,13 @@ def trial_chain_seconds(trial_timing_dirs):
     if isinstance(trial_timing_dirs, (str, pathlib.Path)):
         trial_timing_dirs = [trial_timing_dirs]
     files = [f for d in trial_timing_dirs for f in sorted(pathlib.Path(d).glob("*/*.csv"))]
+    ignored = 0
     for f in files:
         rows = read_csv(f)
         if not rows or "round_ms" not in rows[0]:
+            continue
+        if rows[0]["arm"] in ignore_arms:
+            ignored += 1
             continue
         per_rep = {}
         for r in rows:
@@ -599,6 +631,8 @@ def trial_chain_seconds(trial_timing_dirs):
         out[key] = median
     if timed_twice:
         print(f"# {len(timed_twice)} trial cells timed more than once; each costs the larger time")
+    if ignored:
+        print(f"# {ignored} trial timing files of the ignored arm(s) {', '.join(sorted(ignore_arms))} not read")
     return out
 
 
@@ -719,7 +753,7 @@ def estimate(args):
     factors = {}
     chains = {}
     if args.trial_timing:
-        chains = trial_chain_seconds(args.trial_timing)
+        chains = trial_chain_seconds(args.trial_timing, args.ignore_trial_arm or ())
         factors = arm_factors(chains)
         if factors:
             print("# arm factors from the trial (largest ratio to the base arm): "
@@ -734,6 +768,7 @@ def estimate(args):
     seen = set()
     grand = 0.0
     grand_uncosted = 0
+    per_run = []
     print("scenario,dataset,cells,runs,shared_runs,predicted_dnf_runs,uncosted_runs,hours,assumptions")
     for scenario, spec in campaign["scenarios"].items():
         for dataset in spec["datasets"]:
@@ -759,6 +794,9 @@ def estimate(args):
                         continue
                     seen.add(key)
                     runs += 1
+                    run_entry = {"dataset": dataset, "split": split, "k": k, "rho": rho, "arm": arm,
+                                 "seconds": None, "predicted_dnf": False}
+                    per_run.append(run_entry)
                     if arm == PROBE_ARM:
                         last = cal["scratch_last_round_s"] if cal else None
                         if cal is None:
@@ -768,9 +806,12 @@ def estimate(args):
                         notes.add("costed as 4 static minings, each the last sampled round of mining from scratch")
                         if last is None or 4 * last > spec["time_limit_seconds"]:
                             dnf += 1
-                            seconds += 4 * spec["time_limit_seconds"]
+                            cost = 4 * spec["time_limit_seconds"]
+                            run_entry["predicted_dnf"] = True
                         else:
-                            seconds += 4 * last
+                            cost = 4 * last
+                        seconds += cost
+                        run_entry["seconds"] = round(cost, 3)
                         continue
                     t = chain_seconds(arm, (dataset, split_name, k, rho), spmf, cal, chains, factors, by_k, by_split,
                                       notes, unmeasured)
@@ -780,8 +821,11 @@ def estimate(args):
                     if t is None or t > timeout:
                         dnf += 1
                         seconds += timeout
+                        run_entry.update(seconds=float(timeout), predicted_dnf=True)
                         continue
-                    seconds += (repetitions_for(t) + 0.05) * t
+                    cost = (repetitions_for(t) + 0.05) * t
+                    seconds += cost
+                    run_entry["seconds"] = round(cost, 3)
             if unmeasured:
                 notes.add("costed as their base arm, no trial timing: " + " ".join(sorted(unmeasured)))
             if uncosted:
@@ -791,7 +835,260 @@ def estimate(args):
             print(f"{scenario},{dataset},{len(todo)},{runs},{shared},{dnf},{uncosted},{seconds / 3600:.2f},"
                   f"{'; '.join(sorted(notes))}")
     print(f"total,,,,,,{grand_uncosted},{grand / 3600:.2f},{'lower bound' if grand_uncosted else ''}")
+    if args.write_runs:
+        data = {"about": "Estimated seconds of every run of the campaign, by the model of tools/campaign.py estimate, "
+                         "from timings of the DEVELOPMENT machine: a planning aid for batch, not a measurement. "
+                         "seconds is null for a run nothing costs; a predicted DNF costs one time limit.",
+                "estimated_at_commit": head_commit(),
+                "runs": per_run}
+        ESTIMATES.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+        print(f"# {len(per_run)} runs written to {shown(ESTIMATES)}")
     return 0
+
+
+# ----------------------------------------------------------------------------------------------------
+# batches: the campaign in pieces of a few hours, each committed and pushed when it ends
+# ----------------------------------------------------------------------------------------------------
+
+ESTIMATES = ROOT / "experiments" / "run_estimates.json"
+BATCH_INVARIANT = "results-invariant/m05-campaign"
+BATCH_TIMING = "results/m05-campaign"
+CAMPAIGN_CODE = "CAMPAIGN_CODE.txt"
+
+
+def read_estimates(path=ESTIMATES):
+    """{(dataset, split, k, rho, arm): seconds or None} from the run table the estimate writes."""
+    if not pathlib.Path(path).is_file():
+        sys.exit(f"refusing: {shown(path)} does not exist; it is written by the estimate (--write-runs)")
+    data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    return {(r["dataset"], r["split"], int(r["k"]), int(r["rho"]), r["arm"]): r["seconds"] for r in data["runs"]}
+
+
+def batch_runs(campaign):
+    """Every run of the campaign once, in the order of batch_order: (scenario, dataset, split, k, rho, arm). Within a
+    cell, mining from scratch comes first, since the other arms are compared with its file; a run shared by two
+    scenarios comes under the first."""
+    out, seen = [], set()
+    for scenario in campaign["batch_order"]:
+        spec = campaign["scenarios"][scenario]
+        todo, problems = cells(campaign, scenario)
+        if problems:
+            sys.exit(f"refusing: {scenario}: " + "; ".join(problems))
+        for dataset, split, k, rho in todo:
+            for arm in scenario_arms(spec):
+                key = (dataset, split, k, rho, arm)
+                if key not in seen:
+                    seen.add(key)
+                    out.append((scenario,) + key)
+    return out
+
+
+def machine_factor(pairs):
+    """(factor, runs): measured seconds over estimated seconds, as a ratio of sums over the runs measured on this
+    machine; (1.0, 0) before any."""
+    pairs = [(m, e) for m, e in pairs if e]
+    if not pairs:
+        return 1.0, 0
+    return sum(m for m, _ in pairs) / sum(e for _, e in pairs), len(pairs)
+
+
+def fits(elapsed, predicted, budget, started_here):
+    """Whether a run predicted to take `predicted` seconds may start `elapsed` seconds into a batch of `budget`.
+    The first run of a batch always starts, or a run longer than the budget would never run."""
+    return started_here == 0 or elapsed + predicted <= budget
+
+
+def plan_batch(runs, recorded, estimates, factor, budget, timeout):
+    """(runs a batch starts, runs left after it), each run taking its predicted time: the rule of batch, without
+    running anything. runs are (scenario, dataset, split, k, rho, arm) in campaign order; recorded(run) tells a run
+    already made by the campaign's code; a run without an estimate is predicted at one time limit."""
+    start, elapsed = [], 0.0
+    pending = [r for r in runs if not recorded(r)]
+    for i, r in enumerate(pending):
+        estimate_s = estimates.get(r[1:])
+        predicted = factor * (estimate_s if estimate_s is not None else timeout)
+        if not fits(elapsed, predicted, budget, len(start)):
+            return start, pending[i:]
+        start.append(r)
+        elapsed += predicted
+    return start, []
+
+
+def wall_seconds(meta):
+    started, finished = meta.get("started_at"), meta.get("finished_at")
+    if not started or not finished:
+        return None
+    from datetime import datetime
+    return (datetime.fromisoformat(finished) - datetime.fromisoformat(started)).total_seconds()
+
+
+def measured_pairs(estimates, timing_into, commit):
+    """(measured wall seconds, estimated seconds) of every run recorded under timing_into by the code of commit."""
+    out = []
+    tree = pathlib.Path(timing_into)
+    if not tree.is_dir():
+        return out
+    for record in sorted(p for p in tree.iterdir() if p.is_dir()):
+        meta_path = record / "run_meta.json"
+        if not meta_path.is_file():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if not same_code(meta.get("git_commit"), commit):
+            continue
+        wall = wall_seconds(meta)
+        for csv_file in record.glob("*.csv"):
+            rows = read_csv(csv_file)
+            if wall is None or not rows or "arm" not in rows[0]:
+                continue
+            r0 = rows[0]
+            split = next((key[1] for key in estimates if key[0] == r0["dataset"]
+                          and pathlib.PurePosixPath(key[1]).name == r0["split"]), None)
+            est = estimates.get((r0["dataset"], split, int(r0["k"]), int(r0["rho"]), r0["arm"]))
+            if est:
+                out.append((wall, est))
+    return out
+
+
+def git(*arguments, check=False):
+    result = subprocess.run(["git"] + list(arguments), cwd=ROOT, capture_output=True, text=True)
+    if check and result.returncode != 0:
+        sys.exit(f"refusing: git {' '.join(arguments)} failed: {(result.stderr or result.stdout).strip()}")
+    return result
+
+
+def finish_batch(started_stamp, done_names, use_git):
+    """Commits the complete records (a record directory holding run_meta.json) of the result trees and pushes them.
+    A directory without run_meta.json is a run that was cut short; it is left out and named."""
+    if not use_git:
+        return 0
+    complete, partial = [], []
+    for tree in (BATCH_INVARIANT, BATCH_TIMING):
+        base = ROOT / tree
+        if not base.is_dir():
+            continue
+        for record in sorted(p for p in base.iterdir() if p.is_dir()):
+            (complete if (record / "run_meta.json").is_file() else partial).append(record.relative_to(ROOT).as_posix())
+    pin = ROOT / BATCH_INVARIANT / CAMPAIGN_CODE
+    paths = complete + ([pin.relative_to(ROOT).as_posix()] if pin.is_file() else [])
+    for p in partial:
+        print(f"left out, cut short (no run_meta.json): {p}")
+    if paths:
+        git("add", "--", *paths, check=True)
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        print("nothing new to commit")
+        return 0
+    git("commit", "-q", "-m", f"Record: campaign batch started {started_stamp}, {len(done_names)} run(s)", check=True)
+    if git("push", "-q").returncode != 0:
+        git("pull", "-q", "--rebase", check=True)
+        if git("push", "-q").returncode != 0:
+            print("PUSH FAILED: the records are committed here; run `git push` by hand")
+            return 1
+    print(f"committed and pushed: {len(done_names)} run(s) of this batch")
+    return 0
+
+
+def batch(args):
+    """The campaign in batches of about args.hours, each committed and pushed when it ends.
+
+    Rules, so a batch can be checked against what it did:
+    * order: the scenarios of batch_order in campaign.json, each in its own order (mining from scratch first in every
+      cell); a run shared by two scenarios runs once; a run recorded by the campaign's code is skipped;
+    * code: the first batch writes the commit it runs into results-invariant/m05-campaign/CAMPAIGN_CODE.txt; a later
+      batch refuses to run code that differs from it outside the result trees, since the runs of one campaign share
+      one code;
+    * budget: a run starts only while the time elapsed in the batch plus its predicted time stays within the budget;
+      the first run of a batch always starts. Its predicted time is its estimate (experiments/run_estimates.json,
+      development machine) times the factor of this machine: the measured wall time over the estimate, as a ratio of
+      sums over the runs already recorded here, 1 before any; a run without an estimate is predicted at one time limit;
+    * a run that must stop the campaign (wrong result, not deterministic, an item turned regular, an error) ends the
+      batch; what was recorded is still committed and pushed;
+    * git: pulls first (fast-forward only) and refuses a working tree with changes outside new result records; at the
+      end commits the complete records of the two campaign trees and pushes; --no-git skips both.
+    """
+    import datetime
+    import time
+    sys.path.insert(0, str(ROOT / "tools"))
+    import run_and_record
+    campaign = load_campaign()
+    use_git = not args.no_git and not args.dry_run
+    if use_git:
+        git("pull", "-q", "--ff-only", check=True)
+    state = run_and_record.tree_state(ROOT)
+    if not state.startswith("clean"):
+        sys.exit(f"refusing: the working tree is {state}; the records must name the code that ran")
+    refusal = run_and_record.measurement_tree_refusal(ROOT / BATCH_TIMING, ROOT, ["java"])
+    if refusal and not args.dry_run:
+        sys.exit(f"refusing: {refusal}")
+    head = head_commit()
+    pin_file = ROOT / BATCH_INVARIANT / CAMPAIGN_CODE
+    if pin_file.is_file():
+        pin = pin_file.read_text(encoding="utf-8").split()[0]
+        if not same_code(pin, head):
+            sys.exit(f"refusing: the code changed since the campaign started at {pin[:7]} (now {head[:7]}); the runs of "
+                     f"one campaign share one code. Ask the code side before going on.")
+    else:
+        pin = head
+        if not args.dry_run:
+            pin_file.parent.mkdir(parents=True, exist_ok=True)
+            pin_file.write_text(head + "\n", encoding="utf-8")
+    if not args.dry_run:
+        compiled = subprocess.run(["mvn", "-q", "compile"], cwd=ROOT)
+        if compiled.returncode != 0:
+            sys.exit("refusing: mvn -q compile failed")
+        if sys.platform == "darwin":
+            subprocess.Popen(["caffeinate", "-dims", "-w", str(os.getpid())])
+    estimates = read_estimates()
+    factor, measured = machine_factor(measured_pairs(estimates, BATCH_TIMING, pin))
+    print(f"machine factor x{factor:.2f} over {measured} run(s) measured here"
+          + ("" if measured else " (none yet: the development machine's estimates are used as they are)"))
+    budget = args.hours * 3600.0
+    settings = run_settings(campaign, args)
+    runs = batch_runs(campaign)
+    stamp = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
+
+    def recorded(r):
+        return bool(existing(BATCH_INVARIANT, cell_file(r[1], r[2], r[3], r[4], r[5]), pin))
+
+    if args.dry_run:
+        start_list, remaining = plan_batch(runs, recorded, estimates, factor, budget, settings["timeout"])
+        for r in start_list:
+            est = estimates.get(r[1:])
+            print(f"WOULD RUN {r[0]} {cell_file(*r[1:])}: about "
+                  f"{(factor * (est if est is not None else settings['timeout'])) / 60:.1f} min")
+        left = sum(factor * (estimates.get(r[1:]) or settings["timeout"]) for r in remaining)
+        print(f"this batch would start {len(start_list)} run(s); after it: {len(remaining)} run(s) left, about "
+              f"{left / 3600:.1f} hours on this machine")
+        return 0
+    start = time.monotonic()
+    started_here, done_names, stop_code = 0, [], 0
+    remaining = []
+    for i, (scenario, dataset, split, k, rho, arm) in enumerate(runs):
+        key = (dataset, split, k, rho, arm)
+        if recorded(runs[i]):
+            continue
+        estimate_s = estimates.get(key)
+        predicted = factor * (estimate_s if estimate_s is not None else settings["timeout"])
+        if not fits(time.monotonic() - start, predicted, budget, started_here):
+            remaining = [r for r in runs[i:] if not recorded(r)]
+            break
+        outcome, code = run_one(campaign, scenario, key, settings, pin, BATCH_INVARIANT, BATCH_TIMING)
+        if outcome == "skipped":
+            continue
+        started_here += 1
+        if outcome in ("done", "dnf"):
+            done_names.append(cell_file(dataset, split, k, rho, arm))
+        elif outcome == "stop":
+            stop_code = code if code != 0 else 2
+            print("STOPPED: report this to the code side with the record of the run above")
+            remaining = [r for r in runs[i:] if not recorded(r)]
+            break
+    left = sum(factor * (estimates.get(r[1:]) or settings["timeout"]) for r in remaining)
+    print(f"this batch: {started_here} run(s); after it: {len(remaining)} run(s) left, about {left / 3600:.1f} hours "
+          f"on this machine")
+    if not remaining and stop_code == 0:
+        print("the campaign has no run left")
+    pushed = finish_batch(stamp, done_names, use_git)
+    return stop_code or pushed
 
 
 def main(argv):
@@ -825,7 +1122,18 @@ def main(argv):
     e.add_argument("--trial-timing", action="append", default=None,
                    help="timing records of a trial run, for the k, split and arm factors; may be given more than once")
     e.add_argument("--trial-dataset", default="SIGN")
+    e.add_argument("--ignore-trial-arm", action="append", default=None,
+                   help="trial timing files of this arm label are not read (a label that no longer means the same arm)")
+    e.add_argument("--write-runs", action="store_true", help="write the cost of every run to experiments/run_estimates.json")
+    b = sub.add_parser("batch")
+    b.add_argument("--hours", type=float, default=5.0)
+    b.add_argument("--dry-run", action="store_true", help="print the runs this batch would start; run and write nothing")
+    b.add_argument("--no-git", action="store_true", help="no pull before, no commit and push after")
     args = parser.parse_args(argv[1:])
+    if args.command == "batch":
+        problems = scenario_problems(load_campaign())
+        if problems:
+            sys.exit("refusing: " + "; ".join(problems))
     if args.command in ("plan", "run", "status"):
         campaign = load_campaign()
         if args.scenario not in campaign["scenarios"]:
@@ -834,7 +1142,7 @@ def main(argv):
         if problems:
             sys.exit("refusing: " + "; ".join(problems))
     return {"select-rho": select_rho, "plan": plan, "run": run, "status": status,
-            "estimate": estimate}[args.command](args)
+            "estimate": estimate, "batch": batch}[args.command](args)
 
 
 if __name__ == "__main__":

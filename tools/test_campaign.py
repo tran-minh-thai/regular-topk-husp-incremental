@@ -271,7 +271,7 @@ class ArmCostModel(unittest.TestCase):
             "P": {"kind": campaign.PROBE_KIND, "config": "fast", "time_limit_seconds": 0, "arms": ["T1"]},
             "K": {"kind": "other"},
             "OK": {"kind": campaign.PROBE_KIND, "config": "baseline", "time_limit_seconds": 60},
-        }}
+        }, "batch_order": ["U", "P", "K", "OK"]}
         problems = campaign.scenario_problems(bad)
         self.assertEqual(5, len(problems), problems)
         self.assertTrue(any("T9" in p for p in problems))
@@ -396,6 +396,71 @@ class ChainCost(unittest.TestCase):
         chains = {("S", "new-K100", 50, 20, "T1"): 30.0}
         self.assertEqual(30.0, self.cost("T1", ("S", "new-K100", 50, 20), self.CAL, chains, by_k=by_k,
                                          by_split=by_split)[0])
+
+
+class Batches(unittest.TestCase):
+    """The rules of `campaign.py batch`, on a small campaign: the order of the runs, the factor of the machine, the
+    budget, and the batch order every scenario must be named in."""
+
+    CAMPAIGN = {
+        "datasets": {"A": {"kind": "spmf", "split": "A/{protocol}-K{K}"}, "B": {"kind": "spmf", "split": "B/{protocol}-K{K}"}},
+        "rho_levels": {"A": {"levels": [10, 20, 30]}, "B": {"levels": [5, 6, 7]}},
+        "scenarios": {
+            "X": {"datasets": ["A"], "protocols": ["new"], "K": [100], "k": [10], "rho": "mid", "arms": ["T1", "T3"]},
+            "Y": {"datasets": ["A", "B"], "protocols": ["new"], "K": [100], "k": [10], "rho": "mid",
+                  "arms": ["T3", "remine", "T1"]},
+        },
+        "batch_order": ["Y", "X"],
+    }
+
+    def test_runs_follow_the_batch_order_scratch_first_and_a_shared_run_once(self):
+        runs = campaign.batch_runs(self.CAMPAIGN)
+        self.assertEqual([
+            ("Y", "A", "A/new-K100", 10, 20, "T1"), ("Y", "A", "A/new-K100", 10, 20, "T3"),
+            ("Y", "A", "A/new-K100", 10, 20, "remine"),
+            ("Y", "B", "B/new-K100", 10, 6, "T1"), ("Y", "B", "B/new-K100", 10, 6, "T3"),
+            ("Y", "B", "B/new-K100", 10, 6, "remine"),
+        ], runs, "scenario X adds nothing: both of its runs are runs of Y")
+
+    def test_the_machine_factor_is_a_ratio_of_sums(self):
+        self.assertEqual((1.0, 0), campaign.machine_factor([]))
+        self.assertEqual((1.5, 2), campaign.machine_factor([(10.0, 10.0), (50.0, 30.0)]))
+        self.assertEqual((2.0, 1), campaign.machine_factor([(4.0, 2.0), (9.0, None), (9.0, 0)]),
+                         "a run without an estimate does not count")
+
+    def test_the_budget(self):
+        self.assertTrue(campaign.fits(0, 99999, 10, 0), "the first run of a batch always starts")
+        self.assertTrue(campaign.fits(6, 4, 10, 1), "ending exactly at the budget fits")
+        self.assertFalse(campaign.fits(6, 4.5, 10, 1))
+
+    def test_a_batch_plan(self):
+        runs = campaign.batch_runs(self.CAMPAIGN)
+        est = {r[1:]: 100.0 for r in runs}
+        est[runs[2][1:]] = None
+        recorded = {runs[0]}
+        start, left = campaign.plan_batch(runs, lambda r: r in recorded, est, 2.0, 1000.0, 300)
+        # 200 + 200 + 600 (no estimate: one time limit of 300, times 2) = 1000, the budget; then nothing fits.
+        self.assertEqual(runs[1:4], start)
+        self.assertEqual(runs[4:], left)
+        start, left = campaign.plan_batch(runs, lambda r: True, est, 2.0, 1000.0, 300)
+        self.assertEqual(([], []), (start, left), "nothing left to run")
+        start, left = campaign.plan_batch(runs, lambda r: False, {r[1:]: 5000.0 for r in runs}, 1.0, 1000.0, 300)
+        self.assertEqual([runs[0]], start, "a run longer than the budget still runs, alone")
+
+    def test_the_batch_order_must_name_every_scenario_once(self):
+        for order in (["Y"], ["Y", "X", "Z"], ["Y", "X", "X"]):
+            problems = campaign.scenario_problems(dict(self.CAMPAIGN, batch_order=order))
+            self.assertTrue(any("batch_order" in p for p in problems), order)
+        self.assertEqual([], [p for p in campaign.scenario_problems(self.CAMPAIGN) if "batch_order" in p])
+
+    def test_the_campaign_batch_order_covers_every_scenario(self):
+        c = campaign.load_campaign()
+        self.assertEqual(sorted(c["scenarios"]), sorted(c["batch_order"]))
+        self.assertEqual("KB3", c["batch_order"][-1], "KB3, three quarters of the campaign, runs last")
+
+    def test_wall_seconds(self):
+        self.assertEqual(90.0, campaign.wall_seconds({"started_at": "2026-10-17T10:00:00", "finished_at": "2026-10-17T10:01:30"}))
+        self.assertIsNone(campaign.wall_seconds({"started_at": "2026-10-17T10:00:00"}))
 
 
 class SameCode(unittest.TestCase):

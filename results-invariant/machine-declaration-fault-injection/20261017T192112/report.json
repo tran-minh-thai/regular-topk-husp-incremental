@@ -1,0 +1,263 @@
+{
+  "generated_at": "20261017T192112",
+  "tool": "tools/verify_machine_declaration_tests_reject_faults.py",
+  "tool_sha256": "ea449a6be871f02fc4f51e1ca9e19a2f8d8c1c72f8426ae71384b0cdcc311732",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "4f386156174eadf8287b2dbb571f90bed6780220",
+  "git_tree_state": "clean (3 untracked result records)",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"26.0.1\" 2026-04-21",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_declare_measurement_machine",
+  "injections_attempted": 15,
+  "injections_caught": 15,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "host-name-instead-of-host-id",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "declares the host name, which the recorder does not match, instead of its hash",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WithTheRecorder.test_an_unreadable_identifier_admits_nothing_and_declares_nothing",
+        "WithTheRecorder.test_written_declaration_admits_this_machine_under_results"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_unreadable_identifier_admits_nothing_and_declares_nothing (test_declare_measurement_machine.WithTheRecorder.test_an_unreadable_identifier_admits_nothing_and_declares_nothing)",
+        "FAIL: test_written_declaration_admits_this_machine_under_results (test_declare_measurement_machine.WithTheRecorder.test_written_declaration_admits_this_machine_under_results)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "another-machine-overwritten",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "overwrites the declaration of another measurement machine",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_write_rules",
+        "WithTheRecorder.test_a_declaration_of_another_machine_is_not_overwritten"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_write_rules (test_declare_measurement_machine.Declaration.test_write_rules)",
+        "FAIL: test_a_declaration_of_another_machine_is_not_overwritten (test_declare_measurement_machine.WithTheRecorder.test_a_declaration_of_another_machine_is_not_overwritten)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "replaced-id-kept-as-a-host-id",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "keeps the replaced declaration as live lines, so the old machine stays admitted",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_the_old_form_is_replaced_only_on_purpose",
+        "Declaration.test_write_rules"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_old_form_is_replaced_only_on_purpose (test_declare_measurement_machine.Declaration.test_the_old_form_is_replaced_only_on_purpose)",
+        "FAIL: test_write_rules (test_declare_measurement_machine.Declaration.test_write_rules)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "linux-cores-counted-as-threads",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "reports logical processors as physical cores",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_proc_cpuinfo_counts_distinct_cores_not_threads",
+        "Parsers.test_proc_cpuinfo_without_topology_gives_no_core_count"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_proc_cpuinfo_counts_distinct_cores_not_threads (test_declare_measurement_machine.Parsers.test_proc_cpuinfo_counts_distinct_cores_not_threads)",
+        "FAIL: test_proc_cpuinfo_without_topology_gives_no_core_count (test_declare_measurement_machine.Parsers.test_proc_cpuinfo_without_topology_gives_no_core_count)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "meminfo-kibibytes-read-as-bytes",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "reads MemTotal, which is in kibibytes, as bytes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_meminfo_is_in_kibibytes"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_meminfo_is_in_kibibytes (test_declare_measurement_machine.Parsers.test_meminfo_is_in_kibibytes)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "cim-type-line-read-as-the-header",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "takes the #TYPE line of Windows PowerShell 5.1 output as the CSV header",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Parsers.test_cim_csv_skips_the_type_line"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_cim_csv_skips_the_type_line (test_declare_measurement_machine.Parsers.test_cim_csv_skips_the_type_line)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "host-id-from-the-host-name",
+      "file": "tools/run_and_record.py",
+      "what": "hashes the host name again, which macOS changes with the network",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "HostId.test_the_host_id_does_not_follow_the_host_name",
+        "HostId.test_the_host_id_follows_the_identifier"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_host_id_does_not_follow_the_host_name (test_declare_measurement_machine.HostId.test_the_host_id_does_not_follow_the_host_name)",
+        "FAIL: test_the_host_id_follows_the_identifier (test_declare_measurement_machine.HostId.test_the_host_id_follows_the_identifier)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "unreadable-identifier-falls-back-to-the-host-name",
+      "file": "tools/run_and_record.py",
+      "what": "silently uses the host name when the machine identifier cannot be read",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "HostId.test_an_unreadable_identifier_gives_no_host_id",
+        "WithTheRecorder.test_an_unreadable_identifier_admits_nothing_and_declares_nothing"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_unreadable_identifier_gives_no_host_id (test_declare_measurement_machine.HostId.test_an_unreadable_identifier_gives_no_host_id)",
+        "FAIL: test_an_unreadable_identifier_admits_nothing_and_declares_nothing (test_declare_measurement_machine.WithTheRecorder.test_an_unreadable_identifier_admits_nothing_and_declares_nothing)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "old-form-id-admitted",
+      "file": "tools/run_and_record.py",
+      "what": "admits a declaration holding only a host id of the old form",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WithTheRecorder.test_the_old_form_is_refused_with_its_remedy"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_old_form_is_refused_with_its_remedy (test_declare_measurement_machine.WithTheRecorder.test_the_old_form_is_refused_with_its_remedy)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "java-vendor-not-locked",
+      "file": "tools/run_and_record.py",
+      "what": "compares the Java runtime version but not the vendor",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WithTheRecorder.test_the_java_runtime_is_locked_exactly"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_java_runtime_is_locked_exactly (test_declare_measurement_machine.WithTheRecorder.test_the_java_runtime_is_locked_exactly)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "java-version-not-locked",
+      "file": "tools/run_and_record.py",
+      "what": "compares the Java vendor but not the runtime version",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "WithTheRecorder.test_the_java_runtime_is_locked_exactly"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_java_runtime_is_locked_exactly (test_declare_measurement_machine.WithTheRecorder.test_the_java_runtime_is_locked_exactly)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "unreadable-line-skipped",
+      "file": "tools/run_and_record.py",
+      "what": "skips a declaration line it does not understand instead of refusing",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_unreadable_lines_are_not_overwritten_quietly",
+        "ReadDeclaration.test_an_unknown_line_and_a_second_java_value_are_listed",
+        "WithTheRecorder.test_unreadable_lines_and_an_empty_declaration_admit_nothing"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_unreadable_lines_and_an_empty_declaration_admit_nothing (test_declare_measurement_machine.WithTheRecorder.test_unreadable_lines_and_an_empty_declaration_admit_nothing)",
+        "FAIL: test_unreadable_lines_are_not_overwritten_quietly (test_declare_measurement_machine.Declaration.test_unreadable_lines_are_not_overwritten_quietly)",
+        "FAIL: test_an_unknown_line_and_a_second_java_value_are_listed (test_declare_measurement_machine.ReadDeclaration.test_an_unknown_line_and_a_second_java_value_are_listed)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=2, errors=1)"
+      ]
+    },
+    {
+      "name": "second-java-value-overrides-the-first",
+      "file": "tools/run_and_record.py",
+      "what": "lets a second java.vendor or java.runtime.version line replace the first",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "ReadDeclaration.test_an_unknown_line_and_a_second_java_value_are_listed"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_unknown_line_and_a_second_java_value_are_listed (test_declare_measurement_machine.ReadDeclaration.test_an_unknown_line_and_a_second_java_value_are_listed)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "java-lock-not-written",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "writes the declaration without the locked Java runtime version",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_a_changed_java_runtime_does_not_move_the_lock",
+        "Declaration.test_the_host_id_and_the_java_lock_as_keys_every_fact_as_a_comment",
+        "WithTheRecorder.test_written_declaration_admits_this_machine_under_results"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_changed_java_runtime_does_not_move_the_lock (test_declare_measurement_machine.Declaration.test_a_changed_java_runtime_does_not_move_the_lock)",
+        "FAIL: test_the_host_id_and_the_java_lock_as_keys_every_fact_as_a_comment (test_declare_measurement_machine.Declaration.test_the_host_id_and_the_java_lock_as_keys_every_fact_as_a_comment)",
+        "FAIL: test_written_declaration_admits_this_machine_under_results (test_declare_measurement_machine.WithTheRecorder.test_written_declaration_admits_this_machine_under_results)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=3)"
+      ]
+    },
+    {
+      "name": "changed-java-runtime-refreshed",
+      "file": "tools/declare_measurement_machine.py",
+      "what": "refreshes the declaration of this machine with another Java runtime, moving the lock",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Declaration.test_a_changed_java_runtime_does_not_move_the_lock"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_changed_java_runtime_does_not_move_the_lock (test_declare_measurement_machine.Declaration.test_a_changed_java_runtime_does_not_move_the_lock)",
+        "Ran 30 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

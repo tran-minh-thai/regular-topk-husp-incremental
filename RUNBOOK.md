@@ -20,13 +20,25 @@ python3 tools/declare_measurement_machine.py --write
 git add results/MEASUREMENT_MACHINE.txt && git commit -m "Declare the measurement machine" && git push
 ```
 
-`results/MEASUREMENT_MACHINE.txt` then holds the machine's host id (one line) and, as comment lines, its CPU,
-physical cores and logical processors, memory, operating system, architecture, GPU, and the Python, Java (exact
-runtime version and vendor) and Maven versions. The tool refuses to overwrite a declaration of another machine.
-The recorder **refuses** to write anything into `results/` on a machine with
-another id, and says which case it is: no file, an empty file, or another machine. The host name is written
-nowhere, only its hash. The recorder writes the CPU model, the RAM, the operating system and the Java version
-into the `run_meta.json` of every run.
+`results/MEASUREMENT_MACHINE.txt` then holds three `key: value` lines and, as comment lines, the machine's CPU,
+physical cores and logical processors, memory, operating system, architecture, GPU, and the Python, Java and Maven
+versions:
+
+- `host_id`: `hw-` and a hash of the hardware identifier (IOPlatformUUID on macOS, MachineGuid on Windows, the
+  machine id on Linux). It is not the host name: macOS takes the host name from the network, and the measurement
+  machine recorded two host ids fifteen minutes apart when the id was a hash of it.
+- `java.runtime.version` and `java.vendor`: the Java runtime the measurements use, **locked**. A timing record
+  under `results/` is accepted only from that exact runtime, so every timing of the paper comes from one runtime,
+  and a rerun asked for in review can be placed next to them. Install the JDK before declaring.
+
+The recorder **refuses** to write anything into `results/` on another machine or with another Java runtime, and
+says which case it is: no file, an unreadable line, no host id, a host id of the old form (a bare hash of the host
+name; redeclare with `--write --replace`), another machine, no Java lock, or another Java runtime. The tool refuses
+to overwrite a declaration of another machine, one of the old form, or this machine's declaration when its Java
+runtime has changed, unless `--replace` is given; the replaced declaration is kept as comments. After writing, it
+reads the file back through the recorder and exits non-zero if the recorder would not admit the machine. The
+identifier is written nowhere, only its hash. The recorder writes the CPU model, the RAM, the operating system, the
+host id and its source, and the exact Java runtime version and vendor into the `run_meta.json` of every run.
 
 Time and memory numbers DEPEND ON THE MACHINE; COUNTER quantities (top-k, nodes, sequence visits, matching
 rounds) do not. Every run writes TWO records under the same run id: the counters into `results-invariant/`,

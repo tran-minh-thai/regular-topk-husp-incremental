@@ -5,20 +5,27 @@ Run it once, on the machine chosen to measure: running it there is the choice. I
 results/MEASUREMENT_MACHINE.txt, which holds
 
 * the host id that tools/run_and_record.py checks before it accepts anything under results/
-  (a short hash of the host name; the name itself is written nowhere in this repository);
+  (a short hash of the hardware identifier; the identifier itself is written nowhere in this
+  repository). It used to be a hash of the host name, which macOS takes from the network: the same
+  machine recorded two host ids fifteen minutes apart;
+* the Java runtime the recorder locks: the exact java.runtime.version and java.vendor of the java on
+  the PATH. A timing under results/ is accepted only from that runtime, so every timing of one paper
+  comes from one runtime and a rerun asked for in review sits next to them;
 * comment lines describing the machine: CPU model, physical cores and logical processors, memory,
-  operating system and version, architecture, GPU, and the Python, Java (exact runtime version and
-  vendor) and Maven versions. They are the source of the platform description of every report;
-  nobody types them by hand.
+  operating system and version, architecture, GPU, and the Python, Java and Maven versions. They are
+  the source of the platform description of every report; nobody types them by hand.
 
 Python standard library only. Each operating system is read with its own tools: sysctl, sw_vers and
 system_profiler on macOS; PowerShell (Get-CimInstance, which Windows PowerShell 5.1 has) on Windows;
 /proc, /etc/os-release and lspci on Linux. A value that cannot be read is written as "unavailable",
 never guessed.
 
-Refusal: a declaration naming another host id is not overwritten, because the measurement machine of a
-project is the one that ran its first measurement. --replace overrides it, for a machine replaced on
-purpose; the old declaration is then kept in the new file as comment lines.
+Refusals: a declaration naming another host id, or a host id of the old form, is not overwritten,
+because the measurement machine of a project is the one that ran its first measurement; nor is the
+declaration of this machine when its Java runtime has changed, because that would move the lock. Nothing
+is written when the machine identifier or the Java runtime cannot be read. --replace overrides the first
+three, for a change made on purpose; the old declaration is then kept in the new file as comment lines.
+After writing, the declaration is read back through the recorder, which must admit this machine.
 
 Usage, from the repository root:
     python3 tools/declare_measurement_machine.py              # print the declaration, write nothing
@@ -127,15 +134,6 @@ def parse_lspci_gpus(text):
             if re.search(r"VGA compatible controller|3D controller|Display controller", line)]
 
 
-def parse_java_properties(text):
-    """java.runtime.version and java.vendor from `java -XshowSettings:properties -version`."""
-    out = {}
-    for key in ("java.runtime.version", "java.vendor"):
-        match = re.search(r"^\s*" + re.escape(key) + r"\s*=\s*(.+?)\s*$", text or "", re.M)
-        out[key] = match.group(1) if match else None
-    return out
-
-
 def first_nonempty_line(text):
     for line in (text or "").splitlines():
         if line.strip():
@@ -214,7 +212,7 @@ def describe_machine():
     probe = {"Darwin": describe_darwin, "Windows": describe_windows, "Linux": describe_linux}.get(system)
     facts = probe() if probe else {}
     java = shutil.which("java")
-    java_props = parse_java_properties(run_both([java, "-XshowSettings:properties", "-version"])) if java else {}
+    java_props = run_and_record.java_runtime()
     mvn = shutil.which("mvn") or shutil.which("mvn.cmd")
     facts.update({
         "system": system,
@@ -244,8 +242,12 @@ def value(x):
 def render(host, facts, now, previous_lines=()):
     memory = facts.get("memory_bytes")
     lines = [
-        host,
-        f"# declared {now} by tools/declare_measurement_machine.py",
+        "# Measurement machine of this repository: tools/run_and_record.py admits a record under results/ only",
+        "# on this host id and with this Java runtime. Written by tools/declare_measurement_machine.py.",
+        f"host_id: {value(host)}",
+        f"java.runtime.version: {value(facts.get('java_runtime_version'))}",
+        f"java.vendor: {value(facts.get('java_vendor'))}",
+        f"# declared {now}",
         f"# cpu: {value(facts.get('cpu'))} | physical cores: {value(facts.get('physical_cores'))}"
         f" | logical processors: {value(facts.get('logical_processors'))}",
         f"# memory: {gib(memory) if memory else UNAVAILABLE}",
@@ -253,8 +255,7 @@ def render(host, facts, now, previous_lines=()):
         f" | architecture: {value(facts.get('architecture'))}",
         f"# gpu: {value(facts.get('gpus'))}",
         f"# python: {value(facts.get('python'))} | maven: {value(facts.get('maven'))}",
-        f"# java: {value(facts.get('java'))} | java.runtime.version: {value(facts.get('java_runtime_version'))}"
-        f" | java.vendor: {value(facts.get('java_vendor'))}",
+        f"# java: {value(facts.get('java'))}",
     ]
     if previous_lines:
         lines.append("# replaced declaration, kept as it was:")
@@ -262,22 +263,34 @@ def render(host, facts, now, previous_lines=()):
     return "\n".join(lines) + "\n"
 
 
-def declared_ids(text):
-    """The host ids a declaration names: its non-empty lines that are not comments (as run_and_record reads it)."""
-    return [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
-
-
-def plan_write(existing_text, host, replace):
-    """(may write, previous lines to keep, reason). existing_text is None when there is no declaration yet."""
+def plan_write(existing_text, host, runtime, replace):
+    """(may write, previous lines to keep, reason). existing_text is None when there is no declaration yet;
+    runtime is (java.runtime.version, java.vendor) of this machine."""
     if existing_text is None:
         return True, (), "no declaration yet"
-    ids = declared_ids(existing_text)
-    if not ids:
+    declared = run_and_record.read_declaration(existing_text)
+    ids = declared["host_ids"] + declared["legacy_ids"]
+    locked = tuple(declared[key] for key in run_and_record.JAVA_LOCK_KEYS)
+    if not ids and not declared["unreadable"]:
         return True, (), "the declaration names no host id yet"
-    if ids == [host]:
-        return True, (), "same machine: the description is refreshed"
+    if ids == [host] and not declared["legacy_ids"] and not declared["unreadable"]:
+        if locked == tuple(runtime) or None in locked:
+            return True, (), "same machine and Java runtime: the description is refreshed"
+        if not replace:
+            return False, (), (f"{DECLARATION.as_posix()} locks the Java runtime {locked[0]} ({locked[1]}) and this "
+                               f"machine now runs {runtime[0]} ({runtime[1]}): timings recorded under the locked one "
+                               f"would sit next to timings under this one. Put the locked runtime first on the PATH, "
+                               f"or pass --replace if no timing was recorded under it")
     if replace:
         return True, tuple(existing_text.splitlines()), f"--replace: the declaration of {ids} is replaced and kept as comments"
+    if declared["unreadable"]:
+        return False, (), (f"{DECLARATION.as_posix()} has lines that are not understood: {declared['unreadable']}; "
+                           f"pass --replace to replace it")
+    if declared["legacy_ids"] and not declared["host_ids"]:
+        return False, (), (f"{DECLARATION.as_posix()} declares {declared['legacy_ids']}, a host id of the old form: a "
+                           f"hash of the host name, which macOS takes from the network, so it changes. This "
+                           f"machine's host id is {host}. If this is the declared measurement machine, pass "
+                           f"--replace; the old declaration is kept as comments")
     return False, (), (f"{DECLARATION.as_posix()} declares {ids}, and this machine's host id is {host}: the "
                        f"measurement machine is the one that ran the first measurement. Run this on that machine, "
                        f"or pass --replace if the machine was replaced on purpose")
@@ -291,15 +304,24 @@ def main(argv=None):
     args = parser.parse_args(argv)
     root = pathlib.Path(args.root)
     target = root / DECLARATION
-    host = run_and_record.host_id()
+    host, detail = run_and_record.host_identity()
     now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    facts = describe_machine()
+    runtime = (facts.get("java_runtime_version"), facts.get("java_vendor"))
     existing = target.read_text(encoding="utf-8") if target.is_file() else None
-    ok, previous, reason = plan_write(existing, host, args.replace)
-    text = render(host, describe_machine(), now, previous)
+    ok, previous, reason = plan_write(existing, host, runtime, args.replace)
+    text = render(host, facts, now, previous)
     print(text, end="")
     if not args.write:
         print("(printed only; pass --write to write the declaration)")
         return 0
+    if host is None:
+        print(f"refusing: this machine's identifier could not be read ({detail})", file=sys.stderr)
+        return 1
+    if None in runtime:
+        print("refusing: the Java runtime could not be read (java -XshowSettings:properties -version); install "
+              "the JDK the measurements will use and put it first on the PATH", file=sys.stderr)
+        return 1
     if not ok:
         print("refusing: " + reason, file=sys.stderr)
         return 1
@@ -307,6 +329,11 @@ def main(argv=None):
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print(f"written {DECLARATION.as_posix()} ({reason})")
+    refusal = run_and_record.measurement_tree_refusal(root / "results" / "check", root, ["java"])
+    if refusal:
+        print(f"the recorder does NOT admit this machine: {refusal}", file=sys.stderr)
+        return 1
+    print(f"checked: the recorder admits host id {host} with Java {runtime[0]} ({runtime[1]}) under results/")
     return 0
 
 

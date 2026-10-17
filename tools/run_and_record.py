@@ -39,9 +39,12 @@ the same run id: the machine-independent one under --into, and, with
 --timing-into, a paired machine-dependent one. The command learns both
 directories from the environment (RUN_RECORD_DIR, RUN_TIMING_DIR, RUN_ID),
 which exist before it starts. A paired record under results/ is accepted only
-on the declared measurement machine: results/MEASUREMENT_MACHINE.txt must hold
-the host id this tool records (a short hash of the host name, so the name
-itself is never published).
+on the declared measurement machine and with the Java runtime it locks:
+results/MEASUREMENT_MACHINE.txt must hold the host id this tool records (a
+short hash of a hardware identifier, so the identifier itself is never
+published) and the exact java.runtime.version and java.vendor of the java the
+command runs. Every timing of one paper then comes from one machine and one
+Java runtime, and a rerun asked for in review can be placed next to them.
 
 Usage:
     python3 tools/run_and_record.py --into results-invariant/some-question -- mvn -o test
@@ -57,7 +60,7 @@ import os
 import pathlib
 import platform
 import re
-import socket
+import shutil
 import subprocess
 import tempfile
 import sys
@@ -65,6 +68,9 @@ import sys
 MACHINE_INDEPENDENT_TREES = {"results-invariant", "results-probe"}
 MEASUREMENT_TREE = "results"
 MEASUREMENT_MACHINE_FILE = "MEASUREMENT_MACHINE.txt"
+HOST_ID_PREFIX = "hw-"
+LEGACY_HOST_ID = re.compile(r"[0-9a-f]{12}")
+JAVA_LOCK_KEYS = ("java.runtime.version", "java.vendor")
 TIMING_LINE = re.compile(r"Time elapsed|Total time|Finished at|elapsed|^Ran \d+ tests? in ", re.IGNORECASE)
 REDACTED = "[timing redacted: machine-dependent, not kept in this tree]"
 ROOT_PLACEHOLDER = "<repository root>"
@@ -169,9 +175,117 @@ def classes_digest(root):
     return digest.hexdigest()
 
 
+def parse_ioreg_platform_uuid(text):
+    """IOPlatformUUID from `ioreg -rd1 -c IOPlatformExpertDevice`, or None."""
+    match = re.search(r'"IOPlatformUUID"\s*=\s*"([^"]+)"', text or "")
+    return match.group(1) if match else None
+
+
+def machine_identifier():
+    """(source, identifier): an identifier of this machine that does not change with the network, or
+    (None, why it could not be read).
+
+    The host name is not one. When no HostName is configured, macOS takes the host name from the network
+    (DHCP or reverse DNS), and the measurement machine recorded two host ids fifteen minutes apart. The
+    hardware UUID on macOS, MachineGuid on Windows and the machine id on Linux stay the same until the
+    hardware or the operating system installation changes. The Windows branch has not been run on Windows.
+    """
+    system = platform.system()
+    if system == "Darwin":
+        try:
+            output = subprocess.run(["ioreg", "-rd1", "-c", "IOPlatformExpertDevice"], capture_output=True,
+                                    text=True, timeout=60).stdout
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return None, f"ioreg could not run ({error})"
+        uuid = parse_ioreg_platform_uuid(output)
+        return ("IOPlatformUUID", uuid) if uuid else (None, "ioreg printed no IOPlatformUUID")
+    if system == "Windows":
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography", 0,
+                                winreg.KEY_READ | winreg.KEY_WOW64_64KEY) as key:
+                guid = str(winreg.QueryValueEx(key, "MachineGuid")[0])
+        except (ImportError, OSError) as error:
+            return None, f"the registry value MachineGuid could not be read ({error})"
+        return ("MachineGuid", guid) if guid.strip() else (None, "the registry value MachineGuid is empty")
+    if system == "Linux":
+        for path in ("/etc/machine-id", "/var/lib/dbus/machine-id"):
+            try:
+                text = pathlib.Path(path).read_text(encoding="utf-8").strip()
+            except OSError:
+                continue
+            if text:
+                return "machine-id", text
+        return None, "neither /etc/machine-id nor /var/lib/dbus/machine-id holds an identifier"
+    return None, f"no machine identifier is read on {system or 'this system'}"
+
+
+def host_identity():
+    """(host id, source of the identifier), or (None, why the identifier could not be read).
+
+    The host id is HOST_ID_PREFIX and a short hash of the identifier: it tells machines apart without
+    publishing the identifier. The prefix tells it from the old form, a bare hash of the host name.
+    """
+    source, identifier = machine_identifier()
+    if source is None:
+        return None, identifier
+    return HOST_ID_PREFIX + hashlib.sha256(identifier.strip().lower().encode()).hexdigest()[:12], source
+
+
 def host_id():
-    """A short hash of the host name: tells machines apart without publishing the name."""
-    return hashlib.sha256(socket.gethostname().encode()).hexdigest()[:12]
+    return host_identity()[0]
+
+
+def parse_java_properties(text):
+    """java.runtime.version and java.vendor from `java -XshowSettings:properties -version`."""
+    out = {}
+    for key in JAVA_LOCK_KEYS:
+        match = re.search(r"^\s*" + re.escape(key) + r"\s*=\s*(.+?)\s*$", text or "", re.M)
+        out[key] = match.group(1) if match else None
+    return out
+
+
+def java_runtime(command=()):
+    """java.runtime.version and java.vendor of the java a command runs: its first word when that is java,
+    otherwise the java on the PATH. None for a value that cannot be read."""
+    first = command[0] if command else ""
+    name = re.split(r"[\\/]", first)[-1].lower()
+    executable = shutil.which(first if name in ("java", "java.exe") else "java")
+    if executable is None:
+        return {key: None for key in JAVA_LOCK_KEYS}
+    try:
+        result = subprocess.run([executable, "-XshowSettings:properties", "-version"], capture_output=True,
+                                text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return {key: None for key in JAVA_LOCK_KEYS}
+    return parse_java_properties((result.stdout or "") + (result.stderr or ""))
+
+
+def read_declaration(text):
+    """What a measurement machine declaration states.
+
+    Lines are 'key: value', for host_id, java.runtime.version and java.vendor; '#' starts a comment. A bare
+    line of twelve hexadecimal digits is a host id of the old form (a hash of the host name), kept apart so a
+    refusal can say so. Any other line, and a second value of a Java key, is listed as unreadable rather
+    than skipped.
+    """
+    out = {"host_ids": [], "legacy_ids": [], "unreadable": []}
+    out.update({key: None for key in JAVA_LOCK_KEYS})
+    for number, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, separator, value = line.partition(":")
+        key, value = key.strip(), value.strip()
+        if separator and key == "host_id" and value:
+            out["host_ids"].append(value)
+        elif separator and key in JAVA_LOCK_KEYS and value and out[key] is None:
+            out[key] = value
+        elif not separator and LEGACY_HOST_ID.fullmatch(line):
+            out["legacy_ids"].append(line)
+        else:
+            out["unreadable"].append(f"line {number}: {line}")
+    return out
 
 
 def machine_description():
@@ -191,8 +305,9 @@ def machine_description():
     return {"cpu": cpu.strip(), "memory": memory.strip(), "logical_cpus": os.cpu_count()}
 
 
-def measurement_tree_refusal(timing_parent, root):
-    """Why a paired record may not go under results/ on this machine, or None when it may."""
+def measurement_tree_refusal(timing_parent, root, command=()):
+    """Why a paired record may not go under results/ on this machine with this command's Java runtime, or
+    None when it may."""
     try:
         relative = timing_parent.resolve().relative_to(root.resolve())
     except ValueError:
@@ -200,17 +315,37 @@ def measurement_tree_refusal(timing_parent, root):
     if not relative.parts or relative.parts[0] != MEASUREMENT_TREE:
         return None
     declared = root / MEASUREMENT_TREE / MEASUREMENT_MACHINE_FILE
+    name = declared.relative_to(root).as_posix()
+    here, detail = host_identity()
+    if here is None:
+        return f"this machine's identifier could not be read ({detail}), so it cannot be matched with {name}"
     if not declared.is_file():
-        return (f"{declared.relative_to(root).as_posix()} does not exist; declare the measurement machine by writing "
-                f"its host id there (this machine's is {host_id()})")
-    ids = [line.strip() for line in declared.read_text(encoding="utf-8").splitlines()
-           if line.strip() and not line.lstrip().startswith("#")]
-    if not ids:
-        return (f"{declared.relative_to(root).as_posix()} exists but declares no host id "
-                f"(this machine's is {host_id()})")
-    if host_id() not in ids:
-        return (f"this machine (host id {host_id()}) is not the declared measurement machine; "
-                f"{declared.relative_to(root).as_posix()} declares {ids}")
+        return (f"{name} does not exist; declare the measurement machine with "
+                f"python3 tools/declare_measurement_machine.py --write (this machine's host id is {here})")
+    declaration = read_declaration(declared.read_text(encoding="utf-8"))
+    if declaration["unreadable"]:
+        return f"{name} has lines that are not understood: {declaration['unreadable']}"
+    if not declaration["host_ids"] and not declaration["legacy_ids"]:
+        return f"{name} exists but declares no host id (this machine's is {here})"
+    if here not in declaration["host_ids"]:
+        if declaration["legacy_ids"] and not declaration["host_ids"]:
+            return (f"{name} declares {declaration['legacy_ids']}, a host id of the old form: a hash of the host "
+                    f"name, which macOS takes from the network, so it changes. This machine's host id is {here}. "
+                    f"On the measurement machine run: python3 tools/declare_measurement_machine.py --write --replace")
+        return (f"this machine (host id {here}) is not the declared measurement machine; {name} declares "
+                f"{declaration['host_ids'] + declaration['legacy_ids']}")
+    locked = tuple(declaration[key] for key in JAVA_LOCK_KEYS)
+    if None in locked:
+        return (f"{name} locks no Java runtime (no java.runtime.version or java.vendor line); declare the machine "
+                f"again on it with python3 tools/declare_measurement_machine.py --write")
+    runtime = java_runtime(command)
+    current = tuple(runtime[key] for key in JAVA_LOCK_KEYS)
+    if None in current:
+        return (f"the Java runtime of this run could not be read (java -XshowSettings:properties -version), so it "
+                f"cannot be matched with the one {name} locks")
+    if current != locked:
+        return (f"this run's Java runtime is {current[0]} ({current[1]}) and {name} locks {locked[0]} ({locked[1]}): "
+                f"every timing of one paper comes from one Java runtime. Put the locked runtime first on the PATH")
     return None
 
 
@@ -249,7 +384,11 @@ def relative_to_root(path, root):
 
 def main():
     if sys.argv[1:] == ["--print-host-id"]:
-        print(host_id())
+        here, detail = host_identity()
+        if here is None:
+            print(f"unavailable: {detail}", file=sys.stderr)
+            return 1
+        print(here)
         return 0
     parser = argparse.ArgumentParser()
     parser.add_argument("--into", required=True, help="directory the run record is written under")
@@ -278,7 +417,7 @@ def main():
             print(f"refusing to run: --timing-into {args.timing_into} lies in a machine-independent tree, "
                   f"where no timing may be kept", file=sys.stderr)
             return 2
-        refusal = measurement_tree_refusal(timing_parent, root)
+        refusal = measurement_tree_refusal(timing_parent, root, command)
         if refusal:
             print(f"refusing to run: {refusal}", file=sys.stderr)
             return 2
@@ -294,6 +433,8 @@ def main():
               f"First: {stale[:3]}", file=sys.stderr)
         return 2
     compiled_digest = classes_digest(root) if any("target/classes" in a for a in command) else None
+    here, host_source = host_identity()
+    runtime = java_runtime(command)
     tree_before = tree_state(root)
     commit = first_line(["git", "rev-parse", "HEAD"], cwd=root)
     started = datetime.datetime.now()
@@ -348,12 +489,15 @@ def main():
         "git_commit": commit,
         "git_tree": tree_before,
         "compiled_classes_sha256": compiled_digest,
-        "host_id": host_id(),
+        "host_id": here,
+        "host_id_source": host_source,
         "machine_description": machine_description(),
         "platform": platform.platform(),
         "machine": platform.machine(),
         "python": platform.python_version(),
         "java": first_line(["java", "-version"]),
+        "java_runtime_version": runtime["java.runtime.version"],
+        "java_vendor": runtime["java.vendor"],
         "maven": first_line(["mvn", "-v"]),
     }
     if tree_after != tree_before:

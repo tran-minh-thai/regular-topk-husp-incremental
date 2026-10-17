@@ -490,14 +490,11 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "the stateless re-mining arm still builds the tree no later round reads",
     },
-    {
-        "name": "stateless-remine-keeps-the-records",
-        "file": MINER,
-        "find": "        if (keepsState && bound > 0",
-        "replace": "        if (bound > 0",
-        "expected_matches": 1,
-        "what": "the stateless re-mining arm still writes the records no later round reads",
-    },
+    # Not listed: dropping the keepsState test from record(). Measured (run 20261017T200313): not caught. record()
+    # writes only under a node of the round's tree or under the root, the stateless arm keeps no tree, and no record
+    # under the root arose in the 2 880 rounds of the re-mining test over every configuration it draws; the test
+    # requires 0 records and held. The keepsState test stays as a guard for a configuration that would record
+    # under the root; on the configurations tested the injection is equivalent.
     {
         "name": "the-method-takes-the-floor-of-t-huds",
         "file": MINER,

@@ -71,8 +71,8 @@ INJECTIONS = [
     {
         "name": "arm-defined-with-the-wrong-options",
         "file": ARMS,
-        "find": "            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true),",
-        "replace": "            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true),",
+        "find": "            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
+        "replace": "            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),",
         "expected_matches": 1,
         "what": "defines the arm without record reset with every option on, so its rows are those of T3",
     },

@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/new-K50, --dataset, LEVIATHAN, --k, 10, --rho, 200, --arm, T1, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200]
+cell: LEVIATHAN__new-K50__k10__rho200__T1.csv increments=50 roundsRun=51 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

@@ -1,0 +1,11 @@
+database=ONLINE_RETAIL_II_ALL sequences=4383 k=10 maxReg=80 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=70 projected=6742 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=1009705 cutBound=58 cutEucs=0 cutSwu=0 cutNode=0 tree=69
+  top-k: [[11821]=228144, [3329]=160368, [5230, 35555]=153753, [36555]=139292, [5230]=127041, [31471]=87120, [23940]=77700, [17831]=74777, [6281]=62527, [13278]=57534]
+pair regularity: status=done expanded=70 projected=154 cutPairRegularity=6646 cutParentOccurrence=0 cutRegularity=1003117 cutBound=0 cutEucs=0 cutSwu=0 cutNode=0 tree=69
+  top-k: [[11821]=228144, [3329]=160368, [5230, 35555]=153753, [36555]=139292, [5230]=127041, [31471]=87120, [23940]=77700, [17831]=74777, [6281]=62527, [13278]=57534]
+parent occurrences: status=done expanded=70 projected=152 cutPairRegularity=0 cutParentOccurrence=6590 cutRegularity=1003115 cutBound=58 cutEucs=0 cutSwu=0 cutNode=0 tree=69
+  top-k: [[11821]=228144, [3329]=160368, [5230, 35555]=153753, [36555]=139292, [5230]=127041, [31471]=87120, [23940]=77700, [17831]=74777, [6281]=62527, [13278]=57534]
+both: status=done expanded=70 projected=152 cutPairRegularity=6646 cutParentOccurrence=2 cutRegularity=1003115 cutBound=0 cutEucs=0 cutSwu=0 cutNode=0 tree=69
+  top-k: [[11821]=228144, [3329]=160368, [5230, 35555]=153753, [36555]=139292, [5230]=127041, [31471]=87120, [23940]=77700, [17831]=74777, [6281]=62527, [13278]=57534]
+projections saved against no filter: pair 6588 (0.9772), parent occurrences 6590 (0.9775), both 6590 (0.9775)
+wrote ONLINE_RETAIL_II_ALL__full__k10__rho80__regularity-filters.csv (4 rows)

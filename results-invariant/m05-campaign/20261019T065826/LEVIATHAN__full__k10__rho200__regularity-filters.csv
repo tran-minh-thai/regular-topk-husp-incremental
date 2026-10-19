@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+LEVIATHAN,10,200,baseline,0,no_filter,done,6480,11960,0,0,9039749,550815,6530,first
+LEVIATHAN,10,200,baseline,0,pair_regularity,done,6480,11035,290242,0,9038824,261498,6530,yes
+LEVIATHAN,10,200,baseline,0,parent_occurrences,done,6480,9941,0,2019,9037730,550815,6530,yes
+LEVIATHAN,10,200,baseline,0,both,done,6480,9941,290242,1094,9037730,261498,6530,yes

@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+C8T1S5I8N5K,10,3000,baseline,0,no_filter,done,25067,25629,0,0,4138889,74561,25538,first
+C8T1S5I8N5K,10,3000,baseline,0,pair_regularity,done,25067,25538,70684,0,4138798,3968,25538,yes
+C8T1S5I8N5K,10,3000,baseline,0,parent_occurrences,done,25067,25538,0,91,4138798,74561,25538,yes
+C8T1S5I8N5K,10,3000,baseline,0,both,done,25067,25538,70684,0,4138798,3968,25538,yes

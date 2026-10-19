@@ -1,0 +1,11 @@
+database=KOSARAK10K sequences=10000 k=10 maxReg=200 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=74 projected=269 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=173139 cutBound=129 cutEucs=0 cutSwu=0 cutNode=0 tree=73
+  top-k: [[64]=249704, [6][64]=218008, [11][6][64]=171584, [11][64]=170179, [1]=119025, [6]=111293, [1][6]=100806, [6][3]=85763, [11][6]=68489, [11][1][6]=67965]
+pair regularity: status=done expanded=74 projected=80 cutPairRegularity=317 cutParentOccurrence=0 cutRegularity=172950 cutBound=1 cutEucs=0 cutSwu=0 cutNode=0 tree=73
+  top-k: [[64]=249704, [6][64]=218008, [11][6][64]=171584, [11][64]=170179, [1]=119025, [6]=111293, [1][6]=100806, [6][3]=85763, [11][6]=68489, [11][1][6]=67965]
+parent occurrences: status=done expanded=74 projected=73 cutPairRegularity=0 cutParentOccurrence=196 cutRegularity=172943 cutBound=129 cutEucs=0 cutSwu=0 cutNode=0 tree=73
+  top-k: [[64]=249704, [6][64]=218008, [11][6][64]=171584, [11][64]=170179, [1]=119025, [6]=111293, [1][6]=100806, [6][3]=85763, [11][6]=68489, [11][1][6]=67965]
+both: status=done expanded=74 projected=73 cutPairRegularity=317 cutParentOccurrence=7 cutRegularity=172943 cutBound=1 cutEucs=0 cutSwu=0 cutNode=0 tree=73
+  top-k: [[64]=249704, [6][64]=218008, [11][6][64]=171584, [11][64]=170179, [1]=119025, [6]=111293, [1][6]=100806, [6][3]=85763, [11][6]=68489, [11][1][6]=67965]
+projections saved against no filter: pair 189 (0.7026), parent occurrences 196 (0.7286), both 196 (0.7286)
+wrote KOSARAK10K__full__k10__rho200__regularity-filters.csv (4 rows)

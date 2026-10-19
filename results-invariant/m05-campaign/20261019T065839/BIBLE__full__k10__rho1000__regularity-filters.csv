@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+BIBLE,10,1000,baseline,0,no_filter,done,958,3135,0,0,3037966,137693,1149,first
+BIBLE,10,1000,baseline,0,pair_regularity,done,958,1845,81908,0,3036676,57075,1149,yes
+BIBLE,10,1000,baseline,0,parent_occurrences,done,958,1705,0,1430,3036536,137693,1149,yes
+BIBLE,10,1000,baseline,0,both,done,958,1705,81908,140,3036536,57075,1149,yes

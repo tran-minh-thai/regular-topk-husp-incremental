@@ -1,0 +1,11 @@
+database=FIFA sequences=20450 k=10 maxReg=30 limitSeconds=1800 maxExpansions=0 config=baseline [EUCS=false bound=PEU regularityPruning=true]
+no filter: status=done expanded=249 projected=5475 cutPairRegularity=0 cutParentOccurrence=0 cutRegularity=346214 cutBound=4485 cutEucs=0 cutSwu=0 cutNode=0 tree=248
+  top-k: [[2][31]=3333454, [2][90]=2809922, [18][31]=2655323, [90]=2623474, [90][57]=2549369, [31]=2491320, [155][31]=2368630, [90][37]=2337235, [46][32]=2282317, [155][90]=2268881]
+pair regularity: status=done expanded=249 projected=3908 cutPairRegularity=3567 cutParentOccurrence=0 cutRegularity=344647 cutBound=2485 cutEucs=0 cutSwu=0 cutNode=0 tree=248
+  top-k: [[2][31]=3333454, [2][90]=2809922, [18][31]=2655323, [90]=2623474, [90][57]=2549369, [31]=2491320, [155][31]=2368630, [90][37]=2337235, [46][32]=2282317, [155][90]=2268881]
+parent occurrences: status=done expanded=249 projected=2849 cutPairRegularity=0 cutParentOccurrence=2626 cutRegularity=343588 cutBound=4485 cutEucs=0 cutSwu=0 cutNode=0 tree=248
+  top-k: [[2][31]=3333454, [2][90]=2809922, [18][31]=2655323, [90]=2623474, [90][57]=2549369, [31]=2491320, [155][31]=2368630, [90][37]=2337235, [46][32]=2282317, [155][90]=2268881]
+both: status=done expanded=249 projected=2849 cutPairRegularity=3567 cutParentOccurrence=1059 cutRegularity=343588 cutBound=2485 cutEucs=0 cutSwu=0 cutNode=0 tree=248
+  top-k: [[2][31]=3333454, [2][90]=2809922, [18][31]=2655323, [90]=2623474, [90][57]=2549369, [31]=2491320, [155][31]=2368630, [90][37]=2337235, [46][32]=2282317, [155][90]=2268881]
+projections saved against no filter: pair 1567 (0.2862), parent occurrences 2626 (0.4796), both 2626 (0.4796)
+wrote FIFA__full__k10__rho30__regularity-filters.csv (4 rows)

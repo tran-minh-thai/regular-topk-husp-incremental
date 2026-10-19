@@ -1,0 +1,5 @@
+dataset,k,max_reg,config,max_expansions,variant,status,expanded,projected,cut_pair_regularity,cut_parent_occurrence,cut_regularity,cut_bound,tree,top_k_agrees
+SIGN,10,20,baseline,0,no_filter,done,630,7239,0,0,103727,32229,633,first
+SIGN,10,20,baseline,0,pair_regularity,done,630,4021,22267,0,100509,13180,633,yes
+SIGN,10,20,baseline,0,parent_occurrences,done,630,2087,0,5152,98575,32229,633,yes
+SIGN,10,20,baseline,0,both,done,630,2087,22267,1934,98575,13180,633,yes

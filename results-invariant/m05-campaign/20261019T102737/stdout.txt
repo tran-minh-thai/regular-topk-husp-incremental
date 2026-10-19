@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/TAFENG_C20/new-K100, --dataset, TAFENG_C20, --k, 10, --rho, 200, --arm, T2b, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261019T065906/TAFENG_C20__new-K100__k10__rho200__T1.csv]
+cell: TAFENG_C20__new-K100__k10__rho200__T2b.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=2 repetitions=15 warmupRounds=5

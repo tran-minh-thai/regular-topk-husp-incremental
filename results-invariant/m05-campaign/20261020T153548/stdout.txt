@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/new-K100, --dataset, LEVIATHAN, --k, 10, --rho, 1000, --arm, remine, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261020T151625/LEVIATHAN__new-K100__k10__rho1000__T1.csv]
+cell: LEVIATHAN__new-K100__k10__rho1000__remine.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=3 warmupRounds=5

@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/BMS1/new-K10, --dataset, BMS1, --k, 10, --rho, 2000, --arm, T1, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200]
+cell: BMS1__new-K10__k10__rho2000__T1.csv increments=10 roundsRun=11 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=10 warmupRounds=5

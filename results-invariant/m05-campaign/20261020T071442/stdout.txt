@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/FIFA/new-K20, --dataset, FIFA, --k, 10, --rho, 30, --arm, T1, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200]
+cell: FIFA__new-K20__k10__rho30__T1.csv increments=20 roundsRun=21 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

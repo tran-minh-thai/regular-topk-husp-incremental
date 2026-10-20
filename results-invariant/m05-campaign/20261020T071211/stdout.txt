@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/FIFA/new-K10, --dataset, FIFA, --k, 10, --rho, 30, --arm, remine, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261020T071038/FIFA__new-K10__k10__rho30__T1.csv]
+cell: FIFA__new-K10__k10__rho30__remine.csv increments=10 roundsRun=11 roundsComparedWithT1=11 differing=0 trueDropsInT1=0 repetitions=10 warmupRounds=5

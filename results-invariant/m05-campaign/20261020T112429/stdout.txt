@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/SIGN/new-K100, --dataset, SIGN, --k, 10, --rho, 10, --arm, remine, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261020T112404/SIGN__new-K100__k10__rho10__T1.csv]
+cell: SIGN__new-K100__k10__rho10__remine.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=5 repetitions=10 warmupRounds=5

@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/KOSARAK10K/new-K10, --dataset, KOSARAK10K, --k, 10, --rho, 200, --arm, T3, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261020T085716/KOSARAK10K__new-K10__k10__rho200__T1.csv]
+cell: KOSARAK10K__new-K10__k10__rho200__T3.csv increments=10 roundsRun=11 roundsComparedWithT1=11 differing=0 trueDropsInT1=0 repetitions=15 warmupRounds=5

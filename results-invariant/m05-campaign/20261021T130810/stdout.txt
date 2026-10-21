@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/BMS1/new-K100, --dataset, BMS1, --k, 10, --rho, 5000, --arm, remine, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, results-invariant/m05-campaign/20261021T130513/BMS1__new-K100__k10__rho5000__T1.csv]
+cell: BMS1__new-K100__k10__rho5000__remine.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

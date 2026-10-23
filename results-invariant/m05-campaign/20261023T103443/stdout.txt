@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/TAFENG/new-K100, --dataset, TAFENG, --k, 100, --rho, 200, --arm, T1, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200]
+cell: TAFENG__new-K100__k100__rho200__T1.csv increments=100 roundsRun=101 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

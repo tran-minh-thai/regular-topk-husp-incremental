@@ -1,0 +1,3 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/TAFENG/new-K100, --dataset, TAFENG, --k, 500, --rho, 10000, --arm, T1, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200]
+DNF_MEMORY in repetition 1 at round 0
+cell: TAFENG__new-K100__k500__rho10000__T1.csv increments=100 roundsRun=1 roundsComparedWithT1=0 differing=0 trueDropsInT1=0 repetitions=3 warmupRounds=5

@@ -53,9 +53,10 @@ class SummarizeRun(unittest.TestCase):
         self.assertEqual(1, row["unchanged_visits_update_rounds"], "only finished rounds are summed")
 
     def test_mining_from_scratch_compares_nothing(self):
-        inv = invariant("T1", ["OK"] * 3, ["reference"] * 3, ["na", "yes", "no"], [0, 0, 0])
+        inv = invariant("T1", ["OK"] * 3, ["reference"] * 3, ["na", "yes", "no"], ["na", "na", "na"])
         row = sc.summarize_run(inv, timing("T1", [[("OK", 1, 1)] * 3]))
         self.assertEqual((0, 0, 1), (row["rounds_compared"], row["rounds_differing"], row["true_drop_rounds"]))
+        self.assertEqual("", row["unchanged_visits_update_rounds"], "not applicable, so empty, not 0")
 
     def test_a_repetition_missing_a_round_is_not_summed(self):
         inv = invariant("T3", ["OK"] * 3, ["yes"] * 3, ["na"] * 3, [0, 0, 0])
@@ -81,7 +82,7 @@ class Collect(unittest.TestCase):
             ok = invariant("T3", ["OK"] * 3, ["yes"] * 3, ["na"] * 3, [0, 0, 0])
             self.write(inv_tree, "r1", "a.csv", ok, "c1")
             self.write(tim_tree, "r1", "a.csv", timing("T3", [[("OK", 1, 1)] * 3]), "c1")
-            self.write(inv_tree, "r2", "b.csv", invariant("T1", ["OK"] * 3, ["reference"] * 3, ["na"] * 3, [0] * 3), "c1")
+            self.write(inv_tree, "r2", "b.csv", invariant("T1", ["OK"] * 3, ["reference"] * 3, ["na"] * 3, ["na"] * 3), "c1")
             self.write(inv_tree, "r3", "c.csv", ok, "old")
             original = sc.campaign.same_code
             sc.campaign.same_code = lambda a, b, repo=None: a == b

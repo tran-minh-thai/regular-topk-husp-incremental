@@ -50,7 +50,9 @@ def summarize_run(invariant_rows, timing_rows):
         "rounds_compared": len(compared),
         "rounds_differing": sum(r["match_t1"] == "no" for r in compared),
         "true_drop_rounds": sum(r["true_drop_t1"] == "yes" for r in invariant_rows),
-        "unchanged_visits_update_rounds": sum(int(r["ndb_visits"]) for r in finished if int(r["round"]) >= 1),
+        # "na" for mining from scratch, which has no unchanged sequences: written empty, never as 0.
+        "unchanged_visits_update_rounds": ("" if any(r["ndb_visits"] == "na" for r in finished) else
+                                           sum(int(r["ndb_visits"]) for r in finished if int(r["round"]) >= 1)),
         "tree_size_last": last["tree_size"],
         "records_last": last["records"],
     }

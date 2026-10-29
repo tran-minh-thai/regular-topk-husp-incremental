@@ -254,10 +254,16 @@ public final class FastIncrementalMiner {
      *       with the search of the first round, its counts added to those of the update. Exact by the
      *       certificate; only configurations without the look-ahead bound and without co-occurrence values
      *       are accepted, the ones the certificate is stated for.</li>
+     *   <li>PREVIOUS_THRESHOLD_REPAIRED: as PREVIOUS_THRESHOLD; a round the certificate does not certify is
+     *       repaired instead of mined again: every tracked parent whose record reaches the k-th utility u_k
+     *       has its record dropped and is re-expanded over its full projection, cutting against u_k. One pass
+     *       suffices (see {@link #repairUncertified()}). A round whose top-k holds fewer than k patterns has no
+     *       u_k and is mined again from scratch. Same configurations as PREVIOUS_THRESHOLD_CERTIFIED, and
+     *       k' = k.</li>
      * </ul>
      */
     public enum Update { DROP_AWARE, DROP_AWARE_WITH_FLOOR, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE,
-        REMINE_EVERY_ROUND, REMINE_EVERY_ROUND_STATELESS, PREVIOUS_THRESHOLD_CERTIFIED }
+        REMINE_EVERY_ROUND, REMINE_EVERY_ROUND_STATELESS, PREVIOUS_THRESHOLD_CERTIFIED, PREVIOUS_THRESHOLD_REPAIRED }
 
     /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
     static final class Node {
@@ -436,9 +442,13 @@ public final class FastIncrementalMiner {
             throw new IllegalArgumentException("the incremental update rests on regularity pruning; "
                     + "it cannot be switched off here");
         }
-        if (updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED && !certificateStated(config)) {
+        if ((updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED || updateRule == Update.PREVIOUS_THRESHOLD_REPAIRED)
+                && !certificateStated(config)) {
             throw new IllegalArgumentException("the certificate is stated for the PEU bound without co-occurrence "
                     + "values; got " + config);
+        }
+        if (updateRule == Update.PREVIOUS_THRESHOLD_REPAIRED && kPrime != k) {
+            throw new IllegalArgumentException("the repair is stated for k' = k; got k=" + k + " k'=" + kPrime);
         }
         this.k = k;
         this.kPrime = kPrime;
@@ -693,6 +703,61 @@ public final class FastIncrementalMiner {
             theta = 0;
             remineFromScratch();
         }
+        if (updateRule == Update.PREVIOUS_THRESHOLD_REPAIRED && !certifiesExactTopK()) {
+            if (topK.size() < k) {
+                stats.certificateFailed = true;
+                heap = new PriorityQueue<>(RANKING.reversed());
+                theta = 0;
+                remineFromScratch();
+            } else {
+                repairUncertified();
+            }
+        }
+    }
+
+    /**
+     * Repairs a round the certificate does not certify, the top-k holding k patterns with k-th utility u_k.
+     *
+     * <p>Every tracked node whose record reaches u_k (the root included) has its record dropped and is re-expanded
+     * over its full projection, its tracked children skipped, with the cut max(u_k, admission threshold). The
+     * re-expansion re-evaluates every untracked extension of the node exactly, so the dropped record is rebuilt
+     * from the cuts it makes; their subtrees are covered as in any expansion.
+     *
+     * <p>One pass suffices. With k' = k the queue is full and its threshold is u_k when the repair starts, and it
+     * only rises, to u'_k at the end. Every record made during the repair is a cut below the cut at that moment,
+     * which is at most u'_k; every record not dropped is below u_k <= u'_k. So after the pass every record is below
+     * u'_k, the certificate holds, and the top-k is exact. Cutting against u_k loses nothing of the exact top-k:
+     * u_k is the utility of k regular patterns, so the exact k-th utility is at least u_k, and the cut is strict.
+     * {@code stats.certifiedAfterRepair} holds the certificate read after the pass, which the theorem says is
+     * always true; the tests check it.
+     */
+    private void repairUncertified() {
+        long uk = topK.get(k - 1).u;
+        List<Node> parents = new ArrayList<>();
+        for (Map.Entry<Node, Long> e : records.entrySet()) {
+            if (e.getValue() >= uk) {
+                parents.add(e.getKey());
+            }
+        }
+        parents.sort(Comparator.comparing((Node n) -> n.isRoot() ? 0 : 1).thenComparing(n -> n.pattern));
+        floor = uk;
+        roundTree = tree;
+        roundRecords = records;
+        for (Node parent : parents) {
+            if (!parent.isRoot() && roundTree.get(parent.pattern) != parent) {
+                continue;
+            }
+            roundRecords.remove(parent);
+            stats.repairedParents++;
+            expand(parent, fullProjection(parent), true);
+        }
+        List<Node> held = new ArrayList<>(heap);
+        held.sort(RANKING);
+        topK = new ArrayList<>(held.subList(0, Math.min(k, held.size())));
+        pruningThreshold = heap.size() == kPrime ? theta : 0;
+        stats.treeSize = tree.size();
+        stats.records = records.size();
+        stats.certifiedAfterRepair = certifiesExactTopK();
     }
 
     /** Whether {@link #certifiesExactTopK()} is stated for this configuration. */

@@ -24,8 +24,12 @@ import java.util.List;
  * k-th utility; for T2a-certified, whether it mined the round again, whether its top-k equals the exact one, and its
  * sequence reads next to those of T3. Counts only, so the file does not depend on the machine.
  *
- * <p>The certificate is sound when no round has T2a certified and wrong, and no round has T2a-certified wrong; the
- * probe exits with status 1 if either happens.
+ * <p>A fourth miner runs the repair of uncertified rounds (arm T2a-repaired): per round, the parents it re-expanded,
+ * whether the certificate holds after the repair (the theorem says always), whether it had to mine again (top-k
+ * short of k patterns), whether its top-k is exact, and its reads.
+ *
+ * <p>The probe exits with status 1 if a round is certified and wrong, if T2a-certified or T2a-repaired is wrong,
+ * or if a repair leaves the certificate failing.
  *
  * <p>Usage: PreviousThresholdCertificate SPLIT_DIR DATASET K RHO CSV_NAME (written into RUN_RECORD_DIR).
  */
@@ -33,7 +37,8 @@ public final class PreviousThresholdCertificate {
 
     static final String HEADER = "dataset,k,rho,round,theta_exact,threshold_fell,t2a_topk_equal,t2a_certified,"
             + "t2a_largest_record,t2a_kth_utility,certified_arm_mined_again,certified_arm_topk_equal,"
-            + "certified_arm_reads,t3_reads";
+            + "certified_arm_reads,t3_reads,repaired_arm_parents,repaired_arm_certified_after,repaired_arm_mined_again,"
+            + "repaired_arm_topk_equal,repaired_arm_reads";
 
     private PreviousThresholdCertificate() {
     }
@@ -54,12 +59,19 @@ public final class PreviousThresholdCertificate {
         boolean certifiedArmEqual;
         long certifiedArmReads;
         long t3Reads;
+        long repairedParents;
+        boolean repairedCertifiedAfter;
+        boolean repairedMinedAgain;
+        boolean repairedEqual;
+        long repairedReads;
 
         String csv() {
             return String.join(",", dataset, Integer.toString(k), Long.toString(rho), Integer.toString(round),
                     ThresholdDropAnatomy.fmt(thetaExact), yes(thresholdFell), yes(t2aEqual), yes(t2aCertified),
                     Long.toString(t2aLargestRecord), ThresholdDropAnatomy.fmt(t2aKth), yes(minedAgain),
-                    yes(certifiedArmEqual), Long.toString(certifiedArmReads), Long.toString(t3Reads));
+                    yes(certifiedArmEqual), Long.toString(certifiedArmReads), Long.toString(t3Reads),
+                    Long.toString(repairedParents), yes(repairedCertifiedAfter), yes(repairedMinedAgain),
+                    yes(repairedEqual), Long.toString(repairedReads));
         }
     }
 
@@ -77,6 +89,7 @@ public final class PreviousThresholdCertificate {
         FastIncrementalMiner exact = ThresholdDropAnatomy.miner(Arm.T3, db, k, rho);
         FastIncrementalMiner t2a = ThresholdDropAnatomy.miner(Arm.T2A, db, k, rho);
         FastIncrementalMiner certified = ThresholdDropAnatomy.miner(Arm.T2A_CERTIFIED, db, k, rho);
+        FastIncrementalMiner repaired = ThresholdDropAnatomy.miner(Arm.T2A_REPAIRED, db, k, rho);
         for (int r = 1; r <= source.increments(); r++) {
             double thetaBefore = exact.result().getThetaFinal();
             int sizeBefore = exact.result().getTopK().size();
@@ -84,6 +97,7 @@ public final class PreviousThresholdCertificate {
             exact.update(db);
             t2a.update(db);
             certified.update(db);
+            repaired.update(db);
             List<String> reference = ThresholdDropAnatomy.ranked(exact.result());
             Row row = new Row();
             row.dataset = dataset;
@@ -101,6 +115,12 @@ public final class PreviousThresholdCertificate {
             row.certifiedArmEqual = reference.equals(ThresholdDropAnatomy.ranked(certified.result()));
             row.certifiedArmReads = reads(certified.statistics());
             row.t3Reads = reads(exact.statistics());
+            IncrementalStatistics rs = repaired.statistics();
+            row.repairedParents = rs.repairedParents();
+            row.repairedCertifiedAfter = rs.repairedParents() == 0 || rs.certifiedAfterRepair();
+            row.repairedMinedAgain = rs.certificateFailed();
+            row.repairedEqual = reference.equals(ThresholdDropAnatomy.ranked(repaired.result()));
+            row.repairedReads = reads(rs);
             rows.add(row);
         }
         return rows;
@@ -133,12 +153,20 @@ public final class PreviousThresholdCertificate {
         long armWrong = rows.stream().filter(x -> !x.certifiedArmEqual).count();
         long armReads = rows.stream().mapToLong(x -> x.certifiedArmReads).sum();
         long t3Reads = rows.stream().mapToLong(x -> x.t3Reads).sum();
+        long repairedRounds = rows.stream().filter(x -> x.repairedParents > 0).count();
+        long repairedParents = rows.stream().mapToLong(x -> x.repairedParents).sum();
+        long repairedNotCertified = rows.stream().filter(x -> !x.repairedCertifiedAfter).count();
+        long repairedMinedAgain = rows.stream().filter(x -> x.repairedMinedAgain).count();
+        long repairedWrong = rows.stream().filter(x -> !x.repairedEqual).count();
+        long repairedReads = rows.stream().mapToLong(x -> x.repairedReads).sum();
         System.out.printf("dataset=%s k=%d rho=%d rounds=%d thresholdFell=%d t2aWrong=%d t2aCertified=%d "
                         + "t2aCertifiedWhereThresholdFell=%d t2aCertifiedAndWrong=%d certifiedArmMinedAgain=%d "
-                        + "certifiedArmWrong=%d certifiedArmReads=%d t3Reads=%d%n",
+                        + "certifiedArmWrong=%d certifiedArmReads=%d t3Reads=%d repairedRounds=%d repairedParents=%d "
+                        + "repairedNotCertifiedAfter=%d repairedMinedAgain=%d repairedWrong=%d repairedReads=%d%n",
                 args[1], k, rho, rows.size(), fell, t2aWrong, certified, certifiedFell, certifiedWrong, minedAgain,
-                armWrong, armReads, t3Reads);
-        if (certifiedWrong != 0 || armWrong != 0) {
+                armWrong, armReads, t3Reads, repairedRounds, repairedParents, repairedNotCertified, repairedMinedAgain,
+                repairedWrong, repairedReads);
+        if (certifiedWrong != 0 || armWrong != 0 || repairedWrong != 0 || repairedNotCertified != 0) {
             System.err.println("the certificate held in a round where the top-k was wrong");
             System.exit(1);
         }

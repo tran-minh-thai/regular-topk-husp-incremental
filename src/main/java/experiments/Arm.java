@@ -34,6 +34,12 @@ public enum Arm {
      */
     T2A_CERTIFIED("T2a-certified", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_CERTIFIED, 1.0, true),
+    /**
+     * As T2a; a round the certificate does not certify is repaired by re-expanding only the parents whose record
+     * reaches the k-th utility, in one pass. Exact.
+     */
+    T2A_REPAIRED("T2a-repaired", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_REPAIRED, 1.0, true),
     /** As T2a, mining from scratch in a round where a previous top-k pattern lost regularity. */
     T2B("T2b", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE, 1.0, true),

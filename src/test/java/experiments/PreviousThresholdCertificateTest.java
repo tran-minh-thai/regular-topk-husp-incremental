@@ -29,6 +29,10 @@ class PreviousThresholdCertificateTest {
         int certifiedWhereFell = 0;
         int minedAgain = 0;
         int uncertifiedButRight = 0;
+        int repairedRounds = 0;
+        int repairedWhereT2aWrong = 0;
+        long repairedReads = 0;
+        long t3Reads = 0;
         for (long seed : new long[] {20261029L, 20261030L}) {
             Random rnd = new Random(seed);
             for (int trial = 0; trial < 200; trial++) {
@@ -58,20 +62,47 @@ class PreviousThresholdCertificateTest {
                         assertTrue(row.t2aEqual, where + ": certified, yet the top-k is wrong");
                     }
                     assertTrue(row.certifiedArmEqual, where + ": the certified method is not exact");
+                    assertTrue(row.repairedEqual, where + ": the repaired method is not exact");
+                    assertTrue(row.repairedCertifiedAfter, where + ": the certificate fails after the repair");
+                    repairedRounds += row.repairedParents > 0 ? 1 : 0;
+                    repairedReads += row.repairedReads;
+                    t3Reads += row.t3Reads;
                     fell += row.thresholdFell ? 1 : 0;
                     t2aWrong += row.t2aEqual ? 0 : 1;
                     certifiedWhereFell += row.thresholdFell && row.t2aCertified ? 1 : 0;
                     minedAgain += row.minedAgain ? 1 : 0;
                     uncertifiedButRight += !row.t2aCertified && row.t2aEqual ? 1 : 0;
                 }
+                // a fresh replay of T2a-repaired alone, so a repair whose effect on later rounds is wrong shows too
+                BatchSource again = BatchSource.ofParts(parts);
+                SequenceDatabase dbr = again.restart();
+                var t2aOnly = ThresholdDropAnatomy.miner(Arm.T2A, dbr, k, rho);
+                var repairedOnly = ThresholdDropAnatomy.miner(Arm.T2A_REPAIRED, dbr, k, rho);
+                for (int r = 1; r <= again.increments(); r++) {
+                    dbr = again.next();
+                    t2aOnly.update(dbr);
+                    repairedOnly.update(dbr);
+                    var scratch = new FastTopKMiner(dbr, k, rho, k, FastCoreConfig.baseline()).mineFull();
+                    List<String> exact = ThresholdDropAnatomy.ranked(scratch);
+                    assertEquals(exact, ThresholdDropAnatomy.ranked(repairedOnly.result()),
+                            "seed " + seed + " trial " + trial + " round " + r + ": repaired replay");
+                    if (!exact.equals(ThresholdDropAnatomy.ranked(t2aOnly.result()))
+                            && repairedOnly.statistics().repairedParents() > 0) {
+                        repairedWhereT2aWrong++;
+                    }
+                }
             }
         }
         System.out.println("previous threshold certificate: rounds=" + rounds + " thresholdFell=" + fell
                 + " t2aWrong=" + t2aWrong + " certifiedWhereThresholdFell=" + certifiedWhereFell
-                + " certifiedArmMinedAgain=" + minedAgain + " uncertifiedButRight=" + uncertifiedButRight);
+                + " certifiedArmMinedAgain=" + minedAgain + " uncertifiedButRight=" + uncertifiedButRight
+                + " repairedRounds=" + repairedRounds + " repairedWhereT2aWrong=" + repairedWhereT2aWrong
+                + " repairedReads=" + repairedReads + " t3Reads=" + t3Reads);
         assertTrue(t2aWrong > 0, "T2a was never wrong, so soundness was not tested");
         assertTrue(certifiedWhereFell > 0, "the certificate never held where the threshold fell");
         assertTrue(minedAgain > 0, "the certified method never mined a round again");
+        assertTrue(repairedRounds > 0, "no round was repaired");
+        assertTrue(repairedWhereT2aWrong > 0, "no repair happened in a round where T2a alone is wrong");
     }
 
     @Test

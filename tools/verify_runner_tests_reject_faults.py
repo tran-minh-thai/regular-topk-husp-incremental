@@ -242,6 +242,30 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "mines again into the queue of the update, starting from its threshold",
     },
+    {
+        "name": "repair-keeps-the-stale-record",
+        "file": MINER,
+        "find": "            roundRecords.remove(parent);\n            stats.repairedParents++;",
+        "replace": "            stats.repairedParents++;",
+        "expected_matches": 1,
+        "what": "re-expands a parent without dropping its record, so the stale value outlives the repair",
+    },
+    {
+        "name": "repair-cuts-against-the-old-threshold",
+        "file": MINER,
+        "find": "        floor = uk;\n        roundTree = tree;",
+        "replace": "        roundTree = tree;",
+        "expected_matches": 1,
+        "what": "re-expands against the previous threshold, which cuts again what the repair is for",
+    },
+    {
+        "name": "repair-skipped",
+        "file": MINER,
+        "find": "            } else {\n                repairUncertified();\n            }",
+        "replace": "            }",
+        "expected_matches": 1,
+        "what": "reports an uncertified round unrepaired",
+    },
 ]
 
 

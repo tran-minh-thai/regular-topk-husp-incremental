@@ -144,6 +144,7 @@ class ExperimentRunnerTest {
                         case T2A: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD; break;
                         case T2B: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE; break;
                         case T2A_CERTIFIED: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_CERTIFIED; break;
+                        case T2A_REPAIRED: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_REPAIRED; break;
                         case REMINE: update = FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS; break;
                         case T3_FLOOR: update = FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR; break;
                         case T3_NO_LDB_NDB: o[0] = false; break;

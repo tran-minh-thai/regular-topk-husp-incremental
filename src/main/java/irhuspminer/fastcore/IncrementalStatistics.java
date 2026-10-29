@@ -108,6 +108,9 @@ public final class IncrementalStatistics {
     boolean remined;
     /** Under PREVIOUS_THRESHOLD_CERTIFIED: the update was not certified exact and the round was mined again. */
     boolean certificateFailed;
+    /** Under PREVIOUS_THRESHOLD_REPAIRED: the parents re-expanded by the repair, and the certificate after it. */
+    long repairedParents;
+    boolean certifiedAfterRepair;
     long treeSize;
     long records;
 
@@ -151,6 +154,8 @@ public final class IncrementalStatistics {
     public boolean thresholdDrop() { return thresholdDrop; }
     public boolean remined() { return remined; }
     public boolean certificateFailed() { return certificateFailed; }
+    public long repairedParents() { return repairedParents; }
+    public boolean certifiedAfterRepair() { return certifiedAfterRepair; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }
 

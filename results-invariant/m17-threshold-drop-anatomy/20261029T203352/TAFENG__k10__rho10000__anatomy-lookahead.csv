@@ -1,0 +1,4 @@
+dataset,k,rho,round,theta_previous,pruning_previous,theta_new,pattern,utility,node_bound,bound_reaches_previous_threshold,tracked_by_t2a_before,t2a_topk_equal,bound
+TAFENG,10,10000,28,354744,354744,354600,"[21182]",354600,1916700,yes,yes,yes,lookahead
+TAFENG,10,10000,34,360048,360048,334989,"[22827][22827]",334989,735054,yes,yes,yes,lookahead
+TAFENG,10,10000,73,388800,388800,313158,"[5311]",313158,4904939,yes,yes,yes,lookahead

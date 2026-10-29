@@ -1,0 +1,1 @@
+dataset=ONLINE_RETAIL_II_ALL k=10 rho=60 bound=lookahead dropRounds=9 roundsWhereT2aDiffers=0 patternsBelowPreviousThreshold=16 ofWhichBoundBelowPreviousThreshold=0 ofWhichNotTrackedByT2aBefore=0 roundsWhereLookaheadDiffersFromPeu=0

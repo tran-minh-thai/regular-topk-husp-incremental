@@ -1,0 +1,1 @@
+dataset=TAFENG k=10 rho=200 bound=lookahead dropRounds=7 roundsWhereT2aDiffers=0 patternsBelowPreviousThreshold=7 ofWhichBoundBelowPreviousThreshold=0 ofWhichNotTrackedByT2aBefore=0 roundsWhereLookaheadDiffersFromPeu=0

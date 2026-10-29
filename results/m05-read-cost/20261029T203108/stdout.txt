@@ -1,0 +1,2 @@
+campaign code 19a0d42: 236 runs of arms T3, remine, 4 without a fit (fewer than 3 rounds or constant reads); 118 cells holding both arms
+records of other code, not read: 9

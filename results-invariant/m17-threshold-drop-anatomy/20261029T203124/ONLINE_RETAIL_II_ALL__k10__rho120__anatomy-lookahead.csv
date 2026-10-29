@@ -1,0 +1,7 @@
+dataset,k,rho,round,theta_previous,pruning_previous,theta_new,pattern,utility,node_bound,bound_reaches_previous_threshold,tracked_by_t2a_before,t2a_topk_equal,bound
+ONLINE_RETAIL_II_ALL,10,120,1,14244,14244,13416,"[16840, 19995]",14219,146957,yes,yes,yes,lookahead
+ONLINE_RETAIL_II_ALL,10,120,1,14244,14244,13416,"[7293]",13860,355525,yes,yes,yes,lookahead
+ONLINE_RETAIL_II_ALL,10,120,1,14244,14244,13416,"[17685][17685]",13416,876942,yes,yes,yes,lookahead
+ONLINE_RETAIL_II_ALL,10,120,5,14709,14709,14372,"[5230, 35555][5230]",14372,594045,yes,yes,yes,lookahead
+ONLINE_RETAIL_II_ALL,10,120,16,23345,23345,23343,"[5230, 35555][5230, 35555]",23343,782267,yes,yes,yes,lookahead
+ONLINE_RETAIL_II_ALL,10,120,62,61732,61732,60690,"[2052]",60690,2709035,yes,yes,yes,lookahead

@@ -25,7 +25,8 @@ import fault_injection  # noqa: E402
 RUNNER = "src/main/java/experiments/ExperimentRunner.java"
 ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest"
+ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest"
 
 INJECTIONS = [
     {
@@ -150,6 +151,39 @@ INJECTIONS = [
         "replace": "            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true);",
         "expected_matches": 1,
         "what": "the arm written as the variant with a floor runs the method without one",
+    },
+    # ----- the threshold-drop anatomy probe -----
+    {
+        "name": "anatomy-bound-against-the-new-threshold",
+        "file": ANATOMY,
+        "find": "(nodeBound >= pruningPrevious ? \"yes\" : \"no\")",
+        "replace": "(nodeBound >= thetaNew ? \"yes\" : \"no\")",
+        "expected_matches": 1,
+        "what": "compares the bound with the new threshold, which every top-k pattern reaches",
+    },
+    {
+        "name": "anatomy-rows-above-the-old-threshold",
+        "file": ANATOMY,
+        "find": "                if (n.getUSD() >= pruningPrevious) {",
+        "replace": "                if (n.getUSD() < pruningPrevious) {",
+        "expected_matches": 1,
+        "what": "writes the patterns the floor cannot lose instead of those it can",
+    },
+    {
+        "name": "anatomy-threshold-of-the-wrong-round",
+        "file": ANATOMY,
+        "find": "                row.thetaNew = now.getThetaFinal();",
+        "replace": "                row.thetaNew = thetaPrevious;",
+        "expected_matches": 1,
+        "what": "reports the previous k-th utility as the new one",
+    },
+    {
+        "name": "anatomy-t2a-tree-read-after-the-round",
+        "file": ANATOMY,
+        "find": "                row.trackedByT2aBefore = trackedBefore.contains(n.getPattern());",
+        "replace": "                row.trackedByT2aBefore = previous.result().getSurvivingTree().containsKey(n.getPattern());",
+        "expected_matches": 1,
+        "what": "reads the tree of T2a after the round, so a pattern found in the round counts as tracked before it",
     },
 ]
 

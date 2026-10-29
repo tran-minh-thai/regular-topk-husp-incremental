@@ -37,12 +37,14 @@ class CellRow(unittest.TestCase):
     def test_medians_over_runs_skip_empty_values(self):
         runs = [{"reexpand_ns_per_read": "10", "per_candidate_ns_per_read": "30", "ratio_per_candidate_over_reexpand": "3"},
                 {"reexpand_ns_per_read": "20", "per_candidate_ns_per_read": "", "ratio_per_candidate_over_reexpand": ""},
-                {"reexpand_ns_per_read": "40", "per_candidate_ns_per_read": "20", "ratio_per_candidate_over_reexpand": "0.5"}]
+                {"reexpand_ns_per_read": "40", "per_candidate_ns_per_read": "20", "ratio_per_candidate_over_reexpand": "0.5"},
+                {"reexpand_ns_per_read": "10", "per_candidate_ns_per_read": "10", "ratio_per_candidate_over_reexpand": "1"}]
         row = spc.cell_row(("D", "s", "10", "5"), runs)
-        self.assertEqual(3, row["runs"])
-        self.assertEqual("20.000", row["reexpand_ns_per_read_median"])
-        self.assertEqual("25.000", row["per_candidate_ns_per_read_median"])
-        self.assertEqual(("1.7500", "0.5000", "3.0000"), (row["ratio_median"], row["ratio_min"], row["ratio_max"]))
+        self.assertEqual(4, row["runs"])
+        self.assertEqual("15.000", row["reexpand_ns_per_read_median"])
+        self.assertEqual("20.000", row["per_candidate_ns_per_read_median"])
+        # ratios 3, 0.5, 1: median 1, where the mean would be 1.5
+        self.assertEqual(("1.0000", "0.5000", "3.0000"), (row["ratio_median"], row["ratio_min"], row["ratio_max"]))
 
 
 if __name__ == "__main__":

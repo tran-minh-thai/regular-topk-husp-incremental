@@ -811,11 +811,17 @@ public final class FastIncrementalMiner {
             return;
         }
         decision.reexpandReadsCountedBeforeTaken = dryReexpansionReads(parent)[0];
+        long unchanged0 = stats.ndbSequenceVisits;
+        long touched0 = stats.ldbSequenceVisits;
+        long start = System.nanoTime();
         startMeasuring(1);
         try {
             expand(parent, fullProjection(parent), true);
         } finally {
             decision.readsTaken = stopMeasuring();
+            decision.pathNs = System.nanoTime() - start;
+            decision.pathUnchangedReads = stats.ndbSequenceVisits - unchanged0;
+            decision.pathTouchedReads = stats.ldbSequenceVisits - touched0;
         }
     }
 
@@ -1104,6 +1110,9 @@ public final class FastIncrementalMiner {
             return;
         }
         stats.selectorPerCandidate++;
+        long unchanged0 = stats.ndbSequenceVisits;
+        long touched0 = stats.ldbSequenceVisits;
+        long start = System.nanoTime();
         startMeasuring(0);
         for (long[] l : loose) {
             long before = roundTree.size();
@@ -1112,6 +1121,9 @@ public final class FastIncrementalMiner {
         }
         if (decision != null && twoPathMeasurement) {
             decision.readsTaken = stopMeasuring();
+            decision.pathNs = System.nanoTime() - start;
+            decision.pathUnchangedReads = stats.ndbSequenceVisits - unchanged0;
+            decision.pathTouchedReads = stats.ldbSequenceVisits - touched0;
         }
     }
 
@@ -1306,6 +1318,11 @@ public final class FastIncrementalMiner {
         public long readsTaken = -1;
         /** Under two-path measurement, a re-expansion taken: the dry count made right before it, in the same state. */
         public long reexpandReadsCountedBeforeTaken = -1;
+        /** Under two-path measurement: wall time of the path taken, the subtrees it built included, in nanoseconds. */
+        public long pathNs = -1;
+        /** Under two-path measurement: every read of an unchanged / touched sequence the path taken made, at every depth. */
+        public long pathUnchangedReads = -1;
+        public long pathTouchedReads = -1;
 
         SelectorDecision(int round, Pattern parent, int[] items, long a, long b, boolean reexpand) {
             this.round = round;

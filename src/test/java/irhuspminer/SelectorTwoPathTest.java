@@ -201,6 +201,20 @@ class SelectorTwoPathTest {
                 }
                 log.clear();
                 miner[0].update(db);
+                long pathReads = 0;
+                for (SelectorDecision d : log) {
+                    if (d.readsTaken >= 0) {
+                        assertTrue(d.pathNs >= 0, "time of the path taken");
+                        assertTrue(d.pathUnchangedReads >= d.readsTaken, "every depth holds at least the parent's level");
+                        assertTrue(d.pathTouchedReads >= 0, "touched reads of the path taken");
+                        pathReads += d.pathUnchangedReads + d.pathTouchedReads;
+                    } else {
+                        assertEquals(-1, d.pathNs, "a path never taken has no time");
+                    }
+                }
+                var st = miner[0].statistics();
+                assertTrue(pathReads <= st.ldbSequenceVisits() + st.ndbSequenceVisits(),
+                        "the paths read no more than the round");
                 for (SelectorDecision d : log) {
                     String where = config + " trial " + t + " round " + r + " parent " + d.parent;
                     assertEquals(d.b, d.readCandidatesCounted, where + ": reading the candidates is counted as b");

@@ -1,0 +1,124 @@
+{
+  "generated_at": "20261029T211619",
+  "tool": "tools/verify_read_cost_tests_reject_faults.py",
+  "tool_sha256": "0f3d76b8acf89e60e5e7bac8ff6d4e43af09a9a1f32359c127aaa2024ed0599c",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "7731a36020d2d6b95aa27729c04ffc1b5303c191",
+  "git_tree_state": "clean (1 untracked result records)",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_read_cost",
+  "injections_attempted": 8,
+  "injections_caught": 6,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "initial-mining-fitted",
+      "file": "tools/read_cost.py",
+      "what": "fits the initial mining together with the updates",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FittedRounds.test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians (test_read_cost.FittedRounds.test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians)",
+        "Ran 6 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "unfinished-round-fitted",
+      "file": "tools/read_cost.py",
+      "what": "fits a round the invariant file marks as not finished",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "FittedRounds.test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians (test_read_cost.FittedRounds.test_round_zero_and_unfinished_rounds_are_left_out_and_times_are_medians)",
+        "Ran 6 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "mean-instead-of-median",
+      "status": "INJECTION_DID_NOT_LAND",
+      "detail": "expected 1 match(es) of the search text in tools/read_cost.py, found 0"
+    },
+    {
+      "name": "line-through-two-points",
+      "file": "tools/read_cost.py",
+      "what": "fits a line through two rounds",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Fit.test_too_few_rounds_or_constant_reads_give_no_line"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_too_few_rounds_or_constant_reads_give_no_line (test_read_cost.Fit.test_too_few_rounds_or_constant_reads_give_no_line)",
+        "Ran 6 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "ratios-over-all-rounds",
+      "file": "tools/read_cost.py",
+      "what": "sums T3's rounds even where remine did not finish, so the sums cover different batches",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cell.test_ratios_cover_only_rounds_both_arms_finished"
+      ],
+      "failing_test_lines": [
+        "ERROR: test_ratios_cover_only_rounds_both_arms_finished (test_read_cost.Cell.test_ratios_cover_only_rounds_both_arms_finished)",
+        "Ran 6 tests in <duration>",
+        "FAILED (errors=1)"
+      ]
+    },
+    {
+      "name": "slope-ratio-inverted",
+      "file": "tools/read_cost.py",
+      "what": "writes remine over T3 under the name T3 over remine",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Cell.test_ratios_cover_only_rounds_both_arms_finished"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_ratios_cover_only_rounds_both_arms_finished (test_read_cost.Cell.test_ratios_cover_only_rounds_both_arms_finished)",
+        "Ran 6 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "kinds-of-reads-swapped",
+      "file": "tools/read_cost.py",
+      "what": "fits the unchanged reads under the name of the touched ones",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "TwoKinds.test_an_exact_plane"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_an_exact_plane (test_read_cost.TwoKinds.test_an_exact_plane)",
+        "Ran 6 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "plane-through-three-rounds",
+      "file": "tools/read_cost.py",
+      "what": "fits three parameters through three rounds, which any three rounds satisfy exactly",
+      "status": "NOT_CAUGHT",
+      "maven_exit_code": 0,
+      "failing_tests": [],
+      "failing_test_lines": [
+        "Ran 6 tests in <duration>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "20261029T211658",
+  "note": "certificate of the update keeping the previous threshold and the exact method built on it, ONLINE_RETAIL_II_ALL k=10 rho=80",
+  "command": [
+    "java",
+    "-Xmx12g",
+    "-cp",
+    "target/classes",
+    "experiments.PreviousThresholdCertificate",
+    "<home>/data-local/regular-topk-husp-incremental/splits/ONLINE_RETAIL_II_ALL/new-K100",
+    "ONLINE_RETAIL_II_ALL",
+    "10",
+    "80",
+    "ONLINE_RETAIL_II_ALL__k10__rho80__certificate.csv"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-10-29T21:16:58",
+  "git_commit": "969cd9c0eb43aec62bc5a2846c69cb29d7acefa6",
+  "git_tree": "clean (12 untracked result records)",
+  "compiled_classes_sha256": "11293457ad10fb14c562f89aa174d207f1da5b22567ba66c5623b89636e09c8c",
+  "host_id": "hw-64e541fcf525",
+  "host_id_source": "IOPlatformUUID",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "java_runtime_version": "25.0.4.1+1-LTS",
+  "java_vendor": "Eclipse Adoptium",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (13 untracked result records)"
+}

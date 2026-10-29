@@ -1,0 +1,1 @@
+dataset=ONLINE_RETAIL_II_ALL k=10 rho=60 rounds=100 thresholdFell=9 t2aWrong=0 t2aCertified=87 t2aCertifiedWhereThresholdFell=3 t2aCertifiedAndWrong=0 certifiedArmMinedAgain=3 certifiedArmWrong=0 certifiedArmReads=537818 t3Reads=235219

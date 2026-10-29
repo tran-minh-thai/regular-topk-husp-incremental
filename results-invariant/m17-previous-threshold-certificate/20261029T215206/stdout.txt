@@ -1,0 +1,1 @@
+dataset=TAFENG k=10 rho=1000 rounds=100 thresholdFell=2 t2aWrong=0 t2aCertified=90 t2aCertifiedWhereThresholdFell=0 t2aCertifiedAndWrong=0 certifiedArmMinedAgain=2 certifiedArmWrong=0 certifiedArmReads=51941237 t3Reads=7558482 repairedRounds=2 repairedParents=64 repairedNotCertifiedAfter=0 repairedMinedAgain=0 repairedWrong=0 repairedReads=7675531

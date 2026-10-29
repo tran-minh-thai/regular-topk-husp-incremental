@@ -62,7 +62,12 @@ class TwoKinds(unittest.TestCase):
     def test_proportional_kinds_or_three_rounds_give_no_plane(self):
         proportional = [(r, 4 * r, 10.0 * r, r, 3 * r) for r in range(1, 6)]
         self.assertIsNone(rc.fit_two_kinds(proportional))
-        self.assertIsNone(rc.fit_two_kinds([(1, 1, 1.0, 1, 0), (2, 1, 2.0, 0, 1), (3, 3, 3.0, 1, 2)]))
+        # three rounds that separate the kinds (reads in millions, so the system is well conditioned): a plane of
+        # three parameters fits any three rounds exactly, so it must not be reported
+        m = 1_000_000
+        three = [(1, m, 1.0, m, 0), (2, m, 2.0, 0, m), (3, 3 * m, 3.0, m, 2 * m)]
+        self.assertIsNotNone(rc.solve3([[1, 1, 0], [1, 0, 1], [1, 1, 2]], [1.0, 2.0, 3.0]), "the three rounds are solvable")
+        self.assertIsNone(rc.fit_two_kinds(three))
 
 
 class Cell(unittest.TestCase):

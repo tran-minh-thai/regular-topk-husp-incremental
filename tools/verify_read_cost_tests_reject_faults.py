@@ -39,8 +39,8 @@ INJECTIONS = [
     {
         "name": "mean-instead-of-median",
         "file": TOOL,
-        "find": "            out.append((rnd, int(r[\"sequence_visits\"]), statistics.median(times[rnd])))",
-        "replace": "            out.append((rnd, int(r[\"sequence_visits\"]), statistics.mean(times[rnd])))",
+        "find": "            out.append((rnd, int(r[\"sequence_visits\"]), statistics.median(times[rnd]), int(r[\"ldb_visits\"]),",
+        "replace": "            out.append((rnd, int(r[\"sequence_visits\"]), statistics.mean(times[rnd]), int(r[\"ldb_visits\"]),",
         "expected_matches": 1,
         "what": "takes the mean of the repetitions as a round's time",
     },

@@ -87,4 +87,53 @@ class ThresholdDropAnatomyTest {
         assertTrue(boundBelow > 0, "no pattern had a bound below the previous threshold");
         assertTrue(untrackedBefore > 0, "every pattern was tracked before its round, so that column was not tested");
     }
+
+    /**
+     * Under the look-ahead bound: the exact miner agrees with T3 under PEU in every round, every row follows its
+     * definition against mining from scratch, and the column comparing T2a with the exact top-k agrees with a replay
+     * of T2a under the same bound.
+     */
+    @Test
+    void underTheLookAheadBoundRowsFollowTheirDefinitionsAndTheComparisonColumnIsThatOfAReplay() {
+        Random rnd = new Random(20261030L);
+        int rowsChecked = 0;
+        int wrongRounds = 0;
+        int roundsCompared = 0;
+        for (int trial = 0; trial < 300; trial++) {
+            int k = 1 + rnd.nextInt(4);
+            long rho = 2 + rnd.nextInt(4);
+            List<List<preprocessing.io.TransactionRecord>> parts = ExperimentRunnerTest.randomParts(rnd, 8, 6);
+            int[] counts = {0, 0, 0};
+            List<ThresholdDropAnatomy.Row> rows = ThresholdDropAnatomy.anatomy(BatchSource.ofParts(parts), "R", k, rho,
+                    true, counts);
+            assertEquals(0, counts[2], "trial " + trial + ": T3-lookahead differs from T3 under PEU");
+            wrongRounds += counts[1];
+            BatchSource replay = BatchSource.ofParts(parts);
+            SequenceDatabase db = replay.restart();
+            var t2a = ThresholdDropAnatomy.miner(Arm.T2A, Arm.T3_LOOKAHEAD.config, db, k, rho);
+            for (int r = 1; r <= replay.increments(); r++) {
+                db = replay.next();
+                t2a.update(db);
+                var scratch = new FastTopKMiner(db, k, rho, k, FastCoreConfig.baseline()).mineFull();
+                boolean equal = ThresholdDropAnatomy.ranked(scratch).equals(ThresholdDropAnatomy.ranked(t2a.result()));
+                roundsCompared++;
+                for (ThresholdDropAnatomy.Row row : rows) {
+                    if (row.round != r) {
+                        continue;
+                    }
+                    rowsChecked++;
+                    assertEquals("lookahead", row.bound);
+                    assertEquals(scratch.getThetaFinal(), row.thetaNew, 0.0, "trial " + trial + " round " + r);
+                    assertTrue(row.utility < row.pruningPrevious, "a row is below the previous threshold");
+                    assertTrue(row.thetaNew < row.thetaPrevious, "a row belongs to a round where the k-th utility fell");
+                    assertTrue(scratch.getTopK().stream().anyMatch(n -> n.getPattern().toString().equals(row.pattern)
+                            && n.getUSD() == row.utility), "the pattern and its utility are those of mining from scratch");
+                    assertEquals(equal, row.t2aTopKEqual, "trial " + trial + " round " + r + ": comparison column");
+                }
+            }
+        }
+        System.out.println("threshold drop anatomy, look-ahead bound: roundsCompared=" + roundsCompared
+                + " t2aWrongRounds=" + wrongRounds + " rowsChecked=" + rowsChecked);
+        assertTrue(rowsChecked > 0, "no row was produced, so nothing was checked");
+    }
 }

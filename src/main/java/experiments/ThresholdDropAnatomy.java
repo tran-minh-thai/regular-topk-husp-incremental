@@ -2,6 +2,7 @@ package experiments;
 
 import irhuspminer.CandidateNode;
 import irhuspminer.MiningResult;
+import irhuspminer.fastcore.FastCoreConfig;
 import irhuspminer.fastcore.FastIncrementalMiner;
 import irhuspminer.utility.Pattern;
 import preprocessing.model.SequenceDatabase;
@@ -33,18 +34,31 @@ import java.util.Set;
  * the round, and whether T2a's top-k equals T3's in that round. Counts only, so the file does not depend on the
  * machine.
  *
- * <p>Usage: ThresholdDropAnatomy SPLIT_DIR DATASET K RHO CSV_NAME (written into RUN_RECORD_DIR).
+ * <p>With BOUND = lookahead both miners use the look-ahead bound instead of PEU (the configuration of arm
+ * T3-lookahead): the exact miner is T3-lookahead and T2a keeps its update rule under that bound. The look-ahead
+ * bound counts only items reaching the current cut, and the cut of T2a holds the previous threshold, so the bound
+ * T2a computes is tighter than PEU exactly where a fall needs it loose. The node bound written is the one the tree
+ * records, min(PEU, c) for a candidate the look-ahead cut at c. In that mode the probe also runs T3 with PEU and
+ * counts the rounds where T3-lookahead's top-k differs from it, which must be none.
+ *
+ * <p>Usage: ThresholdDropAnatomy SPLIT_DIR DATASET K RHO CSV_NAME [BOUND] (written into RUN_RECORD_DIR); BOUND is
+ * peu (default) or lookahead.
  */
 public final class ThresholdDropAnatomy {
 
     static final String HEADER = "dataset,k,rho,round,theta_previous,pruning_previous,theta_new,pattern,utility,"
-            + "node_bound,bound_reaches_previous_threshold,tracked_by_t2a_before,t2a_topk_equal";
+            + "node_bound,bound_reaches_previous_threshold,tracked_by_t2a_before,t2a_topk_equal,bound";
 
     private ThresholdDropAnatomy() {
     }
 
     static FastIncrementalMiner miner(Arm arm, SequenceDatabase db, int k, long rho) {
-        return new FastIncrementalMiner(db, k, rho, arm.kPrime(k), arm.config, arm.options, arm.update, 0L, 0L);
+        return miner(arm, arm.config, db, k, rho);
+    }
+
+    /** The arm's options and update rule under another pruning configuration. */
+    static FastIncrementalMiner miner(Arm arm, FastCoreConfig config, SequenceDatabase db, int k, long rho) {
+        return new FastIncrementalMiner(db, k, rho, arm.kPrime(k), config, arm.options, arm.update, 0L, 0L);
     }
 
     /** Patterns of the top-k, in ranking order, with their utilities. */
@@ -70,6 +84,7 @@ public final class ThresholdDropAnatomy {
         double nodeBound;
         boolean trackedByT2aBefore;
         boolean t2aTopKEqual;
+        String bound;
 
         /** "yes", "no", or "unknown" when the exact miner did not track the pattern (never expected). */
         String boundReaches() {
@@ -79,17 +94,27 @@ public final class ThresholdDropAnatomy {
         String csv() {
             return String.join(",", dataset, Integer.toString(k), Long.toString(rho), Integer.toString(round),
                     fmt(thetaPrevious), fmt(pruningPrevious), fmt(thetaNew), "\"" + pattern + "\"", fmt(utility),
-                    fmt(nodeBound), boundReaches(), trackedByT2aBefore ? "yes" : "no", t2aTopKEqual ? "yes" : "no");
+                    fmt(nodeBound), boundReaches(), trackedByT2aBefore ? "yes" : "no", t2aTopKEqual ? "yes" : "no",
+                    bound);
         }
     }
 
-    /** The rows of one chain; dropRounds[0] receives the rounds in which the k-th utility fell, dropRounds[1] those
-     *  in which T2a's top-k differs from the exact one. */
+    /** The rows of one chain under PEU; see the other overload. */
     static List<Row> anatomy(BatchSource source, String dataset, int k, long rho, int[] dropRounds) {
+        return anatomy(source, dataset, k, rho, false, dropRounds);
+    }
+
+    /** The rows of one chain; dropRounds[0] receives the rounds in which the k-th utility fell, dropRounds[1] those
+     *  in which T2a's top-k differs from the exact one, and, under the look-ahead bound, dropRounds[2] those in
+     *  which T3-lookahead's top-k differs from T3's with PEU. */
+    static List<Row> anatomy(BatchSource source, String dataset, int k, long rho, boolean lookAhead,
+                             int[] dropRounds) {
         List<Row> rows = new ArrayList<>();
         SequenceDatabase db = source.restart();
-        FastIncrementalMiner exact = miner(Arm.T3, db, k, rho);
-        FastIncrementalMiner previous = miner(Arm.T2A, db, k, rho);
+        Arm exactArm = lookAhead ? Arm.T3_LOOKAHEAD : Arm.T3;
+        FastIncrementalMiner exact = miner(exactArm, db, k, rho);
+        FastIncrementalMiner previous = miner(Arm.T2A, exactArm.config, db, k, rho);
+        FastIncrementalMiner peu = lookAhead ? miner(Arm.T3, db, k, rho) : null;
         for (int r = 1; r <= source.increments(); r++) {
             MiningResult before = exact.result();
             double thetaPrevious = before.getThetaFinal();
@@ -99,6 +124,12 @@ public final class ThresholdDropAnatomy {
             exact.update(db);
             previous.update(db);
             MiningResult now = exact.result();
+            if (peu != null) {
+                peu.update(db);
+                if (!ranked(now).equals(ranked(peu.result()))) {
+                    dropRounds[2]++;
+                }
+            }
             boolean equal = ranked(now).equals(ranked(previous.result()));
             if (!equal) {
                 dropRounds[1]++;
@@ -126,6 +157,7 @@ public final class ThresholdDropAnatomy {
                 row.nodeBound = tracked != null ? tracked.getTsuSD() : Double.NaN;
                 row.trackedByT2aBefore = trackedBefore.contains(n.getPattern());
                 row.t2aTopKEqual = equal;
+                row.bound = lookAhead ? "lookahead" : "peu";
                 rows.add(row);
             }
         }
@@ -137,8 +169,13 @@ public final class ThresholdDropAnatomy {
     }
 
     public static void main(String[] args) throws IOException {
-        if (args.length != 5) {
-            System.err.println("usage: ThresholdDropAnatomy SPLIT_DIR DATASET K RHO CSV_NAME");
+        if (args.length != 5 && args.length != 6) {
+            System.err.println("usage: ThresholdDropAnatomy SPLIT_DIR DATASET K RHO CSV_NAME [peu|lookahead]");
+            System.exit(2);
+        }
+        String boundName = args.length == 6 ? args[5] : "peu";
+        if (!boundName.equals("peu") && !boundName.equals("lookahead")) {
+            System.err.println("unknown bound '" + boundName + "'; known: peu, lookahead");
             System.exit(2);
         }
         String dir = System.getenv("RUN_RECORD_DIR");
@@ -148,8 +185,9 @@ public final class ThresholdDropAnatomy {
         }
         int k = Integer.parseInt(args[2]);
         long rho = Long.parseLong(args[3]);
-        int[] counts = {0, 0};
-        List<Row> rows = anatomy(BatchSource.preload(Paths.get(args[0])), args[1], k, rho, counts);
+        int[] counts = {0, 0, 0};
+        boolean lookAhead = boundName.equals("lookahead");
+        List<Row> rows = anatomy(BatchSource.preload(Paths.get(args[0])), args[1], k, rho, lookAhead, counts);
         Path out = Paths.get(dir).resolve(args[4]);
         try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out, StandardCharsets.UTF_8))) {
             w.println(HEADER);
@@ -157,8 +195,14 @@ public final class ThresholdDropAnatomy {
         }
         long boundBelow = rows.stream().filter(row -> row.boundReaches().equals("no")).count();
         long untracked = rows.stream().filter(row -> !row.trackedByT2aBefore).count();
-        System.out.printf("dataset=%s k=%d rho=%d dropRounds=%d roundsWhereT2aDiffers=%d patternsBelowPreviousThreshold=%d "
-                        + "ofWhichBoundBelowPreviousThreshold=%d ofWhichNotTrackedByT2aBefore=%d%n",
-                args[1], k, rho, counts[0], counts[1], rows.size(), boundBelow, untracked);
+        System.out.printf("dataset=%s k=%d rho=%d bound=%s dropRounds=%d roundsWhereT2aDiffers=%d "
+                        + "patternsBelowPreviousThreshold=%d ofWhichBoundBelowPreviousThreshold=%d "
+                        + "ofWhichNotTrackedByT2aBefore=%d%s%n",
+                args[1], k, rho, boundName, counts[0], counts[1], rows.size(), boundBelow, untracked,
+                lookAhead ? " roundsWhereLookaheadDiffersFromPeu=" + counts[2] : "");
+        if (lookAhead && counts[2] != 0) {
+            System.err.println("T3-lookahead differs from T3 with PEU in " + counts[2] + " round(s): not exact");
+            System.exit(1);
+        }
     }
 }

@@ -185,6 +185,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "reads the tree of T2a after the round, so a pattern found in the round counts as tracked before it",
     },
+    {
+        "name": "anatomy-lookahead-t2a-under-peu",
+        "file": ANATOMY,
+        "find": "        FastIncrementalMiner previous = miner(Arm.T2A, exactArm.config, db, k, rho);",
+        "replace": "        FastIncrementalMiner previous = miner(Arm.T2A, db, k, rho);",
+        "expected_matches": 1,
+        "what": "keeps T2a under PEU in the look-ahead mode, so the mode measures nothing new about T2a",
+    },
+    {
+        "name": "anatomy-lookahead-exact-check-inverted",
+        "file": ANATOMY,
+        "find": "                if (!ranked(now).equals(ranked(peu.result()))) {",
+        "replace": "                if (ranked(now).equals(ranked(peu.result()))) {",
+        "expected_matches": 1,
+        "what": "counts the rounds where T3-lookahead agrees with T3 under PEU as rounds where it differs",
+    },
 ]
 
 

@@ -1,0 +1,3 @@
+campaign code 19a0d42: 405 runs written to campaign-runs.csv; 8 did not finish; 0 with a round that differs from mining from scratch; 25426 rounds compared
+records of other code, not read: 9 (20261008T104526, 20261008T104527, 20261008T104533, 20261008T104537, 20261008T104545, 20261008T104546, 20261008T104547, 20261008T104551, 20261008T104553)
+runs without a paired timing file: 0

@@ -1,0 +1,112 @@
+{
+  "generated_at": "20261029T183956",
+  "tool": "tools/verify_summary_tests_reject_faults.py",
+  "tool_sha256": "a717fe66d29ad565f31c11358df004f9281c0957140ddc3959ac179ec5d62c60",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "15b422688df6d3a3bb278e3dfc5deaec95a399fd",
+  "git_tree_state": "clean (2 untracked result records)",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_summarize_campaign",
+  "injections_attempted": 6,
+  "injections_caught": 6,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "unfinished-repetition-summed",
+      "file": "tools/summarize_campaign.py",
+      "what": "sums a repetition that did not finish, so an unfinished run reads as a fast one",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SummarizeRun.test_a_repetition_missing_a_round_is_not_summed",
+        "SummarizeRun.test_a_run_that_did_not_finish_has_no_time"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_repetition_missing_a_round_is_not_summed (test_summarize_campaign.SummarizeRun.test_a_repetition_missing_a_round_is_not_summed)",
+        "FAIL: test_a_run_that_did_not_finish_has_no_time (test_summarize_campaign.SummarizeRun.test_a_run_that_did_not_finish_has_no_time)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "mean-instead-of-median",
+      "file": "tools/summarize_campaign.py",
+      "what": "reports the mean of the repetitions under the name median",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SummarizeRun.test_a_finished_run"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_finished_run (test_summarize_campaign.SummarizeRun.test_a_finished_run)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "round-zero-in-update-time",
+      "file": "tools/summarize_campaign.py",
+      "what": "counts the initial mining in the time of the updates",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SummarizeRun.test_a_finished_run"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_finished_run (test_summarize_campaign.SummarizeRun.test_a_finished_run)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "unmatched-rounds-counted-as-compared",
+      "file": "tools/summarize_campaign.py",
+      "what": "counts rounds never compared (the reference itself, unfinished rounds) as compared",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SummarizeRun.test_a_run_that_did_not_finish_has_no_time",
+        "SummarizeRun.test_mining_from_scratch_compares_nothing"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_run_that_did_not_finish_has_no_time (test_summarize_campaign.SummarizeRun.test_a_run_that_did_not_finish_has_no_time)",
+        "FAIL: test_mining_from_scratch_compares_nothing (test_summarize_campaign.SummarizeRun.test_mining_from_scratch_compares_nothing)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "unchanged-visits-of-unfinished-rounds",
+      "file": "tools/summarize_campaign.py",
+      "what": "adds the visits of an unfinished round",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "SummarizeRun.test_a_run_that_did_not_finish_has_no_time"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_run_that_did_not_finish_has_no_time (test_summarize_campaign.SummarizeRun.test_a_run_that_did_not_finish_has_no_time)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "other-code-read",
+      "file": "tools/summarize_campaign.py",
+      "what": "reads records made by code other than the campaign's",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Collect.test_records_of_other_code_and_unpaired_runs_are_named"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_records_of_other_code_and_unpaired_runs_are_named (test_summarize_campaign.Collect.test_records_of_other_code_and_unpaired_runs_are_named)",
+        "Ran 5 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

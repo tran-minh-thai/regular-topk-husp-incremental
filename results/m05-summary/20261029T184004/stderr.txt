@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<repository root>/tools/summarize_campaign.py", line 140, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<repository root>/tools/summarize_campaign.py", line 117, in main
+    rows, other_code, unpaired = collect(root / args.invariant_tree, root / args.timing_tree, pin)
+                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository root>/tools/summarize_campaign.py", line 99, in collect
+    row.update(summarize_run(invariant_rows, timing_rows))
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository root>/tools/summarize_campaign.py", line 53, in summarize_run
+    "unchanged_visits_update_rounds": sum(int(r["ndb_visits"]) for r in finished if int(r["round"]) >= 1),
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository root>/tools/summarize_campaign.py", line 53, in <genexpr>
+    "unchanged_visits_update_rounds": sum(int(r["ndb_visits"]) for r in finished if int(r["round"]) >= 1),
+                                          ~~~^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'na'

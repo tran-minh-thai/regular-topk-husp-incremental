@@ -1,0 +1,1 @@
+dataset=ONLINE_RETAIL_II_ALL k=10 rho=120 dropRounds=4 roundsWhereT2aDiffers=0 patternsBelowPreviousThreshold=6 ofWhichBoundBelowPreviousThreshold=0 ofWhichNotTrackedByT2aBefore=0

@@ -44,7 +44,7 @@ class SummarizeRun(unittest.TestCase):
                                                   row["records_last"]))
 
     def test_a_run_that_did_not_finish_has_no_time(self):
-        inv = invariant("remine", ["OK", "OK", "DNF_TIME"], ["yes", "yes", "na"], ["na", "no", "no"], [0, 1, 0])
+        inv = invariant("remine", ["OK", "OK", "DNF_TIME"], ["yes", "yes", "na"], ["na", "no", "no"], [0, 1, 5])
         tim = timing("remine", [[("OK", 1000, 50), ("OK", 9000, 80), ("DNF_TIME", 7200000, 90)]])
         row = sc.summarize_run(inv, tim)
         self.assertEqual(("DNF_TIME", 2, 2, 0), (row["status"], row["rounds_finished"], row["rounds_compared"], row["reps"]))

@@ -111,12 +111,16 @@ class ThresholdDropAnatomyTest {
             BatchSource replay = BatchSource.ofParts(parts);
             SequenceDatabase db = replay.restart();
             var t2a = ThresholdDropAnatomy.miner(Arm.T2A, Arm.T3_LOOKAHEAD.config, db, k, rho);
+            int replayWrong = 0;
             for (int r = 1; r <= replay.increments(); r++) {
                 db = replay.next();
                 t2a.update(db);
                 var scratch = new FastTopKMiner(db, k, rho, k, FastCoreConfig.baseline()).mineFull();
                 boolean equal = ThresholdDropAnatomy.ranked(scratch).equals(ThresholdDropAnatomy.ranked(t2a.result()));
                 roundsCompared++;
+                if (!equal) {
+                    replayWrong++;
+                }
                 for (ThresholdDropAnatomy.Row row : rows) {
                     if (row.round != r) {
                         continue;
@@ -131,6 +135,8 @@ class ThresholdDropAnatomyTest {
                     assertEquals(equal, row.t2aTopKEqual, "trial " + trial + " round " + r + ": comparison column");
                 }
             }
+            assertEquals(replayWrong, counts[1], "trial " + trial + ": rounds where T2a under the look-ahead bound "
+                    + "differs from mining from scratch, over every round");
         }
         System.out.println("threshold drop anatomy, look-ahead bound: roundsCompared=" + roundsCompared
                 + " t2aWrongRounds=" + wrongRounds + " rowsChecked=" + rowsChecked);

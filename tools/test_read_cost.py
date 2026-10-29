@@ -25,9 +25,10 @@ class FittedRounds(unittest.TestCase):
         inv = invariant([9_000_000, 1_000_000, 2_000_000, 3_000_000, 4_000_000], ["OK", "OK", "OK", "DNF_TIME", "OK"])
         tim = timing([[("OK", 999), ("OK", 10), ("OK", 50), ("OK", 1), ("OK", 70)],
                       [("OK", 999), ("OK", 30), ("OK", 40), ("OK", 1), ("DNF_TIME", 1)],
-                      [("OK", 999), ("OK", 20), ("OK", 60), ("OK", 1), ("DNF_TIME", 1)]])
-        # round 3 did not finish in the invariant file; round 4 finished in one repetition only, median of [70]
-        self.assertEqual([(1, 1_000_000, 20.0), (2, 2_000_000, 50.0), (4, 4_000_000, 70.0)],
+                      [("OK", 999), ("OK", 80), ("OK", 60), ("OK", 1), ("DNF_TIME", 1)]])
+        # round 1: median of 10, 30, 80 is 30 (the mean, 40, would differ); round 3 did not finish in the
+        # invariant file; round 4 finished in one repetition only, median of [70]
+        self.assertEqual([(1, 1_000_000, 30.0), (2, 2_000_000, 50.0), (4, 4_000_000, 70.0)],
                          rc.fitted_rounds(inv, tim))
 
 

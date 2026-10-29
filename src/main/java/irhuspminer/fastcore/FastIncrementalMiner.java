@@ -223,7 +223,7 @@ public final class FastIncrementalMiner {
     /**
      * How a round's cut is taken. DROP_AWARE is the method; the others are the comparison methods and
      * ablations of the experiments and differ from it in exactly the places named. Every rule but
-     * PREVIOUS_THRESHOLD is exact in every round.
+     * PREVIOUS_THRESHOLD is exact in every round (PREVIOUS_THRESHOLD_CERTIFIED by its certificate).
      * <ul>
      *   <li>DROP_AWARE: no floor. Steps B to D cut against the admission threshold of the round, which
      *       starts at zero and rises as the queue fills; it never exceeds the final threshold, so the
@@ -249,10 +249,15 @@ public final class FastIncrementalMiner {
      *   <li>REMINE_EVERY_ROUND_STATELESS: as REMINE_EVERY_ROUND, keeping no tree and no records in any
      *       round, the first included: the search is the same, only the bookkeeping that no later round
      *       reads is not done.</li>
+     *   <li>PREVIOUS_THRESHOLD_CERTIFIED: as PREVIOUS_THRESHOLD, then the round is checked with
+     *       {@link #certifiesExactTopK()}; a round the check does not certify is mined again from scratch
+     *       with the search of the first round, its counts added to those of the update. Exact by the
+     *       certificate; only configurations without the look-ahead bound and without co-occurrence values
+     *       are accepted, the ones the certificate is stated for.</li>
      * </ul>
      */
     public enum Update { DROP_AWARE, DROP_AWARE_WITH_FLOOR, PREVIOUS_THRESHOLD, PREVIOUS_THRESHOLD_OR_REMINE,
-        REMINE_EVERY_ROUND, REMINE_EVERY_ROUND_STATELESS }
+        REMINE_EVERY_ROUND, REMINE_EVERY_ROUND_STATELESS, PREVIOUS_THRESHOLD_CERTIFIED }
 
     /** A tracked node, or the virtual root (empty pattern, no occurrence list). */
     static final class Node {
@@ -430,6 +435,10 @@ public final class FastIncrementalMiner {
         if (!config.useRegularityPruning) {
             throw new IllegalArgumentException("the incremental update rests on regularity pruning; "
                     + "it cannot be switched off here");
+        }
+        if (updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED && !certificateStated(config)) {
+            throw new IllegalArgumentException("the certificate is stated for the PEU bound without co-occurrence "
+                    + "values; got " + config);
         }
         this.k = k;
         this.kPrime = kPrime;
@@ -678,6 +687,55 @@ public final class FastIncrementalMiner {
             }
         }
         endRound(roundTree, roundRecords);
+        if (updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED && !certifiesExactTopK()) {
+            stats.certificateFailed = true;
+            heap = new PriorityQueue<>(RANKING.reversed());
+            theta = 0;
+            remineFromScratch();
+        }
+    }
+
+    /** Whether {@link #certifiesExactTopK()} is stated for this configuration. */
+    static boolean certificateStated(FastCoreConfig config) {
+        return config.bound == FastCoreConfig.Bound.PEU && !config.useEucs;
+    }
+
+    /**
+     * The largest value among the pruned-branch records held after the last round, 0 when there is none.
+     */
+    public long largestRecord() {
+        long largest = 0;
+        for (long v : records.values()) {
+            largest = Math.max(largest, v);
+        }
+        return largest;
+    }
+
+    /**
+     * A sufficient condition, checked after any round, for the reported top-k to be the exact top-k of the
+     * grown database: the top-k holds k patterns and every pruned-branch record is below the k-th utility.
+     *
+     * <p>Why it suffices. Every pattern the miner does not track after the round is regular-cut (its subtree
+     * is irregular, regularity being anti-monotone under the gap definition) or lies below a cut whose value
+     * is held, as the largest such value, in the record of a tracked node (the invariant the exactness of
+     * DROP_AWARE rests on; recording does not depend on the update rule, and records carried from an earlier
+     * round stay covers because untouched patterns keep their utility and touched ones are found in step C).
+     * The record values are bounds that do not depend on the threshold, so every untracked regular pattern has
+     * a utility at most the largest record R. Let u_k be the k-th utility reported. The reported patterns are
+     * regular with exact utilities, so the exact k-th utility is at least u_k. A pattern of the exact top-k
+     * has utility at least u_k > R, so it is tracked; a tracked node of utility at least u_k reaches the heap
+     * (admission compares with a threshold that never exceeds u_k), so the reported top-k is the exact one,
+     * ties included, both being ordered by the same ranking. With R >= u_k nothing is claimed.
+     *
+     * <p>Stated for the PEU bound without co-occurrence values (see {@link #certificateStated}): under the
+     * look-ahead bound a record holds min(PEU, c), which covers only part of the cut subtree; for other
+     * configurations the method returns false.
+     */
+    public boolean certifiesExactTopK() {
+        if (!certificateStated(config) || topK.size() < k) {
+            return false;
+        }
+        return largestRecord() < topK.get(k - 1).u;
     }
 
     /** Re-expands a parent in step D; under two-path measurement, a re-expansion the selector chose is also measured. */

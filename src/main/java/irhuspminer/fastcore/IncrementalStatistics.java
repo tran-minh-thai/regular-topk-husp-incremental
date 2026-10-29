@@ -106,6 +106,8 @@ public final class IncrementalStatistics {
     long floor;
     boolean thresholdDrop;
     boolean remined;
+    /** Under PREVIOUS_THRESHOLD_CERTIFIED: the update was not certified exact and the round was mined again. */
+    boolean certificateFailed;
     long treeSize;
     long records;
 
@@ -148,6 +150,7 @@ public final class IncrementalStatistics {
     public long floor() { return floor; }
     public boolean thresholdDrop() { return thresholdDrop; }
     public boolean remined() { return remined; }
+    public boolean certificateFailed() { return certificateFailed; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }
 

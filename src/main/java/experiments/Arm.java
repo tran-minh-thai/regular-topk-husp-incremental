@@ -28,6 +28,12 @@ public enum Arm {
     /** Incremental, keeping the previous round's threshold as the floor; not exact when the threshold falls. */
     T2A("T2a", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD, 1.0, false),
+    /**
+     * As T2a, then the round is checked by the certificate of the miner (every pruned-branch record below the
+     * k-th utility); a round it does not certify is mined again from scratch. Exact.
+     */
+    T2A_CERTIFIED("T2a-certified", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_CERTIFIED, 1.0, true),
     /** As T2a, mining from scratch in a round where a previous top-k pattern lost regularity. */
     T2B("T2b", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_OR_REMINE, 1.0, true),

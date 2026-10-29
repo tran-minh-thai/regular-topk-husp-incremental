@@ -78,8 +78,8 @@ NOT_AT_THE_SAME_POINT = 6
 # label of experiments.Arm, and nothing else (checked by the tests).
 ARM_COST = {
     "T1": "scratch", "T1-EUCS": "scratch", "remine": "scratch",
-    "T3": "incremental", "T2a": "incremental", "T2b": "incremental", "T3-full-reexpansion": "incremental",
-    "T3-no-ldb-ndb": "incremental", "T3-no-reset": "incremental", "T3-no-pair-filter": "incremental",
+    "T3": "incremental", "T2a": "incremental", "T2a-certified": "incremental", "T2b": "incremental",
+    "T3-full-reexpansion": "incremental", "T3-no-ldb-ndb": "incremental", "T3-no-reset": "incremental", "T3-no-pair-filter": "incremental",
     "T3-no-parent-filter": "incremental", "T3-always-reexpand": "incremental", "T3-no-strategy-2": "incremental",
     "T3-lookahead": "incremental", "T3-hybrid": "incremental", "T3-kprime-1.5k": "incremental",
     "T3-kprime-2k": "incremental", "T3-floor": "incremental",

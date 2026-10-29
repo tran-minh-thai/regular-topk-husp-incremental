@@ -26,7 +26,8 @@ RUNNER = "src/main/java/experiments/ExperimentRunner.java"
 ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
 ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest"
+MINER = "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest"
 
 INJECTIONS = [
     {
@@ -200,6 +201,46 @@ INJECTIONS = [
         "replace": "                if (ranked(now).equals(ranked(peu.result()))) {",
         "expected_matches": 1,
         "what": "counts the rounds where T3-lookahead agrees with T3 under PEU as rounds where it differs",
+    },
+    {
+        "name": "certificate-ties-accepted",
+        "file": MINER,
+        "find": "        return largestRecord() < topK.get(k - 1).u;",
+        "replace": "        return largestRecord() <= topK.get(k - 1).u;",
+        "expected_matches": 1,
+        "what": "certifies a round whose largest record equals the k-th utility, where a tied pattern can be missing",
+    },
+    {
+        "name": "certificate-without-full-top-k",
+        "file": MINER,
+        "find": "        if (!certificateStated(config) || topK.size() < k) {",
+        "replace": "        if (!certificateStated(config) || topK.isEmpty()) {",
+        "expected_matches": 1,
+        "what": "certifies a top-k holding fewer than k patterns",
+    },
+    {
+        "name": "certificate-ignores-records",
+        "file": MINER,
+        "find": "            largest = Math.max(largest, v);",
+        "replace": "            largest = Math.min(largest, v);",
+        "expected_matches": 1,
+        "what": "reads the largest record as zero, so every full round is certified",
+    },
+    {
+        "name": "certified-rule-never-mines-again",
+        "file": MINER,
+        "find": "        if (updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED && !certifiesExactTopK()) {",
+        "replace": "        if (updateRule == Update.PREVIOUS_THRESHOLD_CERTIFIED && !certifiesExactTopK() && false) {",
+        "expected_matches": 1,
+        "what": "reports an uncertified round as it is, so the certified method is T2a",
+    },
+    {
+        "name": "certified-rule-keeps-the-old-queue",
+        "file": MINER,
+        "find": "            heap = new PriorityQueue<>(RANKING.reversed());\n            theta = 0;\n            remineFromScratch();",
+        "replace": "            remineFromScratch();",
+        "expected_matches": 1,
+        "what": "mines again into the queue of the update, starting from its threshold",
     },
 ]
 

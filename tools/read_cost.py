@@ -23,6 +23,14 @@ Output (written to --out, default RUN_RECORD_DIR):
                       and the share of T3's time the intercept accounts for.
 Both hold times and belong in a machine-dependent record.
 
+The reads are of two kinds: of the sequences the batch touched (column ldb_visits) and of the unchanged ones
+(ndb_visits). read-cost-runs.csv also holds a fit on both kinds at once,
+
+  t_r = c0 + c_touched * ldb_r + c_unchanged * ndb_r     (least squares, same rounds)
+
+so a difference in cost per read between the arms can be placed on one kind. The two-kind fit is left empty
+when the rounds cannot tell the kinds apart (fewer than 4 rounds, or the two columns proportional over them).
+
 Usage, from the repository root:
     python3 tools/read_cost.py [--invariant-tree DIR] [--timing-tree DIR] [--out DIR]
 """
@@ -40,13 +48,15 @@ import campaign  # noqa: E402
 
 ARMS = ("T3", "remine")
 RUN_COLUMNS = ["dataset", "split", "k", "rho", "arm", "rounds_fitted", "slope_ms_per_million_reads", "intercept_ms",
-               "pearson_r", "mean_reads_million", "mean_round_ms", "record"]
+               "pearson_r", "mean_reads_million", "mean_round_ms", "touched_ms_per_million", "unchanged_ms_per_million",
+               "two_kind_intercept_ms", "touched_reads_share", "record"]
 CELL_COLUMNS = ["dataset", "split", "k", "rho", "rounds_fitted", "slope_ratio_t3_remine", "reads_ratio_t3_remine",
                 "time_ratio_remine_t3", "t3_intercept_share"]
 
 
 def fitted_rounds(invariant_rows, timing_rows):
-    """[(round, reads, median ms)] over the update rounds finished in the invariant file and in a repetition."""
+    """[(round, reads, median ms, touched reads, unchanged reads)] over the update rounds finished in the invariant
+    file and in a repetition."""
     times = {}
     for r in timing_rows:
         if r["status"] == "OK":
@@ -55,7 +65,8 @@ def fitted_rounds(invariant_rows, timing_rows):
     for r in invariant_rows:
         rnd = int(r["round"])
         if rnd >= 1 and r["status"] == "OK" and rnd in times:
-            out.append((rnd, int(r["sequence_visits"]), statistics.median(times[rnd])))
+            out.append((rnd, int(r["sequence_visits"]), statistics.median(times[rnd]), int(r["ldb_visits"]),
+                        int(r["ndb_visits"])))
     return out
 
 
@@ -71,6 +82,40 @@ def fit(points):
     line = statistics.linear_regression(x, y)
     r = statistics.correlation(x, y) if len(set(y)) > 1 else float("nan")
     return line.slope, line.intercept, r
+
+
+def solve3(a, b):
+    """The solution of the 3 x 3 system a x = b by Gaussian elimination with partial pivoting; None if singular."""
+    m = [row[:] + [v] for row, v in zip(a, b)]
+    for c in range(3):
+        p = max(range(c, 3), key=lambda r: abs(m[r][c]))
+        if abs(m[p][c]) < 1e-12 * max(1.0, max(abs(x) for row in a for x in row)):
+            return None
+        m[c], m[p] = m[p], m[c]
+        for r in range(3):
+            if r != c:
+                f = m[r][c] / m[c][c]
+                m[r] = [x - f * y for x, y in zip(m[r], m[c])]
+    return [m[i][3] / m[i][i] for i in range(3)]
+
+
+def fit_two_kinds(points):
+    """(intercept ms, ms per million touched reads, ms per million unchanged reads); None when fewer than 4 rounds or
+    the two kinds of reads cannot be told apart over them."""
+    if len(points) < 4:
+        return None
+    xs = [(1.0, p[3] / 1e6, p[4] / 1e6) for p in points]
+    ys = [p[2] for p in points]
+    a = [[sum(x[i] * x[j] for x in xs) for j in range(3)] for i in range(3)]
+    b = [sum(x[i] * y for x, y in zip(xs, ys)) for i in range(3)]
+    # Centred columns proportional (or one constant) means the kinds cannot be told apart.
+    t_mean, u_mean = statistics.mean(x[1] for x in xs), statistics.mean(x[2] for x in xs)
+    tt = sum((x[1] - t_mean) ** 2 for x in xs)
+    uu = sum((x[2] - u_mean) ** 2 for x in xs)
+    tu = sum((x[1] - t_mean) * (x[2] - u_mean) for x in xs)
+    if tt == 0 or uu == 0 or 1 - tu * tu / (tt * uu) < 1e-9:
+        return None
+    return solve3(a, b)
 
 
 def collect(invariant_tree, timing_tree, pin):
@@ -105,6 +150,12 @@ def run_row(key, record, points):
     row["pearson_r"] = f"{line[2]:.4f}" if line else ""
     row["mean_reads_million"] = f"{statistics.mean(p[1] for p in points) / 1e6:.4f}" if points else ""
     row["mean_round_ms"] = f"{statistics.mean(p[2] for p in points):.2f}" if points else ""
+    two = fit_two_kinds(points)
+    row["two_kind_intercept_ms"] = f"{two[0]:.2f}" if two else ""
+    row["touched_ms_per_million"] = f"{two[1]:.2f}" if two else ""
+    row["unchanged_ms_per_million"] = f"{two[2]:.2f}" if two else ""
+    reads = sum(p[1] for p in points)
+    row["touched_reads_share"] = f"{sum(p[3] for p in points) / reads:.4f}" if reads else ""
     return row, line
 
 

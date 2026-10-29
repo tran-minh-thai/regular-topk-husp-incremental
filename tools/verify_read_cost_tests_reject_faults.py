@@ -69,6 +69,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "writes remine over T3 under the name T3 over remine",
     },
+    {
+        "name": "kinds-of-reads-swapped",
+        "file": TOOL,
+        "find": "    xs = [(1.0, p[3] / 1e6, p[4] / 1e6) for p in points]",
+        "replace": "    xs = [(1.0, p[4] / 1e6, p[3] / 1e6) for p in points]",
+        "expected_matches": 1,
+        "what": "fits the unchanged reads under the name of the touched ones",
+    },
+    {
+        "name": "plane-through-three-rounds",
+        "file": TOOL,
+        "find": "    if len(points) < 4:\n        return None\n    xs",
+        "replace": "    if len(points) < 3:\n        return None\n    xs",
+        "expected_matches": 1,
+        "what": "fits three parameters through three rounds, which any three rounds satisfy exactly",
+    },
 ]
 
 

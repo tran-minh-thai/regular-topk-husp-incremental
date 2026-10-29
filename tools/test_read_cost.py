@@ -10,8 +10,9 @@ import read_cost as rc  # noqa: E402
 
 def invariant(reads, statuses=None):
     statuses = statuses or ["OK"] * len(reads)
-    return [{"round": str(r), "status": s, "sequence_visits": str(v)}
-            for r, (v, s) in enumerate(zip(reads, statuses))]
+    # a quarter of the reads are of touched sequences, the rest of unchanged ones
+    return [{"round": str(r), "status": s, "sequence_visits": str(v), "ldb_visits": str(v // 4),
+             "ndb_visits": str(v - v // 4)} for r, (v, s) in enumerate(zip(reads, statuses))]
 
 
 def timing(reps):
@@ -28,8 +29,8 @@ class FittedRounds(unittest.TestCase):
                       [("OK", 999), ("OK", 80), ("OK", 60), ("OK", 1), ("DNF_TIME", 1)]])
         # round 1: median of 10, 30, 80 is 30 (the mean, 40, would differ); round 3 did not finish in the
         # invariant file; round 4 finished in one repetition only, median of [70]
-        self.assertEqual([(1, 1_000_000, 30.0), (2, 2_000_000, 50.0), (4, 4_000_000, 70.0)],
-                         rc.fitted_rounds(inv, tim))
+        self.assertEqual([(1, 1_000_000, 30.0, 250_000, 750_000), (2, 2_000_000, 50.0, 500_000, 1_500_000),
+                          (4, 4_000_000, 70.0, 1_000_000, 3_000_000)], rc.fitted_rounds(inv, tim))
 
 
 class Fit(unittest.TestCase):
@@ -45,6 +46,23 @@ class Fit(unittest.TestCase):
     def test_too_few_rounds_or_constant_reads_give_no_line(self):
         self.assertIsNone(rc.fit([(1, 1, 1.0), (2, 2, 2.0)]))
         self.assertIsNone(rc.fit([(1, 5, 1.0), (2, 5, 2.0), (3, 5, 3.0)]))
+
+
+class TwoKinds(unittest.TestCase):
+
+    def test_an_exact_plane(self):
+        # t = 7 + 100 touched + 20 unchanged (millions): four rounds that separate the two kinds
+        rows = [(1, 0.0, 1.0), (2, 1.0, 0.0), (3, 1.0, 1.0), (4, 2.0, 3.0)]
+        points = [(r, int((a + b) * 1e6), 7 + 100 * a + 20 * b, int(a * 1e6), int(b * 1e6)) for r, a, b in rows]
+        c0, touched, unchanged = rc.fit_two_kinds(points)
+        self.assertAlmostEqual(7.0, c0, places=6)
+        self.assertAlmostEqual(100.0, touched, places=6)
+        self.assertAlmostEqual(20.0, unchanged, places=6)
+
+    def test_proportional_kinds_or_three_rounds_give_no_plane(self):
+        proportional = [(r, 4 * r, 10.0 * r, r, 3 * r) for r in range(1, 6)]
+        self.assertIsNone(rc.fit_two_kinds(proportional))
+        self.assertIsNone(rc.fit_two_kinds([(1, 1, 1.0, 1, 0), (2, 1, 2.0, 0, 1), (3, 3, 3.0, 1, 2)]))
 
 
 class Cell(unittest.TestCase):

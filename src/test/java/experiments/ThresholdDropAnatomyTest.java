@@ -95,14 +95,17 @@ class ThresholdDropAnatomyTest {
      */
     @Test
     void underTheLookAheadBoundRowsFollowTheirDefinitionsAndTheComparisonColumnIsThatOfAReplay() {
-        Random rnd = new Random(20261030L);
+        // Seed and shape chosen so that some round tells the two bounds apart: on most random chains T2a is right or
+        // wrong in the same rounds under both, and a look-ahead mode silently using PEU could not be seen.
+        Random rnd = new Random(20261029L);
         int rowsChecked = 0;
         int wrongRounds = 0;
         int roundsCompared = 0;
+        int roundsTellingBoundsApart = 0;
         for (int trial = 0; trial < 300; trial++) {
             int k = 1 + rnd.nextInt(4);
             long rho = 2 + rnd.nextInt(4);
-            List<List<preprocessing.io.TransactionRecord>> parts = ExperimentRunnerTest.randomParts(rnd, 8, 6);
+            List<List<preprocessing.io.TransactionRecord>> parts = ExperimentRunnerTest.randomParts(rnd, 10, 8);
             int[] counts = {0, 0, 0};
             List<ThresholdDropAnatomy.Row> rows = ThresholdDropAnatomy.anatomy(BatchSource.ofParts(parts), "R", k, rho,
                     true, counts);
@@ -111,12 +114,17 @@ class ThresholdDropAnatomyTest {
             BatchSource replay = BatchSource.ofParts(parts);
             SequenceDatabase db = replay.restart();
             var t2a = ThresholdDropAnatomy.miner(Arm.T2A, Arm.T3_LOOKAHEAD.config, db, k, rho);
+            var t2aPeu = ThresholdDropAnatomy.miner(Arm.T2A, db, k, rho);
             int replayWrong = 0;
             for (int r = 1; r <= replay.increments(); r++) {
                 db = replay.next();
                 t2a.update(db);
+                t2aPeu.update(db);
                 var scratch = new FastTopKMiner(db, k, rho, k, FastCoreConfig.baseline()).mineFull();
                 boolean equal = ThresholdDropAnatomy.ranked(scratch).equals(ThresholdDropAnatomy.ranked(t2a.result()));
+                if (equal != ThresholdDropAnatomy.ranked(scratch).equals(ThresholdDropAnatomy.ranked(t2aPeu.result()))) {
+                    roundsTellingBoundsApart++;
+                }
                 roundsCompared++;
                 if (!equal) {
                     replayWrong++;
@@ -139,7 +147,10 @@ class ThresholdDropAnatomyTest {
                     + "differs from mining from scratch, over every round");
         }
         System.out.println("threshold drop anatomy, look-ahead bound: roundsCompared=" + roundsCompared
-                + " t2aWrongRounds=" + wrongRounds + " rowsChecked=" + rowsChecked);
+                + " t2aWrongRounds=" + wrongRounds + " rowsChecked=" + rowsChecked
+                + " roundsWhereT2aIsRightUnderOneBoundOnly=" + roundsTellingBoundsApart);
         assertTrue(rowsChecked > 0, "no row was produced, so nothing was checked");
+        assertTrue(roundsTellingBoundsApart > 0, "T2a is right or wrong in the same rounds under both bounds, so the "
+                + "look-ahead mode cannot be told from PEU on these chains");
     }
 }

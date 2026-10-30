@@ -1,0 +1,127 @@
+{
+  "generated_at": "20261030T191009",
+  "tool": "tools/verify_selector_path_cost_tests_reject_faults.py",
+  "tool_sha256": "1c1adb33f52dfbf48d95b9d965dd7a99eb723483740ba235fc465996c3074022",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "629ad1b07ae12f59acdc233c69f844f5fdaabd5a",
+  "git_tree_state": "clean (5 untracked result records)",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_selector_path_cost",
+  "injections_attempted": 7,
+  "injections_caught": 7,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "touched-reads-left-out",
+      "file": "tools/selector_path_cost.py",
+      "what": "divides the time of a path by its unchanged reads only",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RunRow.test_time_per_read_sums_every_read_of_each_path"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_time_per_read_sums_every_read_of_each_path (test_selector_path_cost.RunRow.test_time_per_read_sums_every_read_of_each_path)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "ratio-inverted",
+      "file": "tools/selector_path_cost.py",
+      "what": "writes re-expansion over per candidate under the name per candidate over re-expansion",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RunRow.test_time_per_read_sums_every_read_of_each_path"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_time_per_read_sums_every_read_of_each_path (test_selector_path_cost.RunRow.test_time_per_read_sums_every_read_of_each_path)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "paths-swapped",
+      "file": "tools/selector_path_cost.py",
+      "what": "files the decisions under the other path",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RunRow.test_a_path_never_taken_has_no_value_and_no_ratio",
+        "RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost",
+        "RunRow.test_time_per_read_sums_every_read_of_each_path"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_path_never_taken_has_no_value_and_no_ratio (test_selector_path_cost.RunRow.test_a_path_never_taken_has_no_value_and_no_ratio)",
+        "FAIL: test_the_line_over_decisions_splits_fixed_from_marginal_cost (test_selector_path_cost.RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost)",
+        "FAIL: test_time_per_read_sums_every_read_of_each_path (test_selector_path_cost.RunRow.test_time_per_read_sums_every_read_of_each_path)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=3)"
+      ]
+    },
+    {
+      "name": "mean-over-runs",
+      "file": "tools/selector_path_cost.py",
+      "what": "takes the mean of the runs under the name median",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "CellRow.test_medians_over_runs_skip_empty_values"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_medians_over_runs_skip_empty_values (test_selector_path_cost.CellRow.test_medians_over_runs_skip_empty_values)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "empty-values-read-as-zero",
+      "file": "tools/selector_path_cost.py",
+      "what": "reads a path no decision took as a time of zero",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "CellRow.test_medians_over_runs_skip_empty_values"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_medians_over_runs_skip_empty_values (test_selector_path_cost.CellRow.test_medians_over_runs_skip_empty_values)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "marginal-from-unchanged-reads-only",
+      "file": "tools/selector_path_cost.py",
+      "what": "fits the time of a path on its unchanged reads only",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_line_over_decisions_splits_fixed_from_marginal_cost (test_selector_path_cost.RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "marginal-ratio-inverted",
+      "file": "tools/selector_path_cost.py",
+      "what": "writes the marginal ratio upside down",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_line_over_decisions_splits_fixed_from_marginal_cost (test_selector_path_cost.RunRow.test_the_line_over_decisions_splits_fixed_from_marginal_cost)",
+        "Ran 4 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

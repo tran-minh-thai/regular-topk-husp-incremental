@@ -110,6 +110,8 @@ public final class IncrementalStatistics {
     boolean certificateFailed;
     /** Under PREVIOUS_THRESHOLD_REPAIRED: the parents re-expanded by the repair, and the certificate after it. */
     long repairedParents;
+    /** The round was mined from scratch by the round-level choice. */
+    boolean roundChoiceRemined;
     boolean certifiedAfterRepair;
     long treeSize;
     long records;
@@ -155,6 +157,7 @@ public final class IncrementalStatistics {
     public boolean remined() { return remined; }
     public boolean certificateFailed() { return certificateFailed; }
     public long repairedParents() { return repairedParents; }
+    public boolean roundChoiceRemined() { return roundChoiceRemined; }
     public boolean certifiedAfterRepair() { return certifiedAfterRepair; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }

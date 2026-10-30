@@ -64,6 +64,13 @@ public enum Arm {
     /** The look-ahead bound without co-occurrence values; cuts recorded as min(PEU, c). */
     T3_LOOKAHEAD("T3-lookahead", Kind.INCREMENTAL, new FastCoreConfig(false, FastCoreConfig.Bound.LA_PEU, true),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /**
+     * T3 that chooses, before each round, between updating and mining from scratch by counts only: it mines from
+     * scratch when ROUND_CHOICE_KAPPA times the reads of the last update round exceeds the reads of the last full
+     * mining scaled to the current number of sequences (FastIncrementalMiner.setRemineWhenUpdateDearer).
+     */
+    T3_ROUND_CHOICE("T3-round-choice", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 that mines from scratch any round whose batch touches more than a set fraction of the sequences. */
     T3_HYBRID("T3-hybrid", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
@@ -80,6 +87,14 @@ public enum Arm {
             FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR, 1.0, true);
 
     public enum Kind { STATIC, INCREMENTAL }
+
+    /**
+     * Cost of one read of the update relative to one read of a full mining, for arm T3-round-choice. Fixed before
+     * the arm was measured, from the per-run fit of round time on reads over the campaign: on the four FIFA cells,
+     * where both arms' round times are linear in reads (Pearson r 0.988 to 0.999), the ratio is 2.17 to 2.61; 2 is
+     * the round value below that range. Not tuned on the arm's own runs.
+     */
+    public static final double ROUND_CHOICE_KAPPA = 2.0;
 
     public final String label;
     public final Kind kind;

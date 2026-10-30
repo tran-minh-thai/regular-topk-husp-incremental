@@ -278,6 +278,9 @@ public final class ExperimentRunner {
                         if (arm == Arm.T3_HYBRID) {
                             incremental.setRemineAboveTouchedFraction(hybridThreshold);
                         }
+                        if (arm == Arm.T3_ROUND_CHOICE) {
+                            incremental.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
+                        }
                     } else {
                         incremental.update(db);
                     }

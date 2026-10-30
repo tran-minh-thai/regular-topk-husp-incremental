@@ -191,6 +191,7 @@ class SelectorTwoPathTest {
         List<SelectorDecision> log = new ArrayList<>();
         FastIncrementalMiner[] miner = new FastIncrementalMiner[1];
         long[] tally = new long[5];
+        long[] phaseChecked = new long[2];
         for (FastCoreConfig config : new FastCoreConfig[] {FastCoreConfig.baseline(), FastCoreConfig.full()}) {
             chains(20261006L, 300, (t, r, db, k, maxReg) -> {
                 if (r == 0) {
@@ -208,6 +209,19 @@ class SelectorTwoPathTest {
                         assertTrue(d.pathUnchangedReads >= d.readsTaken, "every depth holds at least the parent's level");
                         assertTrue(d.pathTouchedReads >= 0, "touched reads of the path taken");
                         pathReads += d.pathUnchangedReads + d.pathTouchedReads;
+                        if (d.reexpand) {
+                            long phases = 0;
+                            for (long ph : d.phaseNs) {
+                                assertTrue(ph >= 0, "a phase of a re-expansion is never negative");
+                                phases += ph;
+                            }
+                            assertTrue(phases <= d.pathNs, "the phases fit in the path: " + phases + " > " + d.pathNs);
+                            assertTrue(d.candidatesCollected >= 0 && d.nodesCreated >= 0, "phase counts");
+                            phaseChecked[0]++;
+                            phaseChecked[1] += d.phaseNs[4] > 0 ? 1 : 0;
+                        } else {
+                            assertEquals(null, d.phaseNs, "reading the candidates has no re-expansion phases");
+                        }
                     } else {
                         assertEquals(-1, d.pathNs, "a path never taken has no time");
                     }
@@ -236,6 +250,9 @@ class SelectorTwoPathTest {
                 }
             });
         }
+        System.out.println("phases checked on " + phaseChecked[0] + " re-expansions, " + phaseChecked[1]
+                + " with a subtree expanded");
+        assertTrue(phaseChecked[0] > 0, "no re-expansion phase was checked");
         System.out.println("two-path measurement: re-expansions checked " + tally[0] + " (count at the decision equal to "
                 + "the count before taking it: " + tally[2] + "), candidate reads checked " + tally[1] + " (equal to b: "
                 + tally[3] + "), re-expansions never taken " + tally[4]);

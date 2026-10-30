@@ -164,6 +164,9 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_HYBRID) {
                             inc.setRemineAboveTouchedFraction(HYBRID_THRESHOLD);
                         }
+                        if (arm == Arm.T3_ROUND_CHOICE) {
+                            inc.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
+                        }
                     } else {
                         inc.update(db);
                     }

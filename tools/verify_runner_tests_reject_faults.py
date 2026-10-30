@@ -27,7 +27,7 @@ ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
 ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
 MINER = "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest"
 
 INJECTIONS = [
     {
@@ -265,6 +265,38 @@ INJECTIONS = [
         "replace": "            }",
         "expected_matches": 1,
         "what": "reports an uncertified round unrepaired",
+    },
+    {
+        "name": "round-choice-ignores-kappa",
+        "file": MINER,
+        "find": "        return roundChoiceKappa * lastUpdateReads > scratch;",
+        "replace": "        return lastUpdateReads > scratch;",
+        "expected_matches": 1,
+        "what": "compares the reads without the cost ratio",
+    },
+    {
+        "name": "round-choice-unscaled",
+        "file": MINER,
+        "find": "        double scratch = (double) lastScratchReads * db.numSeq / lastScratchSequences;",
+        "replace": "        double scratch = (double) lastScratchReads;",
+        "expected_matches": 1,
+        "what": "does not scale the last full mining to the grown number of sequences",
+    },
+    {
+        "name": "round-choice-stale-update-reads",
+        "file": MINER,
+        "find": "        lastUpdateReads = stats.ldbSequenceVisits + stats.ndbSequenceVisits;\n",
+        "replace": "        lastUpdateReads = Math.max(lastUpdateReads, 0);\n",
+        "expected_matches": 1,
+        "what": "never notes the reads of an update round",
+    },
+    {
+        "name": "round-choice-stale-scratch-reads",
+        "file": MINER,
+        "find": "            remineFromScratch();\n            noteScratchReads();\n            return;",
+        "replace": "            remineFromScratch();\n            return;",
+        "expected_matches": 1,
+        "what": "keeps the reads of the first mining after mining a round again",
     },
 ]
 

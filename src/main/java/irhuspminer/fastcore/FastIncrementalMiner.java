@@ -306,6 +306,13 @@ public final class FastIncrementalMiner {
     private final Options options;
     private final Update updateRule;
     private double remineAboveTouchedFraction = Double.POSITIVE_INFINITY;
+    /** Round-level choice (see setRemineWhenUpdateDearer); NaN when off. */
+    private double roundChoiceKappa = Double.NaN;
+    /** Sequence reads of the last round that updated, -1 before any. */
+    private long lastUpdateReads = -1;
+    /** Sequence reads of the last round mined in full (the first round or a remine), and its number of sequences. */
+    private long lastScratchReads = -1;
+    private long lastScratchSequences = -1;
     private final long deadlineNanos;
     private final long maxExpansions;
     private int deadlineCountdown;
@@ -592,6 +599,7 @@ public final class FastIncrementalMiner {
         floor = 0;
         expand(root, rootProjection(), false);
         endRound(roundTree, roundRecords);
+        noteScratchReads();
     }
 
     /**
@@ -606,10 +614,13 @@ public final class FastIncrementalMiner {
             extensionSeen = true;
         }
         noteRegularityGains();
+        boolean dearer = updateLooksDearer();
         if (updateRule == Update.REMINE_EVERY_ROUND || updateRule == Update.REMINE_EVERY_ROUND_STATELESS
-                || (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction)) {
+                || (db.numSeq > 0 && (double) db.ldbCount() / db.numSeq > remineAboveTouchedFraction) || dearer) {
             beginRound();
+            stats.roundChoiceRemined = dearer;
             remineFromScratch();
+            noteScratchReads();
             return;
         }
         beginRound();
@@ -703,6 +714,7 @@ public final class FastIncrementalMiner {
             theta = 0;
             remineFromScratch();
         }
+        lastUpdateReads = stats.ldbSequenceVisits + stats.ndbSequenceVisits;
         if (updateRule == Update.PREVIOUS_THRESHOLD_REPAIRED && !certifiesExactTopK()) {
             if (topK.size() < k) {
                 stats.certificateFailed = true;
@@ -760,6 +772,38 @@ public final class FastIncrementalMiner {
         stats.certifiedAfterRepair = certifiesExactTopK();
     }
 
+    /**
+     * Makes the drop-aware update choose, before each round, between updating and mining from scratch: the round
+     * is mined from scratch when kappa times the sequence reads of the last round that updated exceeds the reads of
+     * the last full mining scaled to the current number of sequences. Every quantity is a count, so the choice is
+     * the same on every machine; kappa is the cost of one read of the update relative to one read of a full mining,
+     * a constant fixed before the measurement. Before any round has updated, the round updates. Exact either way:
+     * both paths are exact.
+     */
+    public void setRemineWhenUpdateDearer(double kappa) {
+        if (updateRule != Update.DROP_AWARE) {
+            throw new IllegalArgumentException("the round-level choice is stated for the drop-aware update");
+        }
+        if (!(kappa > 0)) {
+            throw new IllegalArgumentException("kappa must be positive, got " + kappa);
+        }
+        roundChoiceKappa = kappa;
+    }
+
+    /** The round-level choice: see {@link #setRemineWhenUpdateDearer}. */
+    private boolean updateLooksDearer() {
+        if (Double.isNaN(roundChoiceKappa) || lastUpdateReads < 0 || lastScratchReads < 0) {
+            return false;
+        }
+        double scratch = (double) lastScratchReads * db.numSeq / lastScratchSequences;
+        return roundChoiceKappa * lastUpdateReads > scratch;
+    }
+
+    private void noteScratchReads() {
+        lastScratchReads = stats.ldbSequenceVisits + stats.ndbSequenceVisits;
+        lastScratchSequences = db.numSeq;
+    }
+
     /** Whether {@link #certifiesExactTopK()} is stated for this configuration. */
     static boolean certificateStated(FastCoreConfig config) {
         return config.bound == FastCoreConfig.Bound.PEU && !config.useEucs;
@@ -813,17 +857,39 @@ public final class FastIncrementalMiner {
         decision.reexpandReadsCountedBeforeTaken = dryReexpansionReads(parent)[0];
         long unchanged0 = stats.ndbSequenceVisits;
         long touched0 = stats.ldbSequenceVisits;
+        long tree0 = roundTree.size();
+        phaseNs = new long[PHASES];
+        phaseCandidates = 0;
         long start = System.nanoTime();
         startMeasuring(1);
         try {
-            expand(parent, fullProjection(parent), true);
+            InstanceList projection = fullProjection(parent);
+            phaseNs[PHASE_PROJECTION] = System.nanoTime() - start;
+            phaseDepth = expandDepth + 1;
+            expand(parent, projection, true);
         } finally {
+            phaseDepth = -1;
             decision.readsTaken = stopMeasuring();
             decision.pathNs = System.nanoTime() - start;
             decision.pathUnchangedReads = stats.ndbSequenceVisits - unchanged0;
             decision.pathTouchedReads = stats.ldbSequenceVisits - touched0;
+            decision.phaseNs = phaseNs;
+            decision.candidatesCollected = phaseCandidates;
+            decision.nodesCreated = roundTree.size() - tree0;
         }
     }
+
+    /**
+     * Phases of one re-expansion taken under two-path measurement, at the parent's own level: building the parent's
+     * full projection, the bound pass over it, collecting the candidates, projecting the candidates (their own
+     * acceptance included), and expanding the subtrees of the children kept.
+     */
+    static final int PHASE_PROJECTION = 0, PHASE_BOUNDS = 1, PHASE_COLLECT = 2, PHASE_CANDIDATES = 3, PHASE_SUBTREES = 4,
+            PHASES = 5;
+    /** Depth of the parent whose re-expansion is being timed, -1 when none. */
+    private int phaseDepth = -1;
+    private long[] phaseNs;
+    private long phaseCandidates;
 
     /**
      * Notes whether an item that existed after the previous round has turned
@@ -1323,6 +1389,11 @@ public final class FastIncrementalMiner {
         /** Under two-path measurement: every read of an unchanged / touched sequence the path taken made, at every depth. */
         public long pathUnchangedReads = -1;
         public long pathTouchedReads = -1;
+        /** Under two-path measurement, a re-expansion taken: the time of each phase (see PHASE_*), the candidates it
+         *  collected at the parent's level, and the nodes it created in all. */
+        public long[] phaseNs;
+        public long candidatesCollected = -1;
+        public long nodesCreated = -1;
 
         SelectorDecision(int round, Pattern parent, int[] items, long a, long b, boolean reexpand) {
             this.round = round;
@@ -1740,17 +1811,36 @@ public final class FastIncrementalMiner {
             }
             computeBoundsLookAhead(projected);
         } else {
+            long t0 = timedHere() ? System.nanoTime() : 0;
             computeBoundsPeu(projected, false);
+            if (timedHere()) {
+                phaseNs[PHASE_BOUNDS] += System.nanoTime() - t0;
+            }
         }
+        long t1 = timedHere() ? System.nanoTime() : 0;
         int[] candidatesI = collectCandidates(node, true, skipTracked);
         int[] candidatesS = collectCandidates(node, false, skipTracked);
         resetGlobalAccumulators();
+        if (timedHere()) {
+            phaseNs[PHASE_COLLECT] += System.nanoTime() - t1;
+            phaseCandidates += candidatesI.length + candidatesS.length;
+        }
+        long t2 = timedHere() ? System.nanoTime() : 0;
+        long subtrees0 = timedHere() ? phaseNs[PHASE_SUBTREES] : 0;
         for (int it : candidatesI) {
             processExtension(projected, it, true, node);
         }
         for (int it : candidatesS) {
             processExtension(projected, it, false, node);
         }
+        if (timedHere()) {
+            phaseNs[PHASE_CANDIDATES] += System.nanoTime() - t2 - (phaseNs[PHASE_SUBTREES] - subtrees0);
+        }
+    }
+
+    /** Whether the expansion running now is the timed re-expansion of a parent, at the parent's own level. */
+    private boolean timedHere() {
+        return phaseDepth >= 0 && expandDepth == phaseDepth;
     }
 
     private boolean inLookAhead(int it) {
@@ -2222,6 +2312,12 @@ public final class FastIncrementalMiner {
         if (nodeBound < cut()) {
             stats.cutByNodeCondition++;
             record(child, nodeBound); // covers every child of this node
+            return;
+        }
+        if (timedHere()) {
+            long t0 = System.nanoTime();
+            expand(child, next, false);
+            phaseNs[PHASE_SUBTREES] += System.nanoTime() - t0;
             return;
         }
         expand(child, next, false);

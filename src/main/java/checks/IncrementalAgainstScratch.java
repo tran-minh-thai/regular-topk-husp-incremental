@@ -85,7 +85,8 @@ public final class IncrementalAgainstScratch {
         java.util.List<FastIncrementalMiner.SelectorDecision> decisions = new java.util.ArrayList<>();
         StringBuilder decisionRows = new StringBuilder("round,parent_length,root,a,b,candidates,reexpand,"
                 + "reexpand_reads_counted,reexpand_projected_children,read_candidates_counted,reads_taken,"
-                + "reexpand_reads_counted_before_taken,path_ns,path_unchanged_reads,path_touched_reads\n");
+                + "reexpand_reads_counted_before_taken,path_ns,path_unchanged_reads,path_touched_reads,phase_projection_ns,"
+                + "phase_bounds_ns,phase_collect_ns,phase_candidates_ns,phase_subtrees_ns,candidates_collected,nodes_created\n");
 
         SplitReplay replay = new SplitReplay(dir);
         SequenceDatabase db = replay.current();
@@ -125,8 +126,11 @@ public final class IncrementalAgainstScratch {
                         .append(d.reexpand).append(',').append(d.reexpandReadsCounted).append(',')
                         .append(d.reexpandProjectedChildren).append(',').append(d.readCandidatesCounted).append(',')
                         .append(d.readsTaken).append(',').append(d.reexpandReadsCountedBeforeTaken).append(',')
-                        .append(d.pathNs).append(',').append(d.pathUnchangedReads).append(',').append(d.pathTouchedReads)
-                        .append('\n');
+                        .append(d.pathNs).append(',').append(d.pathUnchangedReads).append(',').append(d.pathTouchedReads);
+                for (int ph = 0; ph < 5; ph++) {
+                    decisionRows.append(',').append(d.phaseNs == null ? -1 : d.phaseNs[ph]);
+                }
+                decisionRows.append(',').append(d.candidatesCollected).append(',').append(d.nodesCreated).append('\n');
             }
             decisions.clear();
             if (!expected.equals(actual)) {

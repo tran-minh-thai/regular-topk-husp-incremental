@@ -60,6 +60,22 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "reads a path no decision took as a time of zero",
     },
+    {
+        "name": "marginal-from-unchanged-reads-only",
+        "file": TOOL,
+        "find": "        x = [int(d[\"path_unchanged_reads\"]) + int(d[\"path_touched_reads\"]) for d in taken]",
+        "replace": "        x = [int(d[\"path_unchanged_reads\"]) for d in taken]",
+        "expected_matches": 1,
+        "what": "fits the time of a path on its unchanged reads only",
+    },
+    {
+        "name": "marginal-ratio-inverted",
+        "file": TOOL,
+        "find": "f\"{float(mb) / float(ma):.4f}\"",
+        "replace": "f\"{float(ma) / float(mb):.4f}\"",
+        "expected_matches": 1,
+        "what": "writes the marginal ratio upside down",
+    },
 ]
 
 

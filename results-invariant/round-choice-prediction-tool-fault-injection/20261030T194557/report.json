@@ -1,0 +1,86 @@
+{
+  "generated_at": "20261030T194557",
+  "tool": "tools/verify_round_choice_prediction_tests_reject_faults.py",
+  "tool_sha256": "29b6fb36efa961e5a33c14d19430e013f88173beb6439d933cd83fdac32f7a56",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "d30e8bed80631d1c26af37cd9f02f5e2e7522670",
+  "git_tree_state": "clean (2 untracked result records)",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_round_choice_prediction",
+  "injections_attempted": 4,
+  "injections_caught": 4,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "unscaled-full-mining",
+      "file": "tools/round_choice_prediction.py",
+      "what": "does not scale the last full mining to the grown number of sequences",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Replay.test_the_last_full_mining_is_scaled_to_the_current_sequences",
+        "Replay.test_the_rule_round_by_round"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_the_last_full_mining_is_scaled_to_the_current_sequences (test_round_choice_prediction.Replay.test_the_last_full_mining_is_scaled_to_the_current_sequences)",
+        "FAIL: test_the_rule_round_by_round (test_round_choice_prediction.Replay.test_the_rule_round_by_round)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "kappa-ignored",
+      "file": "tools/round_choice_prediction.py",
+      "what": "compares the reads without the cost ratio",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining",
+        "Replay.test_the_rule_round_by_round"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_becomes_the_last_full_mining (test_round_choice_prediction.Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining)",
+        "FAIL: test_the_rule_round_by_round (test_round_choice_prediction.Replay.test_the_rule_round_by_round)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "name": "scratch-not-refreshed",
+      "file": "tools/round_choice_prediction.py",
+      "what": "keeps the first mining as the last full mining after mining a round again",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_becomes_the_last_full_mining (test_round_choice_prediction.Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "first-round-may-mine",
+      "file": "tools/round_choice_prediction.py",
+      "what": "lets the first round after the initial mining mine from scratch",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining",
+        "Replay.test_the_last_full_mining_is_scaled_to_the_current_sequences",
+        "Replay.test_the_rule_round_by_round"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_becomes_the_last_full_mining (test_round_choice_prediction.Replay.test_a_round_mined_from_scratch_becomes_the_last_full_mining)",
+        "FAIL: test_the_last_full_mining_is_scaled_to_the_current_sequences (test_round_choice_prediction.Replay.test_the_last_full_mining_is_scaled_to_the_current_sequences)",
+        "FAIL: test_the_rule_round_by_round (test_round_choice_prediction.Replay.test_the_rule_round_by_round)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=3)"
+      ]
+    }
+  ]
+}

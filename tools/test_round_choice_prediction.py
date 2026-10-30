@@ -24,6 +24,13 @@ class Replay(unittest.TestCase):
         # (30 ms). Total 1 + 20 + 30 = 51
         self.assertEqual((2, 51.0), rcp.replay(4.0, sequences, t3_reads, t3_ms, remine_reads, remine_ms, 100, 10))
 
+    def test_a_round_mined_from_scratch_becomes_the_last_full_mining(self):
+        # kappa 4, U = 60 after round 1; round 2: 240 > 100 * 20 / 10 = 200, mines, reading 400 at 20 sequences;
+        # round 3: 240 > 400 * 20 / 20 = 400? no, updates. Had the first mining stayed the reference, round 3 would mine.
+        mined, total = rcp.replay(4.0, [10, 10, 20, 20], [100, 60, 50, 50], [0, 1.0, 2.0, 4.0], [100, 100, 400, 400],
+                                  [0, 10.0, 20.0, 30.0], 100, 10)
+        self.assertEqual((1, 25.0), (mined, total))
+
     def test_the_last_full_mining_is_scaled_to_the_current_sequences(self):
         # kappa 3, U = 60 after round 1; round 2 at 20 sequences: 180 > 100 * 20 / 10 = 200? no. Without scaling it
         # would be 180 > 100 and mine.

@@ -167,8 +167,11 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_ROUND_CHOICE) {
                             inc.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
-                        if (arm == Arm.T3_PROJECTION_CACHE) {
+                        if (arm == Arm.T3_PROJECTION_CACHE || arm == Arm.T3_ROUND_CHOICE_CACHE) {
                             inc.setProjectionCache(true);
+                        }
+                        if (arm == Arm.T3_ROUND_CHOICE_CACHE) {
+                            inc.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
                     } else {
                         inc.update(db);

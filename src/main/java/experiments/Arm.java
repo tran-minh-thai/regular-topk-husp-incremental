@@ -71,6 +71,9 @@ public enum Arm {
      */
     T3_ROUND_CHOICE("T3-round-choice", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** T3 with both the round-level choice (same kappa) and the projection cache. */
+    T3_ROUND_CHOICE_CACHE("T3-round-choice-cache", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 keeping each re-expanded node's projection and reusing its rows for unchanged sequences. Same results. */
     T3_PROJECTION_CACHE("T3-projection-cache", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),

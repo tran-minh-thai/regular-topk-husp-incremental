@@ -281,8 +281,11 @@ public final class ExperimentRunner {
                         if (arm == Arm.T3_ROUND_CHOICE) {
                             incremental.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
-                        if (arm == Arm.T3_PROJECTION_CACHE) {
+                        if (arm == Arm.T3_PROJECTION_CACHE || arm == Arm.T3_ROUND_CHOICE_CACHE) {
                             incremental.setProjectionCache(true);
+                        }
+                        if (arm == Arm.T3_ROUND_CHOICE_CACHE) {
+                            incremental.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
                     } else {
                         incremental.update(db);

@@ -1,0 +1,1 @@
+dataset=ONLINE_RETAIL_II_ALL k=10 rho=60 rounds=100 readsPlain=235219 readsCached=234582 readsSaved=637 projectionsComparedWithARebuild=7

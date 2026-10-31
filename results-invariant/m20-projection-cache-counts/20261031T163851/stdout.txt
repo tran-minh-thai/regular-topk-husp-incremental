@@ -1,0 +1,1 @@
+dataset=FIFA k=10 rho=30 rounds=10 readsPlain=49893357 readsCached=43197748 readsSaved=6695609 projectionsComparedWithARebuild=1451

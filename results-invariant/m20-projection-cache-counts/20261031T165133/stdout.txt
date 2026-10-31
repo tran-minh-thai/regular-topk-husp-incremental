@@ -1,0 +1,1 @@
+dataset=SIGN k=10 rho=20 rounds=10 readsPlain=8627613 readsCached=8494772 readsSaved=132841 projectionsComparedWithARebuild=484

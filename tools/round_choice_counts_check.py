@@ -13,7 +13,8 @@ make the same choices and the same reads as T3, round by round. This tool tests 
          columns of COMPARED equal in every round. Prints the number of cells and rounds compared, and every difference;
          exits 1 if there is one, or if a cell of the prediction has no record.
 
-Usage: round_choice_counts_check.py {run,check} --prediction FILE [--kappa 2.0]
+Usage: round_choice_counts_check.py {run,check} --prediction FILE [--kappa 2.0] [--commit SHA]
+--commit names the code whose records are read (default: the current one); check needs it once the code has moved on.
 """
 
 import argparse
@@ -86,8 +87,11 @@ def main(argv=None):
     parser.add_argument("action", choices=["run", "check"])
     parser.add_argument("--prediction", required=True)
     parser.add_argument("--kappa", type=float, default=2.0)
+    parser.add_argument("--commit")
     args = parser.parse_args(argv)
-    head = campaign.head_commit()
+    if args.action == "run" and args.commit:
+        sys.exit("refusing: run records the current code; --commit is for check only")
+    head = args.commit or campaign.head_commit()
     todo = cells(pathlib.Path(args.prediction), args.kappa)
     done = records(head)
     if args.action == "run":

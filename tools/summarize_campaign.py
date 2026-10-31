@@ -17,7 +17,8 @@ read. Times of a repetition that did not finish every round are not summed: a ru
 status and how far it got, with empty time columns, so it can never be read as a fast run.
 
 Usage, from the repository root:
-    python3 tools/summarize_campaign.py [--invariant-tree DIR] [--timing-tree DIR] [--out DIR]
+    python3 tools/summarize_campaign.py [--invariant-tree DIR] [--timing-tree DIR] [--commit SHA] [--out DIR]
+--commit reads the records of that code instead of the campaign's (for trees other than the campaign's).
 The output is campaign-runs.csv under --out (default RUN_RECORD_DIR, the record the recorder made for this run).
 """
 
@@ -107,15 +108,19 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--invariant-tree", default=campaign.BATCH_INVARIANT)
     parser.add_argument("--timing-tree", default=campaign.BATCH_TIMING)
+    parser.add_argument("--commit", help="the code whose records are read, instead of the campaign's pin")
     parser.add_argument("--out", default=os.environ.get("RUN_RECORD_DIR"))
     args = parser.parse_args(argv)
     if not args.out:
         sys.exit("refusing: no --out and no RUN_RECORD_DIR; run it through tools/run_and_record.py or pass --out")
     root = campaign.ROOT
     pin_file = root / campaign.BATCH_INVARIANT / campaign.CAMPAIGN_CODE
-    if not pin_file.is_file():
+    if args.commit:
+        pin = args.commit
+    elif not pin_file.is_file():
         sys.exit(f"refusing: {pin_file.relative_to(root).as_posix()} does not exist, so the campaign's code is unknown")
-    pin = pin_file.read_text(encoding="utf-8").split()[0]
+    else:
+        pin = pin_file.read_text(encoding="utf-8").split()[0]
     rows, other_code, unpaired = collect(root / args.invariant_tree, root / args.timing_tree, pin)
     keys = [(r["dataset"], r["split"], r["k"], r["rho"], r["arm"]) for r in rows]
     twice = sorted({k for k in keys if keys.count(k) > 1})

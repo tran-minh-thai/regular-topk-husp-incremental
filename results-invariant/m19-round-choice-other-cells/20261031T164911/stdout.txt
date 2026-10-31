@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/new-K100, --dataset, LEVIATHAN, --k, 500, --rho, 200, --arm, T3-round-choice, --reps, 1, --warmup-rounds, 0, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261020T203531/LEVIATHAN__new-K100__k500__rho200__T1.csv, --no-timing]
+cell: LEVIATHAN__new-K100__k500__rho200__T3-round-choice.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=1 warmupRounds=0

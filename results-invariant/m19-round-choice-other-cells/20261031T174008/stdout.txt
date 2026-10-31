@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/SIGN/new-K100, --dataset, SIGN, --k, 10, --rho, 20, --arm, T3-round-choice, --reps, 1, --warmup-rounds, 0, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261019T081143/SIGN__new-K100__k10__rho20__T1.csv, --no-timing]
+cell: SIGN__new-K100__k10__rho20__T3-round-choice.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=1 warmupRounds=0

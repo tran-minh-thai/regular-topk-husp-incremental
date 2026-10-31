@@ -1,0 +1,1 @@
+cells compared 105 of 105, rounds 9635, columns 14; differences 0; cells without a record 0

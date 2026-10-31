@@ -1,0 +1,37 @@
+{
+  "run_id": "20261031T175729",
+  "note": "round-level choice against the campaign's T3, round by round, on the 105 cells where its prediction mines nothing",
+  "command": [
+    "python3",
+    "tools/round_choice_counts_check.py",
+    "check",
+    "--prediction",
+    "results/m19-round-choice-prediction/20261030T194608/round-choice-prediction.csv",
+    "--commit",
+    "888e16a"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-10-31T17:57:29",
+  "git_commit": "0f1fd06601b4eb34c00b8c80cd50b37f10c90f8c",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "host_id": "hw-64e541fcf525",
+  "host_id_source": "IOPlatformUUID",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "java_runtime_version": "25.0.4.1+1-LTS",
+  "java_vendor": "Eclipse Adoptium",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)"
+}

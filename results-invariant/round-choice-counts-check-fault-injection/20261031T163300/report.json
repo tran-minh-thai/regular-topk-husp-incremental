@@ -1,0 +1,63 @@
+{
+  "generated_at": "20261031T163300",
+  "tool": "tools/verify_round_choice_counts_check_tests_reject_faults.py",
+  "tool_sha256": "b34f207b426f7b4d15b028612c770be21be60267141b82f183a947ebd758dd30",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "f340089f37428f6d394448ad881cfbf05b142fe2",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_round_choice_counts_check",
+  "injections_attempted": 3,
+  "injections_caught": 3,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "mined-rounds-not-checked",
+      "file": "tools/round_choice_counts_check.py",
+      "what": "never reports a round the arm mined from scratch",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named (test_round_choice_counts_check.Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "round-count-not-checked",
+      "file": "tools/round_choice_counts_check.py",
+      "what": "compares only the rounds both files share, so a missing round passes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named (test_round_choice_counts_check.Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "reads-not-compared",
+      "file": "tools/round_choice_counts_check.py",
+      "what": "leaves the total sequence reads out of the comparison",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named (test_round_choice_counts_check.Compare.test_a_round_mined_from_scratch_a_changed_counter_and_a_missing_round_are_named)",
+        "Ran 3 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

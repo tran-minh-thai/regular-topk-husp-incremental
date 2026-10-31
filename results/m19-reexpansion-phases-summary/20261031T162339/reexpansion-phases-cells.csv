@@ -1,0 +1,8 @@
+dataset,split,k,rho,runs,reexpansions,projection_share_median,bounds_share_median,collect_share_median,candidates_share_median,subtrees_share_median,outside_phases_share_median,nodes_created_max
+FIFA,new-K10,10,30,3,1687,0.5329,0.1910,0.0161,0.2593,0.0000,0.0001,0
+FIFA,new-K100,10,30,3,16003,0.5668,0.1867,0.0168,0.2297,0.0000,0.0000,0
+FIFA,new-K20,10,30,3,3376,0.5496,0.1867,0.0158,0.2479,0.0000,0.0000,0
+FIFA,new-K50,10,30,3,8294,0.5532,0.1887,0.0170,0.2417,0.0000,0.0000,0
+ONLINE_RETAIL_II_ALL,new-K100,10,60,3,16,0.0654,0.2694,0.5099,0.1540,0.0000,0.0013,0
+SIGN,new-K10,10,20,3,623,0.3637,0.1541,0.0619,0.4085,0.0095,0.0005,55
+SIGN,new-K20,10,20,3,1390,0.3859,0.1584,0.0678,0.3819,0.0054,0.0005,64

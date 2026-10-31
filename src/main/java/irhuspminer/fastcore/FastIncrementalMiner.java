@@ -574,6 +574,9 @@ public final class FastIncrementalMiner {
     }
 
     private void endRound(Map<Pattern, Node> newTree, Map<Node, Long> newRecords) {
+        if (projectionCacheOn) {
+            projectionCache.keySet().removeIf(n -> newTree.get(n.pattern) != n); // a node out of the tree is never re-expanded
+        }
         cappedSince = roundCappedSince;
         List<Node> held = new ArrayList<>(heap);
         held.sort(RANKING);
@@ -1629,13 +1632,96 @@ public final class FastIncrementalMiner {
         if (node.isRoot()) {
             return rootProjection();
         }
-        InstanceList out = new InstanceList(node.occ.size());
-        for (int i = 0; i < node.occ.size(); i++) {
+        CachedProjection cached = projectionCacheOn ? projectionCache.get(node) : null;
+        if (cached != null && (cached.compactions != db.compactions || extensionSeen)) {
+            cached = null; // positions of old sequences may have moved: never reused
+        }
+        InstanceList out;
+        int from = 0;
+        if (cached != null) {
+            // Rows of the sequences the cache covers are those of a projection rebuilt now (see setProjectionCache);
+            // only the sequences appended since are matched.
+            out = new InstanceList(cached.rows.size + 16);
+            System.arraycopy(cached.rows.sid, 0, out.sid, 0, cached.rows.size);
+            System.arraycopy(cached.rows.pos, 0, out.pos, 0, cached.rows.size);
+            System.arraycopy(cached.rows.pref, 0, out.pref, 0, cached.rows.size);
+            out.size = cached.rows.size;
+            stats.projectionRowsReused += cached.rows.size;
+            while (from < node.occ.size() && node.occ.get(from) - 1 < cached.sequences) {
+                from++;
+                stats.projectionReadsSaved++;
+            }
+        } else {
+            out = new InstanceList(node.occ.size());
+        }
+        for (int i = from; i < node.occ.size(); i++) {
             int s = node.occ.get(i) - 1;
             countVisit(s);
             matchInto(node.itemsets, s, out);
         }
+        if (cached != null && projectionCacheCheck) {
+            InstanceList fresh = new InstanceList(node.occ.size());
+            for (int i = 0; i < node.occ.size(); i++) {
+                matchInto(node.itemsets, node.occ.get(i) - 1, fresh);
+            }
+            if (fresh.size != out.size
+                    || !Arrays.equals(Arrays.copyOf(fresh.sid, fresh.size), Arrays.copyOf(out.sid, out.size))
+                    || !Arrays.equals(Arrays.copyOf(fresh.pos, fresh.size), Arrays.copyOf(out.pos, out.size))
+                    || !Arrays.equals(Arrays.copyOf(fresh.pref, fresh.size), Arrays.copyOf(out.pref, out.size))) {
+                throw new IllegalStateException("cached projection of " + node.pattern + " differs from a rebuilt one");
+            }
+            stats.projectionCacheChecks++;
+        }
+        if (projectionCacheOn && !extensionSeen) {
+            projectionCache.put(node, new CachedProjection(out, db.numSeq, db.compactions));
+        }
         return out;
+    }
+
+    private boolean projectionCacheCheck;
+
+    /** For tests: every projection built from cached rows is also rebuilt in full, uncounted, and must be equal. */
+    public void setProjectionCacheCheck(boolean on) {
+        projectionCacheCheck = on;
+    }
+
+    /** A node's full projection as built at some round: its rows, the sequences then, the database's compactions then. */
+    private static final class CachedProjection {
+        final InstanceList rows;
+        final int sequences;
+        final int compactions;
+
+        CachedProjection(InstanceList rows, int sequences, int compactions) {
+            this.rows = rows;
+            this.sequences = sequences;
+            this.compactions = compactions;
+        }
+    }
+
+    private boolean projectionCacheOn;
+    private final Map<Node, CachedProjection> projectionCache = new HashMap<>();
+
+    /**
+     * Keeps the full projection of every node re-expanded, and reuses its rows for the sequences it covered at the
+     * node's next re-expansion; only the sequences appended since are matched.
+     *
+     * <p>Why the reused rows are the rows a projection rebuilt now would hold. A row of the projection of P in sequence
+     * s is fixed by s's events, utilities and remaining utilities, and by P: matchInto reads nothing else. Under growth
+     * that appends new sequences only, no sequence the cache covers changes, and the database keeps every row of an
+     * unchanged sequence at its position unless it is compacted. So the rows are reused only while no sequence has been
+     * extended (extensionSeen) and the database has not been compacted since they were built (its compaction count);
+     * otherwise the projection is rebuilt in full. Sequences P occurs in among those covered are the same as when the
+     * rows were built (an unchanged sequence keeps its occurrences), and they come first in the occurrence list, which
+     * is sorted, so the rows for the new sequences are appended in order.
+     *
+     * <p>The tree, the records, the top-k and every choice of the cost selector are those without the cache (its counts
+     * a and b count sequences, not reads made); only the reads of the projections change. The tests check both.
+     */
+    public void setProjectionCache(boolean on) {
+        projectionCacheOn = on;
+        if (!on) {
+            projectionCache.clear();
+        }
     }
 
     private InstanceList rootProjection() {

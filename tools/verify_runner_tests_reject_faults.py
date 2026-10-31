@@ -27,7 +27,7 @@ ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
 ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
 MINER = "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest,ProjectionCacheTest"
 
 INJECTIONS = [
     {
@@ -297,6 +297,30 @@ INJECTIONS = [
         "replace": "            remineFromScratch();\n            return;",
         "expected_matches": 1,
         "what": "keeps the reads of the first mining after mining a round again",
+    },
+    {
+        "name": "projection-cache-reused-after-an-extension",
+        "file": MINER,
+        "find": "        if (cached != null && (cached.compactions != db.compactions || extensionSeen)) {",
+        "replace": "        if (cached != null && cached.compactions != db.compactions) {",
+        "expected_matches": 1,
+        "what": "reuses cached rows after an old sequence was extended, whose rows may have moved",
+    },
+    {
+        "name": "projection-cache-new-sequences-not-matched",
+        "file": MINER,
+        "find": "        for (int i = from; i < node.occ.size(); i++) {\n            int s = node.occ.get(i) - 1;\n            countVisit(s);\n            matchInto(node.itemsets, s, out);",
+        "replace": "        for (int i = cached != null ? node.occ.size() : from; i < node.occ.size(); i++) {\n            int s = node.occ.get(i) - 1;\n            countVisit(s);\n            matchInto(node.itemsets, s, out);",
+        "expected_matches": 1,
+        "what": "reuses the cached rows without matching the sequences appended since",
+    },
+    {
+        "name": "projection-cache-saved-reads-miscounted",
+        "file": MINER,
+        "find": "                from++;\n                stats.projectionReadsSaved++;",
+        "replace": "                from++;",
+        "expected_matches": 1,
+        "what": "does not count the reads the cache saves, so the reported saving is not the reads not made",
     },
 ]
 

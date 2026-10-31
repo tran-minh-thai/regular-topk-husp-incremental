@@ -112,6 +112,10 @@ public final class IncrementalStatistics {
     long repairedParents;
     /** The round was mined from scratch by the round-level choice. */
     boolean roundChoiceRemined;
+    /** Projection cache: rows reused, and reads of covered sequences not made, in the round. */
+    long projectionRowsReused;
+    long projectionReadsSaved;
+    long projectionCacheChecks;
     boolean certifiedAfterRepair;
     long treeSize;
     long records;
@@ -158,6 +162,9 @@ public final class IncrementalStatistics {
     public boolean certificateFailed() { return certificateFailed; }
     public long repairedParents() { return repairedParents; }
     public boolean roundChoiceRemined() { return roundChoiceRemined; }
+    public long projectionRowsReused() { return projectionRowsReused; }
+    public long projectionReadsSaved() { return projectionReadsSaved; }
+    public long projectionCacheChecks() { return projectionCacheChecks; }
     public boolean certifiedAfterRepair() { return certifiedAfterRepair; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }

@@ -27,7 +27,7 @@ ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
 ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
 MINER = "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest,ProjectionCacheTest"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest,ProjectionCacheTest,IrregularMemoTest,RecordDiagnosticsTest"
 
 INJECTIONS = [
     {
@@ -321,6 +321,46 @@ INJECTIONS = [
         "replace": "                from++;",
         "expected_matches": 1,
         "what": "does not count the reads the cache saves, so the reported saving is not the reads not made",
+    },
+    {
+        "name": "memo-notes-a-bound-cut",
+        "file": MINER,
+        "find": "                if (bound < cut()) {\n                    stats.cutByBound++;\n",
+        "replace": "                if (bound < cut()) {\n                    stats.cutByBound++;\n                    noteIrregular(node, it, iExt);\n",
+        "expected_matches": 1,
+        "what": "notes a candidate cut on its bound as irregular, though it may be regular and needed later",
+    },
+    {
+        "name": "memo-read-after-an-extension",
+        "file": MINER,
+        "find": "        return irregularMemo && !extensionSeen && node.irregular != null && node.irregular.contains(code(item, iExt));",
+        "replace": "        return irregularMemo && node.irregular != null && node.irregular.contains(code(item, iExt));",
+        "expected_matches": 1,
+        "what": "keeps reading the memo after an old sequence was extended, when a gap can shorten",
+    },
+    {
+        "name": "memo-from-a-touched-only-projection",
+        "file": MINER,
+        "find": "            if (acceptingFullProjection) {\n                noteIrregular(parentNode, candidate, isIExt);\n            }",
+        "replace": "            noteIrregular(parentNode, candidate, isIExt);",
+        "expected_matches": 1,
+        "what": "notes irregularity read off a projection over the touched sequences only",
+    },
+    {
+        "name": "exact-cover-counts-tracked-children",
+        "file": MINER,
+        "find": "if (peu[pass][j] <= cover || t.kids.containsKey(code(it, iExt)) || !db.itemRegular(it, maxReg)) {",
+        "replace": "if (peu[pass][j] <= cover || !db.itemRegular(it, maxReg)) {",
+        "expected_matches": 1,
+        "what": "lets tracked children into the exact cover of a record",
+    },
+    {
+        "name": "exact-cover-ignores-regularity",
+        "file": MINER,
+        "find": "                if (regularExtension(projected, it, iExt)) {\n                    cover = peu[pass][j];",
+        "replace": "                if (true) {\n                    cover = peu[pass][j];",
+        "expected_matches": 1,
+        "what": "counts irregular extensions in the exact cover of a record",
     },
 ]
 

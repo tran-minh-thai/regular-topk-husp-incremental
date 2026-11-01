@@ -287,6 +287,12 @@ public final class ExperimentRunner {
                         if (arm == Arm.T3_ROUND_CHOICE_CACHE) {
                             incremental.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
+                        if (arm == Arm.T3_REGULAR_RECORDS) {
+                            incremental.setRegularRecordsOnly(true);
+                        }
+                        if (arm == Arm.T3_IRREGULAR_MEMO) {
+                            incremental.setIrregularMemo(true);
+                        }
                     } else {
                         incremental.update(db);
                     }

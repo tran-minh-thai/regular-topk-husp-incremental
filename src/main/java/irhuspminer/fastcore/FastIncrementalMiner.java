@@ -276,6 +276,10 @@ public final class FastIncrementalMiner {
         final OccurrenceList occ;
         Map<Integer, Node> kids = new HashMap<>();
         Map<Integer, Node> priorKids = new HashMap<>();
+        /** Round of the node's last expansion (its creation counts), for the record diagnostics. */
+        int lastExpanded = -1;
+        /** Under the irregularity memo: codes of the extensions known to be irregular, which stay irregular. */
+        Set<Integer> irregular;
 
         Node(Pattern pattern, int[][] itemsets, int item, boolean iExt, long u, long bound, OccurrenceList occ) {
             this.pattern = pattern;
@@ -807,6 +811,122 @@ public final class FastIncrementalMiner {
         lastScratchSequences = db.numSeq;
     }
 
+    /**
+     * Diagnostics of the pruned-branch records held after the last round, for measuring how loose they are: one per
+     * record, with the node's pattern, the patterns of its tracked children, the record value, its exact cover and the
+     * rounds since the node's last expansion (-1 when never expanded, a node kept on its node condition).
+     *
+     * <p>The exact cover of the record of t is the largest PEU, on the database now, over the extensions of t that are
+     * not tracked and are regular: each regular untracked extension heads a subtree the record must bound, and its PEU
+     * bounds that subtree; an irregular one heads an irregular subtree, which needs no bound. Computed by a dry run:
+     * nothing is counted, recorded, created or changed. PEU configurations without co-occurrence values only; for
+     * others the method refuses.
+     */
+    public List<RecordDiagnostic> recordDiagnostics() {
+        if (!certificateStated(config)) {
+            throw new IllegalStateException("record diagnostics are stated for the PEU bound without co-occurrence values");
+        }
+        List<RecordDiagnostic> out = new ArrayList<>();
+        boolean wasDry = dryRun;
+        dryRun = true;
+        try {
+            for (Map.Entry<Node, Long> e : records.entrySet()) {
+                Node t = e.getKey();
+                Set<Pattern> kids = new java.util.HashSet<>();
+                for (Node c : t.kids.values()) {
+                    kids.add(c.pattern);
+                }
+                out.add(new RecordDiagnostic(t.pattern, kids, e.getValue(), exactCover(t),
+                        t.lastExpanded < 0 ? -1 : db.round - t.lastExpanded));
+            }
+        } finally {
+            dryRun = wasDry;
+        }
+        return out;
+    }
+
+    /** One record, see {@link #recordDiagnostics()}. */
+    public static final class RecordDiagnostic {
+        public final Pattern parent;
+        public final Set<Pattern> trackedChildren;
+        public final long value;
+        public final long exactCover;
+        public final int roundsSinceExpanded;
+
+        RecordDiagnostic(Pattern parent, Set<Pattern> trackedChildren, long value, long exactCover,
+                         int roundsSinceExpanded) {
+            this.parent = parent;
+            this.trackedChildren = trackedChildren;
+            this.value = value;
+            this.exactCover = exactCover;
+            this.roundsSinceExpanded = roundsSinceExpanded;
+        }
+    }
+
+    /** See {@link #recordDiagnostics()}; called with dryRun set. */
+    private long exactCover(Node t) {
+        InstanceList projected;
+        if (t.isRoot()) {
+            projected = rootProjection();
+        } else {
+            projected = new InstanceList(t.occ.size());
+            for (int i = 0; i < t.occ.size(); i++) {
+                matchInto(t.itemsets, t.occ.get(i) - 1, projected);
+            }
+        }
+        if (projected.size == 0) {
+            return 0;
+        }
+        computeBoundsPeu(projected, false);
+        int[][] items = {sortedActive(gActI, gNumI), sortedActive(gActS, gNumS)};
+        long[][] peu = new long[2][];
+        for (int pass = 0; pass < 2; pass++) {
+            long[] src = pass == 0 ? gPeuI : gPeuS;
+            peu[pass] = new long[items[pass].length];
+            for (int j = 0; j < items[pass].length; j++) {
+                peu[pass][j] = src[items[pass][j]];
+            }
+        }
+        resetGlobalAccumulators();
+        long cover = 0;
+        for (int pass = 0; pass < 2; pass++) {
+            boolean iExt = pass == 0;
+            for (int j = 0; j < items[pass].length; j++) {
+                int it = items[pass][j];
+                if (peu[pass][j] <= cover || t.kids.containsKey(code(it, iExt)) || !db.itemRegular(it, maxReg)) {
+                    continue;
+                }
+                if (regularExtension(projected, it, iExt)) {
+                    cover = peu[pass][j];
+                }
+            }
+        }
+        return cover;
+    }
+
+    /** Whether the extension of the projected pattern by the item is regular on the database now; reads nothing counted. */
+    private boolean regularExtension(InstanceList parent, int candidate, boolean isIExt) {
+        InstanceList next = new InstanceList(64);
+        int last = -1;
+        int i = 0;
+        while (i < parent.size) {
+            int s = parent.sid[i];
+            int start = i;
+            while (i < parent.size && parent.sid[i] == s) {
+                i++;
+            }
+            int before = next.size;
+            projectSequence(parent, start, i, s, candidate, isIExt, next);
+            if (next.size > before) {
+                if ((last < 0 ? s + 1 : s - last) > maxReg) {
+                    return false;
+                }
+                last = s;
+            }
+        }
+        return last >= 0 && db.numSeq - last <= maxReg;
+    }
+
     /** Whether {@link #certifiesExactTopK()} is stated for this configuration. */
     static boolean certificateStated(FastCoreConfig config) {
         return config.bound == FastCoreConfig.Bound.PEU && !config.useEucs;
@@ -1062,6 +1182,16 @@ public final class FastIncrementalMiner {
     // ============================ STEP B ============================
 
     private void keepOrCut(Node node, Node parent, Map<Node, InstanceList> touched, List<Node> frontier) {
+        if (irregularMemo && node.occ.reg(db.numSeq) > maxReg) {
+            stats.stepBCutByRegularity++;
+            noteIrregular(parent, node.item, node.iExt);
+            return; // irregular now, and so forever and below: neither a record nor a later look is needed
+        }
+        if (regularRecordsOnly && node.bound < cut() && node.occ.reg(db.numSeq) > maxReg) {
+            stats.stepBCutByRegularity++;
+            stats.recordsSkippedAsIrregular++;
+            return; // irregular, and so is its subtree: nothing for a record to bound
+        }
         if (node.bound < cut()) {
             stats.stepBCutByBound++;
             record(parent, node.bound);
@@ -1452,6 +1582,10 @@ public final class FastIncrementalMiner {
         if (resetParents.contains(t)) {
             return -1; // every untracked child of t is evaluated when t is re-expanded in step D
         }
+        if (knownIrregular(t, x, iExt)) {
+            stats.skippedKnownIrregular++;
+            return -1;
+        }
         if (!passesItemAndPairFilters(t, x, iExt)) {
             return -1;
         }
@@ -1472,7 +1606,7 @@ public final class FastIncrementalMiner {
             // database: below the cut, it is cut and recorded exactly as a candidate of a node being expanded,
             // without building its projection.
             stats.cutByBound++;
-            record(t, ldbBound);
+            recordIfRegular(t, x, ldbBound, NOT_CAPPED);
             return -1;
         }
         InstanceList touchedPart = null;
@@ -1500,7 +1634,7 @@ public final class FastIncrementalMiner {
                 if (readUnchanged) {
                     stats.perCandidateCutByBound++;
                 }
-                record(t, unread, recordBinds ? priorCappedRound : NOT_CAPPED);
+                recordIfRegular(t, x, unread, recordBinds ? priorCappedRound : NOT_CAPPED);
                 return -1;
             }
             recordTooLoose = recordBinds;
@@ -1833,6 +1967,65 @@ public final class FastIncrementalMiner {
         record(parent, bound, NOT_CAPPED);
     }
 
+    /** Records the cut of the extension of t by item x, unless regularRecordsOnly finds the extension irregular. */
+    private void recordIfRegular(Node t, int x, long bound, int cappedRound) {
+        if (regularRecordsOnly && !passesParentOccurrenceFilter(t, x)) {
+            stats.recordsSkippedAsIrregular++;
+            return;
+        }
+        record(t, bound, cappedRound);
+    }
+
+    private boolean regularRecordsOnly;
+    private boolean irregularMemo;
+
+    /**
+     * Remembers, per tracked node, the extensions found irregular, and never looks at them again: they are neither
+     * bounded, nor recorded, nor evaluated in step C.
+     *
+     * <p>Why it is exact. An extension is noted only on proof of irregularity on the database of that round: its
+     * projection over every sequence holding the parent has a gap above maxReg; or the sequences holding both the parent
+     * and the item already have one (the parent-occurrence test); or it is a tracked node found irregular in step B.
+     * Under growth that appends new sequences only, a pattern that is irregular stays irregular in every later round
+     * (no gap ever shortens: the leading and interior gaps keep their length and the trailing one only widens), and
+     * every pattern below it occurs in a subset of its sequences, so it is irregular too. Nothing regular is ever
+     * skipped. Once an old sequence is extended a gap can shorten, so from that round on the memo is neither read nor
+     * written. Results are those without the memo; the work and the records shrink.
+     */
+    public void setIrregularMemo(boolean on) {
+        irregularMemo = on;
+    }
+
+    private void noteIrregular(Node parent, int item, boolean iExt) {
+        if (!irregularMemo || extensionSeen || dryRun || !keepsState) {
+            return;
+        }
+        if (parent.irregular == null) {
+            parent.irregular = new java.util.HashSet<>();
+        }
+        if (parent.irregular.add(code(item, iExt))) {
+            stats.notedIrregular++;
+        }
+    }
+
+    private boolean knownIrregular(Node node, int item, boolean iExt) {
+        return irregularMemo && !extensionSeen && node.irregular != null && node.irregular.contains(code(item, iExt));
+    }
+
+    /**
+     * Records the bound of a cut only for an extension that is not already known to be irregular: a tracked node cut
+     * in step B is checked against its own regularity, a candidate against the parent-occurrence test (the
+     * regularity of the sequences holding both the node and the item), before its bound enters a record.
+     *
+     * <p>Why it is exact. A record must bound every regular pattern below the cut (the invariant the update rests on).
+     * An extension that fails either test is irregular, and every pattern below it occurs in a subset of its
+     * sequences, so it is irregular too: removing points never shortens a gap. Nothing regular is left uncovered.
+     * The records only get smaller, so fewer parents look loose to step C and the cost selector.
+     */
+    public void setRegularRecordsOnly(boolean on) {
+        regularRecordsOnly = on;
+    }
+
     /** As above; cappedRound is the round of a look-ahead cap the value rests on, or NOT_CAPPED. */
     private void record(Node parent, long bound, int cappedRound) {
         if (keepsState && bound > 0 && (parent.isRoot() || roundTree.get(parent.pattern) == parent)) {
@@ -1884,6 +2077,7 @@ public final class FastIncrementalMiner {
             throw new TimeLimitExceeded(stats);
         }
         stats.expandedNodes++;
+        node.lastExpanded = db.round;
         boolean lookAhead = config.bound == FastCoreConfig.Bound.LA_PEU || config.bound == FastCoreConfig.Bound.TSU;
         if (lookAhead) {
             laThreshold = cut();
@@ -2110,6 +2304,10 @@ public final class FastIncrementalMiner {
             if (skipTracked && node.kids.containsKey(code(it, iExt))) {
                 continue;
             }
+            if (knownIrregular(node, it, iExt)) {
+                stats.skippedKnownIrregular++;
+                continue;
+            }
             if (!passesItemAndPairFilters(node, it, iExt)) {
                 continue;
             }
@@ -2118,6 +2316,10 @@ public final class FastIncrementalMiner {
                 long bound = lookAhead ? la[it] : peu[it];
                 if (bound < cut()) {
                     stats.cutByBound++;
+                    if (regularRecordsOnly && !passesParentOccurrenceFilter(node, it)) {
+                        stats.recordsSkippedAsIrregular++;
+                        continue; // irregular, and so is its subtree
+                    }
                     if (lookAhead && laThreshold < peu[it]) {
                         record(node, laThreshold, laMode == LA_SWU ? NOT_CAPPED : db.round);
                     } else {
@@ -2330,6 +2532,7 @@ public final class FastIncrementalMiner {
     private void processExtension(InstanceList parent, int candidate, boolean isIExt, Node parentNode) {
         checkDeadline();
         if (!passesParentOccurrenceFilter(parentNode, candidate)) {
+            noteIrregular(parentNode, candidate, isIExt);
             return;
         }
         stats.projectedNodes++;
@@ -2346,6 +2549,7 @@ public final class FastIncrementalMiner {
             int gap = (lastSid == -1) ? (s + 1) : (s - lastSid);
             if (gap > maxReg) {
                 stats.cutByRegularity++;
+                noteIrregular(parentNode, candidate, isIExt); // the projection covers every sequence holding the parent
                 return;
             }
             countVisit(s);
@@ -2355,8 +2559,16 @@ public final class FastIncrementalMiner {
                 lastSid = s;
             }
         }
-        acceptProjected(next, candidate, isIExt, parentNode);
+        acceptingFullProjection = true;
+        try {
+            acceptProjected(next, candidate, isIExt, parentNode);
+        } finally {
+            acceptingFullProjection = false;
+        }
     }
+
+    /** Whether acceptProjected is reading a projection over every sequence holding the parent. */
+    private boolean acceptingFullProjection;
 
     /**
      * Turns a full projection into a decision: occurs nowhere (nothing), not
@@ -2386,6 +2598,9 @@ public final class FastIncrementalMiner {
         }
         if (occ.reg(db.numSeq) > maxReg) {
             stats.cutByRegularity++;
+            if (acceptingFullProjection) {
+                noteIrregular(parentNode, candidate, isIExt);
+            }
             return;
         }
         int orig = db.orig(candidate);

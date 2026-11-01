@@ -116,6 +116,11 @@ public final class IncrementalStatistics {
     long projectionRowsReused;
     long projectionReadsSaved;
     long projectionCacheChecks;
+    /** Under regular records only: cuts whose bound was not recorded because the extension is irregular. */
+    long recordsSkippedAsIrregular;
+    /** Under the irregularity memo: extensions noted irregular, and candidates skipped as known irregular. */
+    long notedIrregular;
+    long skippedKnownIrregular;
     boolean certifiedAfterRepair;
     long treeSize;
     long records;
@@ -165,6 +170,9 @@ public final class IncrementalStatistics {
     public long projectionRowsReused() { return projectionRowsReused; }
     public long projectionReadsSaved() { return projectionReadsSaved; }
     public long projectionCacheChecks() { return projectionCacheChecks; }
+    public long recordsSkippedAsIrregular() { return recordsSkippedAsIrregular; }
+    public long notedIrregular() { return notedIrregular; }
+    public long skippedKnownIrregular() { return skippedKnownIrregular; }
     public boolean certifiedAfterRepair() { return certifiedAfterRepair; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }

@@ -173,6 +173,12 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_ROUND_CHOICE_CACHE) {
                             inc.setRemineWhenUpdateDearer(Arm.ROUND_CHOICE_KAPPA);
                         }
+                        if (arm == Arm.T3_REGULAR_RECORDS) {
+                            inc.setRegularRecordsOnly(true);
+                        }
+                        if (arm == Arm.T3_IRREGULAR_MEMO) {
+                            inc.setIrregularMemo(true);
+                        }
                     } else {
                         inc.update(db);
                     }

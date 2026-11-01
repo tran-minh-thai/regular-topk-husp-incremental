@@ -71,6 +71,12 @@ public enum Arm {
      */
     T3_ROUND_CHOICE("T3-round-choice", Kind.INCREMENTAL, FastCoreConfig.baseline(), FastIncrementalMiner.Options.all(),
             FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** T3 recording the bound of a cut only for an extension not already known to be irregular. Same results. */
+    T3_REGULAR_RECORDS("T3-regular-records", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** T3 remembering the extensions found irregular and never looking at them again. Same results. */
+    T3_IRREGULAR_MEMO("T3-irregular-memo", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 with both the round-level choice (same kappa) and the projection cache. */
     T3_ROUND_CHOICE_CACHE("T3-round-choice-cache", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),

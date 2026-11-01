@@ -1,0 +1,43 @@
+{
+  "run_id": "20261101T082350",
+  "note": "record looseness: SIGN new-K10 k=10 rho=20 arm=T3-irregular-memo",
+  "command": [
+    "java",
+    "-Xmx12g",
+    "-cp",
+    "target/classes",
+    "experiments.RecordLoosenessProbe",
+    "<home>/data-local/regular-topk-husp-incremental/splits/SIGN/new-K10",
+    "SIGN",
+    "10",
+    "20",
+    "T3-irregular-memo",
+    "10",
+    "SIGN__new-K10__k10__rho20__T3-irregular-memo__looseness.csv"
+  ],
+  "repository": "rhusp-memo-probe",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 1,
+  "exit_code": 0,
+  "started_at": "2026-11-01T08:23:50",
+  "git_commit": "be705af42383da30bf1f83824288d41e6fe86ca9",
+  "git_tree": "clean (20 untracked result records)",
+  "compiled_classes_sha256": "0622bb3b293e10a7a97dc43484dee111172c245c5cde9b288ad096787be38331",
+  "host_id": "hw-64e541fcf525",
+  "host_id_source": "IOPlatformUUID",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "java_runtime_version": "25.0.4.1+1-LTS",
+  "java_vendor": "Eclipse Adoptium",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (21 untracked result records)"
+}

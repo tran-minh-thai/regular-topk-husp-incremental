@@ -1,0 +1,1 @@
+dataset=SIGN k=10 rho=20 arm=T3-irregular-memo rounds=10 rows=13701

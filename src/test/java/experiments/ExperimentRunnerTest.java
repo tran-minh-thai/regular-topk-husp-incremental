@@ -179,6 +179,12 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_IRREGULAR_MEMO) {
                             inc.setIrregularMemo(true);
                         }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_UNBOXED) {
+                            inc.setIrregularMemoUnboxed(true);
+                        }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
+                            inc.setIrregularMemoGated(true);
+                        }
                     } else {
                         inc.update(db);
                     }

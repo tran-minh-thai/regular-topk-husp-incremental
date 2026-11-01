@@ -27,7 +27,8 @@ ARMS = "src/main/java/experiments/Arm.java"
 SOURCE = "src/main/java/experiments/BatchSource.java"
 ANATOMY = "src/main/java/experiments/ThresholdDropAnatomy.java"
 MINER = "src/main/java/irhuspminer/fastcore/FastIncrementalMiner.java"
-TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest,ProjectionCacheTest,IrregularMemoTest,RecordDiagnosticsTest"
+INTSET = "src/main/java/irhuspminer/fastcore/IntHashSet.java"
+TEST_SELECTOR = "ExperimentRunnerTest,BatchSourceGrowthTest,ThresholdDropAnatomyTest,PreviousThresholdCertificateTest,RoundChoiceTest,ProjectionCacheTest,IrregularMemoTest,RecordDiagnosticsTest,IntHashSetTest"
 
 INJECTIONS = [
     {
@@ -333,10 +334,82 @@ INJECTIONS = [
     {
         "name": "memo-read-after-an-extension",
         "file": MINER,
-        "find": "        return irregularMemo && !extensionSeen && node.irregular != null && node.irregular.contains(code(item, iExt));",
-        "replace": "        return irregularMemo && node.irregular != null && node.irregular.contains(code(item, iExt));",
+        "find": "        if (!memoActive() || extensionSeen) {\n            return false;\n        }",
+        "replace": "        if (!memoActive()) {\n            return false;\n        }",
         "expected_matches": 1,
         "what": "keeps reading the memo after an old sequence was extended, when a gap can shorten",
+    },
+    {
+        "name": "unboxed-memo-never-finds-a-code",
+        "file": MINER,
+        "find": "            return node.irregularCodes != null && node.irregularCodes.contains(code(item, iExt));",
+        "replace": "            return false;",
+        "expected_matches": 1,
+        "what": "the unboxed memo writes but never reads, so it does less than the boxed memo it claims to equal",
+    },
+    {
+        "name": "unboxed-memo-not-counted",
+        "file": MINER,
+        "find": "            if (parent.irregularCodes.add(code(item, iExt))) {\n                stats.notedIrregular++;\n            }",
+        "replace": "            parent.irregularCodes.add(code(item, iExt));",
+        "expected_matches": 1,
+        "what": "the unboxed memo does not count what it notes, so its counters differ from the boxed memo's",
+    },
+    {
+        "name": "gate-open-from-the-start",
+        "file": MINER,
+        "find": "        memoGated = on;\n        memoOpen = false;",
+        "replace": "        memoGated = on;\n        memoOpen = true;",
+        "expected_matches": 1,
+        "what": "the gated memo works from round 0, so it is not T3 before a re-expansion",
+    },
+    {
+        "name": "gate-never-opens",
+        "file": MINER,
+        "find": "            memoOpen = true; // read and written from the next round on",
+        "replace": "            memoOpen = false;",
+        "expected_matches": 1,
+        "what": "the gated memo stays off for ever, so it is T3 under another name",
+    },
+    {
+        "name": "gate-opens-without-a-reexpansion",
+        "file": MINER,
+        "find": "        if (memoGated && stats.reexpandedParents > 0) {",
+        "replace": "        if (memoGated && stats.reexpandedParents >= 0) {",
+        "expected_matches": 1,
+        "what": "the gate opens after round 0 whatever happened, so it decides nothing",
+    },
+    {
+        "name": "step-b-cut-ignores-the-gate",
+        "file": MINER,
+        "find": "        if (memoActive() && node.occ.reg(db.numSeq) > maxReg) {",
+        "replace": "        if (irregularMemo && node.occ.reg(db.numSeq) > maxReg) {",
+        "expected_matches": 1,
+        "what": "step B cuts tracked nodes by the memo's rule while the gate is closed, so the closed gate is not T3",
+    },
+    {
+        "name": "int-set-add-ignores-duplicates",
+        "file": INTSET,
+        "find": "            if (s == value) {\n                return false;\n            }\n            if (s == EMPTY) {\n                slots[i] = value;",
+        "replace": "            if (s == EMPTY) {\n                slots[i] = value;",
+        "expected_matches": 1,
+        "what": "adds a value already present again, so add reports it new and the size grows",
+    },
+    {
+        "name": "int-set-grow-drops-values",
+        "file": INTSET,
+        "find": "                slots[i] = v;\n            }\n        }\n    }",
+        "replace": "            }\n        }\n    }",
+        "expected_matches": 1,
+        "what": "doubling the table forgets the values held, so earlier codes are lost",
+    },
+    {
+        "name": "int-set-looks-at-the-home-slot-only",
+        "file": INTSET,
+        "find": "            if (s == value) {\n                return true;\n            }\n            if (s == EMPTY) {\n                return false;\n            }",
+        "replace": "            return s == value;",
+        "expected_matches": 1,
+        "what": "a lookup stops at the first slot, so a value moved on by a collision is missed",
     },
     # Not listed: noting irregularity in acceptProjected whatever projection it reads. Measured (run 20261101T083844):
     # not caught, and not caught by a search over 1 600 heavier chains either. The mutation is equivalent: the two other

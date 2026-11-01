@@ -77,6 +77,12 @@ public enum Arm {
     /** T3 remembering the extensions found irregular and never looking at them again. Same results. */
     T3_IRREGULAR_MEMO("T3-irregular-memo", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** The irregularity memo held in a primitive set: same results and counters as T3-irregular-memo. */
+    T3_IRREGULAR_MEMO_UNBOXED("T3-irregular-memo-unboxed", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** The unboxed memo, switched on after the first update round that re-expanded a parent. Same results. */
+    T3_IRREGULAR_MEMO_GATED("T3-irregular-memo-gated", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 with both the round-level choice (same kappa) and the projection cache. */
     T3_ROUND_CHOICE_CACHE("T3-round-choice-cache", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),

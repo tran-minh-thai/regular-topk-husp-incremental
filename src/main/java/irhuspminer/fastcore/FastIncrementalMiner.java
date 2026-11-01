@@ -280,6 +280,8 @@ public final class FastIncrementalMiner {
         int lastExpanded = -1;
         /** Under the irregularity memo: codes of the extensions known to be irregular, which stay irregular. */
         Set<Integer> irregular;
+        /** The same codes under the unboxed memo (setIrregularMemoUnboxed, setIrregularMemoGated). */
+        IntHashSet irregularCodes;
 
         Node(Pattern pattern, int[][] itemsets, int item, boolean iExt, long u, long bound, OccurrenceList occ) {
             this.pattern = pattern;
@@ -590,6 +592,9 @@ public final class FastIncrementalMiner {
         records = newRecords;
         stats.treeSize = tree.size();
         stats.records = records.size();
+        if (memoGated && stats.reexpandedParents > 0) {
+            memoOpen = true; // read and written from the next round on
+        }
     }
 
     private Map<Pattern, Node> roundTree;
@@ -1182,7 +1187,7 @@ public final class FastIncrementalMiner {
     // ============================ STEP B ============================
 
     private void keepOrCut(Node node, Node parent, Map<Node, InstanceList> touched, List<Node> frontier) {
-        if (irregularMemo && node.occ.reg(db.numSeq) > maxReg) {
+        if (memoActive() && node.occ.reg(db.numSeq) > maxReg) {
             stats.stepBCutByRegularity++;
             noteIrregular(parent, node.item, node.iExt);
             return; // irregular now, and so forever and below: neither a record nor a later look is needed
@@ -1978,6 +1983,9 @@ public final class FastIncrementalMiner {
 
     private boolean regularRecordsOnly;
     private boolean irregularMemo;
+    private boolean memoUnboxed;
+    private boolean memoGated;
+    private boolean memoOpen;
 
     /**
      * Remembers, per tracked node, the extensions found irregular, and never looks at them again: they are neither
@@ -1996,8 +2004,45 @@ public final class FastIncrementalMiner {
         irregularMemo = on;
     }
 
+    /**
+     * The same memo, its codes held in a primitive set (IntHashSet) instead of boxed Integers, so a lookup allocates
+     * nothing. Same results and same counters as setIrregularMemo; only the cost of the bookkeeping changes.
+     */
+    public void setIrregularMemoUnboxed(boolean on) {
+        irregularMemo = on;
+        memoUnboxed = on;
+    }
+
+    /**
+     * The unboxed memo, neither read nor written until the end of the first update round that re-expanded a parent;
+     * from the next round on it works as setIrregularMemoUnboxed. The decision reads one counter of rounds already
+     * finished. Where no parent is ever re-expanded the memo has nothing to save, and its bookkeeping is skipped.
+     *
+     * <p>Why it is exact. The gated memo only ever holds extensions the ungated memo would note, at rounds the ungated
+     * memo would note them, so it is a subset of a sound memo: every entry is proven irregular. A memo that is off
+     * leaves the miner as T3. Results are those of T3.
+     */
+    public void setIrregularMemoGated(boolean on) {
+        setIrregularMemoUnboxed(on);
+        memoGated = on;
+        memoOpen = false;
+    }
+
+    private boolean memoActive() {
+        return irregularMemo && (!memoGated || memoOpen);
+    }
+
     private void noteIrregular(Node parent, int item, boolean iExt) {
-        if (!irregularMemo || extensionSeen || dryRun || !keepsState) {
+        if (!memoActive() || extensionSeen || dryRun || !keepsState) {
+            return;
+        }
+        if (memoUnboxed) {
+            if (parent.irregularCodes == null) {
+                parent.irregularCodes = new IntHashSet();
+            }
+            if (parent.irregularCodes.add(code(item, iExt))) {
+                stats.notedIrregular++;
+            }
             return;
         }
         if (parent.irregular == null) {
@@ -2009,7 +2054,13 @@ public final class FastIncrementalMiner {
     }
 
     private boolean knownIrregular(Node node, int item, boolean iExt) {
-        return irregularMemo && !extensionSeen && node.irregular != null && node.irregular.contains(code(item, iExt));
+        if (!memoActive() || extensionSeen) {
+            return false;
+        }
+        if (memoUnboxed) {
+            return node.irregularCodes != null && node.irregularCodes.contains(code(item, iExt));
+        }
+        return node.irregular != null && node.irregular.contains(code(item, iExt));
     }
 
     /**

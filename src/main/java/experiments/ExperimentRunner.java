@@ -293,6 +293,12 @@ public final class ExperimentRunner {
                         if (arm == Arm.T3_IRREGULAR_MEMO) {
                             incremental.setIrregularMemo(true);
                         }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_UNBOXED) {
+                            incremental.setIrregularMemoUnboxed(true);
+                        }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
+                            incremental.setIrregularMemoGated(true);
+                        }
                     } else {
                         incremental.update(db);
                     }

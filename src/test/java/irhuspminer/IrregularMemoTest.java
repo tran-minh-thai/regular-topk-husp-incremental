@@ -53,6 +53,36 @@ class IrregularMemoTest {
         assertTrue(noted > 0 && skipped > 0, "the memo must be written and read");
     }
 
+    /**
+     * Heavier chains: k up to 6, twelve rounds, profits rising fast, so candidates cut on their bound in one round
+     * reach the top-k later. A memo that notes such a candidate as irregular (it may be regular) loses them; this test
+     * found 22 such chains of 1 600 when that fault was injected, and requires none here.
+     */
+    @Test
+    void onChainsWhereCandidatesCutOnTheirBoundLaterReachTheTopKEveryRoundIsExact() {
+        long skipped = 0;
+        for (int g = 0; g < 4; g++) {
+            for (int trial = 0; trial < 400; trial++) {
+                Random rnd = new Random(31L * g + 1000003L * trial);
+                int k = 1 + rnd.nextInt(6);
+                long rho = 2 + rnd.nextInt(5);
+                SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(8), 4 + g);
+                FastIncrementalMiner m = miner(db, k, rho);
+                for (int r = 1; r <= 12; r++) {
+                    db = (r + trial) % 3 == 0
+                            ? GrowthScenarios.grow(rnd, db, 4 + g, GrowthScenarios.Protocol.NEW_CUSTOMERS_ONLY)
+                            : GrowthScenarios.growWithRisingProfits(rnd, db, 4 + g, 2 + 2 * r);
+                    m.update(db);
+                    var scratch = new FastTopKMiner(db, k, rho, k, FastCoreConfig.baseline()).mineFull();
+                    assertEquals(ProjectionCacheTest.ranked(scratch.getTopK()), ProjectionCacheTest.ranked(m.topK()),
+                            "g " + g + " trial " + trial + " round " + r);
+                    skipped += m.statistics().skippedKnownIrregular();
+                }
+            }
+        }
+        assertTrue(skipped > 0, "the memo was never read");
+    }
+
     @Test
     void afterAnOldSequenceIsExtendedNothingIsSkippedAndEveryRoundIsExact() {
         int roundsAfter = 0;

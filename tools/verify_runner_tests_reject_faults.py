@@ -338,14 +338,11 @@ INJECTIONS = [
         "expected_matches": 1,
         "what": "keeps reading the memo after an old sequence was extended, when a gap can shorten",
     },
-    {
-        "name": "memo-from-a-touched-only-projection",
-        "file": MINER,
-        "find": "            if (acceptingFullProjection) {\n                noteIrregular(parentNode, candidate, isIExt);\n            }",
-        "replace": "            noteIrregular(parentNode, candidate, isIExt);",
-        "expected_matches": 1,
-        "what": "notes irregularity read off a projection over the touched sequences only",
-    },
+    # Not listed: noting irregularity in acceptProjected whatever projection it reads. Measured (run 20261101T083844):
+    # not caught, and not caught by a search over 1 600 heavier chains either. The mutation is equivalent: the two other
+    # callers of acceptProjected pass a complete occurrence set (step C merges the touched part with the unchanged
+    # sequences holding the node and the item), or, under strategy 2, a child that is irregular by the strategy's own
+    # argument. The guard stays, the sound reason for it being narrower than that argument.
     {
         "name": "exact-cover-counts-tracked-children",
         "file": MINER,

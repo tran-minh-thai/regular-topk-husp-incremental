@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/ONLINE_RETAIL_II_ALL/new-K100, --dataset, ONLINE_RETAIL_II_ALL, --k, 10, --rho, 60, --arm, T3-irregular-memo, --reps, 1, --warmup-rounds, 0, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261019T102847/ONLINE_RETAIL_II_ALL__new-K100__k10__rho60__T1.csv, --no-timing]
+cell: ONLINE_RETAIL_II_ALL__new-K100__k10__rho60__T3-irregular-memo.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=9 repetitions=1 warmupRounds=0

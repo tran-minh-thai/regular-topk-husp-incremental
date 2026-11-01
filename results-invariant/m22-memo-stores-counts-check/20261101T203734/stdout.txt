@@ -1,0 +1,12 @@
+cells compared 11 of 11, rounds 541, columns 52; gated rounds closed 122, open 419; differences 0; cells without all records 0
+  FIFA new-K10: gate round 1; update reads over T3: boxed 0.426, unboxed 0.426, gated 0.448
+  FIFA new-K20: gate round 1; update reads over T3: boxed 0.308, unboxed 0.308, gated 0.318
+  FIFA new-K50: gate round 1; update reads over T3: boxed 0.229, unboxed 0.229, gated 0.230
+  FIFA new-K100: gate round 1; update reads over T3: boxed 0.219, unboxed 0.219, gated 0.219
+  SIGN new-K10: gate round 1; update reads over T3: boxed 0.903, unboxed 0.903, gated 0.908
+  SIGN new-K20: gate round 1; update reads over T3: boxed 0.828, unboxed 0.828, gated 0.830
+  SIGN new-K100: gate round 1; update reads over T3: boxed 0.998, unboxed 0.998, gated 0.998
+  BIBLE new-K10: gate round 2; update reads over T3: boxed 1.000, unboxed 1.000, gated 1.000
+  LEVIATHAN new-K10: gate round 1; update reads over T3: boxed 0.989, unboxed 0.989, gated 0.991
+  ONLINE_RETAIL_II_ALL new-K100: gate round 1; update reads over T3: boxed 0.959, unboxed 0.959, gated 0.969
+  TAFENG new-K100: gate round None; update reads over T3: boxed 0.994, unboxed 0.994, gated 1.000

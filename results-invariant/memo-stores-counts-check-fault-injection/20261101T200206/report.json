@@ -1,0 +1,127 @@
+{
+  "generated_at": "20261101T200206",
+  "tool": "tools/verify_memo_stores_counts_check_tests_reject_faults.py",
+  "tool_sha256": "d52563f2875c5af4d1b303a6dbf2b49ecbe009d970c2e724fce6f7d364edbe3b",
+  "engine_sha256": "f20115aea3d9aedb9ebefefef3d3f938b31942227e06287beb5e610b01fd821a",
+  "git_commit": "37fe32ee19cd32de1736633a2bba9a2c575dc32c",
+  "git_tree_state": "clean",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "test_selector": "tools: python3 -m unittest test_memo_stores_counts_check",
+  "injections_attempted": 7,
+  "injections_caught": 7,
+  "suite_green_after_restore": true,
+  "results": [
+    {
+      "name": "columns-not-compared",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "compares no column, so any two files of the same length agree",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GatedAgainstT3.test_a_difference_before_or_at_the_gate_is_caught",
+        "GatedAgainstT3.test_a_gate_that_never_opens_compares_every_round",
+        "UnboxedAgainstBoxed.test_a_differing_column_is_caught"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_difference_before_or_at_the_gate_is_caught (test_memo_stores_counts_check.GatedAgainstT3.test_a_difference_before_or_at_the_gate_is_caught)",
+        "FAIL: test_a_gate_that_never_opens_compares_every_round (test_memo_stores_counts_check.GatedAgainstT3.test_a_gate_that_never_opens_compares_every_round)",
+        "FAIL: test_a_differing_column_is_caught (test_memo_stores_counts_check.UnboxedAgainstBoxed.test_a_differing_column_is_caught)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=3)"
+      ]
+    },
+    {
+      "name": "round-count-not-checked",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "compares only the rounds both files share, so a missing round passes",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "UnboxedAgainstBoxed.test_a_missing_round_is_caught"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_missing_round_is_caught (test_memo_stores_counts_check.UnboxedAgainstBoxed.test_a_missing_round_is_caught)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "gate-counts-round-zero",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "takes round 0 as the gate round, so the closed rounds go uncompared",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GatedAgainstT3.test_gate_round_is_the_first_update_round_that_reexpands"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_gate_round_is_the_first_update_round_that_reexpands (test_memo_stores_counts_check.GatedAgainstT3.test_gate_round_is_the_first_update_round_that_reexpands)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "gate-round-left-out",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "leaves the gate round itself out, though the gate opens only after it",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GatedAgainstT3.test_a_difference_before_or_at_the_gate_is_caught"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_difference_before_or_at_the_gate_is_caught (test_memo_stores_counts_check.GatedAgainstT3.test_a_difference_before_or_at_the_gate_is_caught)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "top-k-after-the-gate-not-checked",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "lets the gated arm return another top-k once open",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "GatedAgainstT3.test_a_top_k_difference_after_the_gate_is_caught"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_top_k_difference_after_the_gate_is_caught (test_memo_stores_counts_check.GatedAgainstT3.test_a_top_k_difference_after_the_gate_is_caught)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "exactness-not-checked",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "never reports a round that differs from mining from scratch",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Exactness.test_a_round_differing_from_mining_from_scratch_is_named"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_a_round_differing_from_mining_from_scratch_is_named (test_memo_stores_counts_check.Exactness.test_a_round_differing_from_mining_from_scratch_is_named)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "name": "update-reads-include-round-zero",
+      "file": "tools/memo_stores_counts_check.py",
+      "what": "counts the reads of the initial mining as update reads",
+      "status": "CAUGHT",
+      "maven_exit_code": 1,
+      "failing_tests": [
+        "Exactness.test_update_reads_leave_out_round_zero"
+      ],
+      "failing_test_lines": [
+        "FAIL: test_update_reads_leave_out_round_zero (test_memo_stores_counts_check.Exactness.test_update_reads_leave_out_round_zero)",
+        "Ran 10 tests in <duration>",
+        "FAILED (failures=1)"
+      ]
+    }
+  ]
+}

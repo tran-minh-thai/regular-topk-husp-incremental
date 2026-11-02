@@ -19,6 +19,8 @@ status and how far it got, with empty time columns, so it can never be read as a
 Usage, from the repository root:
     python3 tools/summarize_campaign.py [--invariant-tree DIR] [--timing-tree DIR] [--commit SHA] [--out DIR]
 --commit reads the records of that code instead of the campaign's (for trees other than the campaign's).
+--by-note adds the run's note as a last column and requires the notes, not the cells, to be distinct: for trees that
+run the same cell and arm in several processes on purpose, each process with its own note.
 The output is campaign-runs.csv under --out (default RUN_RECORD_DIR, the record the recorder made for this run).
 """
 
@@ -85,7 +87,8 @@ def collect(invariant_tree, timing_tree, pin):
         meta = record / "run_meta.json"
         if not meta.is_file():
             continue
-        if not campaign.same_code(json.loads(meta.read_text(encoding="utf-8")).get("git_commit"), pin):
+        meta = json.loads(meta.read_text(encoding="utf-8"))
+        if not campaign.same_code(meta.get("git_commit"), pin):
             other_code.append(record.name)
             continue
         for f in sorted(record.glob("*.csv")):
@@ -98,7 +101,7 @@ def collect(invariant_tree, timing_tree, pin):
                 unpaired.append(f"{record.name}/{f.name}")
             r0 = invariant_rows[0]
             row = {"dataset": r0["dataset"], "split": r0["split"], "k": r0["k"], "rho": r0["rho"], "arm": r0["arm"],
-                   "record": record.name}
+                   "record": record.name, "note": meta.get("note") or ""}
             row.update(summarize_run(invariant_rows, timing_rows))
             rows.append(row)
     return rows, other_code, unpaired
@@ -110,6 +113,8 @@ def main(argv=None):
     parser.add_argument("--timing-tree", default=campaign.BATCH_TIMING)
     parser.add_argument("--commit", help="the code whose records are read, instead of the campaign's pin")
     parser.add_argument("--out", default=os.environ.get("RUN_RECORD_DIR"))
+    parser.add_argument("--by-note", action="store_true",
+                        help="add the run's note and require distinct notes instead of distinct cells")
     args = parser.parse_args(argv)
     if not args.out:
         sys.exit("refusing: no --out and no RUN_RECORD_DIR; run it through tools/run_and_record.py or pass --out")
@@ -122,7 +127,13 @@ def main(argv=None):
     else:
         pin = pin_file.read_text(encoding="utf-8").split()[0]
     rows, other_code, unpaired = collect(root / args.invariant_tree, root / args.timing_tree, pin)
-    keys = [(r["dataset"], r["split"], r["k"], r["rho"], r["arm"]) for r in rows]
+    if args.by_note:
+        unnamed = [r["record"] for r in rows if not r["note"]]
+        if unnamed:
+            sys.exit(f"refusing: --by-note, but {len(unnamed)} run(s) have no note, first {unnamed[0]}")
+        keys = [r["note"] for r in rows]
+    else:
+        keys = [(r["dataset"], r["split"], r["k"], r["rho"], r["arm"]) for r in rows]
     twice = sorted({k for k in keys if keys.count(k) > 1})
     if twice:
         sys.exit(f"refusing: {len(twice)} run(s) recorded twice by the campaign's code, first {twice[0]}")
@@ -130,7 +141,8 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     rows.sort(key=lambda r: (r["dataset"], r["split"], int(r["k"]), int(r["rho"]), r["arm"]))
     with open(out, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        writer = csv.DictWriter(f, fieldnames=COLUMNS + (["note"] if args.by_note else []), extrasaction="ignore",
+                                lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     not_ok = [r for r in rows if r["status"] != "OK"]

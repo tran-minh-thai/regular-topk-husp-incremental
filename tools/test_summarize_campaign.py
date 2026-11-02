@@ -11,6 +11,7 @@ import summarize_campaign as sc  # noqa: E402
 
 INVARIANT_HEADER = ["dataset", "split", "increments", "k", "rho", "arm", "round", "status", "match_t1",
                     "true_drop_t1", "ndb_visits", "tree_size", "records"]
+COLUMNS_UPDATE_MEDIAN = sc.COLUMNS.index("update_s_median")
 TIMING_HEADER = ["dataset", "split", "k", "rho", "arm", "rep", "round", "status", "round_ms", "peak_heap_mb"]
 
 
@@ -94,6 +95,33 @@ class Collect(unittest.TestCase):
             self.assertEqual(["r3"], other)
             self.assertEqual(["r2/b.csv"], unpaired)
 
+
+    def test_by_note_keeps_processes_of_one_cell_and_refuses_runs_without_a_note(self):
+        with tempfile.TemporaryDirectory() as d:
+            inv_tree, tim_tree, out = pathlib.Path(d) / "inv", pathlib.Path(d) / "tim", pathlib.Path(d) / "out"
+            ok = invariant("T3", ["OK"] * 3, ["yes"] * 3, ["na"] * 3, [0, 0, 0])
+            for record, ms in (("r1", 1), ("r2", 2)):
+                self.write(inv_tree, record, "a.csv", ok, "c1")
+                self.write(tim_tree, record, "a.csv", timing("T3", [[("OK", ms, 1)] * 3]), "c1")
+                (inv_tree / record / "run_meta.json").write_text(
+                    json.dumps({"git_commit": "c1", "note": f"cell arm=T3 process={record[1]}"}), encoding="utf-8")
+            original = sc.campaign.same_code
+            sc.campaign.same_code = lambda a, b, repo=None: a == b
+            base = ["--invariant-tree", str(inv_tree), "--timing-tree", str(tim_tree), "--commit", "c1", "--out", str(out)]
+            try:
+                with self.assertRaises(SystemExit):
+                    sc.main(base)  # the same cell twice is refused without --by-note
+                self.assertEqual(0, sc.main(base + ["--by-note"]))
+                lines = (out / "campaign-runs.csv").read_text(encoding="utf-8").splitlines()
+                self.assertEqual("note", lines[0].split(",")[-1])
+                self.assertEqual(["cell arm=T3 process=1", "cell arm=T3 process=2"],
+                                 sorted(line.split(",")[-1] for line in lines[1:]))
+                self.assertEqual(["0.002", "0.004"], sorted(line.split(",")[COLUMNS_UPDATE_MEDIAN] for line in lines[1:]))
+                (inv_tree / "r2" / "run_meta.json").write_text(json.dumps({"git_commit": "c1"}), encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    sc.main(base + ["--by-note"])  # a run without a note cannot be told apart
+            finally:
+                sc.campaign.same_code = original
 
 if __name__ == "__main__":
     unittest.main()

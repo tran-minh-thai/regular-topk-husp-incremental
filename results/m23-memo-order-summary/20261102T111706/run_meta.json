@@ -1,0 +1,40 @@
+{
+  "run_id": "20261102T111706",
+  "note": "memo order timing summary: 12 runs",
+  "command": [
+    "python3",
+    "tools/summarize_campaign.py",
+    "--invariant-tree",
+    "results-invariant/m23-memo-order",
+    "--timing-tree",
+    "results/m23-memo-order",
+    "--commit",
+    "05a7f27"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-dependent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-11-02T11:17:06",
+  "git_commit": "26f8a52dfcc19b2c12015ef0081be45db6e3212e",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "host_id": "hw-64e541fcf525",
+  "host_id_source": "IOPlatformUUID",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "java_runtime_version": "25.0.4.1+1-LTS",
+  "java_vendor": "Eclipse Adoptium",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (1 untracked result records)",
+  "finished_at": "2026-11-02T11:17:06"
+}

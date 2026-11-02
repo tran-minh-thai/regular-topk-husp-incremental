@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/BIBLE/new-K10, --dataset, BIBLE, --k, 10, --rho, 1000, --arm, T3-irregular-memo, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261020T074949/BIBLE__new-K10__k10__rho1000__T1.csv]
+cell: BIBLE__new-K10__k10__rho1000__T3-irregular-memo.csv increments=10 roundsRun=11 roundsComparedWithT1=11 differing=0 trueDropsInT1=0 repetitions=5 warmupRounds=5

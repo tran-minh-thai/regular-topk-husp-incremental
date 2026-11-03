@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/ONLINE_RETAIL_II_ALL/new-K100, --dataset, ONLINE_RETAIL_II_ALL, --k, 100, --rho, 80, --arm, remine, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261027T160329/ONLINE_RETAIL_II_ALL__new-K100__k100__rho80__T1.csv]
+cell: ONLINE_RETAIL_II_ALL__new-K100__k100__rho80__remine.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=30 repetitions=5 warmupRounds=5

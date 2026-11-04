@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/LEVIATHAN/new-K100, --dataset, LEVIATHAN, --k, 1000, --rho, 200, --arm, T3-irregular-memo-gated, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261021T082532/LEVIATHAN__new-K100__k1000__rho200__T1.csv]
+cell: LEVIATHAN__new-K100__k1000__rho200__T3-irregular-memo-gated.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=1 repetitions=5 warmupRounds=5

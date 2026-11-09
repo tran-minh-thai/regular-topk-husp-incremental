@@ -1,0 +1,3 @@
+campaign code aa44fb7: 354 runs written to campaign-runs.csv; 8 did not finish; 0 with a round that differs from mining from scratch; 30450 rounds compared
+records of other code, not read: 0
+runs without a paired timing file: 0

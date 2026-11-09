@@ -1,0 +1,70 @@
+{
+  "H22": {
+    "rounds_compared": 30450,
+    "rounds_differing": 0,
+    "holds": true
+  },
+  "H23": {
+    "cells_gate_closed": 35,
+    "cells_timed": 35,
+    "prediction_cells": 116,
+    "prediction_disagreements": [],
+    "g_over_t3_min": 0.9699248120300752,
+    "g_over_t3_max": 1.0977443609022555,
+    "untested": [],
+    "breaks": [
+      "BMS1 new-K100 k=100 rho=500: G/T3 = 1.034",
+      "BMS1 new-K100 k=50 rho=500: G/T3 = 1.034",
+      "TAFENG new-K100 k=1000 rho=200: G/T3 = 0.970",
+      "TAFENG new-K100 k=50 rho=200: G/T3 = 1.098"
+    ],
+    "holds": false
+  },
+  "H24": {
+    "cells_timed": 116,
+    "fifa_cells_timed": 4,
+    "g_over_t3_max": 1.1568926123381569,
+    "g_over_t3_max_cell": "C8T1S5I8N5K new-K20 k=10 rho=3000",
+    "fifa_g_over_t3": {
+      "FIFA new-K10 k=10 rho=30": 0.46,
+      "FIFA new-K100 k=10 rho=30": 0.375,
+      "FIFA new-K20 k=10 rho=30": 0.386,
+      "FIFA new-K50 k=10 rho=30": 0.36
+    },
+    "untested": [
+      "TAFENG new-K100 k=1000 rho=10000",
+      "TAFENG new-K100 k=500 rho=10000"
+    ],
+    "breaks": [
+      "BMS1 new-K100 k=100 rho=500: G/T3 = 1.034",
+      "BMS1 new-K100 k=50 rho=500: G/T3 = 1.034",
+      "C8T1S5I8N5K new-K20 k=10 rho=3000: G/T3 = 1.157",
+      "ONLINE_RETAIL_II_ALL new-K100 k=50 rho=60: G/T3 = 1.058",
+      "TAFENG new-K100 k=50 rho=200: G/T3 = 1.098"
+    ],
+    "holds": false
+  },
+  "H25": {
+    "cells_both_finished": 114,
+    "g_faster": 114,
+    "g_faster_remine_dnf": 2,
+    "g_slower": [
+      "SIGN new-K10 k=10 rho=20"
+    ],
+    "ties": [
+      "SIGN new-K20 k=10 rho=20"
+    ],
+    "untested": [
+      "TAFENG new-K100 k=1000 rho=10000",
+      "TAFENG new-K100 k=500 rho=10000"
+    ],
+    "median_r_over_g_finished": 9.861364403917595,
+    "median_r_over_g_with_dnf": 9.9704097985348,
+    "r_over_g_min": 0.6963969285292381,
+    "r_over_g_max": 57.9064796259185,
+    "breaks": [],
+    "holds": true
+  },
+  "cells": 118,
+  "problems": []
+}

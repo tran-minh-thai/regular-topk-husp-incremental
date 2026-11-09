@@ -1,0 +1,34 @@
+{
+  "run_id": "20261109T183929",
+  "note": "",
+  "command": [
+    "python3",
+    "tools/memo_closing_counts.py",
+    "check"
+  ],
+  "repository": "regular-topk-husp-incremental",
+  "working_directory": ".",
+  "tree_kind": "machine-independent",
+  "timing_lines_redacted": 0,
+  "absolute_paths_scrubbed": 0,
+  "exit_code": 0,
+  "started_at": "2026-11-09T18:39:29",
+  "git_commit": "d22ea19c7cf477fea0d58683130286a7b550bb50",
+  "git_tree": "clean",
+  "compiled_classes_sha256": null,
+  "host_id": "hw-64e541fcf525",
+  "host_id_source": "IOPlatformUUID",
+  "machine_description": {
+    "cpu": "Apple M5",
+    "memory": "34359738368",
+    "logical_cpus": 10
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "java_runtime_version": "25.0.4.1+1-LTS",
+  "java_vendor": "Eclipse Adoptium",
+  "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+  "git_tree_after_run": "clean (1 untracked result records)"
+}

@@ -185,6 +185,9 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
                             inc.setIrregularMemoGated(true);
                         }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED_CLOSING) {
+                            inc.setIrregularMemoGatedClosing(true);
+                        }
                     } else {
                         inc.update(db);
                     }

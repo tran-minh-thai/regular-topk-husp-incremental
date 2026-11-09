@@ -84,7 +84,8 @@ public final class ExperimentRunner {
             "cut_by_bound", "cut_by_regularity", "cut_by_unread_bound", "capped_records_withheld", "items_turned_regular", "strategy_2", "strategy_2_candidates",
             "selector_reexpand", "selector_per_candidate", "selector_a", "selector_b",
             "cut_by_pair_regularity", "cut_by_parent_occurrence", "discovered_in_step_c", "reexpanded_parents",
-            "reset_parents", "reset_parents_without_record", "created_by_reset_without_record", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records");
+            "reset_parents", "reset_parents_without_record", "created_by_reset_without_record", "created_in_step_d", "records_carried", "floor_drop", "remined", "tree_size", "records",
+            "noted_irregular", "skipped_known_irregular", "memo_state");
 
     static final List<String> INVARIANT_HEADER;
     static final List<String> TIMING_HEADER = List.of(
@@ -230,6 +231,9 @@ public final class ExperimentRunner {
         c.put("remined", st.remined() ? "yes" : "no");
         c.put("tree_size", Long.toString(st.treeSize()));
         c.put("records", Long.toString(st.records()));
+        c.put("noted_irregular", Long.toString(st.notedIrregular()));
+        c.put("skipped_known_irregular", Long.toString(st.skippedKnownIrregular()));
+        c.put("memo_state", st.memoState());
         return c;
     }
 
@@ -298,6 +302,9 @@ public final class ExperimentRunner {
                         }
                         if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
                             incremental.setIrregularMemoGated(true);
+                        }
+                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED_CLOSING) {
+                            incremental.setIrregularMemoGatedClosing(true);
                         }
                     } else {
                         incremental.update(db);

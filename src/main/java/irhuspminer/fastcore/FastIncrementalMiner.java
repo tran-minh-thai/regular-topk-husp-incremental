@@ -569,6 +569,7 @@ public final class FastIncrementalMiner {
 
     private void beginRound() {
         stats = new IncrementalStatistics();
+        stats.memoState = !memoGated ? "off" : memoClosed ? "closed" : memoOpen ? "open" : "waiting";
         pendingReexpansions.clear();
         stats.itemsTurnedRegular = roundItemsTurnedRegular;
         stats.strategy2Active = strategy2Active();
@@ -592,7 +593,15 @@ public final class FastIncrementalMiner {
         records = newRecords;
         stats.treeSize = tree.size();
         stats.records = records.size();
-        if (memoGated && stats.reexpandedParents > 0) {
+        if (memoOpen) {
+            memoRoundsOpen++;
+            memoEntries += stats.notedIrregular;
+            memoHits += stats.skippedKnownIrregular;
+            if (memoClosing && memoRoundsOpen >= 2 && memoHits < memoEntries) {
+                closeMemo(); // it has held more extensions than it has saved looks: back to T3 for good
+            }
+        }
+        if (memoGated && !memoClosed && stats.reexpandedParents > 0) {
             memoOpen = true; // read and written from the next round on
         }
     }
@@ -1986,6 +1995,12 @@ public final class FastIncrementalMiner {
     private boolean memoUnboxed;
     private boolean memoGated;
     private boolean memoOpen;
+    private boolean memoClosing;
+    private boolean memoClosed;
+    /** Under the closing gate: update rounds the memo has been open, extensions it has noted and looks it has saved. */
+    private int memoRoundsOpen;
+    private long memoEntries;
+    private long memoHits;
 
     /**
      * Remembers, per tracked node, the extensions found irregular, and never looks at them again: they are neither
@@ -2026,6 +2041,37 @@ public final class FastIncrementalMiner {
         setIrregularMemoUnboxed(on);
         memoGated = on;
         memoOpen = false;
+    }
+
+    /**
+     * The gated memo that also closes for good: at the end of an open round, once the memo has been open for at least
+     * two rounds, it is closed when the looks it has saved so far (candidates skipped as known irregular) are fewer than
+     * the extensions it has noted so far. Both are counters of rounds already finished. An entry costs an insertion and
+     * its memory, and repays only when it is looked up; fewer hits than entries means the memo has cost more lookups
+     * than it has saved. The first open round cannot have hits on entries of earlier rounds, which is why two rounds
+     * are needed before the test. On closing, every code is dropped and the memo is never read or written again.
+     *
+     * <p>Why it is exact. While open the memo is the gated memo (sound). Closing only stops reading it: every candidate
+     * it would have skipped is evaluated again, as under T3. Records made while it was open omit only extensions proven
+     * irregular, which stay irregular with every pattern below them (setRegularRecordsOnly), so every record still bounds
+     * every regular pattern below its cut. From the closing round on the miner records and evaluates as T3.
+     */
+    public void setIrregularMemoGatedClosing(boolean on) {
+        setIrregularMemoGated(on);
+        memoClosing = on;
+        memoClosed = false;
+        memoRoundsOpen = 0;
+        memoEntries = 0;
+        memoHits = 0;
+    }
+
+    private void closeMemo() {
+        memoOpen = false;
+        memoClosed = true;
+        for (Node n : tree.values()) {
+            n.irregularCodes = null;
+            n.irregular = null;
+        }
     }
 
     private boolean memoActive() {

@@ -121,6 +121,8 @@ public final class IncrementalStatistics {
     /** Under the irregularity memo: extensions noted irregular, and candidates skipped as known irregular. */
     long notedIrregular;
     long skippedKnownIrregular;
+    /** Under the gated memo: state of the memo during the round (off, open, or closed for good). */
+    String memoState = "off";
     boolean certifiedAfterRepair;
     long treeSize;
     long records;
@@ -173,6 +175,7 @@ public final class IncrementalStatistics {
     public long recordsSkippedAsIrregular() { return recordsSkippedAsIrregular; }
     public long notedIrregular() { return notedIrregular; }
     public long skippedKnownIrregular() { return skippedKnownIrregular; }
+    public String memoState() { return memoState; }
     public boolean certifiedAfterRepair() { return certifiedAfterRepair; }
     public long treeSize() { return treeSize; }
     public long records() { return records; }

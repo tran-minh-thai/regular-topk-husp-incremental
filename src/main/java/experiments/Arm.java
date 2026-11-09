@@ -83,6 +83,9 @@ public enum Arm {
     /** The unboxed memo, switched on after the first update round that re-expanded a parent. Same results. */
     T3_IRREGULAR_MEMO_GATED("T3-irregular-memo-gated", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+    /** The gated memo, closed for good once it has noted more extensions than it has saved looks. Same results. */
+    T3_IRREGULAR_MEMO_GATED_CLOSING("T3-irregular-memo-gated-closing", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** T3 with both the round-level choice (same kappa) and the projection cache. */
     T3_ROUND_CHOICE_CACHE("T3-round-choice-cache", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),

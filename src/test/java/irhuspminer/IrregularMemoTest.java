@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class IrregularMemoTest {
 
     /** Where the memo keeps its codes, and whether it waits for a round that re-expands a parent. */
-    enum Store { BOXED, UNBOXED, GATED, NONE }
+    enum Store { BOXED, UNBOXED, GATED, CLOSING, NONE }
 
     static FastIncrementalMiner miner(SequenceDatabase db, int k, long rho) {
         return miner(db, k, rho, Store.BOXED);
@@ -37,6 +37,8 @@ class IrregularMemoTest {
             m.setIrregularMemoUnboxed(true);
         } else if (store == Store.GATED) {
             m.setIrregularMemoGated(true);
+        } else if (store == Store.CLOSING) {
+            m.setIrregularMemoGatedClosing(true);
         }
         return m;
     }
@@ -221,6 +223,56 @@ class IrregularMemoTest {
         System.out.println("gated memo: rounds closed " + roundsClosed + ", open " + roundsOpen + ", skipped while open "
                 + skippedOpen + ", chains never opened " + chainsNeverOpened);
         assertTrue(roundsClosed > 0 && roundsOpen > 0 && chainsNeverOpened > 0, "both phases must occur");
+        assertTrue(skippedOpen > 0, "the memo was never read once open");
+    }
+
+    /**
+     * The closing gate: every round's top-k equals T3's; until the gate first opens every counter equals T3's; once
+     * closed the memo is never read or written again; and over the trials the memo both closes and stays open.
+     */
+    @Test
+    void closingGateIsExactNeverReopensAndBothOutcomesOccur() {
+        int chainsClosed = 0;
+        int chainsOpenAtEnd = 0;
+        long skippedOpen = 0;
+        for (int trial = 0; trial < 300; trial++) {
+            Random rnd = new Random(7707L + trial);
+            int k = 1 + rnd.nextInt(6);
+            long rho = 2 + rnd.nextInt(5);
+            SequenceDatabase db = GrowthScenarios.randomDatabase(rnd, 5 + rnd.nextInt(8), 6);
+            FastIncrementalMiner t3 = miner(db, k, rho, Store.NONE);
+            FastIncrementalMiner closing = miner(db, k, rho, Store.CLOSING);
+            assertEquals(counters(t3), counters(closing), "trial " + trial + " round 0");
+            boolean everOpen = false;
+            boolean closed = false;
+            for (int r = 1; r <= 12; r++) {
+                db = trial % 3 == 0 ? GrowthScenarios.grow(rnd, db, 6, GrowthScenarios.Protocol.NEW_CUSTOMERS_ONLY)
+                        : GrowthScenarios.growWithRisingProfits(rnd, db, 6, 2 + 2 * r);
+                t3.update(db);
+                closing.update(db);
+                assertEquals(ProjectionCacheTest.ranked(t3.topK()), ProjectionCacheTest.ranked(closing.topK()),
+                        "trial " + trial + " round " + r);
+                String state = closing.statistics().memoState();
+                if (!everOpen && state.equals("waiting")) {
+                    assertEquals(counters(t3), counters(closing), "trial " + trial + " round " + r);
+                }
+                if (closed) {
+                    assertEquals("closed", state, "trial " + trial + " round " + r);
+                    assertEquals(0, closing.statistics().skippedKnownIrregular(), "trial " + trial + " round " + r);
+                    assertEquals(0, closing.statistics().notedIrregular(), "trial " + trial + " round " + r);
+                }
+                if (state.equals("open")) {
+                    everOpen = true;
+                    skippedOpen += closing.statistics().skippedKnownIrregular();
+                }
+                closed = closed || state.equals("closed");
+            }
+            chainsClosed += closed ? 1 : 0;
+            chainsOpenAtEnd += everOpen && !closed ? 1 : 0;
+        }
+        System.out.println("closing gate: chains closed " + chainsClosed + ", open at the end " + chainsOpenAtEnd
+                + ", skipped while open " + skippedOpen);
+        assertTrue(chainsClosed > 0 && chainsOpenAtEnd > 0, "both outcomes must occur");
         assertTrue(skippedOpen > 0, "the memo was never read once open");
     }
 }

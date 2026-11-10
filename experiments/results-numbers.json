@@ -610,24 +610,6 @@
     {
      "dataset": "BMS1",
      "split": "new-K100",
-     "k": 100,
-     "rho": 500,
-     "gate_closed": true,
-     "ratios": [
-      "1.033613",
-      "1.000000",
-      "0.991870",
-      "1.008197",
-      "1.000000"
-     ],
-     "median": "1.000000",
-     "min": "0.991870",
-     "max": "1.033613",
-     "processes_method_slower": 2
-    },
-    {
-     "dataset": "BMS1",
-     "split": "new-K100",
      "k": 50,
      "rho": 500,
      "gate_closed": true,
@@ -642,6 +624,24 @@
      "min": "0.975410",
      "max": "1.016529",
      "processes_method_slower": 1
+    },
+    {
+     "dataset": "BMS1",
+     "split": "new-K100",
+     "k": 100,
+     "rho": 500,
+     "gate_closed": true,
+     "ratios": [
+      "1.033613",
+      "1.000000",
+      "0.991870",
+      "1.008197",
+      "1.000000"
+     ],
+     "median": "1.000000",
+     "min": "0.991870",
+     "max": "1.033613",
+     "processes_method_slower": 2
     },
     {
      "dataset": "C8T1S5I8N5K",

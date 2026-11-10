@@ -113,6 +113,12 @@ class ProcessCheck(unittest.TestCase):
         self.assertEqual(out["campaign_cells_against_band"], {"below": 1, "within": 1, "above": 1, "cells": 3})
         self.assertEqual(out["cells"][1]["processes_method_slower"], 5)
 
+    def test_cells_sort_by_k_as_a_number(self):
+        rows = self.rows("A", ["1.000"] * 5)
+        more = [dict(r, k="9") for r in rows]
+        cells = self.cells([("A", True, "1.000000")]) + [dict(self.cells([("A", True, "1.000000")])[0], k=9)]
+        self.assertEqual([c["k"] for c in ex.process_check(rows + more, cells)[0]["cells"]], [9, 10])
+
     def test_missing_process_and_no_closed_cell_are_problems(self):
         rows = self.rows("A", ["0.950", "1.000", "1.040", "1.010", "0.990"])
         self.assertGreater(len(ex.process_check(rows[:-1], self.cells([("A", True, "1.000000")]))[1]), 0)

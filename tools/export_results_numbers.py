@@ -176,7 +176,7 @@ def process_check(rows, cells):
             problems.append(f"{r['note']}: status {r['status']}, rounds differing {r['rounds_differing']}")
     closed = {(c["dataset"], c["split"], str(c["k"]), str(c["rho"])): c["gate_closed"] for c in cells}
     out, same_code = [], []
-    for cell in sorted(by):
+    for cell in sorted(by, key=lambda c: (c[0], c[1], int(c[2]), int(c[3]))):
         runs = by[cell]
         if any((a, p) not in runs for a in (METHOD, NO_MEMO) for p in range(1, PROCESSES + 1)):
             problems.append(f"{'/'.join(cell)}: a process lacks a run")

@@ -82,7 +82,30 @@ public enum Arm {
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
     /** The unboxed memo, switched on after the first update round that re-expanded a parent. Same results. */
     T3_IRREGULAR_MEMO_GATED("T3-irregular-memo-gated", Kind.INCREMENTAL, FastCoreConfig.baseline(),
-            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
+            FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true, true),
+    // The gated memo with exactly one other component switched off: the option changed is the one of the T3 arm
+    // of the same suffix. Same results.
+    MEMO_GATED_FULL_REEXPANSION("T3-irregular-memo-gated-full-reexpansion", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, false), FastIncrementalMiner.Update.DROP_AWARE, 1.0,
+            true, true),
+    MEMO_GATED_NO_LDB_NDB("T3-irregular-memo-gated-no-ldb-ndb", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(false, true, true, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0,
+            true, true),
+    MEMO_GATED_NO_RESET("T3-irregular-memo-gated-no-reset", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, false, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0,
+            true, true),
+    MEMO_GATED_NO_PAIR_FILTER("T3-irregular-memo-gated-no-pair-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, false, true, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0,
+            true, true),
+    MEMO_GATED_NO_PARENT_FILTER("T3-irregular-memo-gated-no-parent-filter", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, false, true, true), FastIncrementalMiner.Update.DROP_AWARE, 1.0,
+            true, true),
+    MEMO_GATED_ALWAYS_REEXPAND("T3-irregular-memo-gated-always-reexpand", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, true, true, false),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true, true),
+    MEMO_GATED_NO_STRATEGY_2("T3-irregular-memo-gated-no-strategy-2", Kind.INCREMENTAL, FastCoreConfig.baseline(),
+            new FastIncrementalMiner.Options(true, true, true, true, true, false, true),
+            FastIncrementalMiner.Update.DROP_AWARE, 1.0, true, true),
     /** The gated memo, closed for good once it has noted more extensions than it has saved looks. Same results. */
     T3_IRREGULAR_MEMO_GATED_CLOSING("T3-irregular-memo-gated-closing", Kind.INCREMENTAL, FastCoreConfig.baseline(),
             FastIncrementalMiner.Options.all(), FastIncrementalMiner.Update.DROP_AWARE, 1.0, true),
@@ -125,9 +148,17 @@ public enum Arm {
     private final double kPrimeFactor;
     /** Whether the arm must match mining from scratch in every round; a round that does not is an error. */
     public final boolean exact;
+    /** Whether the miner runs with the gated irregularity memo (FastIncrementalMiner.setIrregularMemoGated). */
+    public final boolean gatedMemo;
 
     Arm(String label, Kind kind, FastCoreConfig config, FastIncrementalMiner.Options options,
         FastIncrementalMiner.Update update, double kPrimeFactor, boolean exact) {
+        this(label, kind, config, options, update, kPrimeFactor, exact, false);
+    }
+
+    Arm(String label, Kind kind, FastCoreConfig config, FastIncrementalMiner.Options options,
+        FastIncrementalMiner.Update update, double kPrimeFactor, boolean exact, boolean gatedMemo) {
+        this.gatedMemo = gatedMemo;
         this.label = label;
         this.kind = kind;
         this.config = config;

@@ -147,13 +147,13 @@ class ExperimentRunnerTest {
                         case T2A_REPAIRED: update = FastIncrementalMiner.Update.PREVIOUS_THRESHOLD_REPAIRED; break;
                         case REMINE: update = FastIncrementalMiner.Update.REMINE_EVERY_ROUND_STATELESS; break;
                         case T3_FLOOR: update = FastIncrementalMiner.Update.DROP_AWARE_WITH_FLOOR; break;
-                        case T3_NO_LDB_NDB: o[0] = false; break;
-                        case T3_NO_PAIR_FILTER: o[1] = false; break;
-                        case T3_NO_PARENT_FILTER: o[2] = false; break;
-                        case T3_NO_RESET: o[3] = false; break;
-                        case T3_FULL_REEXPANSION: o[4] = false; break;
-                        case T3_NO_STRATEGY_2: o[5] = false; break;
-                        case T3_ALWAYS_REEXPAND: o[6] = false; break;
+                        case T3_NO_LDB_NDB: case MEMO_GATED_NO_LDB_NDB: o[0] = false; break;
+                        case T3_NO_PAIR_FILTER: case MEMO_GATED_NO_PAIR_FILTER: o[1] = false; break;
+                        case T3_NO_PARENT_FILTER: case MEMO_GATED_NO_PARENT_FILTER: o[2] = false; break;
+                        case T3_NO_RESET: case MEMO_GATED_NO_RESET: o[3] = false; break;
+                        case T3_FULL_REEXPANSION: case MEMO_GATED_FULL_REEXPANSION: o[4] = false; break;
+                        case T3_NO_STRATEGY_2: case MEMO_GATED_NO_STRATEGY_2: o[5] = false; break;
+                        case T3_ALWAYS_REEXPAND: case MEMO_GATED_ALWAYS_REEXPAND: o[6] = false; break;
                         case T3_KPRIME_1_5K: kPrime = (int) Math.ceil(1.5 * k); break;
                         case T3_KPRIME_2K: kPrime = 2 * k; break;
                         default: break;
@@ -182,8 +182,8 @@ class ExperimentRunnerTest {
                         if (arm == Arm.T3_IRREGULAR_MEMO_UNBOXED) {
                             inc.setIrregularMemoUnboxed(true);
                         }
-                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
-                            inc.setIrregularMemoGated(true);
+                        if (arm.label.startsWith("T3-irregular-memo-gated") && arm != Arm.T3_IRREGULAR_MEMO_GATED_CLOSING) {
+                            inc.setIrregularMemoGated(true); // by label, not by the arm's own flag: the flag is under test
                         }
                         if (arm == Arm.T3_IRREGULAR_MEMO_GATED_CLOSING) {
                             inc.setIrregularMemoGatedClosing(true);

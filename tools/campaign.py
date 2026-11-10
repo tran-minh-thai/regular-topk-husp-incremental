@@ -85,7 +85,10 @@ ARM_COST = {
     "T3-lookahead": "incremental", "T3-hybrid": "incremental", "T3-round-choice": "incremental", "T3-projection-cache": "incremental",
     "T3-round-choice-cache": "incremental", "T3-regular-records": "incremental",
     "T3-irregular-memo": "incremental", "T3-irregular-memo-unboxed": "incremental",
-    "T3-irregular-memo-gated": "incremental", "T3-irregular-memo-gated-closing": "incremental", "T3-kprime-1.5k": "incremental",
+    "T3-irregular-memo-gated": "incremental", "T3-irregular-memo-gated-full-reexpansion": "incremental",
+    "T3-irregular-memo-gated-no-ldb-ndb": "incremental", "T3-irregular-memo-gated-no-reset": "incremental",
+    "T3-irregular-memo-gated-no-pair-filter": "incremental", "T3-irregular-memo-gated-no-parent-filter": "incremental",
+    "T3-irregular-memo-gated-always-reexpand": "incremental", "T3-irregular-memo-gated-no-strategy-2": "incremental", "T3-irregular-memo-gated-closing": "incremental", "T3-kprime-1.5k": "incremental",
     "T3-kprime-2k": "incremental", "T3-floor": "incremental",
 }
 MEASURED_BASE = {"scratch": "T1", "incremental": "T3"}

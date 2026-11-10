@@ -300,7 +300,7 @@ public final class ExperimentRunner {
                         if (arm == Arm.T3_IRREGULAR_MEMO_UNBOXED) {
                             incremental.setIrregularMemoUnboxed(true);
                         }
-                        if (arm == Arm.T3_IRREGULAR_MEMO_GATED) {
+                        if (arm.gatedMemo) {
                             incremental.setIrregularMemoGated(true);
                         }
                         if (arm == Arm.T3_IRREGULAR_MEMO_GATED_CLOSING) {

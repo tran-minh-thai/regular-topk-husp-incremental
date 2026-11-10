@@ -144,7 +144,7 @@ def check(head, out_dir):
     print(f"cells compared {len(out) // len(ARMS)} of {len(cells())}, arms {len(ARMS)}, rounds {rounds}; differences "
           f"{len(problems)}; runs without a record {len(missing)}")
     for r in out:
-        print(f"  {r['dataset']:22s} {r['arm'][len(METHOD):] or '(method)':20s} unchanged reads "
+        print(f"  {r['dataset']:22s} {'(no memo)' if r['arm'] == NO_MEMO else r['arm'][len(METHOD):] or '(method)':20s} unchanged reads "
               f"{r['ndb_visits_over_method'] or '-':>9s}  projections {r['projected_nodes_over_method'] or '-':>9s}  "
               f"re-expanded parents {r['reexpanded_parents']}")
     for p in problems[:30]:

@@ -45,6 +45,20 @@ final class HeapSampler implements AutoCloseable {
         return peak.get();
     }
 
+    /**
+     * The heap in use after full collections: the collector is asked twice, so that objects freed by the first
+     * pass's reference processing are gone, and the smaller of the two readings is returned.
+     */
+    static long usedAfterFullCollection() {
+        MemoryMXBean bean = ManagementFactory.getMemoryMXBean();
+        long least = Long.MAX_VALUE;
+        for (int i = 0; i < 2; i++) {
+            System.gc();
+            least = Math.min(least, bean.getHeapMemoryUsage().getUsed());
+        }
+        return least;
+    }
+
     long usedBytes() {
         return memory.getHeapMemoryUsage().getUsed();
     }

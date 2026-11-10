@@ -416,6 +416,58 @@ class ExperimentRunnerTest {
         }
     }
 
+    /** The heap read after full collections follows what is reachable: it grows with a held array and falls back. */
+    @Test
+    void theRetainedHeapFollowsWhatIsReachable() {
+        long before = HeapSampler.usedAfterFullCollection();
+        long[] held = new long[4 * 1024 * 1024];
+        held[held.length - 1] = 1;
+        long holding = HeapSampler.usedAfterFullCollection();
+        java.lang.ref.Reference.reachabilityFence(held);
+        held = null;
+        long after = HeapSampler.usedAfterFullCollection();
+        long size = 32L * 1024 * 1024;
+        // A large array takes whole heap regions under G1, so the reading may exceed the array by a region or two.
+        assertTrue(holding - before > size * 9 / 10 && holding - before < size * 13 / 10,
+                "32 MB held, the reading grew by " + (holding - before));
+        assertTrue(holding - after > size * 9 / 10, "32 MB released, the reading fell by " + (holding - after));
+    }
+
+    /** With the retained heap asked for, every finished round carries it and its row carries no time; without, none. */
+    @Test
+    void aRetainedHeapRunCarriesMemoryAndNoTime() {
+        Random rnd = new Random(11);
+        List<List<TransactionRecord>> parts = randomParts(rnd, 4, 6);
+        for (Arm arm : List.of(Arm.T1, Arm.T3, Arm.T3_IRREGULAR_MEMO_GATED)) {
+            try (HeapSampler sampler = new HeapSampler()) {
+                List<ExperimentRunner.RoundOutcome> plain = ExperimentRunner.runChain(arm, BatchSource.ofParts(parts), 2,
+                        3, 0L, 3, sampler, Double.NaN, false);
+                List<ExperimentRunner.RoundOutcome> kept = ExperimentRunner.runChain(arm, BatchSource.ofParts(parts), 2,
+                        3, 0L, 3, sampler, Double.NaN, true);
+                assertEquals(4, kept.size(), arm.label);
+                ExperimentRunner.Cell cell = new ExperimentRunner.Cell("RANDOM", "new-K4", 2, 3, arm);
+                int time = ExperimentRunner.TIMING_HEADER.indexOf("round_ms");
+                int peak = ExperimentRunner.TIMING_HEADER.indexOf("peak_heap_mb");
+                int retained = ExperimentRunner.TIMING_HEADER.indexOf("retained_heap_mb");
+                for (int r = 0; r < 4; r++) {
+                    assertEquals(-1, plain.get(r).retainedBytes, arm.label);
+                    assertTrue(kept.get(r).retainedBytes > 0, arm.label);
+                    assertEquals(plain.get(r).ranked, kept.get(r).ranked, arm.label);
+                    assertEquals(plain.get(r).counters, kept.get(r).counters, arm.label);
+                    String[] with = ExperimentRunner.timingRow(cell, 1, kept.get(r), 0, true).split(",", -1);
+                    String[] without = ExperimentRunner.timingRow(cell, 1, plain.get(r), 0).split(",", -1);
+                    assertEquals(ExperimentRunner.TIMING_HEADER.size(), with.length);
+                    assertEquals(ExperimentRunner.TIMING_HEADER.size(), without.length);
+                    assertEquals(ExperimentRunner.NA, with[time]);
+                    assertEquals(ExperimentRunner.NA, with[peak]);
+                    assertTrue(Double.parseDouble(with[retained]) > 0);
+                    assertEquals(ExperimentRunner.NA, without[retained]);
+                    assertTrue(Double.parseDouble(without[time]) >= 0);
+                }
+            }
+        }
+    }
+
     /** The run book's repetitions, at each boundary: under 1 s 15, under 10 s 10, up to 120 s 5, longer 3. */
     @Test
     void repetitionsFollowTheRunBook() {

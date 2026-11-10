@@ -63,7 +63,13 @@ import java.util.Map;
  *     [--reference T1_FILE] [--reps N|auto] [--warmup-rounds N] [--timeout-seconds S]
  *     [--hybrid-threshold FRACTION]   (arm T3-hybrid only, and required for it)
  *     [--invariant-out DIR] [--timing-out DIR | --no-timing]
+ *     [--retained-heap]
  * </pre>
+ * With --retained-heap the run measures memory instead of time: after every finished round, outside the clock,
+ * the heap is collected in full and the heap still in use is written to column retained_heap_mb, with the miner's
+ * state between rounds (an incremental arm) or nothing but the database (an arm that mines from scratch) reachable.
+ * Such a run makes one repetition without warm-up, and its file carries no round time and no sampled peak, so it
+ * cannot be read as a timing.
  * The output directories default to RUN_RECORD_DIR and RUN_TIMING_DIR, set by
  * tools/run_and_record.py.
  */
@@ -90,7 +96,7 @@ public final class ExperimentRunner {
     static final List<String> INVARIANT_HEADER;
     static final List<String> TIMING_HEADER = List.of(
             "dataset", "split", "k", "k_prime", "rho", "arm", "rep", "round", "status", "round_ms", "peak_heap_mb",
-            "baseline_heap_mb");
+            "baseline_heap_mb", "retained_heap_mb");
 
     static {
         List<String> h = new ArrayList<>(List.of(
@@ -141,6 +147,7 @@ public final class ExperimentRunner {
         String status;
         long nanos;
         long peakBytes;
+        long retainedBytes = -1;
         List<String> ranked = List.of();
         Map<String, String> counters = new LinkedHashMap<>();
 
@@ -258,6 +265,17 @@ public final class ExperimentRunner {
     /** As above; hybridThreshold is the touched fraction above which arm T3-hybrid mines a round from scratch. */
     static List<RoundOutcome> runChain(Arm arm, BatchSource source, int k, long rho, long deadlineNanos,
                                        int lastRound, HeapSampler sampler, double hybridThreshold) {
+        return runChain(arm, source, k, rho, deadlineNanos, lastRound, sampler, hybridThreshold, false);
+    }
+
+    /**
+     * As above; with retainedHeap, after every finished round and outside the clock, the heap is collected in full
+     * and the heap still in use is kept in the outcome. What is reachable then is the source, the database, the
+     * outcomes so far and, for an incremental arm, the miner with everything it keeps for the next round.
+     */
+    static List<RoundOutcome> runChain(Arm arm, BatchSource source, int k, long rho, long deadlineNanos,
+                                       int lastRound, HeapSampler sampler, double hybridThreshold,
+                                       boolean retainedHeap) {
         List<RoundOutcome> out = new ArrayList<>();
         int kPrime = arm.kPrime(k);
         FastIncrementalMiner incremental = null;
@@ -269,12 +287,7 @@ public final class ExperimentRunner {
             long start = System.nanoTime();
             try {
                 if (arm.kind == Arm.Kind.STATIC) {
-                    FastTopKMiner miner = new FastTopKMiner(db, k, rho, kPrime, arm.config);
-                    MiningResult result = miner.mineFull(deadlineNanos);
-                    o.nanos = System.nanoTime() - start;
-                    o.peakBytes = sampler.peakBytes();
-                    o.ranked = ranked(result.getTopK());
-                    o.counters = staticCounters(miner.statistics());
+                    mineFromScratch(arm, db, k, rho, kPrime, deadlineNanos, start, sampler, o);
                 } else {
                     if (r == 0) {
                         incremental = new FastIncrementalMiner(db, k, rho, kPrime, arm.config, arm.options, arm.update,
@@ -316,6 +329,11 @@ public final class ExperimentRunner {
                 }
                 o.counters.put("events", Long.toString(db.totalElements()));
                 o.status = OK;
+                if (retainedHeap) {
+                    o.retainedBytes = HeapSampler.usedAfterFullCollection();
+                    java.lang.ref.Reference.reachabilityFence(incremental);
+                    java.lang.ref.Reference.reachabilityFence(db);
+                }
             } catch (FastTopKMiner.TimeLimitExceeded | FastIncrementalMiner.TimeLimitExceeded e) {
                 o.nanos = System.nanoTime() - start;
                 o.peakBytes = sampler.peakBytes();
@@ -438,13 +456,33 @@ public final class ExperimentRunner {
         return String.join(",", f);
     }
 
+    /**
+     * One round of mining from scratch. In a method of its own so that the miner and its result are unreachable
+     * once it returns: a frame of the caller could otherwise keep them alive while the retained heap is read.
+     */
+    private static void mineFromScratch(Arm arm, SequenceDatabase db, int k, long rho, int kPrime, long deadlineNanos,
+                                        long start, HeapSampler sampler, RoundOutcome o) {
+        FastTopKMiner miner = new FastTopKMiner(db, k, rho, kPrime, arm.config);
+        MiningResult result = miner.mineFull(deadlineNanos);
+        o.nanos = System.nanoTime() - start;
+        o.peakBytes = sampler.peakBytes();
+        o.ranked = ranked(result.getTopK());
+        o.counters = staticCounters(miner.statistics());
+    }
+
     static String timingRow(Cell cell, int rep, RoundOutcome o, long baselineBytes) {
+        return timingRow(cell, rep, o, baselineBytes, false);
+    }
+
+    /** With retainedHeap the row carries the retained heap and neither the round time nor the sampled peak. */
+    static String timingRow(Cell cell, int rep, RoundOutcome o, long baselineBytes, boolean retainedHeap) {
         return String.join(",", cell.dataset, cell.split, Integer.toString(cell.k),
                 Integer.toString(cell.arm.kPrime(cell.k)), Long.toString(cell.rho), cell.arm.label,
                 Integer.toString(rep), Integer.toString(o.round), o.status,
-                String.format(Locale.ROOT, "%.3f", o.nanos / 1e6),
-                String.format(Locale.ROOT, "%.1f", o.peakBytes / 1048576.0),
-                String.format(Locale.ROOT, "%.1f", baselineBytes / 1048576.0));
+                retainedHeap ? NA : String.format(Locale.ROOT, "%.3f", o.nanos / 1e6),
+                retainedHeap ? NA : String.format(Locale.ROOT, "%.1f", o.peakBytes / 1048576.0),
+                String.format(Locale.ROOT, "%.1f", baselineBytes / 1048576.0),
+                o.retainedBytes < 0 ? NA : String.format(Locale.ROOT, "%.3f", o.retainedBytes / 1048576.0));
     }
 
     /** The parts of a round's invariant row that must repeat across repetitions. */
@@ -468,6 +506,7 @@ public final class ExperimentRunner {
         Path invariantOut;
         Path timingOut;
         boolean noTiming;
+        boolean retainedHeap;
     }
 
     static Settings parse(String[] args) {
@@ -477,6 +516,10 @@ public final class ExperimentRunner {
             String a = args[i];
             if (a.equals("--no-timing")) {
                 s.noTiming = true;
+                continue;
+            }
+            if (a.equals("--retained-heap")) {
+                s.retainedHeap = true;
                 continue;
             }
             if (!a.startsWith("--") || i + 1 >= args.length) {
@@ -513,6 +556,10 @@ public final class ExperimentRunner {
         }
         if (v.containsKey("hybrid-threshold")) {
             s.hybridThreshold = Double.parseDouble(v.remove("hybrid-threshold"));
+        }
+        if (s.retainedHeap && (s.reps != 1 || s.autoReps || s.warmupRounds != 0 || s.noTiming)) {
+            throw new IllegalArgumentException("--retained-heap makes one repetition without warm-up and writes the "
+                    + "paired file: it takes neither --reps other than 1, nor --warmup-rounds, nor --no-timing");
         }
         String inv = v.containsKey("invariant-out") ? v.remove("invariant-out") : System.getenv("RUN_RECORD_DIR");
         String tim = v.containsKey("timing-out") ? v.remove("timing-out") : System.getenv("RUN_TIMING_DIR");
@@ -591,9 +638,9 @@ public final class ExperimentRunner {
                 long baseline = sampler.usedBytes();
                 long deadline = s.timeoutSeconds > 0 ? System.nanoTime() + s.timeoutSeconds * 1_000_000_000L : 0L;
                 List<RoundOutcome> outcomes = runChain(s.arm, source, s.k, s.rho, deadline, increments, sampler,
-                        s.hybridThreshold);
+                        s.hybridThreshold, s.retainedHeap);
                 for (RoundOutcome o : outcomes) {
-                    timing.append(timingRow(cell, rep, o, baseline)).append('\n');
+                    timing.append(timingRow(cell, rep, o, baseline, s.retainedHeap)).append('\n');
                 }
                 List<String> signatures = new ArrayList<>();
                 for (RoundOutcome o : outcomes) {

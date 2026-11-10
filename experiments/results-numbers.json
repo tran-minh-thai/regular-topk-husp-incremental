@@ -1,0 +1,5318 @@
+{
+ "generated_by": "tools/export_results_numbers.py",
+ "inputs": {
+  "experiments/campaign.json": "b667507364dcbce0472ca9c096944e942a15eeca9678592f827ed400bc85bd59",
+  "results/MEASUREMENT_MACHINE.txt": "cae05e4f963126567cb662764320a32dff1f2960345836c25c8d463885a28204",
+  "results/m26-final-campaign-check/20261109T174030/final-campaign-cells.csv": "4533ca4f3b58cf9a6d3b38aa94aa2fd186a70f7183fa440ca0bf01a2b5818a5b",
+  "results/m26-final-campaign-summary/20261109T173646/campaign-runs.csv": "89dcf38da875fa3303537fed81eaf4021736ef585f7e3ac213e092f15b399ff0",
+  "results/m26-final-campaign/*/run_meta.json": "63a082ce5edb16ccca4f9e55f8676b6918605e4e87d3a4b22d03476998ad10b9",
+  "results/m28-process-check-summary/20261110T095027/campaign-runs.csv": "3bb84943601a11f5fcf994867e8ed4a2fbdaeb356b0865d9942dd06aa69289f6",
+  "results/m28-process-check/*/run_meta.json": "bfcf8a8473e16d9f33311ad5354bbaaff659074e6fa2164c3ee268f082e01458"
+ },
+ "numbers": {
+  "arms": {
+   "method": "T3-irregular-memo-gated",
+   "no_memo": "T3",
+   "remine": "remine"
+  },
+  "tie_band": "0.03",
+  "environment": {
+   "host_id": "hw-49ecde1cc69e",
+   "java_runtime_version": "27+35",
+   "java_vendor": "Eclipse Adoptium",
+   "cpu": "Apple M2",
+   "physical_cores": 8,
+   "memory_bytes": 17179869184,
+   "os": "macOS 14.2 (build 23C64)",
+   "heap": "12g",
+   "timeout_seconds": 7200,
+   "warmup_rounds": 5,
+   "repetitions_by_chain_seconds": [
+    {
+     "below": 1,
+     "repetitions": 15
+    },
+    {
+     "below": 10,
+     "repetitions": 10
+    },
+    {
+     "up_to": 120,
+     "repetitions": 5
+    },
+    {
+     "above": 120,
+     "repetitions": 3
+    }
+   ],
+   "run_trees": {
+    "results/m26-final-campaign": {
+     "runs": 354,
+     "compiled_classes_sha256": [
+      "08193d643d174897c13abc640e8057b0a3e2e5b397d97c64e98a9688570a77ad"
+     ]
+    },
+    "results/m28-process-check": {
+     "runs": 50,
+     "compiled_classes_sha256": [
+      "a3644372fff6c0304ab5e0202f5f9b68b2bcaff8ddc7abf60b399a0198423e76"
+     ]
+    }
+   }
+  },
+  "overall": {
+   "cells": 118,
+   "cells_remine_and_method_finished": 114,
+   "remine_over_method_median": "9.861365",
+   "remine_over_method_min": "0.696397",
+   "remine_over_method_max": "57.906480",
+   "remine_over_no_memo_median": "10.044742",
+   "method_over_no_memo_median": "0.988506",
+   "method_over_no_memo_min": "0.359934",
+   "method_over_no_memo_max": "1.156893",
+   "method_faster": 112,
+   "method_faster_remine_unfinished": 2,
+   "tie": 1,
+   "method_slower": 1,
+   "untested": 2,
+   "method_faster_than_no_memo": 75,
+   "method_and_no_memo_finished": 116,
+   "gate_closed_cells": 35,
+   "rounds_compared": 30450,
+   "true_drop_rounds": 530
+  },
+  "datasets": {
+   "BIBLE": {
+    "cells": 4,
+    "cells_remine_and_method_finished": 4,
+    "remine_over_method_median": "1.970539",
+    "remine_over_method_min": "1.155962",
+    "remine_over_method_max": "3.200828",
+    "remine_over_no_memo_median": "1.976311",
+    "method_over_no_memo_median": "1.002975",
+    "method_over_no_memo_min": "1.001951",
+    "method_over_no_memo_max": "1.004027",
+    "method_faster": 4,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 0,
+    "method_and_no_memo_finished": 4,
+    "gate_closed_cells": 0,
+    "rounds_compared": 552,
+    "true_drop_rounds": 0,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     1000
+    ]
+   },
+   "BMS1": {
+    "cells": 18,
+    "cells_remine_and_method_finished": 18,
+    "remine_over_method_median": "26.389001",
+    "remine_over_method_min": "5.043333",
+    "remine_over_method_max": "33.541538",
+    "remine_over_no_memo_median": "25.527214",
+    "method_over_no_memo_median": "1.000000",
+    "method_over_no_memo_min": "0.946078",
+    "method_over_no_memo_max": "1.033613",
+    "method_faster": 18,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 8,
+    "method_and_no_memo_finished": 18,
+    "gate_closed_cells": 13,
+    "rounds_compared": 4794,
+    "true_drop_rounds": 41,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     500,
+     2000,
+     5000
+    ]
+   },
+   "C8T1S5I8N5K": {
+    "cells": 4,
+    "cells_remine_and_method_finished": 4,
+    "remine_over_method_median": "14.556637",
+    "remine_over_method_min": "5.481041",
+    "remine_over_method_max": "34.977161",
+    "remine_over_no_memo_median": "14.754111",
+    "method_over_no_memo_median": "0.979181",
+    "method_over_no_memo_min": "0.953583",
+    "method_over_no_memo_max": "1.156893",
+    "method_faster": 4,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 3,
+    "method_and_no_memo_finished": 4,
+    "gate_closed_cells": 0,
+    "rounds_compared": 552,
+    "true_drop_rounds": 0,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     3000
+    ]
+   },
+   "FIFA": {
+    "cells": 4,
+    "cells_remine_and_method_finished": 4,
+    "remine_over_method_median": "1.605286",
+    "remine_over_method_min": "1.115432",
+    "remine_over_method_max": "1.834929",
+    "remine_over_no_memo_median": "0.614531",
+    "method_over_no_memo_median": "0.380384",
+    "method_over_no_memo_min": "0.359934",
+    "method_over_no_memo_max": "0.459652",
+    "method_faster": 4,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 4,
+    "method_and_no_memo_finished": 4,
+    "gate_closed_cells": 0,
+    "rounds_compared": 552,
+    "true_drop_rounds": 0,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     30
+    ]
+   },
+   "KOSARAK10K": {
+    "cells": 18,
+    "cells_remine_and_method_finished": 18,
+    "remine_over_method_median": "15.982532",
+    "remine_over_method_min": "2.859375",
+    "remine_over_method_max": "17.630435",
+    "remine_over_no_memo_median": "15.596409",
+    "method_over_no_memo_median": "0.988506",
+    "method_over_no_memo_min": "0.929577",
+    "method_over_no_memo_max": "1.019231",
+    "method_faster": 18,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 10,
+    "method_and_no_memo_finished": 18,
+    "gate_closed_cells": 8,
+    "rounds_compared": 4794,
+    "true_drop_rounds": 52,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     100,
+     200,
+     300
+    ]
+   },
+   "LEVIATHAN": {
+    "cells": 18,
+    "cells_remine_and_method_finished": 18,
+    "remine_over_method_median": "4.756220",
+    "remine_over_method_min": "1.090811",
+    "remine_over_method_max": "20.139037",
+    "remine_over_no_memo_median": "4.725574",
+    "method_over_no_memo_median": "0.990364",
+    "method_over_no_memo_min": "0.530413",
+    "method_over_no_memo_max": "1.006579",
+    "method_faster": 18,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 14,
+    "method_and_no_memo_finished": 18,
+    "gate_closed_cells": 5,
+    "rounds_compared": 4794,
+    "true_drop_rounds": 2,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     30,
+     200,
+     1000
+    ]
+   },
+   "ONLINE_RETAIL_II_ALL": {
+    "cells": 15,
+    "cells_remine_and_method_finished": 15,
+    "remine_over_method_median": "8.009424",
+    "remine_over_method_min": "2.435941",
+    "remine_over_method_max": "10.335802",
+    "remine_over_no_memo_median": "7.797625",
+    "method_over_no_memo_median": "0.968118",
+    "method_over_no_memo_min": "0.709766",
+    "method_over_no_memo_max": "1.058419",
+    "method_faster": 15,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 9,
+    "method_and_no_memo_finished": 15,
+    "gate_closed_cells": 2,
+    "rounds_compared": 4545,
+    "true_drop_rounds": 186,
+    "increments": [
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     60,
+     80,
+     120
+    ]
+   },
+   "SIGN": {
+    "cells": 18,
+    "cells_remine_and_method_finished": 18,
+    "remine_over_method_median": "3.790241",
+    "remine_over_method_min": "0.696397",
+    "remine_over_method_max": "8.656627",
+    "remine_over_no_memo_median": "2.947716",
+    "method_over_no_memo_median": "0.860921",
+    "method_over_no_memo_min": "0.531128",
+    "method_over_no_memo_max": "1.007916",
+    "method_faster": 16,
+    "method_faster_remine_unfinished": 0,
+    "tie": 1,
+    "method_slower": 1,
+    "untested": 0,
+    "method_faster_than_no_memo": 15,
+    "method_and_no_memo_finished": 18,
+    "gate_closed_cells": 2,
+    "rounds_compared": 4794,
+    "true_drop_rounds": 139,
+    "increments": [
+     10,
+     20,
+     50,
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     10,
+     20,
+     100
+    ]
+   },
+   "TAFENG": {
+    "cells": 15,
+    "cells_remine_and_method_finished": 11,
+    "remine_over_method_median": "32.740038",
+    "remine_over_method_min": "21.567686",
+    "remine_over_method_max": "57.906480",
+    "remine_over_no_memo_median": "31.914638",
+    "method_over_no_memo_median": "0.983200",
+    "method_over_no_memo_min": "0.753156",
+    "method_over_no_memo_max": "1.097744",
+    "method_faster": 11,
+    "method_faster_remine_unfinished": 2,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 2,
+    "method_faster_than_no_memo": 9,
+    "method_and_no_memo_finished": 13,
+    "gate_closed_cells": 5,
+    "rounds_compared": 3861,
+    "true_drop_rounds": 105,
+    "increments": [
+     100
+    ],
+    "k": [
+     10,
+     50,
+     100,
+     500,
+     1000
+    ],
+    "rho": [
+     200,
+     1000,
+     10000
+    ]
+   },
+   "TAFENG_C20": {
+    "cells": 1,
+    "cells_remine_and_method_finished": 1,
+    "remine_over_method_median": "40.420290",
+    "remine_over_method_min": "40.420290",
+    "remine_over_method_max": "40.420290",
+    "remine_over_no_memo_median": "40.420290",
+    "method_over_no_memo_median": "1.000000",
+    "method_over_no_memo_min": "1.000000",
+    "method_over_no_memo_max": "1.000000",
+    "method_faster": 1,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 0,
+    "method_and_no_memo_finished": 1,
+    "gate_closed_cells": 0,
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "increments": [
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     200
+    ]
+   },
+   "TAFENG_C40": {
+    "cells": 1,
+    "cells_remine_and_method_finished": 1,
+    "remine_over_method_median": "40.800420",
+    "remine_over_method_min": "40.800420",
+    "remine_over_method_max": "40.800420",
+    "remine_over_no_memo_median": "40.126033",
+    "method_over_no_memo_median": "0.973282",
+    "method_over_no_memo_min": "0.973282",
+    "method_over_no_memo_max": "0.973282",
+    "method_faster": 1,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 1,
+    "method_and_no_memo_finished": 1,
+    "gate_closed_cells": 0,
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "increments": [
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     400
+    ]
+   },
+   "TAFENG_C60": {
+    "cells": 1,
+    "cells_remine_and_method_finished": 1,
+    "remine_over_method_median": "35.248326",
+    "remine_over_method_min": "35.248326",
+    "remine_over_method_max": "35.248326",
+    "remine_over_no_memo_median": "34.824414",
+    "method_over_no_memo_median": "0.980769",
+    "method_over_no_memo_min": "0.980769",
+    "method_over_no_memo_max": "0.980769",
+    "method_faster": 1,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 1,
+    "method_and_no_memo_finished": 1,
+    "gate_closed_cells": 0,
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "increments": [
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     600
+    ]
+   },
+   "TAFENG_C80": {
+    "cells": 1,
+    "cells_remine_and_method_finished": 1,
+    "remine_over_method_median": "34.444242",
+    "remine_over_method_min": "34.444242",
+    "remine_over_method_max": "34.444242",
+    "remine_over_no_memo_median": "33.579321",
+    "method_over_no_memo_median": "0.943803",
+    "method_over_no_memo_min": "0.943803",
+    "method_over_no_memo_max": "0.943803",
+    "method_faster": 1,
+    "method_faster_remine_unfinished": 0,
+    "tie": 0,
+    "method_slower": 0,
+    "untested": 0,
+    "method_faster_than_no_memo": 1,
+    "method_and_no_memo_finished": 1,
+    "gate_closed_cells": 0,
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "increments": [
+     100
+    ],
+    "k": [
+     10
+    ],
+    "rho": [
+     800
+    ]
+   }
+  },
+  "unfinished_runs": [
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 50,
+    "rho": 10000,
+    "arm": "remine",
+    "status": "DNF_TIME",
+    "rounds_finished": 76
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 100,
+    "rho": 10000,
+    "arm": "remine",
+    "status": "DNF_TIME",
+    "rounds_finished": 48
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 500,
+    "rho": 10000,
+    "arm": "T3-irregular-memo-gated",
+    "status": "DNF_MEMORY",
+    "rounds_finished": 0
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 500,
+    "rho": 10000,
+    "arm": "T3",
+    "status": "DNF_MEMORY",
+    "rounds_finished": 0
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 500,
+    "rho": 10000,
+    "arm": "remine",
+    "status": "DNF_TIME",
+    "rounds_finished": 0
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 1000,
+    "rho": 10000,
+    "arm": "T3-irregular-memo-gated",
+    "status": "DNF_MEMORY",
+    "rounds_finished": 0
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 1000,
+    "rho": 10000,
+    "arm": "T3",
+    "status": "DNF_MEMORY",
+    "rounds_finished": 0
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "k": 1000,
+    "rho": 10000,
+    "arm": "remine",
+    "status": "DNF_TIME",
+    "rounds_finished": 0
+   }
+  ],
+  "process_check": {
+   "processes": 5,
+   "cells": [
+    {
+     "dataset": "BMS1",
+     "split": "new-K100",
+     "k": 100,
+     "rho": 500,
+     "gate_closed": true,
+     "ratios": [
+      "1.033613",
+      "1.000000",
+      "0.991870",
+      "1.008197",
+      "1.000000"
+     ],
+     "median": "1.000000",
+     "min": "0.991870",
+     "max": "1.033613",
+     "processes_method_slower": 2
+    },
+    {
+     "dataset": "BMS1",
+     "split": "new-K100",
+     "k": 50,
+     "rho": 500,
+     "gate_closed": true,
+     "ratios": [
+      "0.975610",
+      "1.016529",
+      "0.975410",
+      "0.984000",
+      "1.000000"
+     ],
+     "median": "0.984000",
+     "min": "0.975410",
+     "max": "1.016529",
+     "processes_method_slower": 1
+    },
+    {
+     "dataset": "C8T1S5I8N5K",
+     "split": "new-K20",
+     "k": 10,
+     "rho": 3000,
+     "gate_closed": false,
+     "ratios": [
+      "1.001381",
+      "1.009040",
+      "1.007768",
+      "1.082317",
+      "1.004170"
+     ],
+     "median": "1.007768",
+     "min": "1.001381",
+     "max": "1.082317",
+     "processes_method_slower": 5
+    },
+    {
+     "dataset": "ONLINE_RETAIL_II_ALL",
+     "split": "new-K100",
+     "k": 50,
+     "rho": 60,
+     "gate_closed": false,
+     "ratios": [
+      "1.016835",
+      "1.010033",
+      "1.030100",
+      "1.048110",
+      "1.023729"
+     ],
+     "median": "1.023729",
+     "min": "1.010033",
+     "max": "1.048110",
+     "processes_method_slower": 5
+    },
+    {
+     "dataset": "TAFENG",
+     "split": "new-K100",
+     "k": 50,
+     "rho": 200,
+     "gate_closed": true,
+     "ratios": [
+      "0.923077",
+      "1.007576",
+      "1.075758",
+      "1.038462",
+      "0.942446"
+     ],
+     "median": "1.007576",
+     "min": "0.923077",
+     "max": "1.075758",
+     "processes_method_slower": 3
+    }
+   ],
+   "same_code_band": {
+    "ratios": 15,
+    "min": "0.923077",
+    "max": "1.075758"
+   },
+   "campaign_cells_against_band": {
+    "below": 29,
+    "within": 85,
+    "above": 2,
+    "cells": 116
+   }
+  },
+  "cells": [
+   {
+    "dataset": "BIBLE",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "16.581",
+     "T3": "16.494",
+     "remine": "19.167"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "15.210",
+     "T3": "15.149",
+     "remine": "17.806"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.155962",
+    "remine_over_no_memo": "1.162059",
+    "method_over_no_memo": "1.004027",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BIBLE",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "22.917",
+     "T3": "22.873",
+     "remine": "36.340"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "21.566",
+     "T3": "21.524",
+     "remine": "34.987"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.585722",
+    "remine_over_no_memo": "1.588773",
+    "method_over_no_memo": "1.001951",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BIBLE",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "37.295",
+     "T3": "37.161",
+     "remine": "87.843"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "35.925",
+     "T3": "35.815",
+     "remine": "86.497"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.355356",
+    "remine_over_no_memo": "2.363849",
+    "method_over_no_memo": "1.003071",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BIBLE",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "53.623",
+     "T3": "53.470",
+     "remine": "171.638"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "52.271",
+     "T3": "52.121",
+     "remine": "170.299"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "3.200828",
+    "remine_over_no_memo": "3.209987",
+    "method_over_no_memo": "1.002878",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.300",
+     "T3": "0.295",
+     "remine": "1.513"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.181",
+     "T3": "0.177",
+     "remine": "1.395"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "5.043333",
+    "remine_over_no_memo": "5.128814",
+    "method_over_no_memo": "1.022599",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.359",
+     "T3": "0.354",
+     "remine": "3.027"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.240",
+     "T3": "0.234",
+     "remine": "2.903"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "8.431755",
+    "remine_over_no_memo": "8.550847",
+    "method_over_no_memo": "1.025641",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.444",
+     "T3": "0.445",
+     "remine": "7.030"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.326",
+     "T3": "0.326",
+     "remine": "6.910"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "15.833333",
+    "remine_over_no_memo": "15.797753",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 500,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.140",
+     "T3": "0.138",
+     "remine": "1.470"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.120",
+     "T3": "0.119",
+     "remine": "1.452"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": true,
+    "remine_over_method": "10.500000",
+    "remine_over_no_memo": "10.652174",
+    "method_over_no_memo": "1.008403",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.523",
+     "T3": "0.532",
+     "remine": "13.592"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.406",
+     "T3": "0.412",
+     "remine": "13.474"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "25.988528",
+    "remine_over_no_memo": "25.548872",
+    "method_over_no_memo": "0.985437",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 5000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.062",
+     "T3": "1.069",
+     "remine": "29.163"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.797",
+     "T3": "0.804",
+     "remine": "28.902"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "27.460452",
+    "remine_over_no_memo": "27.280636",
+    "method_over_no_memo": "0.991294",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 500,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.142",
+     "T3": "0.138",
+     "remine": "1.471"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.123",
+     "T3": "0.119",
+     "remine": "1.452"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "10.359155",
+    "remine_over_no_memo": "10.659420",
+    "method_over_no_memo": "1.033613",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.513",
+     "T3": "0.514",
+     "remine": "13.743"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.391",
+     "T3": "0.394",
+     "remine": "13.623"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": true,
+    "remine_over_method": "26.789474",
+    "remine_over_no_memo": "26.737354",
+    "method_over_no_memo": "0.992386",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 5000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.021",
+     "T3": "1.023",
+     "remine": "32.248"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.716",
+     "T3": "0.718",
+     "remine": "31.944"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "31.584721",
+    "remine_over_no_memo": "31.522972",
+    "method_over_no_memo": "0.997214",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 500,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.142",
+     "T3": "0.138",
+     "remine": "1.478"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.123",
+     "T3": "0.119",
+     "remine": "1.459"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "10.408451",
+    "remine_over_no_memo": "10.710145",
+    "method_over_no_memo": "1.033613",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.507",
+     "T3": "0.540",
+     "remine": "13.773"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.386",
+     "T3": "0.408",
+     "remine": "13.653"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 6,
+    "gate_closed": false,
+    "remine_over_method": "27.165680",
+    "remine_over_no_memo": "25.505556",
+    "method_over_no_memo": "0.946078",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 5000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.990",
+     "T3": "0.976",
+     "remine": "32.495"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.680",
+     "T3": "0.667",
+     "remine": "32.185"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "32.823232",
+    "remine_over_no_memo": "33.294057",
+    "method_over_no_memo": "1.019490",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 500,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.139",
+     "T3": "0.141",
+     "remine": "1.499"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.120",
+     "T3": "0.122",
+     "remine": "1.478"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "10.784173",
+    "remine_over_no_memo": "10.631206",
+    "method_over_no_memo": "0.983607",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.505",
+     "T3": "0.498",
+     "remine": "14.312"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.385",
+     "T3": "0.377",
+     "remine": "14.192"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "28.340594",
+    "remine_over_no_memo": "28.738956",
+    "method_over_no_memo": "1.021220",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 5000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.973",
+     "T3": "1.006",
+     "remine": "32.380"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.663",
+     "T3": "0.667",
+     "remine": "32.071"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 6,
+    "gate_closed": false,
+    "remine_over_method": "33.278520",
+    "remine_over_no_memo": "32.186879",
+    "method_over_no_memo": "0.994003",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 500,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.142",
+     "T3": "0.144",
+     "remine": "1.469"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.123",
+     "T3": "0.125",
+     "remine": "1.450"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "10.345070",
+    "remine_over_no_memo": "10.201389",
+    "method_over_no_memo": "0.984000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 2000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.508",
+     "T3": "0.498",
+     "remine": "13.735"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.379",
+     "T3": "0.378",
+     "remine": "13.615"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "27.037402",
+    "remine_over_no_memo": "27.580321",
+    "method_over_no_memo": "1.002646",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "BMS1",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 5000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.975",
+     "T3": "0.973",
+     "remine": "32.703"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.660",
+     "T3": "0.660",
+     "remine": "32.391"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 26,
+    "gate_closed": false,
+    "remine_over_method": "33.541538",
+    "remine_over_no_memo": "33.610483",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "C8T1S5I8N5K",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 3000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "2.690",
+     "T3": "2.799",
+     "remine": "14.744"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.171",
+     "T3": "1.228",
+     "remine": "13.197"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "5.481041",
+    "remine_over_no_memo": "5.267596",
+    "method_over_no_memo": "0.953583",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "C8T1S5I8N5K",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 3000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "3.094",
+     "T3": "2.872",
+     "remine": "27.828"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.519",
+     "T3": "1.313",
+     "remine": "26.285"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "8.994182",
+    "remine_over_no_memo": "9.689415",
+    "method_over_no_memo": "1.156893",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "C8T1S5I8N5K",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 3000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "3.300",
+     "T3": "3.350",
+     "remine": "66.393"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.728",
+     "T3": "1.770",
+     "remine": "64.863"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "20.119091",
+    "remine_over_no_memo": "19.818806",
+    "method_over_no_memo": "0.976271",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "C8T1S5I8N5K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 3000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "3.853",
+     "T3": "3.914",
+     "remine": "134.767"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "2.303",
+     "T3": "2.345",
+     "remine": "133.222"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "34.977161",
+    "remine_over_no_memo": "34.432039",
+    "method_over_no_memo": "0.982090",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "FIFA",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 5,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "6.480",
+     "T3": "13.457",
+     "remine": "7.228"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "5.924",
+     "T3": "12.888",
+     "remine": "6.661"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.115432",
+    "remine_over_no_memo": "0.537118",
+    "method_over_no_memo": "0.459652",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "FIFA",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "9.263",
+     "T3": "23.084",
+     "remine": "13.654"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "8.694",
+     "T3": "22.515",
+     "remine": "13.089"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.474036",
+    "remine_over_no_memo": "0.591492",
+    "method_over_no_memo": "0.386143",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "FIFA",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "18.754",
+     "T3": "51.080",
+     "remine": "32.567"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "18.181",
+     "T3": "50.512",
+     "remine": "32.013"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.736536",
+    "remine_over_no_memo": "0.637569",
+    "method_over_no_memo": "0.359934",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "FIFA",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "35.730",
+     "T3": "94.416",
+     "remine": "65.562"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "35.163",
+     "T3": "93.862",
+     "remine": "64.998"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.834929",
+    "remine_over_no_memo": "0.694395",
+    "method_over_no_memo": "0.374624",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.064",
+     "T3": "0.064",
+     "remine": "0.183"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.057",
+     "T3": "0.057",
+     "remine": "0.176"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "2.859375",
+    "remine_over_no_memo": "2.859375",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.073",
+     "T3": "0.079",
+     "remine": "0.334"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.066",
+     "T3": "0.071",
+     "remine": "0.326"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "4.575342",
+    "remine_over_no_memo": "4.227848",
+    "method_over_no_memo": "0.929577",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.086",
+     "T3": "0.086",
+     "remine": "0.807"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.078",
+     "T3": "0.079",
+     "remine": "0.800"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "9.383721",
+    "remine_over_no_memo": "9.383721",
+    "method_over_no_memo": "0.987342",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.056",
+     "T3": "0.055",
+     "remine": "0.768"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.053",
+     "T3": "0.052",
+     "remine": "0.765"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 3,
+    "gate_closed": true,
+    "remine_over_method": "13.714286",
+    "remine_over_no_memo": "13.963636",
+    "method_over_no_memo": "1.019231",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.095",
+     "T3": "0.098",
+     "remine": "1.594"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.088",
+     "T3": "0.091",
+     "remine": "1.587"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": false,
+    "remine_over_method": "16.778947",
+    "remine_over_no_memo": "16.265306",
+    "method_over_no_memo": "0.967033",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 300,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.170",
+     "T3": "0.172",
+     "remine": "2.599"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.152",
+     "T3": "0.154",
+     "remine": "2.581"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "15.288235",
+    "remine_over_no_memo": "15.110465",
+    "method_over_no_memo": "0.987013",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.056",
+     "T3": "0.056",
+     "remine": "0.773"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.053",
+     "T3": "0.053",
+     "remine": "0.770"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": true,
+    "remine_over_method": "13.803571",
+    "remine_over_no_memo": "13.803571",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.092",
+     "T3": "0.096",
+     "remine": "1.622"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.085",
+     "T3": "0.088",
+     "remine": "1.614"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 3,
+    "gate_closed": false,
+    "remine_over_method": "17.630435",
+    "remine_over_no_memo": "16.895833",
+    "method_over_no_memo": "0.965909",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 300,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.164",
+     "T3": "0.165",
+     "remine": "2.735"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.142",
+     "T3": "0.142",
+     "remine": "2.713"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 5,
+    "gate_closed": false,
+    "remine_over_method": "16.676829",
+    "remine_over_no_memo": "16.575758",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.056",
+     "T3": "0.056",
+     "remine": "0.773"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.053",
+     "T3": "0.053",
+     "remine": "0.770"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "13.803571",
+    "remine_over_no_memo": "13.803571",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.094",
+     "T3": "0.095",
+     "remine": "1.621"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.086",
+     "T3": "0.087",
+     "remine": "1.613"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 10,
+    "gate_closed": false,
+    "remine_over_method": "17.244681",
+    "remine_over_no_memo": "17.063158",
+    "method_over_no_memo": "0.988506",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 300,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.160",
+     "T3": "0.170",
+     "remine": "2.734"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.136",
+     "T3": "0.146",
+     "remine": "2.711"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 13,
+    "gate_closed": false,
+    "remine_over_method": "17.087500",
+    "remine_over_no_memo": "16.082353",
+    "method_over_no_memo": "0.931507",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.056",
+     "T3": "0.056",
+     "remine": "0.773"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.053",
+     "T3": "0.053",
+     "remine": "0.770"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "13.803571",
+    "remine_over_no_memo": "13.803571",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.094",
+     "T3": "0.095",
+     "remine": "1.620"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.086",
+     "T3": "0.087",
+     "remine": "1.612"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "17.234043",
+    "remine_over_no_memo": "17.052632",
+    "method_over_no_memo": "0.988506",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 300,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.160",
+     "T3": "0.162",
+     "remine": "2.752"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.135",
+     "T3": "0.137",
+     "remine": "2.727"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 6,
+    "gate_closed": false,
+    "remine_over_method": "17.200000",
+    "remine_over_no_memo": "16.987654",
+    "method_over_no_memo": "0.985401",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 15
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.056",
+     "T3": "0.056",
+     "remine": "0.767"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.053",
+     "T3": "0.053",
+     "remine": "0.763"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "13.696429",
+    "remine_over_no_memo": "13.696429",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.094",
+     "T3": "0.094",
+     "remine": "1.621"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.087",
+     "T3": "0.087",
+     "remine": "1.613"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "17.244681",
+    "remine_over_no_memo": "17.244681",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "KOSARAK10K",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 300,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.159",
+     "T3": "0.164",
+     "remine": "2.759"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.134",
+     "T3": "0.139",
+     "remine": "2.734"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 5,
+    "gate_closed": false,
+    "remine_over_method": "17.352201",
+    "remine_over_no_memo": "16.823171",
+    "method_over_no_memo": "0.964029",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "14.855",
+     "T3": "15.046",
+     "remine": "16.204"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "13.785",
+     "T3": "13.983",
+     "remine": "15.158"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.090811",
+    "remine_over_no_memo": "1.076964",
+    "method_over_no_memo": "0.985840",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "20.575",
+     "T3": "21.130",
+     "remine": "31.026"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "19.519",
+     "T3": "20.054",
+     "remine": "29.971"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.507947",
+    "remine_over_no_memo": "1.468339",
+    "method_over_no_memo": "0.973322",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "36.229",
+     "T3": "37.515",
+     "remine": "74.439"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "35.162",
+     "T3": "36.455",
+     "remine": "73.402"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.054680",
+    "remine_over_no_memo": "1.984246",
+    "method_over_no_memo": "0.964532",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.189",
+     "T3": "0.189",
+     "remine": "3.698"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.156",
+     "T3": "0.156",
+     "remine": "3.665"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": true,
+    "remine_over_method": "19.566138",
+    "remine_over_no_memo": "19.566138",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "55.012",
+     "T3": "56.291",
+     "remine": "147.306"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "53.924",
+     "T3": "55.214",
+     "remine": "146.264"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.677707",
+    "remine_over_no_memo": "2.616866",
+    "method_over_no_memo": "0.976636",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "73.572",
+     "T3": "74.055",
+     "remine": "314.510"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "71.091",
+     "T3": "71.446",
+     "remine": "312.162"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "4.274860",
+    "remine_over_no_memo": "4.246979",
+    "method_over_no_memo": "0.995031",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.187",
+     "T3": "0.188",
+     "remine": "3.766"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.154",
+     "T3": "0.155",
+     "remine": "3.733"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "20.139037",
+    "remine_over_no_memo": "20.031915",
+    "method_over_no_memo": "0.993548",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "68.420",
+     "T3": "74.836",
+     "remine": "194.014"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "66.933",
+     "T3": "73.364",
+     "remine": "192.592"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.835633",
+    "remine_over_no_memo": "2.592522",
+    "method_over_no_memo": "0.912341",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "106.848",
+     "T3": "107.534",
+     "remine": "559.625"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "102.700",
+     "T3": "103.209",
+     "remine": "555.530"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "5.237580",
+    "remine_over_no_memo": "5.204168",
+    "method_over_no_memo": "0.995068",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.187",
+     "T3": "0.190",
+     "remine": "3.738"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.154",
+     "T3": "0.156",
+     "remine": "3.705"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "19.989305",
+    "remine_over_no_memo": "19.673684",
+    "method_over_no_memo": "0.987179",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "79.946",
+     "T3": "94.741",
+     "remine": "215.419"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "78.255",
+     "T3": "93.051",
+     "remine": "213.803"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.694556",
+    "remine_over_no_memo": "2.273767",
+    "method_over_no_memo": "0.840990",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "128.661",
+     "T3": "127.973",
+     "remine": "734.737"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "122.930",
+     "T3": "122.270",
+     "remine": "729.461"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "5.710643",
+    "remine_over_no_memo": "5.741344",
+    "method_over_no_memo": "1.005398",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.186",
+     "T3": "0.185",
+     "remine": "3.737"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.153",
+     "T3": "0.152",
+     "remine": "3.704"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "20.091398",
+    "remine_over_no_memo": "20.200000",
+    "method_over_no_memo": "1.006579",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "92.438",
+     "T3": "141.374",
+     "remine": "247.988"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "90.406",
+     "T3": "139.341",
+     "remine": "246.033"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.682750",
+    "remine_over_no_memo": "1.754127",
+    "method_over_no_memo": "0.648811",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "233.194",
+     "T3": "234.174",
+     "remine": "1432.148"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "222.463",
+     "T3": "223.304",
+     "remine": "1422.448"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "6.141444",
+    "remine_over_no_memo": "6.115743",
+    "method_over_no_memo": "0.996234",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 30,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.189",
+     "T3": "0.188",
+     "remine": "3.772"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.156",
+     "T3": "0.155",
+     "remine": "3.739"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "19.957672",
+    "remine_over_no_memo": "20.063830",
+    "method_over_no_memo": "1.006452",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "85.309",
+     "T3": "158.922",
+     "remine": "259.491"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "83.163",
+     "T3": "156.789",
+     "remine": "257.406"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "3.041778",
+    "remine_over_no_memo": "1.632820",
+    "method_over_no_memo": "0.530413",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "LEVIATHAN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "294.102",
+     "T3": "295.380",
+     "remine": "1980.684"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "279.717",
+     "T3": "280.983",
+     "remine": "1967.353"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "6.734684",
+    "remine_over_no_memo": "6.705545",
+    "method_over_no_memo": "0.995494",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 60,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.423",
+     "T3": "0.420",
+     "remine": "4.153"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.312",
+     "T3": "0.307",
+     "remine": "4.043"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 9,
+    "gate_closed": false,
+    "remine_over_method": "9.817967",
+    "remine_over_no_memo": "9.888095",
+    "method_over_no_memo": "1.016287",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 80,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.800",
+     "T3": "1.913",
+     "remine": "14.280"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.240",
+     "T3": "1.355",
+     "remine": "13.717"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 6,
+    "gate_closed": false,
+    "remine_over_method": "7.933333",
+    "remine_over_no_memo": "7.464715",
+    "method_over_no_memo": "0.915129",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 120,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "39.105",
+     "T3": "44.119",
+     "remine": "106.328"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "9.310",
+     "T3": "13.117",
+     "remine": "78.425"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 4,
+    "gate_closed": false,
+    "remine_over_method": "2.719038",
+    "remine_over_no_memo": "2.410027",
+    "method_over_no_memo": "0.709766",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 60,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.420",
+     "T3": "0.404",
+     "remine": "4.160"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.308",
+     "T3": "0.291",
+     "remine": "4.050"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 17,
+    "gate_closed": false,
+    "remine_over_method": "9.904762",
+    "remine_over_no_memo": "10.297030",
+    "method_over_no_memo": "1.058419",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 80,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.776",
+     "T3": "1.883",
+     "remine": "14.421"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.220",
+     "T3": "1.323",
+     "remine": "13.864"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 25,
+    "gate_closed": false,
+    "remine_over_method": "8.119932",
+    "remine_over_no_memo": "7.658524",
+    "method_over_no_memo": "0.922147",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 120,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "41.264",
+     "T3": "44.500",
+     "remine": "107.500"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "9.299",
+     "T3": "12.523",
+     "remine": "78.657"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 7,
+    "gate_closed": false,
+    "remine_over_method": "2.605176",
+    "remine_over_no_memo": "2.415730",
+    "method_over_no_memo": "0.742554",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 60,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.416",
+     "T3": "0.409",
+     "remine": "4.175"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.304",
+     "T3": "0.298",
+     "remine": "4.065"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 8,
+    "gate_closed": false,
+    "remine_over_method": "10.036058",
+    "remine_over_no_memo": "10.207824",
+    "method_over_no_memo": "1.020134",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 80,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.804",
+     "T3": "1.853",
+     "remine": "14.449"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.245",
+     "T3": "1.286",
+     "remine": "13.891"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 30,
+    "gate_closed": false,
+    "remine_over_method": "8.009424",
+    "remine_over_no_memo": "7.797625",
+    "method_over_no_memo": "0.968118",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 120,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "40.430",
+     "T3": "43.763",
+     "remine": "107.492"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "10.628",
+     "T3": "13.500",
+     "remine": "78.579"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 19,
+    "gate_closed": false,
+    "remine_over_method": "2.658719",
+    "remine_over_no_memo": "2.456230",
+    "method_over_no_memo": "0.787259",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 60,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.406",
+     "T3": "0.406",
+     "remine": "4.153"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.296",
+     "T3": "0.296",
+     "remine": "4.043"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": true,
+    "remine_over_method": "10.229064",
+    "remine_over_no_memo": "10.229064",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 80,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.803",
+     "T3": "1.787",
+     "remine": "14.275"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.235",
+     "T3": "1.226",
+     "remine": "13.721"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 5,
+    "gate_closed": false,
+    "remine_over_method": "7.917360",
+    "remine_over_no_memo": "7.988248",
+    "method_over_no_memo": "1.007341",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 120,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "43.889",
+     "T3": "46.524",
+     "remine": "106.911"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "11.689",
+     "T3": "13.794",
+     "remine": "77.836"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 35,
+    "gate_closed": false,
+    "remine_over_method": "2.435941",
+    "remine_over_no_memo": "2.297975",
+    "method_over_no_memo": "0.847397",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 60,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.405",
+     "T3": "0.401",
+     "remine": "4.186"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.295",
+     "T3": "0.291",
+     "remine": "4.075"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "10.335802",
+    "remine_over_no_memo": "10.438903",
+    "method_over_no_memo": "1.013746",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 80,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.799",
+     "T3": "1.845",
+     "remine": "14.461"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.231",
+     "T3": "1.245",
+     "remine": "13.898"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": false,
+    "remine_over_method": "8.038355",
+    "remine_over_no_memo": "7.837940",
+    "method_over_no_memo": "0.988755",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "ONLINE_RETAIL_II_ALL",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 120,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "40.444",
+     "T3": "43.945",
+     "remine": "108.290"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "11.459",
+     "T3": "13.271",
+     "remine": "78.757"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 18,
+    "gate_closed": false,
+    "remine_over_method": "2.677529",
+    "remine_over_no_memo": "2.464217",
+    "method_over_no_memo": "0.863462",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K10",
+    "increments": 10,
+    "k": 10,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 11,
+     "T3": 11,
+     "remine": 11
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.693",
+     "T3": "1.815",
+     "remine": "1.179"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.558",
+     "T3": "1.682",
+     "remine": "1.049"
+    },
+    "rounds_compared": 33,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "0.696397",
+    "remine_over_no_memo": "0.649587",
+    "method_over_no_memo": "0.926278",
+    "outcome": "method_slower"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K20",
+    "increments": 20,
+    "k": 10,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 21,
+     "T3": 21,
+     "remine": 21
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "2.235",
+     "T3": "2.518",
+     "remine": "2.231"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "2.102",
+     "T3": "2.383",
+     "remine": "2.100"
+    },
+    "rounds_compared": 63,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "0.998210",
+    "remine_over_no_memo": "0.886021",
+    "method_over_no_memo": "0.882081",
+    "outcome": "tie"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K50",
+    "increments": 50,
+    "k": 10,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 51,
+     "T3": 51,
+     "remine": 51
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "3.356",
+     "T3": "3.971",
+     "remine": "5.454"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "3.223",
+     "T3": "3.838",
+     "remine": "5.322"
+    },
+    "rounds_compared": 153,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "1.625149",
+    "remine_over_no_memo": "1.373458",
+    "method_over_no_memo": "0.839760",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 10,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.290",
+     "T3": "0.532",
+     "remine": "1.278"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.273",
+     "T3": "0.514",
+     "remine": "1.261"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 5,
+    "gate_closed": false,
+    "remine_over_method": "4.406897",
+    "remine_over_no_memo": "2.402256",
+    "method_over_no_memo": "0.531128",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "4.389",
+     "T3": "5.460",
+     "remine": "10.781"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "4.255",
+     "T3": "5.327",
+     "remine": "10.649"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "2.456368",
+    "remine_over_no_memo": "1.974542",
+    "method_over_no_memo": "0.798761",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "32.849",
+     "T3": "32.968",
+     "remine": "115.163"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "31.938",
+     "T3": "32.056",
+     "remine": "114.306"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "3.505830",
+    "remine_over_no_memo": "3.493175",
+    "method_over_no_memo": "0.996319",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 10,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.279",
+     "T3": "0.390",
+     "remine": "1.385"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.260",
+     "T3": "0.371",
+     "remine": "1.366"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 16,
+    "gate_closed": false,
+    "remine_over_method": "4.964158",
+    "remine_over_no_memo": "3.551282",
+    "method_over_no_memo": "0.700809",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "4.979",
+     "T3": "6.556",
+     "remine": "12.650"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "4.807",
+     "T3": "6.384",
+     "remine": "12.477"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 7,
+    "gate_closed": false,
+    "remine_over_method": "2.540671",
+    "remine_over_no_memo": "1.929530",
+    "method_over_no_memo": "0.752976",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "52.912",
+     "T3": "52.462",
+     "remine": "215.598"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "50.742",
+     "T3": "50.363",
+     "remine": "213.758"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "4.074652",
+    "remine_over_no_memo": "4.109603",
+    "method_over_no_memo": "1.007525",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 10,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.263",
+     "T3": "0.323",
+     "remine": "1.419"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.243",
+     "T3": "0.303",
+     "remine": "1.399"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 22,
+    "gate_closed": false,
+    "remine_over_method": "5.395437",
+    "remine_over_no_memo": "4.393189",
+    "method_over_no_memo": "0.801980",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "5.070",
+     "T3": "6.944",
+     "remine": "13.586"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "4.882",
+     "T3": "6.756",
+     "remine": "13.399"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 12,
+    "gate_closed": false,
+    "remine_over_method": "2.679684",
+    "remine_over_no_memo": "1.956509",
+    "method_over_no_memo": "0.722617",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "66.242",
+     "T3": "65.703",
+     "remine": "293.804"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "63.157",
+     "T3": "62.661",
+     "remine": "291.230"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": "4.435313",
+    "remine_over_no_memo": "4.471698",
+    "method_over_no_memo": "1.007916",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 10,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.167",
+     "T3": "0.167",
+     "remine": "1.442"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.145",
+     "T3": "0.145",
+     "remine": "1.420"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "8.634731",
+    "remine_over_no_memo": "8.634731",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "5.763",
+     "T3": "7.976",
+     "remine": "16.821"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "5.529",
+     "T3": "7.742",
+     "remine": "16.586"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 33,
+    "gate_closed": false,
+    "remine_over_method": "2.918792",
+    "remine_over_no_memo": "2.108952",
+    "method_over_no_memo": "0.714157",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "112.528",
+     "T3": "113.103",
+     "remine": "605.903"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "106.074",
+     "T3": "106.411",
+     "remine": "599.913"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "5.384464",
+    "remine_over_no_memo": "5.357090",
+    "method_over_no_memo": "0.996833",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 10,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.166",
+     "T3": "0.167",
+     "remine": "1.437"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.144",
+     "T3": "0.145",
+     "remine": "1.415"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "8.656627",
+    "remine_over_no_memo": "8.604790",
+    "method_over_no_memo": "0.993103",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 20,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "6.512",
+     "T3": "8.524",
+     "remine": "18.698"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "6.244",
+     "T3": "8.254",
+     "remine": "18.431"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 42,
+    "gate_closed": false,
+    "remine_over_method": "2.871314",
+    "remine_over_no_memo": "2.193571",
+    "method_over_no_memo": "0.756482",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "SIGN",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 100,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "142.926",
+     "T3": "143.979",
+     "remine": "799.616"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "133.787",
+     "T3": "134.766",
+     "remine": "791.269"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "5.594615",
+    "remine_over_no_memo": "5.553699",
+    "method_over_no_memo": "0.992736",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.222",
+     "T3": "0.221",
+     "remine": "4.980"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.138",
+     "T3": "0.139",
+     "remine": "4.899"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 7,
+    "gate_closed": true,
+    "remine_over_method": "22.432432",
+    "remine_over_no_memo": "22.533937",
+    "method_over_no_memo": "0.992806",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "6.324",
+     "T3": "6.314",
+     "remine": "207.048"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "3.687",
+     "T3": "3.750",
+     "remine": "204.486"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": false,
+    "remine_over_method": "32.740038",
+    "remine_over_no_memo": "32.791891",
+    "method_over_no_memo": "0.983200",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 10000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 5,
+     "T3": 5,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "82.335",
+     "T3": "81.966",
+     "remine": "4767.730"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "37.457",
+     "T3": "37.333",
+     "remine": "4722.285"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 3,
+    "gate_closed": false,
+    "remine_over_method": "57.906480",
+    "remine_over_no_memo": "58.167167",
+    "method_over_no_memo": "1.003321",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.229",
+     "T3": "0.217",
+     "remine": "4.939"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.146",
+     "T3": "0.133",
+     "remine": "4.854"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "21.567686",
+    "remine_over_no_memo": "22.760369",
+    "method_over_no_memo": "1.097744",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "6.009",
+     "T3": "6.432",
+     "remine": "210.977"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "3.374",
+     "T3": "3.866",
+     "remine": "208.354"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": false,
+    "remine_over_method": "35.110168",
+    "remine_over_no_memo": "32.801150",
+    "method_over_no_memo": "0.872737",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 50,
+    "rho": 10000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "DNF_TIME"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 0
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 76
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "195.849",
+     "T3": "197.279",
+     "remine": null
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "74.109",
+     "T3": "75.917",
+     "remine": null
+    },
+    "rounds_compared": 278,
+    "true_drop_rounds": 0,
+    "gate_closed": false,
+    "remine_over_method": null,
+    "remine_over_no_memo": null,
+    "method_over_no_memo": "0.976185",
+    "outcome": "method_faster_remine_unfinished"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.216",
+     "T3": "0.215",
+     "remine": "4.961"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.133",
+     "T3": "0.132",
+     "remine": "4.880"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "22.967593",
+    "remine_over_no_memo": "23.074419",
+    "method_over_no_memo": "1.007576",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "5.839",
+     "T3": "6.109",
+     "remine": "209.364"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "3.265",
+     "T3": "3.549",
+     "remine": "206.775"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 10,
+    "gate_closed": false,
+    "remine_over_method": "35.856140",
+    "remine_over_no_memo": "34.271403",
+    "method_over_no_memo": "0.919977",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 100,
+    "rho": 10000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "DNF_TIME"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 3,
+     "T3": 3,
+     "remine": 0
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 48
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "415.376",
+     "T3": "420.061",
+     "remine": null
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "146.033",
+     "T3": "147.176",
+     "remine": null
+    },
+    "rounds_compared": 250,
+    "true_drop_rounds": 4,
+    "gate_closed": false,
+    "remine_over_method": null,
+    "remine_over_no_memo": null,
+    "method_over_no_memo": "0.992234",
+    "outcome": "method_faster_remine_unfinished"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.217",
+     "T3": "0.216",
+     "remine": "4.969"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.132",
+     "T3": "0.132",
+     "remine": "4.888"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "22.898618",
+    "remine_over_no_memo": "23.004630",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "5.506",
+     "T3": "6.490",
+     "remine": "207.126"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "2.923",
+     "T3": "3.881",
+     "remine": "204.569"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 33,
+    "gate_closed": false,
+    "remine_over_method": "37.618235",
+    "remine_over_no_memo": "31.914638",
+    "method_over_no_memo": "0.753156",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 500,
+    "rho": 10000,
+    "status": {
+     "T3-irregular-memo-gated": "DNF_MEMORY",
+     "T3": "DNF_MEMORY",
+     "remine": "DNF_TIME"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 0,
+     "T3": 0,
+     "remine": 0
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 0,
+     "T3": 0,
+     "remine": 0
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": null,
+     "T3": null,
+     "remine": null
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": null,
+     "T3": null,
+     "remine": null
+    },
+    "rounds_compared": 0,
+    "true_drop_rounds": 0,
+    "gate_closed": null,
+    "remine_over_method": null,
+    "remine_over_no_memo": null,
+    "method_over_no_memo": null,
+    "outcome": "untested"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.212",
+     "T3": "0.217",
+     "remine": "4.980"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.129",
+     "T3": "0.133",
+     "remine": "4.898"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 0,
+    "gate_closed": true,
+    "remine_over_method": "23.490566",
+    "remine_over_no_memo": "22.949309",
+    "method_over_no_memo": "0.969925",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 1000,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 3
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "5.234",
+     "T3": "5.560",
+     "remine": "207.431"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "2.651",
+     "T3": "2.954",
+     "remine": "204.868"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 44,
+    "gate_closed": false,
+    "remine_over_method": "39.631448",
+    "remine_over_no_memo": "37.307734",
+    "method_over_no_memo": "0.897427",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 1000,
+    "rho": 10000,
+    "status": {
+     "T3-irregular-memo-gated": "DNF_MEMORY",
+     "T3": "DNF_MEMORY",
+     "remine": "DNF_TIME"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 0,
+     "T3": 0,
+     "remine": 0
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 0,
+     "T3": 0,
+     "remine": 0
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": null,
+     "T3": null,
+     "remine": null
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": null,
+     "T3": null,
+     "remine": null
+    },
+    "rounds_compared": 0,
+    "true_drop_rounds": 0,
+    "gate_closed": null,
+    "remine_over_method": null,
+    "remine_over_no_memo": null,
+    "method_over_no_memo": null,
+    "outcome": "untested"
+   },
+   {
+    "dataset": "TAFENG_C20",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 200,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 10
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.069",
+     "T3": "0.069",
+     "remine": "2.789"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.029",
+     "T3": "0.029",
+     "remine": "2.751"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 2,
+    "gate_closed": false,
+    "remine_over_method": "40.420290",
+    "remine_over_no_memo": "40.420290",
+    "method_over_no_memo": "1.000000",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG_C40",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 400,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 15,
+     "T3": 15,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "0.476",
+     "T3": "0.484",
+     "remine": "19.421"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.255",
+     "T3": "0.262",
+     "remine": "19.197"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "40.800420",
+    "remine_over_no_memo": "40.126033",
+    "method_over_no_memo": "0.973282",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG_C60",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 600,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "1.643",
+     "T3": "1.663",
+     "remine": "57.913"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "0.969",
+     "T3": "0.988",
+     "remine": "57.244"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "35.248326",
+    "remine_over_no_memo": "34.824414",
+    "method_over_no_memo": "0.980769",
+    "outcome": "method_faster"
+   },
+   {
+    "dataset": "TAFENG_C80",
+    "split": "new-K100",
+    "increments": 100,
+    "k": 10,
+    "rho": 800,
+    "status": {
+     "T3-irregular-memo-gated": "OK",
+     "T3": "OK",
+     "remine": "OK"
+    },
+    "repetitions": {
+     "T3-irregular-memo-gated": 10,
+     "T3": 10,
+     "remine": 5
+    },
+    "rounds_finished": {
+     "T3-irregular-memo-gated": 101,
+     "T3": 101,
+     "remine": 101
+    },
+    "total_seconds": {
+     "T3-irregular-memo-gated": "3.300",
+     "T3": "3.385",
+     "remine": "113.666"
+    },
+    "update_seconds": {
+     "T3-irregular-memo-gated": "1.881",
+     "T3": "1.993",
+     "remine": "112.277"
+    },
+    "rounds_compared": 303,
+    "true_drop_rounds": 1,
+    "gate_closed": false,
+    "remine_over_method": "34.444242",
+    "remine_over_no_memo": "33.579321",
+    "method_over_no_memo": "0.943803",
+    "outcome": "method_faster"
+   }
+  ]
+ }
+}

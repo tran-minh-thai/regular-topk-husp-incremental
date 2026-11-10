@@ -83,6 +83,9 @@ class Aggregate(unittest.TestCase):
         self.assertEqual((a["method_faster"], a["method_faster_remine_unfinished"], a["tie"]), (2, 1, 0))
         self.assertEqual((a["method_faster_than_no_memo"], a["method_and_no_memo_finished"]), (1, 3))  # equal is not faster
         self.assertEqual(a["gate_closed_cells"], 1)
+        # remine over T3: 8/4 = 2 (T3 faster), 4/4 = 1 (tie); the third cell has no remine time
+        self.assertEqual((a["remine_and_no_memo_finished"], a["no_memo_faster_than_remine"],
+                          a["no_memo_tie_with_remine"], a["no_memo_slower_than_remine"]), (2, 1, 1, 0))
 
     def test_median(self):
         self.assertEqual(ex.median([D(3), D(1), D(2)]), D(2))
@@ -100,18 +103,23 @@ class ProcessCheck(unittest.TestCase):
         return out
 
     def cells(self, closed):
-        return [{"dataset": d, "split": "new-K10", "k": 10, "rho": 5, "gate_closed": c, "method_over_no_memo": m}
+        return [{"dataset": d, "split": "new-K10", "k": 10, "rho": 5, "gate_closed": c, "method_over_no_memo": m,
+                 "remine_over_method": None}
                 for d, c, m in closed]
 
     def test_band_comes_from_closed_gate_cells_only(self):
         rows = self.rows("A", ["0.950", "1.000", "1.040", "1.010", "0.990"]) \
             + self.rows("B", ["1.500", "1.500", "1.500", "1.500", "1.500"])
         cells = self.cells([("A", True, "0.900000"), ("B", False, "1.020000"), ("C", False, "1.200000")])
+        for c, r in zip(cells, ("0.940000", "1.030000", "9.000000")):
+            c["remine_over_method"] = r
         out, problems = ex.process_check(rows, cells)
         self.assertEqual(problems, [])
         self.assertEqual(out["same_code_band"], {"ratios": 5, "min": "0.950000", "max": "1.040000"})
         self.assertEqual(out["campaign_cells_against_band"], {"below": 1, "within": 1, "above": 1, "cells": 3})
         self.assertEqual(out["cells"][1]["processes_method_slower"], 5)
+        self.assertEqual(out["remine_over_method_against_band"], {"below": 1, "within": 1, "above": 1, "cells": 3})
+        self.assertEqual((out["open_gate_cells"], out["open_gate_median_max"]), (1, "1.500000"))
 
     def test_cells_sort_by_k_as_a_number(self):
         rows = self.rows("A", ["1.000"] * 5)

@@ -21,10 +21,14 @@ Derived quantities, all over the median repetition of each run:
 A cell counts as a tie between remine and the method when remine_over_method is within 1 +- 0.03, the band
 registered before the campaign. A cell where remine did not finish and the method did is a win of the method without
 a ratio. A cell where neither finished is listed as untested and enters no count.
+The same band sorts T3 against remine (no_memo_faster_than_remine, no_memo_tie_with_remine,
+no_memo_slower_than_remine).
 
 The process check gives the band of a single-process comparison of the method with T3: on the cells where the gate
 stays closed the two arms run the same code with the same counters, so the smallest and largest ratio over those
-processes is the spread between processes alone. The campaign's cells are counted below, within and above it.
+processes is the spread between processes alone. The campaign's cells are counted below, within and above it, for
+method_over_no_memo and for remine_over_method. open_gate_median_max is the largest median ratio, over the five
+processes, among the process-check cells where the gate opened.
 
 The tool refuses (exit 1, nothing written) when the runs do not all come from the declared machine and Java runtime
 with a clean tree, when a round differs from mining from scratch, or when a cell lacks one of its three runs.
@@ -146,6 +150,7 @@ def aggregate(cells):
     rm = values("remine_over_method")
     count = lambda o: sum(c["outcome"] == o for c in cells)  # noqa: E731
     mn = values("method_over_no_memo")
+    rn = values("remine_over_no_memo")
     return {
         "cells": len(cells), "cells_remine_and_method_finished": len(rm),
         "remine_over_method_median": q(median(rm)), "remine_over_method_min": q(min(rm)) if rm else None,
@@ -157,6 +162,9 @@ def aggregate(cells):
             count("method_faster_remine_unfinished"), "tie": count("tie"), "method_slower": count("method_slower"),
         "untested": count("untested"),
         "method_faster_than_no_memo": sum(x < 1 for x in mn), "method_and_no_memo_finished": len(mn),
+        "remine_and_no_memo_finished": len(rn), "no_memo_faster_than_remine": sum(x > 1 + TIE for x in rn),
+        "no_memo_tie_with_remine": sum(abs(x - 1) <= TIE for x in rn),
+        "no_memo_slower_than_remine": sum(x < 1 - TIE for x in rn),
         "gate_closed_cells": sum(c["gate_closed"] is True for c in cells),
         "rounds_compared": sum(c["rounds_compared"] for c in cells),
         "true_drop_rounds": sum(c["true_drop_rounds"] for c in cells),
@@ -194,7 +202,12 @@ def process_check(rows, cells):
         return {"cells": out}, problems
     lo, hi = min(same_code), max(same_code)
     mn = [D(c["method_over_no_memo"]) for c in cells if c["method_over_no_memo"] is not None]
+    rm = [D(c["remine_over_method"]) for c in cells if c["remine_over_method"] is not None]
+    open_gate = [D(c["median"]) for c in out if c["gate_closed"] is False]
     return {"processes": PROCESSES, "cells": out,
+            "open_gate_cells": len(open_gate), "open_gate_median_max": q(max(open_gate)) if open_gate else None,
+            "remine_over_method_against_band": {"below": sum(x < lo for x in rm), "within": sum(lo <= x <= hi for x in rm),
+                                                "above": sum(x > hi for x in rm), "cells": len(rm)},
             "same_code_band": {"ratios": len(same_code), "min": q(lo), "max": q(hi)},
             "campaign_cells_against_band": {"below": sum(x < lo for x in mn), "within": sum(lo <= x <= hi for x in mn),
                                             "above": sum(x > hi for x in mn), "cells": len(mn)}}, problems

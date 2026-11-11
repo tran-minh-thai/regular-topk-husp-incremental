@@ -1,0 +1,2 @@
+settings: [--split, <home>/data-local/regular-topk-husp-incremental/splits/SIGN/new-K100, --dataset, SIGN, --k, 10, --rho, 20, --arm, T3-irregular-memo-gated-no-parent-filter, --reps, auto, --warmup-rounds, 5, --timeout-seconds, 7200, --reference, <repository root>/results-invariant/m05-campaign/20261019T081143/SIGN__new-K100__k10__rho20__T1.csv]
+cell: SIGN__new-K100__k10__rho20__T3-irregular-memo-gated-no-parent-filter.csv increments=100 roundsRun=101 roundsComparedWithT1=101 differing=0 trueDropsInT1=0 repetitions=10 warmupRounds=5

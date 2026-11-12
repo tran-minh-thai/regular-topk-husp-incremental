@@ -227,10 +227,10 @@ def machine(text):
             "os": find(r"# os: ([^|]+)")}
 
 
-def run_environment(root, declared):
+def run_environment(root, declared, run_trees=RUN_TREES):
     """Counts of runs per tree and their compiled-code digests; problems when a run is off the declared environment."""
     trees, problems, digest = {}, [], {}
-    for tree in RUN_TREES:
+    for tree in run_trees:
         metas = sorted((root / tree).glob("*/run_meta.json"))
         h = hashlib.sha256()
         classes = set()

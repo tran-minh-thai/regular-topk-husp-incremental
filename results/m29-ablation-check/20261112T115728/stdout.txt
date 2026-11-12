@@ -1,0 +1,8 @@
+H29 full-reexpansion   9/9 cells as predicted: true
+H30 no-ldb-ndb         9/9 cells as predicted: true
+H31 no-strategy-2      6/6 cells as predicted: true
+H32 always-reexpand    4/9 cells as predicted: false  wrong: ONLINE_RETAIL_II_ALL (1.010, predicted faster); TAFENG (0.933, predicted faster); BMS1 (0.993, predicted slower); KOSARAK10K (1.000, predicted slower); BIBLE (0.945, predicted slower)
+H33 no-reset           9/9 cells as predicted: true
+H34 no-pair-filter     3/3 cells as predicted: true
+H35 no-parent-filter   8/8 cells as predicted: true
+cells 9 of 9; arms 7; problems 0

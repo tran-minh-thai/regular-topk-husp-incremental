@@ -6,7 +6,7 @@ each data set) and the method with exactly one component switched off,
   * the counters of every arm (results-invariant/m29-ablation-check: reads of unchanged sequences, projections,
     expanded nodes, re-expanded parents, each over the method's; machine independent),
   * the update times (results/m29-ablation-summary: one run per cell and arm; results/m29-ablation-check: the ratio to
-    the method, the outcome against the band [0.923, 1.076] and the verdict of each registered prediction H29-H35),
+    the method, the outcome against the band (taken from experiments/results-numbers.json) and the verdict of each registered prediction H29-H35),
   * the memory kept between rounds (results/m30-retained-memory-summary: fifteen cells, mining from scratch, T3 and the
     method; the state is the difference to mining from scratch at the same round),
   * the declaration of the measurement machine and the run_meta.json of every timing and memory run,
@@ -44,15 +44,23 @@ RUN_TREES = ("results/m29-ablation", "results/m30-retained-memory")
 METHOD = "T3-irregular-memo-gated"
 SUFFIXES = ["full-reexpansion", "no-ldb-ndb", "no-strategy-2", "always-reexpand", "no-reset", "no-pair-filter",
             "no-parent-filter"]
-BAND = (decimal.Decimal("0.923"), decimal.Decimal("1.076"))
+RESULTS_NUMBERS = "experiments/results-numbers.json"
 D = decimal.Decimal
 
 
-def outcome(ratio):
-    return "slower" if ratio > BAND[1] else "faster" if ratio < BAND[0] else "same"
+def band_of(results_numbers):
+    """The band within which a time ratio does not distinguish two arms: the range of the ratios between two processes
+    running the same code (process check), as exported in results-numbers.json, rounded outward to three decimals."""
+    b = results_numbers["numbers"]["process_check"]["same_code_band"]
+    return (D(b["min"]).quantize(D("0.001"), rounding=decimal.ROUND_FLOOR),
+            D(b["max"]).quantize(D("0.001"), rounding=decimal.ROUND_CEILING))
 
 
-def build(counts, tcells, hyps, tsummary, memory):
+def outcome(ratio, band):
+    return "slower" if ratio > band[1] else "faster" if ratio < band[0] else "same"
+
+
+def build(counts, tcells, hyps, tsummary, memory, band):
     """(numbers, problems) from the rows of the five record files."""
     problems = []
     for r in tsummary:
@@ -80,7 +88,7 @@ def build(counts, tcells, hyps, tsummary, memory):
                 problems.append(f"{d}: no timing ratio or counters for {s}")
                 continue
             t, c = cell[d, s], count[d, arm]
-            if outcome(D(t["ratio"])) != t["outcome"]:
+            if outcome(D(t["ratio"]), band) != t["outcome"]:
                 problems.append(f"{d} {s}: outcome {t['outcome']} disagrees with ratio {t['ratio']} and the band")
             arms[s] = {"time_ratio": t["ratio"], "outcome": t["outcome"], "reads_ratio": c["ndb_visits_over_method"],
                        "all_reads_ratio": c["sequence_visits_over_method"],
@@ -96,7 +104,7 @@ def build(counts, tcells, hyps, tsummary, memory):
         rs = [D(cells[d]["arms"][s]["time_ratio"]) for d in cells if s in cells[d]["arms"]]
         rd = [D(cells[d]["arms"][s]["reads_ratio"]) for d in cells if s in cells[d]["arms"] and
               cells[d]["arms"][s]["reads_ratio"]]
-        summary[s] = {"cells": len(rs), **{o: sum(outcome(x) == o for x in rs) for o in ("slower", "same", "faster")},
+        summary[s] = {"cells": len(rs), **{o: sum(outcome(x, band) == o for x in rs) for o in ("slower", "same", "faster")},
                       "time_ratio_min": str(min(rs)) if rs else None, "time_ratio_max": str(max(rs)) if rs else None,
                       "reads_ratio_min": str(min(rd)) if rd else None, "reads_ratio_max": str(max(rd)) if rd else None}
     by_mem = {(r["dataset"], r["k"], r["arm"]): r for r in memory}
@@ -121,7 +129,7 @@ def build(counts, tcells, hyps, tsummary, memory):
                       "cells_state_negative": sum(x < 0 for x in states),
                       "memo_extra_mb_min": str(min(extras)) if extras else None,
                       "memo_extra_mb_max": str(max(extras)) if extras else None}
-    numbers = {"band": {"low": str(BAND[0]), "high": str(BAND[1])}, "arms": SUFFIXES, "datasets": datasets,
+    numbers = {"band": {"low": str(band[0]), "high": str(band[1])}, "arms": SUFFIXES, "datasets": datasets,
                "cells": cells, "arm_summary": summary, "hypotheses": hyps,
                "memory": {"cells": mem_cells, "summary": memory_summary}}
     return numbers, problems
@@ -137,7 +145,9 @@ def export(root):
     used = {}
     rows = [read_rows(root, rel, used) for rel in (COUNTS, TIMING_CELLS, HYPOTHESES, TIMING_SUMMARY, MEMORY)]
     counts, tcells, hyps, tsummary, memory = rows
-    numbers, problems = build(counts, tcells, hyps, tsummary, memory)
+    raw = (root / RESULTS_NUMBERS).read_bytes()
+    used[RESULTS_NUMBERS] = base.sha256(raw)
+    numbers, problems = build(counts, tcells, hyps, tsummary, memory, band_of(json.loads(raw)))
     text = (root / base.MACHINE).read_bytes()
     used[base.MACHINE] = base.sha256(text)
     declared = base.machine(text.decode("utf-8"))

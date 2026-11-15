@@ -1,6 +1,7 @@
 {
  "generated_by": "tools/export_ablation_numbers.py",
  "inputs": {
+  "experiments/results-numbers.json": "5b86fd086150763685bd0fdc3665c3c05c07face4b5d51863d6db87bafe15196",
   "results-invariant/m29-ablation-check/20261110T135813/ablation-cells.csv": "2ae8b11552a1dfcf678eec0d6d14dc8bad9df35902e136476ce6b5e288224fec",
   "results/MEASUREMENT_MACHINE.txt": "cae05e4f963126567cb662764320a32dff1f2960345836c25c8d463885a28204",
   "results/m29-ablation-check/20261112T115728/ablation-timing-cells.csv": "62662e419560291800b9ef20b61e12edb62f6851a9de0203997d348e047d3a91",

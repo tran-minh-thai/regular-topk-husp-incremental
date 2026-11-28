@@ -1,0 +1,1 @@
+dataset=ONLINE_RETAIL_II_ALL k=10 rho=80 rounds=101 differing=0 thresholdFalls=6 withoutRegularity=OOM_AT_N_PLUS_1 rhoUsed=120

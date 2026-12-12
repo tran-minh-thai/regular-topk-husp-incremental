@@ -155,3 +155,38 @@ class Machine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Wilcoxon(unittest.TestCase):
+    """Exact signed-rank test, checked against published table values, not against itself."""
+
+    @staticmethod
+    def ratios(ranks_positive, ranks_negative):
+        # log ratio of magnitude r for rank r: positive ranks above 1, negative below
+        import math
+        return [math.exp(r) for r in ranks_positive] + [math.exp(-r) for r in ranks_negative]
+
+    def test_all_above_one_gives_two_to_the_minus_n(self):
+        t = ex.wilcoxon_signed_rank(self.ratios(range(1, 10), []), "greater")
+        self.assertEqual((t["n"], t["w_plus"], t["p"]), (9, 45.0, "0.001953"))
+
+    def test_table_value_n9_w_minus_8(self):
+        # P(W- <= 8) for n = 9 is 25/512 = 0.048828 (standard table: one-sided 0.05 critical value T = 8)
+        t = ex.wilcoxon_signed_rank(self.ratios([1, 2, 3, 4, 5, 6, 7, 9], [8]), "greater")
+        self.assertEqual((t["w_plus"], t["p"]), (37.0, "0.048828"))
+
+    def test_two_sided_doubles_the_smaller_tail_and_ratio_one_is_dropped(self):
+        t = ex.wilcoxon_signed_rank(self.ratios([], range(1, 9)) + [1.0], "two-sided")
+        self.assertEqual((t["n"], t["w_plus"], t["p"]), (8, 0.0, "0.007812"))
+
+    def test_tied_magnitudes_take_average_ranks(self):
+        # |log| values 1, 1, 2: ranks 1.5, 1.5, 3; one negative tie -> W+ = 4.5
+        import math
+        t = ex.wilcoxon_signed_rank([math.e, 1 / math.e, math.e ** 2], "greater")
+        self.assertEqual(t["w_plus"], 4.5)
+
+    def test_dataset_tests_leave_out_the_tafeng_subsets(self):
+        cells = [{"dataset": d, "remine_over_method": "2.000000", "method_over_no_memo": "0.900000"}
+                 for d in ("A", "B", "TAFENG", "TAFENG_C20")]
+        out = ex.dataset_tests(cells)
+        self.assertEqual(sorted(out["remine_over_method"]["dataset_medians"]), ["A", "B", "TAFENG"])

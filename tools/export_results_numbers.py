@@ -54,6 +54,7 @@ import campaign  # noqa: E402
 ROOT = campaign.ROOT
 OUTPUT = ROOT / "experiments" / "results-numbers.json"
 SUMMARY = "results/m26-final-campaign-summary/20261109T173646/campaign-runs.csv"
+INVARIANT_TREE = "results-invariant/m26-final-campaign"
 CELLS = "results/m26-final-campaign-check/20261109T174030/final-campaign-cells.csv"
 PROCESS_SUMMARY = "results/m28-process-check-summary/20261110T095027/campaign-runs.csv"
 MACHINE = "results/MEASUREMENT_MACHINE.txt"
@@ -131,6 +132,7 @@ def cell_rows(summary_rows, check_rows):
             "rounds_finished": {a: int(arms[a]["rounds_finished"]) for a in ARMS},
             "total_seconds": {a: arms[a]["total_s_median"] or None for a in ARMS},
             "update_seconds": {a: arms[a]["update_s_median"] or None for a in ARMS},
+            "peak_heap_mb": {a: arms[a].get("peak_heap_mb_max") or None for a in ARMS},
             "rounds_compared": sum(int(arms[a]["rounds_compared"]) for a in ARMS),
             "true_drop_rounds": int(m["true_drop_rounds"]),
             "gate_closed": {"True": True, "False": False}.get(closed[cell]),
@@ -257,6 +259,87 @@ def run_environment(root, declared, run_trees=RUN_TREES):
     return trees, digest, problems
 
 
+def wilcoxon_signed_rank(ratios, alternative):
+    """Exact Wilcoxon signed-rank test on the logarithms of the ratios (H0: median log ratio 0).
+
+    Ratios equal to 1 are dropped; tied absolute values get average ranks. The null distribution of W+ is obtained by
+    enumerating every assignment of signs to the ranks, so the p-value is exact for any n up to about 20.
+    alternative: "greater" (ratios above 1) or "two-sided". Returns n, W+ and p."""
+    import itertools
+    import math
+    d = [math.log(float(r)) for r in ratios if float(r) != 1.0]
+    n = len(d)
+    if n == 0:
+        return {"n": 0, "w_plus": None, "p": None}
+    order = sorted(range(n), key=lambda i: abs(d[i]))
+    rank2 = [0] * n  # twice the rank, so averages stay integers
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and abs(d[order[j + 1]]) == abs(d[order[i]]):
+            j += 1
+        for t in range(i, j + 1):
+            rank2[order[t]] = (i + 1) + (j + 1)
+        i = j + 1
+    observed = sum(r for r, x in zip(rank2, d) if x > 0)
+    ge = le = 0
+    for signs in itertools.product((0, 1), repeat=n):
+        w = sum(r for r, sg in zip(rank2, signs) if sg)
+        ge += w >= observed
+        le += w <= observed
+    total = 2 ** n
+    p = ge / total if alternative == "greater" else min(1.0, 2 * min(ge, le) / total)
+    return {"n": n, "w_plus": observed / 2, "p": f"{p:.6f}"}
+
+
+def dataset_tests(cells):
+    """One median ratio per dataset (the Ta-Feng subsets, which hold part of Ta-Feng, are left out), and the exact
+    Wilcoxon test over those medians: re-mining over the method (one-sided, the method faster), and the method over
+    the method without memo in the update rounds (two-sided)."""
+    out = {}
+    for key, alternative in (("remine_over_method", "greater"), ("method_over_no_memo", "two-sided")):
+        medians = {}
+        for d in sorted({c["dataset"] for c in cells if not c["dataset"].startswith("TAFENG_C")}):
+            rs = [D(c[key]) for c in cells if c["dataset"] == d and c[key] is not None]
+            if rs:
+                medians[d] = q(median(rs))
+        test = wilcoxon_signed_rank(list(medians.values()), alternative)
+        out[key] = dict(test, alternative=alternative, dataset_medians=medians,
+                        datasets_above_1=sum(D(v) > 1 for v in medians.values()))
+    return out
+
+
+def state_and_peak(root, cells, used):
+    """Size of the method's tree over the rounds (from its per-round record) and the sampled peak heap of the method
+    against re-mining. The peak is the heap in use sampled every 20 ms, objects not yet collected included."""
+    trees = []
+    for c in cells:
+        name = f"{c['dataset']}__{c['split']}__k{c['k']}__rho{c['rho']}__{METHOD}.csv"
+        files = sorted((root / INVARIANT_TREE).glob(f"*/{name}"))
+        if len(files) != 1:
+            raise SystemExit(f"expected one per-round record {name}, found {len(files)}")
+        rel = files[0].relative_to(root).as_posix()
+        rows = [r for r in read_rows(root, rel, used) if r["status"] == "OK" and r["tree_size"] not in ("", "NA")]
+        if len(rows) < 2:
+            continue
+        sizes = [int(r["tree_size"]) for r in rows]
+        trees.append({"round0": sizes[0], "max": max(sizes), "last": sizes[-1]})
+    last = [D(t["last"]) / D(t["round0"]) for t in trees]
+    peaks = [(D(c["peak_heap_mb"][METHOD]), D(c["peak_heap_mb"][REMINE])) for c in cells
+             if c["peak_heap_mb"][METHOD] and c["peak_heap_mb"][REMINE]
+             and c["status"][METHOD] == "OK" and c["status"][REMINE] == "OK"]
+    ratios = [m / r for m, r in peaks]
+    return {
+        "tree": {"cells": len(trees), "cells_max_at_round0": sum(t["max"] == t["round0"] for t in trees),
+                 "last_over_round0_median": q(median(last)), "last_over_round0_min": q(min(last)),
+                 "last_over_round0_max": q(max(last)), "largest": max(t["max"] for t in trees)},
+        "peak_heap": {"cells": len(ratios), "method_over_remine_median": q(median(ratios)),
+                      "method_over_remine_min": q(min(ratios)), "method_over_remine_max": q(max(ratios)),
+                      "method_higher": sum(x > 1 for x in ratios),
+                      "method_max_mb": str(max(m for m, _ in peaks))},
+    }
+
+
 def read_rows(root, rel, used):
     data = (root / rel).read_bytes()
     used[rel] = sha256(data)
@@ -303,6 +386,8 @@ def export(root):
                              rho=sorted({c["rho"] for c in cells if c["dataset"] == d})) for d in datasets},
         "unfinished_runs": unfinished,
         "process_check": check,
+        "dataset_tests": dataset_tests(cells),
+        "state_and_peak": state_and_peak(root, cells, used),
         "cells": cells,
     }
     return {"generated_by": "tools/export_results_numbers.py", "inputs": dict(sorted(used.items())),

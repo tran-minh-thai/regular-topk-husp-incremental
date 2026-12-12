@@ -2,6 +2,124 @@
  "generated_by": "tools/export_results_numbers.py",
  "inputs": {
   "experiments/campaign.json": "b667507364dcbce0472ca9c096944e942a15eeca9678592f827ed400bc85bd59",
+  "results-invariant/m26-final-campaign/20261103T184431/KOSARAK10K__new-K10__k10__rho200__T3-irregular-memo-gated.csv": "2039b724c7014d973a4541f11898b165a46f357b7dd156c75d8548909e39b423",
+  "results-invariant/m26-final-campaign/20261103T184500/KOSARAK10K__new-K20__k10__rho200__T3-irregular-memo-gated.csv": "5ec6869869028dd3d5538d5db73e2dac3e3327cbb5b4a4d8850a625690ffe0ac",
+  "results-invariant/m26-final-campaign/20261103T184521/KOSARAK10K__new-K50__k10__rho200__T3-irregular-memo-gated.csv": "d461ee7af9016ae92804f46ca4287254bffec64d999a6191fd302347067def4d",
+  "results-invariant/m26-final-campaign/20261103T184531/KOSARAK10K__new-K100__k10__rho100__T3-irregular-memo-gated.csv": "ad65531801329cfbd9f77aa82db48a2da50d5336d66e73345b9034926f040878",
+  "results-invariant/m26-final-campaign/20261103T184626/KOSARAK10K__new-K100__k100__rho100__T3-irregular-memo-gated.csv": "c7f3d2aa1e11e9da95f9ee754a7c3b95070e333768f4be3ba2af8e91cb45c247",
+  "results-invariant/m26-final-campaign/20261103T184651/KOSARAK10K__new-K100__k50__rho100__T3-irregular-memo-gated.csv": "e39451141acd4bff9950dea1201f60cd8e1510e5d8dcc8606ddabf0a592829d4",
+  "results-invariant/m26-final-campaign/20261103T184706/KOSARAK10K__new-K100__k500__rho100__T3-irregular-memo-gated.csv": "2fa801c68d1af69835a6ebfee6c111fa149afe715cc43af9560ef0ea72df4c30",
+  "results-invariant/m26-final-campaign/20261103T184804/KOSARAK10K__new-K100__k1000__rho100__T3-irregular-memo-gated.csv": "d77099fbbedfdb873a14a53dbfb7fdc62710138bbc092c0c49732ad4c8c6b86c",
+  "results-invariant/m26-final-campaign/20261103T184831/KOSARAK10K__new-K100__k10__rho200__T3-irregular-memo-gated.csv": "e8dffdf8d47306ea0e327a63ee49341d528b28752eec7d1718b440592f62ca8f",
+  "results-invariant/m26-final-campaign/20261103T184844/SIGN__new-K100__k10__rho10__T3-irregular-memo-gated.csv": "54d7238246012d3c77aadee94d3c9ab4be3273eb6b88f54bcb693c5127b5b914",
+  "results-invariant/m26-final-campaign/20261103T184949/SIGN__new-K100__k1000__rho10__T3-irregular-memo-gated.csv": "134852d5db5502eb3d387634d3ca08eaa56d1bd817bb813dff674162b11e8dd7",
+  "results-invariant/m26-final-campaign/20261103T185016/SIGN__new-K100__k50__rho10__T3-irregular-memo-gated.csv": "c8d32afb00c35091b34654b6d1253794e11b26dbcff7fd30ca9ac989006466aa",
+  "results-invariant/m26-final-campaign/20261103T185036/SIGN__new-K100__k100__rho10__T3-irregular-memo-gated.csv": "afc698be9fbef90b21bb1a687cbd03c363bda8b168780737419aef21e4bd3862",
+  "results-invariant/m26-final-campaign/20261103T185144/SIGN__new-K100__k500__rho10__T3-irregular-memo-gated.csv": "fb8c02975a16993dcaa17cf128ed0a41d211c75f3e8b9dc9e333653af5423cda",
+  "results-invariant/m26-final-campaign/20261103T185212/BMS1__new-K10__k10__rho2000__T3-irregular-memo-gated.csv": "300a39157268b10607254f66f589766f28e879ed4318e0154849b4e6e30338c0",
+  "results-invariant/m26-final-campaign/20261103T185231/KOSARAK10K__new-K100__k50__rho200__T3-irregular-memo-gated.csv": "1d061e1767b259bd4f9d3b87e7c6628c30b3931c579fc9bef9f94fe90943da4b",
+  "results-invariant/m26-final-campaign/20261103T185343/KOSARAK10K__new-K100__k1000__rho200__T3-irregular-memo-gated.csv": "9e39669f3f490d2e0810aaaaab2069514d8451ff316e2f2f1b69b451dbf9863b",
+  "results-invariant/m26-final-campaign/20261103T185415/KOSARAK10K__new-K100__k100__rho200__T3-irregular-memo-gated.csv": "c69ef413e442db6036c2373b9d957e5c879a49321c7f387baae650201da064f3",
+  "results-invariant/m26-final-campaign/20261103T185435/KOSARAK10K__new-K100__k500__rho200__T3-irregular-memo-gated.csv": "b484ac1b3741fa6e7c037a289f2cff66a5143ad68193fa88bdc20237576d26f4",
+  "results-invariant/m26-final-campaign/20261103T185551/BMS1__new-K100__k10__rho500__T3-irregular-memo-gated.csv": "c3634d84618f4f0a230088b6a84590b24e29a609f89efe621d5e9afb0a8b0ac1",
+  "results-invariant/m26-final-campaign/20261103T185625/BMS1__new-K100__k50__rho500__T3-irregular-memo-gated.csv": "4bb840e12f0a82709a6886bade155bbe16612d6ffbbfd2a9a0489ef558f24483",
+  "results-invariant/m26-final-campaign/20261103T185649/BMS1__new-K100__k100__rho500__T3-irregular-memo-gated.csv": "21f1458929e0fc3ae53710fe2b81b0649ed3f740eda8deb3eb1c74ff9d5a7883",
+  "results-invariant/m26-final-campaign/20261103T185811/BMS1__new-K100__k1000__rho500__T3-irregular-memo-gated.csv": "5b72298a6c8eed7910b80627919c58b21f13061c596d48bf8be337bd18962895",
+  "results-invariant/m26-final-campaign/20261103T185846/BMS1__new-K100__k500__rho500__T3-irregular-memo-gated.csv": "8a6fee42084dccf3c0b652871d313a6964b4db7dd318e4e7b0568dfeb9c9ee11",
+  "results-invariant/m26-final-campaign/20261103T185910/KOSARAK10K__new-K100__k10__rho300__T3-irregular-memo-gated.csv": "e1479d44638b0d65a14557490c92dfda6bfc1c02c8090f4232a8bfc05532df6f",
+  "results-invariant/m26-final-campaign/20261103T190032/TAFENG_C20__new-K100__k10__rho200__T3-irregular-memo-gated.csv": "2af3db731e80c4a54f191b6ee312ac0b0b1c6f0d477b27bdf1be7ba042d6f29c",
+  "results-invariant/m26-final-campaign/20261103T190053/SIGN__new-K10__k10__rho20__T3-irregular-memo-gated.csv": "45d80ff12fc0d40a2cdc2fe98c36047bbb2a746f7230d09d3ec727de435e07b5",
+  "results-invariant/m26-final-campaign/20261103T190136/KOSARAK10K__new-K100__k50__rho300__T3-irregular-memo-gated.csv": "d64edb007abfdf130fa1ffb6deb17d66d677d1472e039ff051fec14717184a84",
+  "results-invariant/m26-final-campaign/20261103T190313/BMS1__new-K20__k10__rho2000__T3-irregular-memo-gated.csv": "e3a7c17b742b952da949d31cf5887178c62c14ce2305075f6242713f9b8e7fd9",
+  "results-invariant/m26-final-campaign/20261103T190357/KOSARAK10K__new-K100__k100__rho300__T3-irregular-memo-gated.csv": "14dccc54ad4d56d6636222e2c9d0738f35d293936602ad27a52d71b7588257f4",
+  "results-invariant/m26-final-campaign/20261103T190419/KOSARAK10K__new-K100__k500__rho300__T3-irregular-memo-gated.csv": "aa7cfd60c35b33b04b4d56193aff4163722866a46e7bf4ada395a9256b465c2d",
+  "results-invariant/m26-final-campaign/20261103T190612/KOSARAK10K__new-K100__k1000__rho300__T3-irregular-memo-gated.csv": "b441e2ebbb7d20af4bdbfca7cbca4171859e46fcf7ac21b1c728d4b4271fa8f5",
+  "results-invariant/m26-final-campaign/20261103T190708/LEVIATHAN__new-K100__k10__rho30__T3-irregular-memo-gated.csv": "8aaafd2bc3d663b6c6c4a32f10ca7b41e5791ed3925e02d564707ff166cd74ce",
+  "results-invariant/m26-final-campaign/20261103T190727/SIGN__new-K20__k10__rho20__T3-irregular-memo-gated.csv": "cb71ea4c5a841ff9214407c35d45372e1ed8a22f8903546f8a1af5d2d60c7bcf",
+  "results-invariant/m26-final-campaign/20261103T190946/ONLINE_RETAIL_II_ALL__new-K100__k10__rho60__T3-irregular-memo-gated.csv": "8525b14f1d44c2aa69df031477151a0398585bf3ea5609a195115f7d7b9dbaa4",
+  "results-invariant/m26-final-campaign/20261103T191044/ONLINE_RETAIL_II_ALL__new-K100__k50__rho60__T3-irregular-memo-gated.csv": "3f9690bc2d5d70fe69e59b8b8b6878ff6d5f0a8c8c335bbf2af4eb7073e832e6",
+  "results-invariant/m26-final-campaign/20261103T191107/ONLINE_RETAIL_II_ALL__new-K100__k100__rho60__T3-irregular-memo-gated.csv": "111b99e9a4f354562d5b573173242012445c587254a56be1dcb56e35fde100fc",
+  "results-invariant/m26-final-campaign/20261103T191316/ONLINE_RETAIL_II_ALL__new-K100__k500__rho60__T3-irregular-memo-gated.csv": "355d4d796673dff5716573f7a0b3a61c1941e9ed916cf71a5a9071cbd2556d38",
+  "results-invariant/m26-final-campaign/20261103T191415/ONLINE_RETAIL_II_ALL__new-K100__k1000__rho60__T3-irregular-memo-gated.csv": "89262a3711d936371401d76e459ba3fcf6bf4624dc236d0dbda888325f3e72b4",
+  "results-invariant/m26-final-campaign/20261103T191438/LEVIATHAN__new-K100__k100__rho30__T3-irregular-memo-gated.csv": "391d97cd03ff5319964dffe2f0a0c24531925c0454a31bdab8bde4afe4fc5c78",
+  "results-invariant/m26-final-campaign/20261103T191658/LEVIATHAN__new-K100__k50__rho30__T3-irregular-memo-gated.csv": "01b5b9edd51d579ccde921f6b8c02fc62b8acf7ca75aeeb167a4b953351d701e",
+  "results-invariant/m26-final-campaign/20261103T191801/LEVIATHAN__new-K100__k500__rho30__T3-irregular-memo-gated.csv": "e07e349572678783145da7e845f3ba67155bc6536a9dc79df08683df09c90fe8",
+  "results-invariant/m26-final-campaign/20261103T191831/LEVIATHAN__new-K100__k1000__rho30__T3-irregular-memo-gated.csv": "21f88d38c78f9c50909a0ac011237067f9bb24c097a970d82243865d33f3eafe",
+  "results-invariant/m26-final-campaign/20261103T192058/TAFENG__new-K100__k10__rho200__T3-irregular-memo-gated.csv": "c6213039c0770974874cce15a73a6c5e48b2a0be992d6304c2ec98338d9fec5f",
+  "results-invariant/m26-final-campaign/20261103T192210/TAFENG__new-K100__k500__rho200__T3-irregular-memo-gated.csv": "3ddfb15a2b99540d2a601f71f225a4309e9924551e541f1ef5a8414fea8948e5",
+  "results-invariant/m26-final-campaign/20261103T192238/TAFENG__new-K100__k1000__rho200__T3-irregular-memo-gated.csv": "5f8ce6ea15d2258f0f1837ffa64dcb9067447a292f732e256f14d1017b122568",
+  "results-invariant/m26-final-campaign/20261103T192519/TAFENG__new-K100__k50__rho200__T3-irregular-memo-gated.csv": "1f9d3c8dd3aacfc60490a6ad4df61794d889647db75ab2a9d1d3f7fb3a9ff38c",
+  "results-invariant/m26-final-campaign/20261103T192632/TAFENG__new-K100__k100__rho200__T3-irregular-memo-gated.csv": "22cd010df0131865ffe46720fb03cd0158969091ccba5466335a280e61e9f5fb",
+  "results-invariant/m26-final-campaign/20261103T192701/BMS1__new-K100__k10__rho2000__T3-irregular-memo-gated.csv": "f1b30edcd263329fd0fa494288b39b1617e47dd7e8eeed75be929f3ab7b8531e",
+  "results-invariant/m26-final-campaign/20261103T193015/BMS1__new-K50__k10__rho2000__T3-irregular-memo-gated.csv": "95fead025928a6f66d1b7add3e57a88f1adeb68e328e98f16ab3a2c6d40dd680",
+  "results-invariant/m26-final-campaign/20261103T193144/BMS1__new-K100__k50__rho2000__T3-irregular-memo-gated.csv": "24a350240bec29c18dd39170c7e9d973df4afb6c9188068ce3bd7584ce8eed40",
+  "results-invariant/m26-final-campaign/20261103T193224/ONLINE_RETAIL_II_ALL__new-K100__k10__rho80__T3-irregular-memo-gated.csv": "153034c8199505694e8516fb68bc09253f77606d2f62dccb1d874cdf9b9e6482",
+  "results-invariant/m26-final-campaign/20261103T193610/ONLINE_RETAIL_II_ALL__new-K100__k500__rho80__T3-irregular-memo-gated.csv": "e37abcf488bdf86c29a86458aed2c9ce197e29457a7bcdc9aca2e1866d9102d7",
+  "results-invariant/m26-final-campaign/20261103T193734/SIGN__new-K50__k10__rho20__T3-irregular-memo-gated.csv": "c3be5d9cb46573d143db0c276e8005c27a0ef417fbb14a3c49964404fb46fdf3",
+  "results-invariant/m26-final-campaign/20261103T193855/BMS1__new-K100__k100__rho2000__T3-irregular-memo-gated.csv": "a67749abad0c3d8211ce469e9f6e636579b046762d317856ff0470ddc5e1f37e",
+  "results-invariant/m26-final-campaign/20261103T194245/ONLINE_RETAIL_II_ALL__new-K100__k50__rho80__T3-irregular-memo-gated.csv": "5fad2df3d879f4ddfaf6f5d4a77705fad98cecf4198118d709dcd033d26ffc6e",
+  "results-invariant/m26-final-campaign/20261103T194428/ONLINE_RETAIL_II_ALL__new-K100__k1000__rho80__T3-irregular-memo-gated.csv": "b9bb44fb9ef3c0765d7b461922f56d9a9c6fc4f743428bb648a1917eb12d70ff",
+  "results-invariant/m26-final-campaign/20261103T194519/ONLINE_RETAIL_II_ALL__new-K100__k100__rho80__T3-irregular-memo-gated.csv": "489b312a47fe2030b08db6fa50f264fff29633e870814aa8ddec906eb1d7dd12",
+  "results-invariant/m26-final-campaign/20261103T194918/BMS1__new-K100__k1000__rho2000__T3-irregular-memo-gated.csv": "9920c8e2047386f9104fd653a30c8ab359d5ac9e829cbb5d7cc55923d43808d8",
+  "results-invariant/m26-final-campaign/20261103T200923/TAFENG_C40__new-K100__k10__rho400__T3-irregular-memo-gated.csv": "f448ee0786af1f08cfec1cc55b1284777f349d84035ba6d14d6a927c40780195",
+  "results-invariant/m26-final-campaign/20261103T201635/BMS1__new-K100__k500__rho2000__T3-irregular-memo-gated.csv": "adae7c85a6072bf3d6044f59ccb26ae26b1d9e7d151968a8e47ca6e30cd7fc35",
+  "results-invariant/m26-final-campaign/20261103T203047/SIGN__new-K100__k10__rho20__T3-irregular-memo-gated.csv": "1dd89e4024cc66462518e79cb61cbbff0a450a6fe5d702e7447543a4e0d2acab",
+  "results-invariant/m26-final-campaign/20261103T203301/C8T1S5I8N5K__new-K10__k10__rho3000__T3-irregular-memo-gated.csv": "16cd9e08dd29da4ab01a49cb47c49912342f710ec944f03139b07af3531c5d25",
+  "results-invariant/m26-final-campaign/20261103T203410/SIGN__new-K100__k50__rho20__T3-irregular-memo-gated.csv": "990994e3ca8e3b795bba5373f1cdab255e4d0e1729dc270edc142ccf864bc7bb",
+  "results-invariant/m26-final-campaign/20261103T203950/SIGN__new-K100__k100__rho20__T3-irregular-memo-gated.csv": "70b0913f47127347471362ae8a12781a87e24d94050e8f70b61f1b6cf358e5a6",
+  "results-invariant/m26-final-campaign/20261103T204208/FIFA__new-K10__k10__rho30__T3-irregular-memo-gated.csv": "2563ae73136e4a52580c5b4277fb76dff2204c9c12714761dd587252074f6017",
+  "results-invariant/m26-final-campaign/20261103T204440/BMS1__new-K100__k10__rho5000__T3-irregular-memo-gated.csv": "af61679c6c1922d1876d3f7b894e64b69166141441a1392306b45917fde077d2",
+  "results-invariant/m26-final-campaign/20261103T205046/LEVIATHAN__new-K10__k10__rho200__T3-irregular-memo-gated.csv": "83c514c86314a14d8d7d9dfb2112cae7b882bab6b0b078389d92242e12d6be30",
+  "results-invariant/m26-final-campaign/20261103T205343/SIGN__new-K100__k500__rho20__T3-irregular-memo-gated.csv": "f6ecb1c017ccac1e5400ec902649d11e1e83c84ad0a4a785271886c5a3c59ab9",
+  "results-invariant/m26-final-campaign/20261103T205622/C8T1S5I8N5K__new-K20__k10__rho3000__T3-irregular-memo-gated.csv": "d878c5eff83f064c6829ef4d4ad1183234d412aaa16f9b572c4aaab1f4dcb962",
+  "results-invariant/m26-final-campaign/20261103T210318/BMS1__new-K100__k50__rho5000__T3-irregular-memo-gated.csv": "5f8f56a835fe5e991c39de7b9e84554af90776dc604a37727eeb2e63bc4b2868",
+  "results-invariant/m26-final-campaign/20261103T210629/BMS1__new-K100__k100__rho5000__T3-irregular-memo-gated.csv": "67218825f4191341ba9c5508e5ea2b7bf9f10431e680e5197a69faaff022628e",
+  "results-invariant/m26-final-campaign/20261103T210713/FIFA__new-K20__k10__rho30__T3-irregular-memo-gated.csv": "157efac34a32a967c009077fa9f555612d61287781b1b28ea5c13aabfc031ea8",
+  "results-invariant/m26-final-campaign/20261103T211541/SIGN__new-K100__k1000__rho20__T3-irregular-memo-gated.csv": "9897d4b43d983eba61ff95488455e70dfbfda3955268be93a08f800c7b2af95d",
+  "results-invariant/m26-final-campaign/20261103T211855/BIBLE__new-K10__k10__rho1000__T3-irregular-memo-gated.csv": "fcc6e7189a685b4a8c02888a391074d6817e6e67b4e8fd9d31e37828bb3332fd",
+  "results-invariant/m26-final-campaign/20261103T212209/BMS1__new-K100__k500__rho5000__T3-irregular-memo-gated.csv": "e13ad497f6fa772169aea576fa287b7ae09d64ebbb8cc9742c42385e608ece5a",
+  "results-invariant/m26-final-campaign/20261103T212935/BMS1__new-K100__k1000__rho5000__T3-irregular-memo-gated.csv": "8d79477846a6d3fea1111bb04b3996705e151f164eb6a5bdcd4dd15c580a26f7",
+  "results-invariant/m26-final-campaign/20261103T213256/LEVIATHAN__new-K20__k10__rho200__T3-irregular-memo-gated.csv": "0454cabf99b4799a346ba48ac61da20b56133c4c347d8b06cdde792dcbd47408",
+  "results-invariant/m26-final-campaign/20261103T213642/TAFENG_C60__new-K100__k10__rho600__T3-irregular-memo-gated.csv": "3e4c0d9bfc15bf72d803ce392415a73f61b34b120aeafbc7a436629153782bc0",
+  "results-invariant/m26-final-campaign/20261103T214748/BIBLE__new-K20__k10__rho1000__T3-irregular-memo-gated.csv": "3ba52f03473a7b9eb9ece68a1ea5fddaf7cc343b617ba7b17b08dde48d4b695a",
+  "results-invariant/m26-final-campaign/20261103T215539/C8T1S5I8N5K__new-K50__k10__rho3000__T3-irregular-memo-gated.csv": "a040cc660bcaed7df9f0f8392b1169df9c863aae9de9c8140d46d56cc7c5bd41",
+  "results-invariant/m26-final-campaign/20261103T215704/FIFA__new-K50__k10__rho30__T3-irregular-memo-gated.csv": "bc03a89572cc16ba8795404498005e470ef071dbec10361730bb761f646fc996",
+  "results-invariant/m26-final-campaign/20261103T221350/C8T1S5I8N5K__new-K100__k10__rho3000__T3-irregular-memo-gated.csv": "ee6d2314b5026c0f11eb6f186dd1ba0545b44162990df35d845827b0385d05a0",
+  "results-invariant/m26-final-campaign/20261103T222100/LEVIATHAN__new-K50__k10__rho200__T3-irregular-memo-gated.csv": "c83a402b016e420c1cdbb4c9ab580bc08be1f71bd7653338be8c616cce76aabb",
+  "results-invariant/m26-final-campaign/20261103T222722/TAFENG_C80__new-K100__k10__rho800__T3-irregular-memo-gated.csv": "7deb8bf572ab10e6225d7f4f6b66f83af3960186ae41e2abcf8a3f20674fd4ae",
+  "results-invariant/m26-final-campaign/20261103T224916/BIBLE__new-K50__k10__rho1000__T3-irregular-memo-gated.csv": "46bde75bdc7cf3de7a819873ad74e71b65e148750e9c924a690fc1dd56dc9015",
+  "results-invariant/m26-final-campaign/20261104T070409/TAFENG__new-K100__k50__rho1000__T3-irregular-memo-gated.csv": "80251f27a2903613fdd0d06de4fc84b8409032a13ddee9f21d7689510eadab5c",
+  "results-invariant/m26-final-campaign/20261104T070640/TAFENG__new-K100__k100__rho1000__T3-irregular-memo-gated.csv": "5e1eff9def597d73a74458e7c1b8a91eb853c4c3a4cb50fb8e56e3270773caac",
+  "results-invariant/m26-final-campaign/20261104T073154/TAFENG__new-K100__k10__rho1000__T3-irregular-memo-gated.csv": "96fd3b0a92f6c8f2d829679481c05849b9006f261e4cb54fb6098a6c52cc78fa",
+  "results-invariant/m26-final-campaign/20261104T074038/LEVIATHAN__new-K100__k10__rho200__T3-irregular-memo-gated.csv": "ae31ae8f9d50648d2250be68456bcbe549c1c9f77ad3df6138e6c363fe0ffd58",
+  "results-invariant/m26-final-campaign/20261104T075008/TAFENG__new-K100__k500__rho1000__T3-irregular-memo-gated.csv": "7ae797c5a627515bfc889cd0765786a3967c18e88c92928ef7ba06cd8b79e1bd",
+  "results-invariant/m26-final-campaign/20261104T081630/TAFENG__new-K100__k1000__rho1000__T3-irregular-memo-gated.csv": "91e168af39b4397cb4e597cea29884b4966323dd85f9738a4b438fae9ae93120",
+  "results-invariant/m26-final-campaign/20261104T082752/SIGN__new-K100__k10__rho100__T3-irregular-memo-gated.csv": "eed61f3545018ad6830259e4387d8d5a10937caba9254e94b8c25427f5c75f93",
+  "results-invariant/m26-final-campaign/20261104T083333/FIFA__new-K100__k10__rho30__T3-irregular-memo-gated.csv": "a277937d17eb7002d298ef90c278dee2caa2b404164c89363ebd52c26c0d5878",
+  "results-invariant/m26-final-campaign/20261104T090351/BIBLE__new-K100__k10__rho1000__T3-irregular-memo-gated.csv": "911d23563ea1a6213f6334c6b88f02cf74dfa60b36a207d7239f08697e4c10a2",
+  "results-invariant/m26-final-campaign/20261104T091815/ONLINE_RETAIL_II_ALL__new-K100__k10__rho120__T3-irregular-memo-gated.csv": "177b8f71176ae3171ca3747be0ee3b2e6c4ed0c508872363ce84bb982b6bcb3b",
+  "results-invariant/m26-final-campaign/20261104T092628/ONLINE_RETAIL_II_ALL__new-K100__k50__rho120__T3-irregular-memo-gated.csv": "026a465e294b8ada1bb65cc95b19eaeec2ec6bec4e88aa1185aad5ae9fc1be0b",
+  "results-invariant/m26-final-campaign/20261104T095909/ONLINE_RETAIL_II_ALL__new-K100__k1000__rho120__T3-irregular-memo-gated.csv": "c74f963a2c8fb1b7c1792cdf0aa9c6ca96183b3853a34dd7477e58ca780dc569",
+  "results-invariant/m26-final-campaign/20261104T101304/ONLINE_RETAIL_II_ALL__new-K100__k500__rho120__T3-irregular-memo-gated.csv": "7ba068f122dae0f8895b8fa4acec3209e0f982e650ccac39a3aec9cba6b4012e",
+  "results-invariant/m26-final-campaign/20261104T102206/ONLINE_RETAIL_II_ALL__new-K100__k100__rho120__T3-irregular-memo-gated.csv": "4e23d11d7afbd4c66b93be033a618b78a340c6b05231abab150b8ff4cccc7ebd",
+  "results-invariant/m26-final-campaign/20261104T105554/SIGN__new-K100__k50__rho100__T3-irregular-memo-gated.csv": "22670e4857ce32ec948859198c2c42f5e706c3593d9096c3faf46e14938793b4",
+  "results-invariant/m26-final-campaign/20261104T111023/LEVIATHAN__new-K100__k50__rho200__T3-irregular-memo-gated.csv": "5651d2c15e493497c3cdfe8ffb86bb1f6e2287fdc1cf49cbd981eba73311df1a",
+  "results-invariant/m26-final-campaign/20261104T112238/LEVIATHAN__new-K100__k100__rho200__T3-irregular-memo-gated.csv": "5c1dd8d5266bc3a10ab0ef67db396a1e5a543a3a5ce211f22e0a2134049410f4",
+  "results-invariant/m26-final-campaign/20261104T120846/LEVIATHAN__new-K100__k500__rho200__T3-irregular-memo-gated.csv": "a2a76e68356ff8a798764069d91d2542579b90a1fb749c1bb3ce61a0bc607624",
+  "results-invariant/m26-final-campaign/20261104T123150/SIGN__new-K100__k100__rho100__T3-irregular-memo-gated.csv": "8c4e0aee8fd1817527f9954abf5b6545e0057bce2c7195bd3b234d76520b14c8",
+  "results-invariant/m26-final-campaign/20261104T124311/LEVIATHAN__new-K100__k1000__rho200__T3-irregular-memo-gated.csv": "d637eaf51e94166a0ca398d7b391a91232dc2f61f096de091f4a7b1a522a6665",
+  "results-invariant/m26-final-campaign/20261104T133457/LEVIATHAN__new-K100__k10__rho1000__T3-irregular-memo-gated.csv": "8a855dca7cdf55e36599acc24a0141d12f9dbf010d0bab91221af09f22537cc1",
+  "results-invariant/m26-final-campaign/20261104T140943/LEVIATHAN__new-K100__k50__rho1000__T3-irregular-memo-gated.csv": "653a619e6b103a4d4c8e6138e89b0ad851b58281db820af0983650530801cdea",
+  "results-invariant/m26-final-campaign/20261104T142800/SIGN__new-K100__k500__rho100__T3-irregular-memo-gated.csv": "cc380ad0d38f66e3d2b02d8deddcb0c119d2040d654ebefebd5b42059d538721",
+  "results-invariant/m26-final-campaign/20261104T160240/LEVIATHAN__new-K100__k100__rho1000__T3-irregular-memo-gated.csv": "376850cbbc938b8e364479e71e472d933ae9c95f8afeec4225bf8f9529ebee7b",
+  "results-invariant/m26-final-campaign/20261104T192156/SIGN__new-K100__k1000__rho100__T3-irregular-memo-gated.csv": "dce7125328d26292b45463548d22033a712d5e104a58d3e9cdff67798993c170",
+  "results-invariant/m26-final-campaign/20261104T193706/LEVIATHAN__new-K100__k500__rho1000__T3-irregular-memo-gated.csv": "4e57ab390ad40e29749e883d39d34072bb6fc1c1baed6107424559249a8e5a48",
+  "results-invariant/m26-final-campaign/20261105T083928/LEVIATHAN__new-K100__k1000__rho1000__T3-irregular-memo-gated.csv": "11c42eecabf3b8a472b22386992e41dd3e2d88954de35adb203ea62517c1cc4b",
+  "results-invariant/m26-final-campaign/20261105T110711/TAFENG__new-K100__k50__rho10000__T3-irregular-memo-gated.csv": "358b1d3620baf49744bcea621d735d4539bd1d0b38674724336d70004db8d04b",
+  "results-invariant/m26-final-campaign/20261105T113115/TAFENG__new-K100__k100__rho10000__T3-irregular-memo-gated.csv": "a53b9f778b4098cde1d242f3cbe5f789e926ba73970cbc2079346ae8a6384cb4",
+  "results-invariant/m26-final-campaign/20261106T105100/TAFENG__new-K100__k10__rho10000__T3-irregular-memo-gated.csv": "caac4c39048c8220a0d55e1f61b463cc82efd4f65572f550e824d81d24d5fc07",
+  "results-invariant/m26-final-campaign/20261108T183816/TAFENG__new-K100__k1000__rho10000__T3-irregular-memo-gated.csv": "04eecdc5fe71c77f9ffbb6b0c5855f726e95af20fba7ef66efd410d37d2c4cca",
+  "results-invariant/m26-final-campaign/20261109T080403/TAFENG__new-K100__k500__rho10000__T3-irregular-memo-gated.csv": "1c8bd333c399d2c7d3cde88d0b765ebe7ef3ec379a3b6d54a81c46d5ae4df9d3",
   "results/MEASUREMENT_MACHINE.txt": "cae05e4f963126567cb662764320a32dff1f2960345836c25c8d463885a28204",
   "results/m26-final-campaign-check/20261109T174030/final-campaign-cells.csv": "4533ca4f3b58cf9a6d3b38aa94aa2fd186a70f7183fa440ca0bf01a2b5818a5b",
   "results/m26-final-campaign-summary/20261109T173646/campaign-runs.csv": "89dcf38da875fa3303537fed81eaf4021736ef585f7e3ac213e092f15b399ff0",
@@ -774,6 +892,62 @@
     "cells": 116
    }
   },
+  "dataset_tests": {
+   "remine_over_method": {
+    "n": 9,
+    "w_plus": 45.0,
+    "p": "0.001953",
+    "alternative": "greater",
+    "dataset_medians": {
+     "BIBLE": "1.970539",
+     "BMS1": "26.389001",
+     "C8T1S5I8N5K": "14.556637",
+     "FIFA": "1.605286",
+     "KOSARAK10K": "15.982532",
+     "LEVIATHAN": "4.756220",
+     "ONLINE_RETAIL_II_ALL": "8.009424",
+     "SIGN": "3.790241",
+     "TAFENG": "32.740038"
+    },
+    "datasets_above_1": 9
+   },
+   "method_over_no_memo": {
+    "n": 8,
+    "w_plus": 1.0,
+    "p": "0.015625",
+    "alternative": "two-sided",
+    "dataset_medians": {
+     "BIBLE": "1.002975",
+     "BMS1": "1.000000",
+     "C8T1S5I8N5K": "0.979181",
+     "FIFA": "0.380384",
+     "KOSARAK10K": "0.988506",
+     "LEVIATHAN": "0.990364",
+     "ONLINE_RETAIL_II_ALL": "0.968118",
+     "SIGN": "0.860921",
+     "TAFENG": "0.983200"
+    },
+    "datasets_above_1": 1
+   }
+  },
+  "state_and_peak": {
+   "tree": {
+    "cells": 116,
+    "cells_max_at_round0": 116,
+    "last_over_round0_median": "0.454545",
+    "last_over_round0_min": "0.000659",
+    "last_over_round0_max": "0.871795",
+    "largest": 1687187
+   },
+   "peak_heap": {
+    "cells": 114,
+    "method_over_remine_median": "1.312506",
+    "method_over_remine_min": "0.341737",
+    "method_over_remine_max": "9.924145",
+    "method_higher": 79,
+    "method_max_mb": "4441.2"
+   }
+  },
   "cells": [
    {
     "dataset": "BIBLE",
@@ -805,6 +979,11 @@
      "T3-irregular-memo-gated": "15.210",
      "T3": "15.149",
      "remine": "17.806"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "803.6",
+     "T3": "804.0",
+     "remine": "764.9"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -845,6 +1024,11 @@
      "T3": "21.524",
      "remine": "34.987"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "800.9",
+     "T3": "784.6",
+     "remine": "786.8"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -883,6 +1067,11 @@
      "T3-irregular-memo-gated": "35.925",
      "T3": "35.815",
      "remine": "86.497"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "818.6",
+     "T3": "817.1",
+     "remine": "763.4"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
@@ -923,6 +1112,11 @@
      "T3": "52.121",
      "remine": "170.299"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "814.4",
+     "T3": "823.4",
+     "remine": "770.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -961,6 +1155,11 @@
      "T3-irregular-memo-gated": "0.181",
      "T3": "0.177",
      "remine": "1.395"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "172.7",
+     "T3": "172.6",
+     "remine": "172.7"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -1001,6 +1200,11 @@
      "T3": "0.234",
      "remine": "2.903"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "181.0",
+     "T3": "180.8",
+     "remine": "202.3"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -1039,6 +1243,11 @@
      "T3-irregular-memo-gated": "0.326",
      "T3": "0.326",
      "remine": "6.910"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "201.7",
+     "T3": "197.0",
+     "remine": "221.5"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
@@ -1079,6 +1288,11 @@
      "T3": "0.119",
      "remine": "1.452"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "533.3",
+     "T3": "533.3",
+     "remine": "220.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
     "gate_closed": true,
@@ -1117,6 +1331,11 @@
      "T3-irregular-memo-gated": "0.406",
      "T3": "0.412",
      "remine": "13.474"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.3",
+     "T3": "541.3",
+     "remine": "224.8"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -1157,6 +1376,11 @@
      "T3": "0.804",
      "remine": "28.902"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.2",
+     "T3": "541.1",
+     "remine": "224.1"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -1195,6 +1419,11 @@
      "T3-irregular-memo-gated": "0.123",
      "T3": "0.119",
      "remine": "1.452"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.3",
+     "T3": "533.5",
+     "remine": "221.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -1235,6 +1464,11 @@
      "T3": "0.394",
      "remine": "13.623"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.6",
+     "T3": "541.7",
+     "remine": "225.0"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": true,
@@ -1273,6 +1507,11 @@
      "T3-irregular-memo-gated": "0.716",
      "T3": "0.718",
      "remine": "31.944"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.6",
+     "T3": "542.0",
+     "remine": "217.1"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -1313,6 +1552,11 @@
      "T3": "0.119",
      "remine": "1.459"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.3",
+     "T3": "533.5",
+     "remine": "221.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -1351,6 +1595,11 @@
      "T3-irregular-memo-gated": "0.386",
      "T3": "0.408",
      "remine": "13.653"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "542.3",
+     "T3": "541.8",
+     "remine": "225.3"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 6,
@@ -1391,6 +1640,11 @@
      "T3": "0.667",
      "remine": "32.185"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "542.1",
+     "T3": "542.0",
+     "remine": "234.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -1429,6 +1683,11 @@
      "T3-irregular-memo-gated": "0.120",
      "T3": "0.122",
      "remine": "1.478"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.5",
+     "T3": "541.4",
+     "remine": "221.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -1469,6 +1728,11 @@
      "T3": "0.377",
      "remine": "14.192"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "542.9",
+     "T3": "542.3",
+     "remine": "233.9"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -1507,6 +1771,11 @@
      "T3-irregular-memo-gated": "0.663",
      "T3": "0.667",
      "remine": "32.071"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "563.0",
+     "T3": "562.6",
+     "remine": "237.8"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 6,
@@ -1547,6 +1816,11 @@
      "T3": "0.125",
      "remine": "1.450"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "541.4",
+     "T3": "541.4",
+     "remine": "221.3"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -1585,6 +1859,11 @@
      "T3-irregular-memo-gated": "0.379",
      "T3": "0.378",
      "remine": "13.615"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "551.6",
+     "T3": "542.2",
+     "remine": "236.4"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -1625,6 +1904,11 @@
      "T3": "0.660",
      "remine": "32.391"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "579.3",
+     "T3": "576.2",
+     "remine": "244.8"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 26,
     "gate_closed": false,
@@ -1663,6 +1947,11 @@
      "T3-irregular-memo-gated": "1.171",
      "T3": "1.228",
      "remine": "13.197"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "661.4",
+     "T3": "661.5",
+     "remine": "717.2"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -1703,6 +1992,11 @@
      "T3": "1.313",
      "remine": "26.285"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1717.8",
+     "T3": "677.8",
+     "remine": "718.4"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -1741,6 +2035,11 @@
      "T3-irregular-memo-gated": "1.728",
      "T3": "1.770",
      "remine": "64.863"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1718.0",
+     "T3": "1718.0",
+     "remine": "710.0"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
@@ -1781,6 +2080,11 @@
      "T3": "2.345",
      "remine": "133.222"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1718.2",
+     "T3": "1718.2",
+     "remine": "702.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -1819,6 +2123,11 @@
      "T3-irregular-memo-gated": "5.924",
      "T3": "12.888",
      "remine": "6.661"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1789.1",
+     "T3": "1419.6",
+     "remine": "734.4"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -1859,6 +2168,11 @@
      "T3": "22.515",
      "remine": "13.089"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1766.5",
+     "T3": "1782.7",
+     "remine": "779.2"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -1897,6 +2211,11 @@
      "T3-irregular-memo-gated": "18.181",
      "T3": "50.512",
      "remine": "32.013"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1770.0",
+     "T3": "3213.6",
+     "remine": "777.5"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
@@ -1937,6 +2256,11 @@
      "T3": "93.862",
      "remine": "64.998"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "3574.0",
+     "T3": "2248.2",
+     "remine": "764.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -1975,6 +2299,11 @@
      "T3-irregular-memo-gated": "0.057",
      "T3": "0.057",
      "remine": "0.176"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "53.7",
+     "T3": "53.6",
+     "remine": "51.4"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -2015,6 +2344,11 @@
      "T3": "0.071",
      "remine": "0.326"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "51.9",
+     "T3": "58.4",
+     "remine": "146.4"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 1,
     "gate_closed": false,
@@ -2053,6 +2387,11 @@
      "T3-irregular-memo-gated": "0.078",
      "T3": "0.079",
      "remine": "0.800"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "61.0",
+     "T3": "61.1",
+     "remine": "178.5"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 1,
@@ -2093,6 +2432,11 @@
      "T3": "0.052",
      "remine": "0.765"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "178.9",
+     "T3": "178.8",
+     "remine": "178.8"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 3,
     "gate_closed": true,
@@ -2131,6 +2475,11 @@
      "T3-irregular-memo-gated": "0.088",
      "T3": "0.091",
      "remine": "1.587"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "178.9",
+     "T3": "178.8",
+     "remine": "178.8"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
@@ -2171,6 +2520,11 @@
      "T3": "0.154",
      "remine": "2.581"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "178.9",
+     "T3": "178.8",
+     "remine": "179.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": false,
@@ -2209,6 +2563,11 @@
      "T3-irregular-memo-gated": "0.053",
      "T3": "0.053",
      "remine": "0.770"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.0",
+     "T3": "178.9",
+     "remine": "178.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
@@ -2249,6 +2608,11 @@
      "T3": "0.088",
      "remine": "1.614"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.2",
+     "T3": "179.1",
+     "remine": "179.1"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 3,
     "gate_closed": false,
@@ -2287,6 +2651,11 @@
      "T3-irregular-memo-gated": "0.142",
      "T3": "0.142",
      "remine": "2.713"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.2",
+     "T3": "179.1",
+     "remine": "147.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 5,
@@ -2327,6 +2696,11 @@
      "T3": "0.053",
      "remine": "0.770"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.0",
+     "T3": "178.9",
+     "remine": "178.9"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -2365,6 +2739,11 @@
      "T3-irregular-memo-gated": "0.086",
      "T3": "0.087",
      "remine": "1.613"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.4",
+     "T3": "179.3",
+     "remine": "182.1"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 10,
@@ -2405,6 +2784,11 @@
      "T3": "0.146",
      "remine": "2.711"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.9",
+     "T3": "179.8",
+     "remine": "145.3"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 13,
     "gate_closed": false,
@@ -2443,6 +2827,11 @@
      "T3-irregular-memo-gated": "0.053",
      "T3": "0.053",
      "remine": "0.770"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.0",
+     "T3": "178.9",
+     "remine": "178.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -2483,6 +2872,11 @@
      "T3": "0.087",
      "remine": "1.612"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.5",
+     "T3": "179.4",
+     "remine": "182.0"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -2521,6 +2915,11 @@
      "T3-irregular-memo-gated": "0.135",
      "T3": "0.137",
      "remine": "2.727"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "180.5",
+     "T3": "180.7",
+     "remine": "149.1"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 6,
@@ -2561,6 +2960,11 @@
      "T3": "0.053",
      "remine": "0.763"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.0",
+     "T3": "178.9",
+     "remine": "178.9"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -2599,6 +3003,11 @@
      "T3-irregular-memo-gated": "0.087",
      "T3": "0.087",
      "remine": "1.613"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "179.5",
+     "T3": "179.4",
+     "remine": "182.0"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -2639,6 +3048,11 @@
      "T3": "0.139",
      "remine": "2.734"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "190.3",
+     "T3": "180.6",
+     "remine": "182.8"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 5,
     "gate_closed": false,
@@ -2677,6 +3091,11 @@
      "T3-irregular-memo-gated": "13.785",
      "T3": "13.983",
      "remine": "15.158"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "433.7",
+     "T3": "601.8",
+     "remine": "230.3"
     },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
@@ -2717,6 +3136,11 @@
      "T3": "20.054",
      "remine": "29.971"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "580.5",
+     "T3": "582.5",
+     "remine": "232.8"
+    },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -2755,6 +3179,11 @@
      "T3-irregular-memo-gated": "35.162",
      "T3": "36.455",
      "remine": "73.402"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "576.5",
+     "T3": "585.5",
+     "remine": "232.6"
     },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
@@ -2795,6 +3224,11 @@
      "T3": "0.156",
      "remine": "3.665"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "206.1",
+     "T3": "206.1",
+     "remine": "230.7"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": true,
@@ -2833,6 +3267,11 @@
      "T3-irregular-memo-gated": "53.924",
      "T3": "55.214",
      "remine": "146.264"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "492.9",
+     "T3": "497.0",
+     "remine": "203.0"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -2873,6 +3312,11 @@
      "T3": "71.446",
      "remine": "312.162"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "596.5",
+     "T3": "602.5",
+     "remine": "318.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -2911,6 +3355,11 @@
      "T3-irregular-memo-gated": "0.154",
      "T3": "0.155",
      "remine": "3.733"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "218.5",
+     "T3": "219.1",
+     "remine": "231.0"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -2951,6 +3400,11 @@
      "T3": "73.364",
      "remine": "192.592"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "585.6",
+     "T3": "572.3",
+     "remine": "212.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -2989,6 +3443,11 @@
      "T3-irregular-memo-gated": "102.700",
      "T3": "103.209",
      "remine": "555.530"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "940.9",
+     "T3": "931.0",
+     "remine": "312.3"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -3029,6 +3488,11 @@
      "T3": "0.156",
      "remine": "3.705"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "218.7",
+     "T3": "216.8",
+     "remine": "231.0"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -3067,6 +3531,11 @@
      "T3-irregular-memo-gated": "78.255",
      "T3": "93.051",
      "remine": "213.803"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "580.9",
+     "T3": "580.8",
+     "remine": "212.8"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -3107,6 +3576,11 @@
      "T3": "122.270",
      "remine": "729.461"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1194.5",
+     "T3": "2295.5",
+     "remine": "482.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -3145,6 +3619,11 @@
      "T3-irregular-memo-gated": "0.153",
      "T3": "0.152",
      "remine": "3.704"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "218.4",
+     "T3": "218.4",
+     "remine": "231.3"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -3185,6 +3664,11 @@
      "T3": "139.341",
      "remine": "246.033"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "910.5",
+     "T3": "611.5",
+     "remine": "211.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -3223,6 +3707,11 @@
      "T3-irregular-memo-gated": "222.463",
      "T3": "223.304",
      "remine": "1422.448"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "4116.4",
+     "T3": "2164.7",
+     "remine": "679.6"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -3263,6 +3752,11 @@
      "T3": "0.155",
      "remine": "3.739"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "216.8",
+     "T3": "218.1",
+     "remine": "231.2"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -3301,6 +3795,11 @@
      "T3-irregular-memo-gated": "83.163",
      "T3": "156.789",
      "remine": "257.406"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "464.2",
+     "T3": "828.9",
+     "remine": "263.4"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
@@ -3341,6 +3840,11 @@
      "T3": "280.983",
      "remine": "1967.353"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "4441.2",
+     "T3": "2806.9",
+     "remine": "816.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -3379,6 +3883,11 @@
      "T3-irregular-memo-gated": "0.312",
      "T3": "0.307",
      "remine": "4.043"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "224.4",
+     "T3": "231.4",
+     "remine": "242.4"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 9,
@@ -3419,6 +3928,11 @@
      "T3": "1.355",
      "remine": "13.717"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "567.9",
+     "T3": "241.0",
+     "remine": "311.9"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 6,
     "gate_closed": false,
@@ -3457,6 +3971,11 @@
      "T3-irregular-memo-gated": "9.310",
      "T3": "13.117",
      "remine": "78.425"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2057.7",
+     "T3": "1941.4",
+     "remine": "809.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 4,
@@ -3497,6 +4016,11 @@
      "T3": "0.291",
      "remine": "4.050"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "223.0",
+     "T3": "224.7",
+     "remine": "232.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 17,
     "gate_closed": false,
@@ -3535,6 +4059,11 @@
      "T3-irregular-memo-gated": "1.220",
      "T3": "1.323",
      "remine": "13.864"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "260.1",
+     "T3": "568.2",
+     "remine": "283.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 25,
@@ -3575,6 +4104,11 @@
      "T3": "12.523",
      "remine": "78.657"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2058.3",
+     "T3": "1966.5",
+     "remine": "907.8"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 7,
     "gate_closed": false,
@@ -3613,6 +4147,11 @@
      "T3-irregular-memo-gated": "0.304",
      "T3": "0.298",
      "remine": "4.065"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "224.7",
+     "T3": "224.8",
+     "remine": "242.1"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 8,
@@ -3653,6 +4192,11 @@
      "T3": "1.286",
      "remine": "13.891"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "243.2",
+     "T3": "573.5",
+     "remine": "291.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 30,
     "gate_closed": false,
@@ -3691,6 +4235,11 @@
      "T3-irregular-memo-gated": "10.628",
      "T3": "13.500",
      "remine": "78.579"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2072.5",
+     "T3": "2063.6",
+     "remine": "468.4"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 19,
@@ -3731,6 +4280,11 @@
      "T3": "0.296",
      "remine": "4.043"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "230.9",
+     "T3": "231.9",
+     "remine": "248.9"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": true,
@@ -3769,6 +4323,11 @@
      "T3-irregular-memo-gated": "1.235",
      "T3": "1.226",
      "remine": "13.721"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "582.9",
+     "T3": "582.1",
+     "remine": "276.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 5,
@@ -3809,6 +4368,11 @@
      "T3": "13.794",
      "remine": "77.836"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2036.4",
+     "T3": "1988.7",
+     "remine": "828.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 35,
     "gate_closed": false,
@@ -3847,6 +4411,11 @@
      "T3-irregular-memo-gated": "0.295",
      "T3": "0.291",
      "remine": "4.075"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "232.5",
+     "T3": "232.9",
+     "remine": "243.8"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -3887,6 +4456,11 @@
      "T3": "1.245",
      "remine": "13.898"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "581.7",
+     "T3": "582.1",
+     "remine": "301.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
     "gate_closed": false,
@@ -3925,6 +4499,11 @@
      "T3-irregular-memo-gated": "11.459",
      "T3": "13.271",
      "remine": "78.757"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2018.5",
+     "T3": "2004.2",
+     "remine": "919.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 18,
@@ -3965,6 +4544,11 @@
      "T3": "1.682",
      "remine": "1.049"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "168.8",
+     "T3": "168.8",
+     "remine": "168.8"
+    },
     "rounds_compared": 33,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -4003,6 +4587,11 @@
      "T3-irregular-memo-gated": "2.102",
      "T3": "2.383",
      "remine": "2.100"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "472.9",
+     "T3": "384.9",
+     "remine": "72.9"
     },
     "rounds_compared": 63,
     "true_drop_rounds": 0,
@@ -4043,6 +4632,11 @@
      "T3": "3.838",
      "remine": "5.322"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "232.2",
+     "T3": "230.3",
+     "remine": "133.3"
+    },
     "rounds_compared": 153,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -4081,6 +4675,11 @@
      "T3-irregular-memo-gated": "0.273",
      "T3": "0.514",
      "remine": "1.261"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "169.3",
+     "T3": "169.3",
+     "remine": "57.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 5,
@@ -4121,6 +4720,11 @@
      "T3": "5.327",
      "remine": "10.649"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "497.2",
+     "T3": "406.0",
+     "remine": "165.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -4159,6 +4763,11 @@
      "T3-irregular-memo-gated": "31.938",
      "T3": "32.056",
      "remine": "114.306"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "581.8",
+     "T3": "585.1",
+     "remine": "166.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -4199,6 +4808,11 @@
      "T3": "0.371",
      "remine": "1.366"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "169.6",
+     "T3": "169.6",
+     "remine": "57.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 16,
     "gate_closed": false,
@@ -4237,6 +4851,11 @@
      "T3-irregular-memo-gated": "4.807",
      "T3": "6.384",
      "remine": "12.477"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "230.5",
+     "T3": "297.5",
+     "remine": "166.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 7,
@@ -4277,6 +4896,11 @@
      "T3": "50.363",
      "remine": "213.758"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1194.4",
+     "T3": "1303.6",
+     "remine": "146.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": false,
@@ -4315,6 +4939,11 @@
      "T3-irregular-memo-gated": "0.243",
      "T3": "0.303",
      "remine": "1.399"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "169.9",
+     "T3": "169.9",
+     "remine": "169.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 22,
@@ -4355,6 +4984,11 @@
      "T3": "6.756",
      "remine": "13.399"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "516.5",
+     "T3": "516.4",
+     "remine": "166.2"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 12,
     "gate_closed": false,
@@ -4393,6 +5027,11 @@
      "T3-irregular-memo-gated": "63.157",
      "T3": "62.661",
      "remine": "291.230"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "1582.2",
+     "T3": "1588.9",
+     "remine": "174.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -4433,6 +5072,11 @@
      "T3": "0.145",
      "remine": "1.420"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "170.2",
+     "T3": "170.2",
+     "remine": "162.2"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -4471,6 +5115,11 @@
      "T3-irregular-memo-gated": "5.529",
      "T3": "7.742",
      "remine": "16.586"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "458.8",
+     "T3": "442.1",
+     "remine": "166.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 33,
@@ -4511,6 +5160,11 @@
      "T3": "106.411",
      "remine": "599.913"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2763.2",
+     "T3": "3293.8",
+     "remine": "330.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": false,
@@ -4549,6 +5203,11 @@
      "T3-irregular-memo-gated": "0.144",
      "T3": "0.145",
      "remine": "1.415"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "170.2",
+     "T3": "170.2",
+     "remine": "162.2"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -4589,6 +5248,11 @@
      "T3": "8.254",
      "remine": "18.431"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "519.6",
+     "T3": "516.0",
+     "remine": "168.6"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 42,
     "gate_closed": false,
@@ -4627,6 +5291,11 @@
      "T3-irregular-memo-gated": "133.787",
      "T3": "134.766",
      "remine": "791.269"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2930.6",
+     "T3": "3055.5",
+     "remine": "295.3"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
@@ -4667,6 +5336,11 @@
      "T3": "0.139",
      "remine": "4.899"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "653.6",
+     "T3": "653.7",
+     "remine": "718.3"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 7,
     "gate_closed": true,
@@ -4705,6 +5379,11 @@
      "T3-irregular-memo-gated": "3.687",
      "T3": "3.750",
      "remine": "204.486"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "728.8",
+     "T3": "731.9",
+     "remine": "766.4"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
@@ -4745,6 +5424,11 @@
      "T3": "37.333",
      "remine": "4722.285"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "2455.5",
+     "T3": "2458.1",
+     "remine": "4257.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 3,
     "gate_closed": false,
@@ -4783,6 +5467,11 @@
      "T3-irregular-memo-gated": "0.146",
      "T3": "0.133",
      "remine": "4.854"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "718.9",
+     "T3": "718.0",
+     "remine": "702.7"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -4823,6 +5512,11 @@
      "T3": "3.866",
      "remine": "208.354"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "713.7",
+     "T3": "769.6",
+     "remine": "769.5"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
     "gate_closed": false,
@@ -4861,6 +5555,11 @@
      "T3-irregular-memo-gated": "74.109",
      "T3": "75.917",
      "remine": null
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "6005.4",
+     "T3": "6004.5",
+     "remine": "4872.8"
     },
     "rounds_compared": 278,
     "true_drop_rounds": 0,
@@ -4901,6 +5600,11 @@
      "T3": "0.132",
      "remine": "4.880"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "717.7",
+     "T3": "718.0",
+     "remine": "703.2"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -4939,6 +5643,11 @@
      "T3-irregular-memo-gated": "3.265",
      "T3": "3.549",
      "remine": "206.775"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "769.6",
+     "T3": "777.6",
+     "remine": "769.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 10,
@@ -4979,6 +5688,11 @@
      "T3": "147.176",
      "remine": null
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "9443.0",
+     "T3": "8410.4",
+     "remine": "5686.5"
+    },
     "rounds_compared": 250,
     "true_drop_rounds": 4,
     "gate_closed": false,
@@ -5017,6 +5731,11 @@
      "T3-irregular-memo-gated": "0.132",
      "T3": "0.132",
      "remine": "4.888"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "702.5",
+     "T3": "717.9",
+     "remine": "702.5"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
@@ -5057,6 +5776,11 @@
      "T3": "3.881",
      "remine": "204.569"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "783.3",
+     "T3": "781.3",
+     "remine": "788.1"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 33,
     "gate_closed": false,
@@ -5095,6 +5819,11 @@
      "T3-irregular-memo-gated": null,
      "T3": null,
      "remine": null
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "0.0",
+     "T3": "0.0",
+     "remine": "5319.8"
     },
     "rounds_compared": 0,
     "true_drop_rounds": 0,
@@ -5135,6 +5864,11 @@
      "T3": "0.133",
      "remine": "4.898"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "701.8",
+     "T3": "718.7",
+     "remine": "702.7"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 0,
     "gate_closed": true,
@@ -5173,6 +5907,11 @@
      "T3-irregular-memo-gated": "2.651",
      "T3": "2.954",
      "remine": "204.868"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "793.1",
+     "T3": "793.4",
+     "remine": "772.9"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 44,
@@ -5213,6 +5952,11 @@
      "T3": null,
      "remine": null
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "0.0",
+     "T3": "0.0",
+     "remine": "5672.2"
+    },
     "rounds_compared": 0,
     "true_drop_rounds": 0,
     "gate_closed": null,
@@ -5251,6 +5995,11 @@
      "T3-irregular-memo-gated": "0.029",
      "T3": "0.029",
      "remine": "2.751"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "136.1",
+     "T3": "135.9",
+     "remine": "197.6"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 2,
@@ -5291,6 +6040,11 @@
      "T3": "0.262",
      "remine": "19.197"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "212.5",
+     "T3": "214.3",
+     "remine": "246.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": false,
@@ -5330,6 +6084,11 @@
      "T3": "0.988",
      "remine": "57.244"
     },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "274.1",
+     "T3": "300.3",
+     "remine": "256.4"
+    },
     "rounds_compared": 303,
     "true_drop_rounds": 1,
     "gate_closed": false,
@@ -5368,6 +6127,11 @@
      "T3-irregular-memo-gated": "1.881",
      "T3": "1.993",
      "remine": "112.277"
+    },
+    "peak_heap_mb": {
+     "T3-irregular-memo-gated": "655.8",
+     "T3": "656.9",
+     "remine": "707.1"
     },
     "rounds_compared": 303,
     "true_drop_rounds": 1,

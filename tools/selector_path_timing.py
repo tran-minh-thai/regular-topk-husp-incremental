@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Time of the two paths of the cost selector, per read, on the measurement machine.
 
 The cost selector of the drop-aware update (rule 2a <= b) chooses, for a parent whose record no longer cuts some

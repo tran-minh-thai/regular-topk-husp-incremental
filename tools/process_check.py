@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Apply the registered decision rule to the process-check timing (tools/m28_timing.py).
 
 Input: the by-note summary of the runs (campaign-runs.csv of tools/summarize_campaign.py --by-note). Per cell and

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the gated memo and T3 in repeated JVM processes on the five cells where the final campaign found the
 gated memo more than 3% slower than T3.
 

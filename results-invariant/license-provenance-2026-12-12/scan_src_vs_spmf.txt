@@ -1,0 +1,486 @@
+SPMF files scanned: 3144
+
+== Arm.java
+  lines 0.015 (2/137) ca/pfv/spmf/experimental/patternexplorer/ExplorerQuery.java; 0.007 (1/137) ca/pfv/spmf/algorithms/graph_mining/fsma/PatternKey.java
+  raw   0.007 (6/807) ca/pfv/spmf/gui/LauncherWindow.java; 0.006 (5/807) ca/pfv/spmf/algorithmmanager/exportlist/AlgoExportSPMFJSON.java
+  shape 0.177 (65/367) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.174 (64/367) ca/pfv/spmf/algorithms/graph_mining/ffsm/AlgoFFSM.java
+
+== BatchSource.java
+  lines 0.016 (1/64) ca/pfv/spmf/algorithms/associationrules/fhsar/AlgoFHSAR.java; 0.016 (1/64) ca/pfv/spmf/algorithms/frequentpatterns/apriori_fast/AlgoAprioriFAST_TopK.java
+  raw   0.039 (21/532) ca/pfv/spmf/algorithms/frequentpatterns/UBTGen/UtilityBasedTransactionGenerator.java; 0.036 (19/532) ca/pfv/spmf/algorithms/episodes/maxfem/AlgoMAXFEM.java
+  shape 0.371 (169/456) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.368 (168/456) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== BatchSourceGrowthTest.java
+  lines 0.000 (0/33) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/33) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.005 (2/367) ca/pfv/spmf/algorithms/classifiers/general/RuleClassifier.java; 0.005 (2/367) ca/pfv/spmf/gui/pluginmanager/PluginWindow.java
+  shape 0.420 (89/212) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.401 (85/212) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== BatchSplitter.java
+  lines 0.018 (1/56) ca/pfv/spmf/algorithms/associationrules/TopKRules_and_TNR/AlgoTopKClassRules.java; 0.018 (1/56) ca/pfv/spmf/algorithms/associationrules/TopKRules_and_TNR/AlgoTopKRules.java
+  raw   0.038 (18/475) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java; 0.034 (16/475) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java
+  shape 0.363 (159/438) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java; 0.326 (143/438) ca/pfv/spmf/algorithms/sequentialpatterns/spam/AlgoVGEN.java
+
+== BatchSplitterTest.java
+  lines 0.054 (2/37) ca/pfv/spmf/algorithms/sequentialpatterns/treeminer/AlgoTreeMiner.java; 0.054 (2/37) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+  raw   0.047 (18/381) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.042 (16/381) ca/pfv/spmf/algorithms/graph_mining/fsg/FSGPattern.java
+  shape 0.533 (106/199) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.497 (99/199) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== CandidateNode.java
+  lines 0.160 (4/25) ca/pfv/spmf/algorithms/sequentialpatterns/sui/PseudoIDList.java; 0.120 (3/25) ca/pfv/spmf/gui/pattern_diff_analyzer/ContrastResult.java
+  raw   0.107 (13/122) ca/pfv/spmf/algorithms/sequentialpatterns/sui/PseudoIDList.java; 0.074 (9/122) ca/pfv/spmf/algorithms/sequentialpatterns/sui/DataIDList.java
+  shape 0.807 (71/88) ca/pfv/spmf/gui/pattern_diff_analyzer/ContrastResult.java; 0.670 (59/88) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java
+
+== Element.java
+  lines 0.188 (6/32) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/Itemset.java; 0.188 (6/32) ca/pfv/spmf/algorithms/sequentialpatterns/spm_fc_p/items/Itemset.java
+  raw   0.063 (13/206) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/Itemset.java; 0.063 (13/206) ca/pfv/spmf/algorithms/sequentialpatterns/spm_fc_l/items/Itemset.java
+  shape 0.358 (73/204) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.353 (72/204) ca/pfv/spmf/gui/visuals/timeline/Timeline.java
+
+== ExperimentRunner.java
+  lines 0.004 (2/488) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.002 (1/488) ca/pfv/spmf/algorithmmanager/MainTestAlgorithmManager.java
+  raw   0.007 (35/5275) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.006 (32/5275) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+  shape 0.287 (792/2761) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.261 (720/2761) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== ExperimentRunnerTest.java
+  lines 0.007 (2/306) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.007 (2/306) ca/pfv/spmf/algorithms/graph_mining/tkg/ProjectedIteratorConsumer.java
+  raw   0.007 (28/3754) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.006 (21/3754) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/AlgoCMClaSP_bitset.java
+  shape 0.279 (582/2084) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.261 (543/2084) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== FastCoreConfig.java
+  lines 0.023 (1/44) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.023 (1/44) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  raw   0.028 (4/143) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.028 (4/143) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  shape 0.414 (53/128) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.289 (37/128) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java
+
+== FastCoreDifferentialTest.java
+  lines 0.000 (0/61) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/61) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.013 (8/604) ca/pfv/spmf/algorithms/frequentpatterns/lineartable/AlgoLinearTable.java; 0.012 (7/604) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java
+  shape 0.409 (171/418) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.400 (167/418) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== FastCoreInputTest.java
+  lines 0.000 (0/22) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/22) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.009 (2/224) ca/pfv/spmf/algorithms/classifiers/acn/AprioriNegativeForACN.java; 0.009 (2/224) ca/pfv/spmf/algorithms/classifiers/mac/Eclat.java
+  shape 0.433 (71/164) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.402 (66/164) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== FastCorePaperSampleTest.java
+  lines 0.032 (2/63) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/TPUT.java; 0.032 (2/63) ca/pfv/spmf/algorithms/frequentpatterns/emaui/AlgoEMAUI.java
+  raw   0.023 (15/655) ca/pfv/spmf/algorithms/frequentpatterns/HTK_Miner/AlgoHTKMiner.java; 0.020 (13/655) ca/pfv/spmf/algorithms/frequentpatterns/mrice/AlgoMRICE.java
+  shape 0.373 (207/555) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.371 (206/555) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== FastCorePrunedBranchInvariantTest.java
+  lines 0.028 (3/109) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java; 0.028 (3/109) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java
+  raw   0.012 (13/1071) ca/pfv/spmf/algorithms/frequentpatterns/meta/AlgoMETA.java; 0.011 (12/1071) ca/pfv/spmf/algorithms/frequentpatterns/uhmine/TestCorrectnessUHMineVsUApriori.java
+  shape 0.356 (285/801) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.347 (278/801) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== FastCoreStatistics.java
+  lines 0.033 (2/61) ca/pfv/spmf/algorithms/frequentpatterns/slim/AlgoSLIM.java; 0.016 (1/61) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java
+  raw   0.020 (4/196) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.020 (4/196) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  shape 0.543 (25/46) ca/pfv/spmf/gui/visuals/timeline/IntervalT.java; 0.522 (24/46) ca/pfv/spmf/algorithms/frequentpatterns/UFH/AlgoUFH.java
+
+== FastCoreStatisticsByHandTest.java
+  lines 0.000 (0/75) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/75) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.013 (8/617) ca/pfv/spmf/algorithms/episodes/emma/AlgoAFEM.java; 0.013 (8/617) ca/pfv/spmf/algorithms/episodes/maxfem/AlgoMAXFEM.java
+  shape 0.331 (112/338) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.305 (103/338) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java
+
+== FastCoreTestSupport.java
+  lines 0.023 (2/87) ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMAll.java; 0.023 (2/87) ca/pfv/spmf/algorithms/frequentpatterns/THUIsl/AlgoTHUIsl.java
+  raw   0.030 (28/926) ca/pfv/spmf/gui/pattern_diff_analyzer/GenericPatternFileReader.java; 0.029 (27/926) ca/pfv/spmf/gui/patternvizualizer/PatternVizualizer.java
+  shape 0.426 (264/619) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.405 (251/619) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java
+
+== FastIncrementalDifferentialTest.java
+  lines 0.000 (0/327) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/327) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.006 (19/3240) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.005 (17/3240) ca/pfv/spmf/algorithms/frequentpatterns/emaui/AlgoEMAUI.java
+  shape 0.301 (496/1649) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.277 (457/1649) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== FastIncrementalInvariantTest.java
+  lines 0.013 (3/227) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java; 0.013 (3/227) ca/pfv/spmf/algorithms/episodes/emdo/AlgoPEMDO.java
+  raw   0.009 (19/2133) ca/pfv/spmf/algorithms/frequentpatterns/meta/AlgoMETA.java; 0.005 (11/2133) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java
+  shape 0.311 (440/1414) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.291 (411/1414) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== FastIncrementalMiner.java
+  lines 0.005 (8/1703) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/AlgoCMClaSP_bitset.java; 0.005 (8/1703) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/AlgoClaSP_bitset.java
+  raw   0.005 (61/13143) ca/pfv/spmf/algorithms/frequentpatterns/nafcp/AlgoNAFCP.java; 0.004 (54/13143) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java
+  shape 0.152 (1191/7815) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java; 0.152 (1188/7815) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== FastTopKMiner.java
+  lines 0.009 (6/700) ca/pfv/spmf/algorithms/frequentpatterns/ubpminer/AlgoUBPMiner.java; 0.006 (4/700) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java
+  raw   0.006 (34/6053) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java; 0.005 (31/6053) ca/pfv/spmf/algorithms/sequentialpatterns/treeminer/AlgoTreeMiner.java
+  shape 0.231 (829/3596) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java; 0.230 (828/3596) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFGENSM.java
+
+== GlobalDatabaseSize.java
+  lines 0.000 (0/21) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/21) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.014 (1/71) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/AlgoCHUIM.java; 0.014 (1/71) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/AlgoMaxCHUIM.java
+  shape 0.656 (40/61) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/Pattern.java; 0.475 (29/61) ca/pfv/spmf/algorithms/frequentpatterns/ppfpgrowth/AlgoPPFPgrowth.java
+
+== GrowingDatabase.java
+  lines 0.005 (2/391) ca/pfv/spmf/algorithms/graph_mining/fsma/PatternKey.java; 0.003 (1/391) ca/pfv/spmf/algorithms/associationrules/TopKRules_and_TNR/AlgoFTARM.java
+  raw   0.009 (30/3485) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java; 0.008 (27/3485) ca/pfv/spmf/algorithms/frequentpatterns/ubpminer/AlgoUBPMiner.java
+  shape 0.261 (580/2218) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFGENSM.java; 0.260 (577/2218) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java
+
+== GrowingDatabaseTest.java
+  lines 0.007 (2/294) ca/pfv/spmf/algorithmmanager/DescriptionOfAlgorithm.java; 0.007 (2/294) ca/pfv/spmf/algorithms/ArraysAlgos.java
+  raw   0.009 (31/3513) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java; 0.009 (31/3513) ca/pfv/spmf/algorithms/frequentpatterns/emaui/AlgoEMAUI.java
+  shape 0.311 (580/1865) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.302 (564/1865) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== GrowthModelRegularityTest.java
+  lines 0.000 (0/110) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/110) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.008 (9/1080) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.008 (9/1080) ca/pfv/spmf/algorithms/sequentialpatterns/tribackclo/AlgoTriBackClo.java
+  shape 0.281 (187/665) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.272 (181/665) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== GrowthScenarios.java
+  lines 0.012 (1/81) ca/pfv/spmf/algorithms/associationrules/pnar/AlgoPNAR.java; 0.012 (1/81) ca/pfv/spmf/algorithms/clustering/dpc/AlgoDPC.java
+  raw   0.030 (24/805) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetReader.java; 0.029 (23/805) ca/pfv/spmf/algorithms/graph_mining/experimental/ClosedPatternOracle.java
+  shape 0.350 (185/528) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java; 0.341 (180/528) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java
+
+== HeapSampler.java
+  lines 0.057 (2/35) ca/pfv/spmf/gui/MemoryViewer.java; 0.057 (2/35) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+  raw   0.056 (14/250) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.036 (9/250) ca/pfv/spmf/algorithms/graph_mining/aerminer/AlgoAERMiner.java
+  shape 0.498 (121/243) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.498 (121/243) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== IllustrationExport.java
+  lines 0.014 (2/146) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/TPUT.java; 0.007 (1/146) ca/pfv/spmf/algorithms/episodes/emdo/MainTestNONEPI.java
+  raw   0.020 (32/1572) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.020 (31/1572) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  shape 0.353 (409/1159) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.347 (402/1159) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== IncrementalAgainstScratch.java
+  lines 0.008 (1/119) ca/pfv/spmf/algorithmmanager/MainTestAlgorithmManager.java; 0.008 (1/119) ca/pfv/spmf/algorithmmanager/descriptions/DescriptionAlgoGenerateAClusteringDataset.java
+  raw   0.013 (17/1289) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.012 (15/1289) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java
+  shape 0.350 (296/845) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.336 (284/845) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== IncrementalStatistics.java
+  lines 0.005 (1/182) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.005 (1/182) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  raw   0.005 (4/839) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.005 (4/839) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  shape 0.432 (38/88) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.386 (34/88) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java
+
+== IncrementalStatisticsByHandTest.java
+  lines 0.000 (0/244) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/244) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.005 (12/2188) ca/pfv/spmf/algorithms/clustering/distanceFunctions/DistanceCosine.java; 0.004 (9/2188) ca/pfv/spmf/algorithms/episodes/emma/AlgoAFEM.java
+  shape 0.313 (216/691) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.298 (206/691) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== IncrementalTimingProbe.java
+  lines 0.035 (2/57) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java; 0.035 (2/57) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  raw   0.030 (17/569) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.028 (16/569) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java
+  shape 0.400 (176/440) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.377 (166/440) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+
+== IntHashSet.java
+  lines 0.128 (5/39) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java; 0.128 (5/39) ca/pfv/spmf/algorithms/graph_mining/fsma/PatternKey.java
+  raw   0.025 (8/321) ca/pfv/spmf/algorithms/sequentialpatterns/vepreco/IntIntArrayMap.java; 0.019 (6/321) ca/pfv/spmf/algorithms/frequentpatterns/misaminer/AlgoMISAMiner.java
+  shape 0.355 (110/310) ca/pfv/spmf/algorithms/sequentialpatterns/tribackclo/AlgoTriBackClo.java; 0.348 (108/310) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java
+
+== IntHashSetTest.java
+  lines 0.000 (0/32) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/32) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.017 (6/354) ca/pfv/spmf/algorithms/episodes/huespan/AlgoHUESpan.java; 0.017 (6/354) ca/pfv/spmf/algorithms/graph_mining/fsg/FSGGraph.java
+  shape 0.375 (93/248) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabaseViewer.java; 0.359 (89/248) ca/pfv/spmf/gui/texteditor/SPMFTextEditor.java
+
+== IrhuspMinerIncremental.java
+  lines 0.008 (2/243) ca/pfv/spmf/algorithmmanager/DescriptionOfAlgorithm.java; 0.008 (2/243) ca/pfv/spmf/algorithms/ArraysAlgos.java
+  raw   0.011 (15/1374) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java; 0.010 (14/1374) ca/pfv/spmf/gui/AlgorithmSelectorDialog.java
+  shape 0.428 (410/959) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.394 (378/959) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== IrhuspMinerIncrementalDifferentialTest.java
+  lines 0.000 (0/133) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/133) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.017 (28/1675) ca/pfv/spmf/experimental/patternexplorer/PatternCollection.java; 0.016 (27/1675) ca/pfv/spmf/algorithms/graph_mining/fsg/FSGGraph.java
+  shape 0.417 (316/758) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java; 0.413 (313/758) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== IrhuspMinerLongChainTest.java
+  lines 0.018 (1/57) ca/pfv/spmf/algorithms/frequentpatterns/pftree/AlgoPFTree.java; 0.018 (1/57) ca/pfv/spmf/algorithms/sequentialpatterns/qcsp/util/Pair.java
+  raw   0.011 (5/453) ca/pfv/spmf/algorithms/associationrules/nar_miner/AlgoNARMiner.java; 0.011 (5/453) ca/pfv/spmf/algorithms/frequentpatterns/apriori_fast/AlgoAprioriFAST.java
+  shape 0.443 (159/359) ca/pfv/spmf/gui/visuals/timeline/Timeline.java; 0.432 (155/359) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== IrhuspMinerPruningBufferTest.java
+  lines 0.012 (1/86) ca/pfv/spmf/algorithms/frequentpatterns/pftree/AlgoPFTree.java; 0.012 (1/86) ca/pfv/spmf/algorithms/sequentialpatterns/qcsp/util/Pair.java
+  raw   0.015 (11/715) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.011 (8/715) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java
+  shape 0.385 (178/462) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java; 0.372 (172/462) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== IrhuspMinerStatic.java
+  lines 0.015 (3/206) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java; 0.010 (2/206) ca/pfv/spmf/algorithms/associationrules/TopKRules_and_TNR/AlgoFTARM.java
+  raw   0.011 (15/1320) ca/pfv/spmf/algorithms/sequentialpatterns/sui/Pattern.java; 0.009 (12/1320) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+  shape 0.345 (347/1007) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.318 (320/1007) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== IrhuspMinerStaticDifferentialTest.java
+  lines 0.013 (1/79) ca/pfv/spmf/algorithms/frequentpatterns/THUIsl/LabelBinarizer.java; 0.013 (1/79) ca/pfv/spmf/algorithms/frequentpatterns/UBTGen/LabelBinarizer.java
+  raw   0.016 (15/914) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.014 (13/914) ca/pfv/spmf/algorithms/frequentpatterns/grimp/AlgoGrimp.java
+  shape 0.451 (285/632) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.429 (271/632) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== IrhuspMinerThresholdDropTest.java
+  lines 0.020 (2/102) ca/pfv/spmf/algorithms/frequentpatterns/foth/AlgoFOTH.java; 0.020 (2/102) ca/pfv/spmf/algorithms/frequentpatterns/pftree/AlgoPFTree.java
+  raw   0.006 (6/995) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java; 0.006 (6/995) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  shape 0.365 (250/685) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java; 0.356 (244/685) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== IrhuspRuleIncremental.java
+  lines 0.010 (1/104) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.010 (1/104) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraphPanel.java
+  raw   0.010 (6/629) ca/pfv/spmf/algorithms/sequentialpatterns/hmg/AlgoHMG.java; 0.010 (6/629) ca/pfv/spmf/algorithms/sequentialpatterns/qcsp/QCSPData.java
+  shape 0.554 (273/493) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.546 (269/493) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== IrhuspRuleIncrementalDifferentialTest.java
+  lines 0.005 (1/212) ca/pfv/spmf/algorithmmanager/exportlist/AlgoExportSPMFJSON.java; 0.005 (1/212) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java
+  raw   0.015 (37/2394) ca/pfv/spmf/experimental/patternexplorer/PatternCollection.java; 0.011 (27/2394) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java
+  shape 0.381 (381/999) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java; 0.380 (380/999) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java
+
+== IrhuspRuleMiner.java
+  lines 0.045 (3/66) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.030 (2/66) ca/pfv/spmf/algorithmmanager/DescriptionOfAlgorithm.java
+  raw   0.025 (10/393) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.020 (8/393) ca/pfv/spmf/gui/algorithmexplorer/AlgorithmJTree.java
+  shape 0.614 (208/339) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.578 (196/339) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== IrregularMemoTest.java
+  lines 0.006 (1/159) ca/pfv/spmf/algorithms/graph_mining/closegraph/AlgoCloseGraph.java; 0.006 (1/159) ca/pfv/spmf/algorithms/graph_mining/tkg/cfgm/AlgoCFGM.java
+  raw   0.004 (6/1571) ca/pfv/spmf/algorithms/frequentpatterns/efim_closed/AlgoEFIMClosed.java; 0.004 (6/1571) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java
+  shape 0.331 (279/843) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.324 (273/843) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== ItemUtility.java
+  lines 0.114 (4/35) ca/pfv/spmf/algorithms/frequentpatterns/tm/TransactionTree.java; 0.114 (4/35) ca/pfv/spmf/algorithms/frequentpatterns/uhmine/TestCorrectnessUHMineVsUApriori.java
+  raw   0.150 (33/220) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java; 0.145 (32/220) ca/pfv/spmf/gui/visual_pattern_viewer/itemsets/Itemset.java
+  shape 0.629 (122/194) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java; 0.464 (90/194) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java
+
+== LdbPartition.java
+  lines 0.023 (1/44) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java; 0.023 (1/44) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  raw   0.026 (8/310) ca/pfv/spmf/experimental/patternexplorer/ExplorerQuery.java; 0.026 (8/310) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+  shape 0.507 (138/272) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.485 (132/272) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== LongLongMap.java
+  lines 0.149 (7/47) ca/pfv/spmf/algorithms/sequentialpatterns/disc/CustomerData.java; 0.128 (6/47) ca/pfv/spmf/algorithms/frequentpatterns/ubpminer/AlgoUBPMiner.java
+  raw   0.053 (24/453) ca/pfv/spmf/algorithms/frequentpatterns/ubpminer/AlgoUBPMiner.java; 0.049 (22/453) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java
+  shape 0.379 (162/428) ca/pfv/spmf/algorithms/frequentpatterns/ubpminer/AlgoUBPMiner.java; 0.332 (142/428) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java
+
+== LookAheadRecordTest.java
+  lines 0.000 (0/102) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/102) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.005 (3/623) ca/pfv/spmf/algorithms/frequentpatterns/lppm/AlgoLPPMBreadth2.java; 0.005 (3/623) ca/pfv/spmf/algorithms/frequentpatterns/rminer_sminer/AlgoRMiner.java
+  shape 0.514 (166/323) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.449 (145/323) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== ManuscriptWorkedExampleTest.java
+  lines 0.011 (1/91) ca/pfv/spmf/algorithms/sequentialpatterns/fournier2008_seqdim/multidimensionalsequentialpatterns/MDSequenceDatabase.java; 0.011 (1/91) ca/pfv/spmf/algorithms/sequentialpatterns/fournier2008_seqdim/multidimensionalsequentialpatterns/MDSequences.java
+  raw   0.020 (18/916) ca/pfv/spmf/algorithms/sequentialpatterns/hmg/AlgoHMG.java; 0.019 (17/916) ca/pfv/spmf/gui/developerswindow/InputOutputTypeListWindow.java
+  shape 0.469 (222/473) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.461 (218/473) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java
+
+== MinerWorkCounters.java
+  lines 0.013 (1/75) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.013 (1/75) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  raw   0.033 (8/244) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java; 0.029 (7/244) ca/pfv/spmf/algorithms/frequentpatterns/lcim/CostList.java
+  shape 0.378 (42/111) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.369 (41/111) ca/pfv/spmf/algorithms/frequentpatterns/UFH/AlgoUFH.java
+
+== MinerWorkCountersTest.java
+  lines 0.000 (0/107) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/107) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.004 (3/819) ca/pfv/spmf/experimental/patternexplorer/PatternDetailsDialog.java; 0.004 (3/819) ca/pfv/spmf/gui/viewers/association_rule_explorer/ARule.java
+  shape 0.492 (163/331) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.465 (154/331) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== MiningResult.java
+  lines 0.016 (1/61) ca/pfv/spmf/gui/pattern_diff_analyzer/ContrastOptions.java; 0.000 (0/61) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.014 (3/208) ca/pfv/spmf/gui/viewers/association_rule_explorer/ARule.java; 0.010 (2/208) ca/pfv/spmf/experimental/patternexplorer/ExplorerPattern.java
+  shape 0.503 (73/145) ca/pfv/spmf/gui/viewers/association_rule_explorer/ARule.java; 0.455 (66/145) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java
+
+== OccurrenceIndex.java
+  lines 0.081 (3/37) ca/pfv/spmf/algorithms/graph_mining/tkg/DFSCode.java; 0.054 (2/37) ca/pfv/spmf/algorithms/associationrules/hgb/Itemset.java
+  raw   0.037 (7/191) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/SequenceDatabase.java; 0.037 (7/191) ca/pfv/spmf/algorithms/sequentialpatterns/gsp_AGP_fast/SequenceDatabase.java
+  shape 0.496 (66/133) ca/pfv/spmf/gui/viewers/fastaviewer/FastaDataset.java; 0.474 (63/133) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabase.java
+
+== OccurrenceList.java
+  lines 0.059 (5/85) ca/pfv/spmf/algorithms/sequentialpatterns/gsp_AGP_fast/Pattern.java; 0.047 (4/85) ca/pfv/spmf/algorithms/graph_mining/fsma/AlgoFSMA.java
+  raw   0.028 (17/607) ca/pfv/spmf/algorithms/sequentialpatterns/gsp_AGP_fast/Pattern.java; 0.026 (16/607) ca/pfv/spmf/algorithms/sequentialpatterns/lapin/Table.java
+  shape 0.251 (130/518) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java; 0.251 (130/518) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFGENSM.java
+
+== Pattern.java
+  lines 0.075 (6/80) ca/pfv/spmf/algorithms/graph_mining/aerminer/SupportPoint.java; 0.075 (6/80) ca/pfv/spmf/gui/visual_pattern_viewer/sequentialpatterns/SequentialPattern.java
+  raw   0.082 (53/646) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.067 (43/646) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java
+  shape 0.429 (223/520) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.400 (208/520) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== PeriodMultiset.java
+  lines 0.074 (2/27) ca/pfv/spmf/algorithms/graph_mining/tkg/DFSCode.java; 0.037 (1/27) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java
+  raw   0.050 (8/160) ca/pfv/spmf/algorithms/frequentpatterns/tm/TransactionTree.java; 0.050 (8/160) ca/pfv/spmf/gui/visuals/plot/Plot.java
+  shape 0.487 (73/150) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.473 (71/150) ca/pfv/spmf/gui/visuals/timeline/Timeline.java
+
+== PreviousThresholdCertificate.java
+  lines 0.024 (3/127) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/CHUIMUtility.java; 0.016 (2/127) ca/pfv/spmf/algorithms/sequentialpatterns/sui/PseudoIDList.java
+  raw   0.009 (12/1295) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.008 (11/1295) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java
+  shape 0.383 (250/652) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.362 (236/652) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java
+
+== PreviousThresholdCertificateTest.java
+  lines 0.000 (0/86) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/86) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.004 (4/935) ca/pfv/spmf/algorithms/frequentpatterns/THUIsl/NMI.java; 0.004 (4/935) ca/pfv/spmf/algorithms/frequentpatterns/UBTGen/NMI.java
+  shape 0.345 (211/611) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.340 (208/611) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== ProjectionCacheProbe.java
+  lines 0.018 (1/56) ca/pfv/spmf/algorithms/episodes/emdo/MainTestNONEPI.java; 0.018 (1/56) ca/pfv/spmf/algorithms/episodes/emma/MainTestAFEM_Simple.java
+  raw   0.016 (10/641) ca/pfv/spmf/algorithms/graph_mining/tseqminer/EclatAlgo.java; 0.014 (9/641) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+  shape 0.375 (167/445) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.373 (166/445) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== ProjectionCacheTest.java
+  lines 0.015 (1/67) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.000 (0/67) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.015 (11/744) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.008 (6/744) ca/pfv/spmf/algorithms/frequentpatterns/phmn_plus/AlgoPHMN.java
+  shape 0.364 (195/536) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java; 0.343 (184/536) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== PrunedBranchInvariantTest.java
+  lines 0.011 (1/91) ca/pfv/spmf/algorithms/frequentpatterns/THUIsl/LabelBinarizer.java; 0.011 (1/91) ca/pfv/spmf/algorithms/frequentpatterns/UBTGen/LabelBinarizer.java
+  raw   0.011 (10/938) ca/pfv/spmf/algorithms/frequentpatterns/relim/AlgoRelim.java; 0.010 (9/938) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  shape 0.445 (307/690) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.417 (288/690) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== QSequence.java
+  lines 0.118 (4/34) ca/pfv/spmf/algorithms/sequentialpatterns/clofast/model/Sequence.java; 0.088 (3/34) ca/pfv/spmf/algorithms/sequentialpatterns/clofast/model/Itemset.java
+  raw   0.069 (15/216) ca/pfv/spmf/algorithms/sequentialpatterns/spm_fc_p/items/Sequence.java; 0.065 (14/216) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/Sequence.java
+  shape 0.493 (100/203) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.483 (98/203) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabase.java
+
+== RecordDiagnosticsTest.java
+  lines 0.016 (1/61) ca/pfv/spmf/algorithmmanager/DescriptionOfAlgorithm.java; 0.016 (1/61) ca/pfv/spmf/algorithms/ArraysAlgos.java
+  raw   0.010 (8/766) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.009 (7/766) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java
+  shape 0.362 (235/650) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.360 (234/650) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java
+
+== RecordLoosenessProbe.java
+  lines 0.022 (1/45) ca/pfv/spmf/algorithms/episodes/emdo/MainTestNONEPI.java; 0.022 (1/45) ca/pfv/spmf/algorithms/episodes/emma/MainTestAFEM_Simple.java
+  raw   0.017 (9/531) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.015 (8/531) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java
+  shape 0.434 (173/399) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.431 (172/399) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== RegularityCalibration.java
+  lines 0.013 (2/155) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.006 (1/155) ca/pfv/spmf/algorithmmanager/MainTestAlgorithmManager.java
+  raw   0.014 (22/1552) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.011 (17/1552) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+  shape 0.293 (346/1179) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.282 (332/1179) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+
+== RegularityFilterProbe.java
+  lines 0.007 (1/150) ca/pfv/spmf/algorithmmanager/MainTestAlgorithmManager.java; 0.007 (1/150) ca/pfv/spmf/algorithmmanager/exportlist/MainTestAlgoExportSPMFJSON.java
+  raw   0.013 (19/1417) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java; 0.013 (19/1417) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  shape 0.293 (298/1017) ca/pfv/spmf/gui/visuals/timeline/Timeline.java; 0.292 (297/1017) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== RegularityThresholdIsFixedTest.java
+  lines 0.000 (0/22) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/22) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.005 (1/216) ca/pfv/spmf/gui/pluginmanager/PluginWindow.java; 0.000 (0/216) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  shape 0.613 (92/150) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.580 (87/150) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== RegularityTracker.java
+  lines 0.033 (2/60) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/Pattern.java; 0.017 (1/60) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java
+  raw   0.018 (6/330) ca/pfv/spmf/algorithms/associationrules/gcd/Transaction.java; 0.018 (6/330) ca/pfv/spmf/algorithms/associationrules/hgb/Rule.java
+  shape 0.462 (128/277) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.419 (116/277) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== RegularityTrackerTest.java
+  lines 0.000 (0/79) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/79) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.013 (9/703) ca/pfv/spmf/algorithms/frequentpatterns/echum/Itemset.java; 0.013 (9/703) ca/pfv/spmf/algorithms/frequentpatterns/efim/Itemset.java
+  shape 0.383 (153/400) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.378 (151/400) ca/pfv/spmf/gui/visuals/histograms/HistogramDistributionPanel.java
+
+== RoundChoiceTest.java
+  lines 0.020 (1/50) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.000 (0/50) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.019 (11/585) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.009 (5/585) ca/pfv/spmf/experiments/scalability/ExperimenterForScalability.java
+  shape 0.349 (173/496) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java; 0.347 (172/496) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== RuleFilter.java
+  lines 0.043 (1/23) ca/pfv/spmf/gui/viewers/fastaviewer/FastaViewer.java; 0.000 (0/23) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.029 (4/137) ca/pfv/spmf/algorithms/episodes/standardepisoderules/AlgoGenerateEpisodeRules.java; 0.029 (4/137) ca/pfv/spmf/experimental/patternexplorer/QueryResult.java
+  shape 0.603 (79/131) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.580 (76/131) ca/pfv/spmf/algorithms/graph_mining/tkg/AlgoCGSPANAbstract.java
+
+== RuleFilterTest.java
+  lines 0.025 (2/80) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java; 0.025 (2/80) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java
+  raw   0.016 (15/947) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java; 0.014 (13/947) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java
+  shape 0.428 (191/446) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.381 (170/446) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== RuleId.java
+  lines 0.148 (4/27) ca/pfv/spmf/algorithms/frequentpatterns/uhmine/TestCorrectnessUHMineVsUApriori.java; 0.148 (4/27) ca/pfv/spmf/algorithms/graph_mining/aerminer/CorePattern.java
+  raw   0.180 (34/189) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java; 0.175 (33/189) ca/pfv/spmf/gui/visual_pattern_viewer/itemsets/Itemset.java
+  shape 0.619 (112/181) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java; 0.497 (90/181) ca/pfv/spmf/algorithms/sequentialpatterns/clofast/model/tree/ClosedItemsetNode.java
+
+== RuleMeasuresGroundTruthTest.java
+  lines 0.018 (2/109) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java; 0.018 (2/109) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java
+  raw   0.016 (15/956) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java; 0.014 (13/956) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java
+  shape 0.352 (186/529) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.348 (184/529) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java
+
+== RuleModelInvariantTest.java
+  lines 0.007 (1/135) ca/pfv/spmf/algorithmmanager/exportlist/AlgoExportSPMFJSON.java; 0.007 (1/135) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java
+  raw   0.025 (32/1278) ca/pfv/spmf/experimental/patternexplorer/PatternCollection.java; 0.020 (25/1278) ca/pfv/spmf/algorithms/sequentialpatterns/clasp_spade_spam_AGP_fast/AlgoCMClaSP_bitset.java
+  shape 0.421 (324/769) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetItemMatrixPanel.java; 0.406 (312/769) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== RuleReport.java
+  lines 0.031 (1/32) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.000 (0/32) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.041 (9/220) ca/pfv/spmf/gui/algorithmgraphvisualizer/AlgorithmNode.java; 0.032 (7/220) ca/pfv/spmf/gui/visuals/heatmap/HeatMap.java
+  shape 0.534 (86/161) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.453 (73/161) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== RuleSet.java
+  lines 0.080 (2/25) ca/pfv/spmf/algorithms/associationrules/IGB/AlgoIGB.java; 0.080 (2/25) ca/pfv/spmf/algorithms/associationrules/agrawal94_association_rules/AlgoAgrawalFaster94.java
+  raw   0.052 (8/155) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabase.java; 0.045 (7/155) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/PseudoSequenceDatabase.java
+  shape 0.493 (74/150) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.487 (73/150) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SeqPattern.java
+
+== RuleThresholds.java
+  lines 0.056 (2/36) ca/pfv/spmf/algorithms/frequentpatterns/mehuim_closed/Transaction.java; 0.056 (2/36) ca/pfv/spmf/gui/AlgorithmSelectorDialog.java
+  raw   0.017 (4/232) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.017 (4/232) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  shape 0.456 (41/90) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.389 (35/90) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java
+
+== RuleWorkCounters.java
+  lines 0.013 (1/79) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.013 (1/79) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  raw   0.014 (4/284) ca/pfv/spmf/algorithmmanager/DescriptionOfParameter.java; 0.014 (4/284) ca/pfv/spmf/algorithms/associationrules/gcd/GCDInfo.java
+  shape 0.419 (31/74) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.405 (30/74) ca/pfv/spmf/algorithms/frequentpatterns/fhuqiminer/QItemTrans.java
+
+== SelectorTwoPathTest.java
+  lines 0.007 (1/148) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.000 (0/148) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java
+  raw   0.006 (12/1944) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java; 0.006 (12/1944) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+  shape 0.212 (305/1437) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.212 (304/1437) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== SequenceBuilder.java
+  lines 0.016 (1/63) ca/pfv/spmf/algorithms/frequentpatterns/apriori_fast/AlgoAprioriFAST.java; 0.016 (1/63) ca/pfv/spmf/algorithms/frequentpatterns/apriori_fast/AlgoAprioriFASTClose.java
+  raw   0.036 (20/561) ca/pfv/spmf/gui/developerswindow/InputOutputTypeListWindow.java; 0.034 (19/561) ca/pfv/spmf/experimental/patternexplorer/ExplorerQuery.java
+  shape 0.556 (213/383) ca/pfv/spmf/algorithms/graph_mining/tkg/AlgoTKG.java; 0.554 (212/383) ca/pfv/spmf/algorithms/graph_mining/tkg/AlgoCGSPANAbstract.java
+
+== SequenceBuilderTest.java
+  lines 0.000 (0/46) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/46) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.006 (3/525) ca/pfv/spmf/experimental/patternexplorer/PatternExplorerLoader.java; 0.004 (2/525) ca/pfv/spmf/algorithms/graph_mining/fsp/FSPMiner.java
+  shape 0.508 (135/266) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java; 0.492 (131/266) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== SequenceDatabase.java
+  lines 0.071 (2/28) ca/pfv/spmf/algorithms/associationrules/hgb/Itemset.java; 0.071 (2/28) ca/pfv/spmf/algorithms/classifiers/general/Rule.java
+  raw   0.035 (6/173) ca/pfv/spmf/algorithms/frequentpatterns/ppfpgrowth/Itemset.java; 0.035 (6/173) ca/pfv/spmf/algorithms/sequentialpatterns/fasttirp/Table.java
+  shape 0.506 (80/158) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.494 (78/158) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SeqPattern.java
+
+== SequenceUtility.java
+  lines 0.034 (5/149) ca/pfv/spmf/algorithms/graph_mining/experimental/ClosedPatternOracle.java; 0.027 (4/149) ca/pfv/spmf/algorithms/associationrules/nar_miner/AlgoNARMiner.java
+  raw   0.037 (41/1110) ca/pfv/spmf/algorithms/graph_mining/experimental/ClosedPatternOracle.java; 0.022 (24/1110) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java
+  shape 0.296 (248/837) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.295 (247/837) ca/pfv/spmf/algorithms/sequentialpatterns/prefixspan/AlgoFEAT2.java
+
+== SequenceUtilityGroundTruthTest.java
+  lines 0.000 (0/94) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/94) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.014 (15/1068) ca/pfv/spmf/algorithms/frequentpatterns/carpenter/AlgoCarpenter.java; 0.014 (15/1068) ca/pfv/spmf/algorithms/graph_mining/experimental/ClosedPatternOracle.java
+  shape 0.447 (190/425) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java; 0.384 (163/425) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== SequentialRule.java
+  lines 0.032 (5/155) ca/pfv/spmf/gui/visual_pattern_viewer/rules/Rule.java; 0.026 (4/155) ca/pfv/spmf/algorithms/associationrules/hgb/Rule.java
+  raw   0.044 (36/812) ca/pfv/spmf/gui/visual_pattern_viewer/rules/Rule.java; 0.042 (34/812) ca/pfv/spmf/gui/visual_pattern_viewer/itemsets/Itemset.java
+  shape 0.325 (162/499) ca/pfv/spmf/gui/visuals/plot/Plot.java; 0.293 (146/499) ca/pfv/spmf/gui/visual_pattern_viewer/subgraphs/Subgraph.java
+
+== SplitCheck.java
+  lines 0.029 (2/69) ca/pfv/spmf/algorithms/frequentpatterns/trct/TestTRCTvsMTKPP.java; 0.029 (2/69) ca/pfv/spmf/algorithms/frequentpatterns/vmhaui/AlgoVMHAUI.java
+  raw   0.023 (19/816) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.018 (15/816) ca/pfv/spmf/algorithms/frequentpatterns/haui_mmau/AlgoHAUIMMAU.java
+  shape 0.474 (274/578) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.441 (255/578) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== SplitCheckTest.java
+  lines 0.000 (0/31) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/31) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.007 (2/286) ca/pfv/spmf/algorithms/frequentpatterns/THUIsl/TransactionGenerator.java; 0.007 (2/286) ca/pfv/spmf/algorithms/frequentpatterns/UBTGen/UtilityBasedTransactionGenerator.java
+  shape 0.414 (82/198) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.389 (77/198) ca/pfv/spmf/gui/viewers/sequential_pattern_explorer/SequentialPatternExplorer.java
+
+== SplitReplay.java
+  lines 0.062 (2/32) ca/pfv/spmf/algorithms/sequentialpatterns/prefixSpan_AGP_fast/AlgoPrefixSpan_AGP.java; 0.031 (1/32) ca/pfv/spmf/algorithmmanager/descriptions/DescriptionAlgoCORI.java
+  raw   0.054 (16/294) ca/pfv/spmf/gui/developerswindow/AlgorithmFileMappingExtractorWindow.java; 0.048 (14/294) ca/pfv/spmf/algorithms/sequentialpatterns/prefixSpan_AGP_fast/AlgoPrefixSpan_AGP.java
+  shape 0.471 (128/272) ca/pfv/spmf/gui/algorithmgraphvisualizer/GraphPanel.java; 0.434 (118/272) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java
+
+== StrategyTwoAndSelectorTest.java
+  lines 0.019 (2/107) ca/pfv/spmf/algorithmmanager/DescriptionOfAlgorithm.java; 0.019 (2/107) ca/pfv/spmf/algorithms/ArraysAlgos.java
+  raw   0.010 (11/1102) ca/pfv/spmf/algorithms/sequentialpatterns/spam/AlgoVGEN.java; 0.008 (9/1102) ca/pfv/spmf/algorithms/frequentpatterns/lineartable/AlgoLinearTable.java
+  shape 0.353 (254/720) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.342 (246/720) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+
+== ThresholdDropAnatomy.java
+  lines 0.022 (3/134) ca/pfv/spmf/algorithms/frequentpatterns/chuim_maxchuim/CHUIMUtility.java; 0.015 (2/134) ca/pfv/spmf/algorithms/sequentialpatterns/sui/PseudoIDList.java
+  raw   0.010 (13/1335) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestFSGvsFSPvsGSPANvsFSMA.java; 0.009 (12/1335) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+  shape 0.338 (341/1008) ca/pfv/spmf/gui/developerswindow/AlgorithmExampleAutoRunnerWindow.java; 0.331 (334/1008) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java
+
+== ThresholdDropAnatomyTest.java
+  lines 0.011 (1/91) ca/pfv/spmf/algorithms/frequentpatterns/aprioriTID_fast/TidsetManager.java; 0.011 (1/91) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java
+  raw   0.006 (6/926) ca/pfv/spmf/algorithms/frequentpatterns/HUIM_ACO/Test.java; 0.006 (6/926) ca/pfv/spmf/experiments/oneparametervaried/ExperimenterForParameterChange.java
+  shape 0.328 (217/661) ca/pfv/spmf/gui/viewers/association_rule_explorer/AssociationRuleExplorer.java; 0.301 (199/661) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java
+
+== TransactionReader.java
+  lines 0.111 (5/45) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetReader.java; 0.089 (4/45) ca/pfv/spmf/algorithms/frequentpatterns/dic/AlgoDIC.java
+  raw   0.048 (18/374) ca/pfv/spmf/gui/itemset_matrix_viewer/ItemsetReader.java; 0.045 (17/374) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabase.java
+  shape 0.340 (110/324) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpanVsCFGM.java; 0.336 (109/324) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+
+== TransactionReaderTest.java
+  lines 0.000 (0/25) ca/pfv/spmf/algorithmmanager/AlgorithmManager.java; 0.000 (0/25) ca/pfv/spmf/algorithmmanager/AlgorithmType.java
+  raw   0.009 (2/234) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCGSpanVsCloseGraph.java; 0.009 (2/234) ca/pfv/spmf/algorithms/graph_mining/experimental/MainTestCloseGraphVsGSpan1.java
+  shape 0.319 (44/138) ca/pfv/spmf/algorithms/frequentpatterns/fhuqiminer/tkq/AlgoTKQ.java; 0.319 (44/138) ca/pfv/spmf/gui/viewers/arffviewer/ARFFDatabaseViewer.java
+
+== TransactionRecord.java
+  lines 0.125 (4/32) ca/pfv/spmf/algorithms/frequentpatterns/tm/TransactionTree.java; 0.125 (4/32) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/Itemset.java
+  raw   0.078 (12/154) ca/pfv/spmf/algorithms/frequentpatterns/tm/TransactionTree.java; 0.058 (9/154) ca/pfv/spmf/algorithms/sequentialpatterns/clospan_AGP/items/Itemset.java
+  shape 0.606 (66/109) ca/pfv/spmf/gui/viewers/graph_transition_viewer/TransitionGraph.java; 0.541 (59/109) ca/pfv/spmf/gui/visuals/plot/Plot.java
+
+== CtrlRenamed.java
+  lines 0.673 (37/55) ca/pfv/spmf/algorithms/sequentialpatterns/uspan/QMatrix.java; 0.309 (17/55) ca/pfv/spmf/algorithms/sequentialpatterns/uspan/QMatrixProjection.java
+  raw   0.467 (120/257) ca/pfv/spmf/algorithms/sequentialpatterns/uspan/QMatrix.java; 0.066 (17/257) ca/pfv/spmf/algorithms/episodes/standardepisoderules/EpisodeRule.java
+  shape 1.000 (225/225) ca/pfv/spmf/algorithms/sequentialpatterns/uspan/QMatrix.java; 0.440 (99/225) ca/pfv/spmf/algorithms/sequentialpatterns/flosm_fgensm_gfscr/AlgoFCloSM.java

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "kind": "invariant (text similarity counts; machine-independent)",
+  "question": "Is any source file of this repository derived from SPMF (GPL-3.0-or-later)?",
+  "src_commit": "81445f25712ce34b7abbfa11a4829615fdc4bd04",
+  "src_files": "the 96 tracked src/**/*.java files at that commit, flattened (no two share a name)",
+  "reference": {"url": "https://www.philippe-fournier-viger.com/spmf/spmf.zip", "bytes": 12567827,
+                "sha256": "cde7fd2f2d504f9264585f8b1ae65c68d5b458c93b85697087fc35f5c7faa909", "java_files_scanned": 3144},
+  "command": "python3 provenance.py <flattened src> <spmf root> CtrlRenamed.java",
+  "control": "SPMF uspan/QMatrix.java with four identifiers renamed by sed: lines 0.673, raw 0.467, shape 1.000 against QMatrix.java",
+  "result": "largest score of a repository file: lines 0.188, raw 0.180, shape 0.807; the raw maxima are equals/hashCode/toString boilerplate (see top_raw_pair_RuleId_lines_35-53.txt); shape scores of 0.6-0.8 pair small unrelated classes (e.g. IrhuspRuleMiner with a GUI panel). No file is derived from SPMF.",
+  "tools": "provenance.py and regions.py, copied unchanged from the provenance study of 2026-10-07 of another project of the group"
+}

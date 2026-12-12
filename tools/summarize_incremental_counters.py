@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Summarise the per-round counters of recorded IncrementalAgainstScratch runs.
 
 Three numbers are read straight from the records, so none is copied by hand:

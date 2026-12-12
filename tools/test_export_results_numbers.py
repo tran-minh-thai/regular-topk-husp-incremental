@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of export_results_numbers: the derived ratios, outcomes, counts and the band, on rows built by hand."""
 
 import decimal

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of the fast incremental miner REJECT wrong implementations.
 
 Each fault below is injected into the sources one at a time, the tests of the

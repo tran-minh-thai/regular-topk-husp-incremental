@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing for the gated irregularity memo: the reverse arm order on FIFA and Sign, and repeated JVM processes.
 
 Two parts, one code. (1) tools/m22_timing.py ran T3 before T3-irregular-memo-unboxed and T3-irregular-memo-gated in

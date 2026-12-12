@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Illustrative patterns on the two retail datasets, as JSON for the project report.
 
 Reads the record written by experiments.IllustrationExport for each dataset (every round's top-k of the final

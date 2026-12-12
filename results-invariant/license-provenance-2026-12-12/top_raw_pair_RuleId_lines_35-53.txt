@@ -1,0 +1,19 @@
+        return c != 0 ? c : Integer.compare(splitPoint, other.splitPoint);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof RuleId)) return false;
+        RuleId other = (RuleId) o;
+        return splitPoint == other.splitPoint && source.equals(other.source);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(source, splitPoint);
+    }
+
+    @Override
+    public String toString() {
+        return source + "@p=" + splitPoint;

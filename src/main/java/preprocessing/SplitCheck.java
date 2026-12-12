@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package preprocessing;
 
 import preprocessing.io.TransactionReader;

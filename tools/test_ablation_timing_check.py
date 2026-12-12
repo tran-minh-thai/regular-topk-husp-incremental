@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of ablation_timing_check: the band, the registered predictions, and what makes the check fail."""
 
 import pathlib
@@ -55,7 +56,7 @@ class Hypotheses(unittest.TestCase):
 
 
 class Registered(unittest.TestCase):
-    """The predictions as registered on 2026-11-10 (write-up section 12e), before any ablation run on the measurement
+    """The predictions as registered on 2026-11-10 in the internal write-up, before any ablation run on the measurement
     machine. Changing a prediction afterwards means changing it here too, in plain sight."""
 
     def test_the_predictions_are_the_registered_ones(self):

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package checks;
 
 import irhuspminer.fastcore.FastCoreConfig;

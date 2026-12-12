@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of memo_closing_counts.compare: each kind of difference is caught, and only where it counts."""
 
 import pathlib

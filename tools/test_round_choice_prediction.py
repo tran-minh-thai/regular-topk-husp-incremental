@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/round_choice_prediction.py: the replay of the rule, worked by hand."""
 
 import pathlib

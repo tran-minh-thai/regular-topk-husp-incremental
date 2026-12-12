@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the final method (gated irregularity memo), T3 and mining from scratch on every cell of the campaign.
 
 The main table of the paper needs one code for every number. The campaign of tools/campaign.py timed T3 and remine

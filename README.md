@@ -238,3 +238,14 @@ Both algorithms put **verifiable correctness** first and optimisation second:
   scanning the unchanged part.
 
 The result is **correct** in both cases, and checked; the optimisation is the next step.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`); every source file carries the tag
+`SPDX-License-Identifier: MIT`. A comparison of every source file with the SPMF library
+(`results-invariant/license-provenance-2026-12-12/`) finds no file derived from it.
+
+The datasets keep the terms of their sources: the SPMF benchmarks and Online Retail II are taken from
+release `v1.2.1-measured-quantity` of <https://github.com/tran-minh-thai/huspm-datasets>, and the Ta-Feng
+transactions are not redistributed here; `datasets/` rebuilds them from the public file and checks the
+result against the manifests.

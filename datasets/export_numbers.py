@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Export the dataset numbers a paper quotes, read from the manifests, as language-neutral JSON.
 
 The paper must not carry numbers typed by hand: a typed number does not follow when the data

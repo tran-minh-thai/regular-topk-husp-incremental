@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Evaluate the hypotheses registered before the final campaign (tools/m26_timing.py) on its records.
 
 Arms per cell: G = T3-irregular-memo-gated (the method), T3 (incremental update), R = remine (mining from scratch).

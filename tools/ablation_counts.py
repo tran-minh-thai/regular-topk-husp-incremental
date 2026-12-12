@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Counters of the method with exactly one component switched off, on one cell per data set.
 
 The method is T3-irregular-memo-gated. Each ablation arm is the method with one option off (experiments.Arm, labels

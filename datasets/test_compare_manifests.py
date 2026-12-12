@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of datasets/compare_manifests.py on small hand-made manifests."""
 
 import json

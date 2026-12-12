@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package preprocessing.io;
 
 import java.io.BufferedReader;

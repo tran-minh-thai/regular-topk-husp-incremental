@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of tools/declare_measurement_machine.py REJECT wrong implementations.
 
 Each fault below is injected one at a time, into the tool or into the part of tools/run_and_record.py that reads

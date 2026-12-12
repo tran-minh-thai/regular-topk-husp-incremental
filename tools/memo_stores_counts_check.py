@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check, by counters on the real cells, the two cheaper forms of the irregularity memo.
 
 Arms, all under the current code: T3, T3-irregular-memo (codes in a boxed set), T3-irregular-memo-unboxed (same memo

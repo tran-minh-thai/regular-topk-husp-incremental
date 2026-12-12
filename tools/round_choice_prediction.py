@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Prediction of the round-level choice between updating and mining from scratch, from the campaign's records.
 
 The rule (FastIncrementalMiner.setRemineWhenUpdateDearer): before round r, mine from scratch when

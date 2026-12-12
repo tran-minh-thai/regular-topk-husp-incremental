@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Where the time of a re-expansion goes, from the records of tools/m19_timing.py (experiment phases).
 
 Every re-expansion the cost selector took has, in selector-decisions.csv, its wall time (path_ns) and the time of its

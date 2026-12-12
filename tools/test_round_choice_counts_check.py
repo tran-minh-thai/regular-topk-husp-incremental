@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/round_choice_counts_check.py: the comparison of the arm's rows with T3's."""
 
 import pathlib

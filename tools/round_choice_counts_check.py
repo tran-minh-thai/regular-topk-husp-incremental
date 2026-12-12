@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check, by counters, that the round-level choice runs exactly as T3 on the cells where its prediction mines nothing.
 
 The rule of arm T3-round-choice depends on counts only, and before its first round mined from scratch the arm runs

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Export the result numbers a paper quotes, read from the records of the final campaign, as language-neutral JSON.
 
 The paper must not carry numbers typed by hand. This tool reads

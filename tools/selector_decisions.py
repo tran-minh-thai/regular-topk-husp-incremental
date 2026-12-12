@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Per-decision report of the cost selector, from the selector-decisions.csv files the differential tool writes under
 the two-path measurement.
 

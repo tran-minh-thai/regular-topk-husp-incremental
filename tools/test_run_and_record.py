@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the run-id reservation of tools/run_and_record.py."""
 
 import pathlib

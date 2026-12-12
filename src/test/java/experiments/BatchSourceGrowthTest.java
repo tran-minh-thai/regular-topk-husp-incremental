@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package experiments;
 
 import org.junit.jupiter.api.Test;

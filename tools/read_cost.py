@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """What one sequence read costs on the drop-aware update (arm T3) and on mining from scratch (arm remine).
 
 Why: on some cells T3 reads fewer sequences than remine and is still slower. The time of a round can come

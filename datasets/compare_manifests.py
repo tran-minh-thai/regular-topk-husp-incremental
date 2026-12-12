@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Compare two sets of split manifests file by file and part by part.
 
 Two builds of the same splits must give the same bytes: every part's sha256

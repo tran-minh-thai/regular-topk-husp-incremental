@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/campaign.py: every expected value is worked out by hand in the test."""
 
 import pathlib

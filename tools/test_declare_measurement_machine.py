@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/declare_measurement_machine.py and of the part of tools/run_and_record.py that reads its
 declaration: parsers on fixed system outputs, the host id, the declaration, the refusals, the Java runtime
 lock, and the declaration read back by the recorder, which is what it is for."""

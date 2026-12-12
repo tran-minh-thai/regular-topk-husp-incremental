@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Growth protocols: how a database is cut into an initial part and K increments.
 
 Every protocol returns K + 1 parts. Part 0 is the initial database, part t

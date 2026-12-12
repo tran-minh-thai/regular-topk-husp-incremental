@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/fit_hybrid_threshold.py on models with known answers, worked out by hand."""
 
 import math

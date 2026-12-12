@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/read_cost.py on rounds written here, with the fitted values derived by hand."""
 
 import pathlib

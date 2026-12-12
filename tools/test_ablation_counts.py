@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of ablation_counts: the comparisons catch each kind of difference, the sums take update rounds only."""
 
 import pathlib

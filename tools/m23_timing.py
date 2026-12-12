@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the memo arms in the reverse order, to separate the arm from its position in the run order.
 
 tools/m22_timing.py ran, in every cell, T3, T3-irregular-memo, T3-irregular-memo-unboxed, T3-irregular-memo-gated and

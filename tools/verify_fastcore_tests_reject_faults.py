@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the test suite REJECTS wrong implementations of the fast core.
 
 Each fault below breaks one thing the fast core must get right, and the whole

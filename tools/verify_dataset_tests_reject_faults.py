@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the dataset unit tests REJECT wrong versions of the dataset tools.
 
 The faults are the ways the reader could go wrong without anything looking

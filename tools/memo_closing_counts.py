@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Counters of the closing gate (arm T3-irregular-memo-gated-closing) on every cell of the final campaign.
 
 Cells: those of the final campaign where its gated arm finished (116 of 118). The arm is the gated memo that closes for good once it has noted more extensions than it has saved looks

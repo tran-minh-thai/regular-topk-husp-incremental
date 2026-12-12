@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the plan of m29_timing: every arm once in every cell, the method first, cells shortest first."""
 
 import pathlib

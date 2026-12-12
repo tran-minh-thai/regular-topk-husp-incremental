@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of tools/summarize_campaign.py REJECT wrong implementations.
 
 Each fault below is injected into the tool one at a time; its tests (tools/test_summarize_campaign.py) are run, and

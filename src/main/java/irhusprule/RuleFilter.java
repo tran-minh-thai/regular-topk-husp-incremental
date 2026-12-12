@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package irhusprule;
 
 import java.util.ArrayList;

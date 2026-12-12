@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """One row per recorded run of the measurement campaign, read from its records: the data the tables are made from.
 
 Every value is read from the run's own files; none is typed or estimated:

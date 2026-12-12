@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package experiments;
 
 import java.lang.management.ManagementFactory;

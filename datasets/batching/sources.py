@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Read the source datasets into one in-memory model.
 
 The model is what every growth protocol splits:

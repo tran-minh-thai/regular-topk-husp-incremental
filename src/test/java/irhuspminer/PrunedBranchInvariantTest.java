@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package irhuspminer;
 
 import irhuspminer.regularity.GlobalDatabaseSize;

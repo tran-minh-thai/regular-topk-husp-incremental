@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Keep everything the repository publishes English-only and free of internal cross-references.
 
 Everything in the repository is published: source files, documentation (README, RUNBOOK, dataset notes), data

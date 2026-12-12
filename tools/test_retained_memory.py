@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of retained_memory: what a memory file must and must not carry, and the state as a difference by round."""
 
 import pathlib

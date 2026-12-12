@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run a command and record it, so that a number can be traced back later.
 
 A run whose output was only read on screen is a run that no longer exists: the

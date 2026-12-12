@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Fit the cost model of the two ways a round can be processed, and derive the adaptive miner's threshold.
 
 The adaptive miner (arm T3-hybrid) mines a round from scratch when its batch touches more than a fraction

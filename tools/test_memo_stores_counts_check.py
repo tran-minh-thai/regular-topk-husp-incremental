@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/memo_stores_counts_check.py: each comparison must pass on equal rows and catch each kind of difference."""
 
 import pathlib

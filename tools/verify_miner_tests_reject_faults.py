@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the test suite REJECTS wrong implementations of the incremental miner.
 
 Each fault below removes one part of what keeps incremental mining exact when

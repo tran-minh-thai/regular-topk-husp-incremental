@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the rule test suite REJECTS wrong implementations.
 
 A test suite that has never caught anything has not established anything. This

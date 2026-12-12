@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of the experiment runner REJECT wrong implementations.
 
 Each fault below is injected into the runner one at a time, the runner's

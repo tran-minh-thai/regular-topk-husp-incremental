@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of process_check: the registered rule on ratios built for each verdict, and the refusals."""
 
 import pathlib

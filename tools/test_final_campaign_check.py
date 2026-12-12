@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of final_campaign_check: each hypothesis must break on a cell built to break it, and only on that cell."""
 
 import pathlib

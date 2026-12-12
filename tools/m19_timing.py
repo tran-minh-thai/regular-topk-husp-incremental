@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Two timings on the measurement machine, in one command.
 
 phases        where the fixed cost of a re-expansion goes: the differential tool with the two-path measurement on,

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the plan of m30_memory: three arms on fifteen cells, each finished in the final campaign."""
 
 import pathlib

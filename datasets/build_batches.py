@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Entry point for building the initial part and the increments of a dataset.
 
 Runs from any directory: the package beside this file is put on the path by

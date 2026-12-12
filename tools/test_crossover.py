@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/crossover.py on hand-built records; every expected value is worked out in the test."""
 
 import csv

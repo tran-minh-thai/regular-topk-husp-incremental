@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Where updating stops paying: the cost of the drop-aware update (arm T3) against mining from scratch (arm T1)
 as a function of the fraction of sequences a batch touches.
 

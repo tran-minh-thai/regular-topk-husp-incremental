@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build the initial part and the increments of one dataset, write them, check them, record them.
 
     python3 datasets/build_batches.py spmf --dataset SIGN --source-dir DIR --release-manifest FILE \\

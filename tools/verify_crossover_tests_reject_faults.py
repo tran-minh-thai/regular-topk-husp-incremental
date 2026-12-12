@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of tools/crossover.py REJECT wrong implementations.
 
 Each fault is injected into tools/crossover.py one at a time, tools/test_crossover.py is run, and it must

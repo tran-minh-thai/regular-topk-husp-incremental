@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Summary and check of the retained-memory runs (tools/m30_memory.py).
 
 Per cell: the heap still in use after a full collection at the end of every round, for mining from scratch, T3 and

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/summarize_campaign.py on records written here, with values derived by hand."""
 
 import json

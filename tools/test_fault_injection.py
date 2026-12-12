@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the redaction of the lines a fault-injection report keeps."""
 
 import pathlib

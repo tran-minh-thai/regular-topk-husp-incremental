@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the irregularity memo on the measurement machine, against T3, the round-level choice and mining from scratch.
 
 Arms T3, T3-irregular-memo, T3-round-choice and remine, all under the same code, through

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Declare this machine as the project's measurement machine, and describe it.
 
 Run it once, on the machine chosen to measure: running it there is the choice. It writes

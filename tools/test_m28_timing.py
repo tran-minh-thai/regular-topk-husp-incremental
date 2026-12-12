@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the plan of m28_timing: both arms in every process of every cell, order swapped between processes."""
 
 import pathlib

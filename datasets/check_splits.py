@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run preprocessing.SplitCheck on every split under an output root.
 
 Every split directory of every dataset is checked against the dataset's

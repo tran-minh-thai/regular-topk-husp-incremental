@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package irhuspminer.fastcore;
 
 import org.junit.jupiter.api.Test;

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Apply the registered predictions H29-H35 to the ablation timing (tools/m29_timing.py).
 
 Input: the summary of the runs (campaign-runs.csv of tools/summarize_campaign.py). Per cell and arm the ratio is the
 arm's median update time over the method's (T3-irregular-memo-gated) in the same cell. A ratio inside the band
 [0.923, 1.076] is "not distinguishable": the same code run in two JVM processes differs by that much (m28, 15 ratios).
-Above the band the arm is slower, below it faster. The predictions below were registered in the write-up
-(chien-dich-tong-hop-ket-qua.md, section 12e) before any ablation run on the measurement machine; each names the
+Above the band the arm is slower, below it faster. The predictions below were registered in the internal write-up on
+2026-11-10, before any ablation run on the measurement machine; each names the
 cells it predicts and the outcome ("slower", "faster", "same"); cells it does not name are not judged by it.
 
 Writes ablation-timing-cells.csv (one row per cell and arm: the ratio, the method's spread over repetitions, the
@@ -28,7 +29,7 @@ ARMS = {s: f"{METHOD}-{s}" for s in ["full-reexpansion", "no-ldb-ndb", "no-strat
                                      "no-pair-filter", "no-parent-filter"]}
 DENSE = ["SIGN", "LEVIATHAN", "FIFA", "ONLINE_RETAIL_II_ALL", "TAFENG"]
 ALL = ["SIGN", "LEVIATHAN", "FIFA", "BIBLE", "BMS1", "KOSARAK10K", "C8T1S5I8N5K", "ONLINE_RETAIL_II_ALL", "TAFENG"]
-# hypothesis -> (arm suffix, {outcome: cells}); the text is in section 12e of the write-up.
+# hypothesis -> (arm suffix, {outcome: cells}); the text is the registration of 2026-11-10 in the internal write-up.
 HYPOTHESES = {
     "H29": ("full-reexpansion", {"slower": ALL}),
     "H30": ("no-ldb-ndb", {"slower": ALL}),

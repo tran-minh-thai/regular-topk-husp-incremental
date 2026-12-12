@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the gated irregularity memo against mining from scratch on the four FIFA cells, in one campaign.
 
 The gated memo (T3-irregular-memo-gated) and mining from scratch (remine) were timed in different campaigns so far,

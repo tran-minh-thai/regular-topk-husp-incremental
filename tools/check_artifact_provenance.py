@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that every artifact in the result trees can be traced and obeys its tree.
 
 Three things are checked, each of which has actually gone wrong here:

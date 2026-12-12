@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that the tests of tools/round_choice_prediction.py REJECT wrong implementations.
 
 Each fault below is injected into the tool one at a time; its tests (tools/test_round_choice_prediction.py) are run, and they

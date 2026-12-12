@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Timing of the projection cache on the measurement machine, alone and with the round-level choice.
 
 Arms T3, T3-projection-cache, T3-round-choice and T3-round-choice-cache, all under the same code, through

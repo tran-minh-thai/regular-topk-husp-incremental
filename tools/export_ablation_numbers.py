@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Export the numbers of the component study (ablation and memory) as language-neutral JSON for the paper.
 
 The paper must not carry numbers typed by hand. This tool reads, for nine cells (K=100, k=10, the middle threshold of
@@ -45,6 +46,7 @@ METHOD = "T3-irregular-memo-gated"
 SUFFIXES = ["full-reexpansion", "no-ldb-ndb", "no-strategy-2", "always-reexpand", "no-reset", "no-pair-filter",
             "no-parent-filter"]
 RESULTS_NUMBERS = "experiments/results-numbers.json"
+CAMPAIGN = "experiments/campaign.json"
 D = decimal.Decimal
 
 
@@ -116,7 +118,9 @@ def build(counts, tcells, hyps, tsummary, memory, band):
             problems.append(f"memory {d} k={k}: a run of an arm is missing")
             continue
         extra = D(me["last_round_mb"]) - D(t3["last_round_mb"])
-        mem_cells.append({"dataset": d, "k": k, "scratch_last_mb": sc["last_round_mb"], "no_memo_last_mb": t3["last_round_mb"],
+        if len({(r["split"], r["rho"]) for r in (sc, t3, me)}) != 1:
+            problems.append(f"memory {d} k={k}: the arms ran on different splits or maxReg")
+        mem_cells.append({"dataset": d, "split": me["split"], "k": k, "rho": me["rho"], "scratch_last_mb": sc["last_round_mb"], "no_memo_last_mb": t3["last_round_mb"],
                           "method_last_mb": me["last_round_mb"], "state_last_mb": me["state_last_mb"],
                           "state_max_mb": me["state_max_mb"], "state_share_of_scratch": me["state_last_over_scratch"],
                           "memo_extra_mb": f"{extra:.3f}"})
@@ -158,6 +162,13 @@ def export(root):
         for x in problems[:40]:
             print("problem: " + x)
         raise SystemExit(f"refusing: {len(problems)} problem(s) in the records")
+    raw = (root / CAMPAIGN).read_bytes()
+    used[CAMPAIGN] = base.sha256(raw)
+    levels = json.loads(raw)["rho_levels"]
+    for c in numbers["memory"]["cells"]:
+        lv = levels.get(c["dataset"], {}).get("levels", [])
+        c["rho_level"] = lv.index(int(c["rho"])) + 1 if int(c["rho"]) in lv else None
+        c["rho_levels"] = len(lv)
     numbers["environment"] = dict(declared, run_trees=trees)
     return {"generated_by": "tools/export_ablation_numbers.py", "inputs": dict(sorted(used.items())), "numbers": numbers}
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package irhusprule;
 
 import irhuspminer.utility.Pattern;

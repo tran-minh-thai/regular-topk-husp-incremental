@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Plan and run the experiment campaign described in experiments/campaign.json.
 
 Every run is generated from that file, never written by hand: a scenario names

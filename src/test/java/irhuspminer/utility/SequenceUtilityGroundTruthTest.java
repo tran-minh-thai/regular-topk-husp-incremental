@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package irhuspminer.utility;
 
 import org.junit.jupiter.api.Test;

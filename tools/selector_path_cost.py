@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Cost per read of each path of the cost selector, from the records of tools/selector_path_timing.py.
 
 Every decision of the selector takes one path: re-expanding the parent (reexpand = true) or reading the candidates

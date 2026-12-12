@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check the Ta-Feng subsets built with `build_batches.py tafeng-subsets`.
 
 Each check prints its denominator; the exit code is non-zero on any failure or when nothing was

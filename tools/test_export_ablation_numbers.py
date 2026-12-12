@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of export_ablation_numbers: outcomes against the band, the counts per arm, the memory summary, and what refuses."""
 
 import pathlib
@@ -31,7 +32,7 @@ def rows(ratios=None, status="OK", differing="0"):
         for k, scratch, state in (("10", "100.000", "4.000"), ("50", "200.000", "0.000"), ("1000", "200.000", "-0.300")):
             for arm, last in (("remine", scratch), ("T3", f"{float(scratch) + float(state) - 0.5:.3f}"),
                               (M, f"{float(scratch) + float(state):.3f}")):
-                memory.append({"dataset": d, "k": k, "arm": arm, "last_round_mb": last, "state_last_mb": state,
+                memory.append({"dataset": d, "split": "new-K100", "k": k, "rho": "20", "arm": arm, "last_round_mb": last, "state_last_mb": state,
                                "state_max_mb": "5.000", "state_last_over_scratch": f"{float(state) / float(scratch):.4f}"})
     return counts, tcells, [{"hypothesis": "H29"}], ts, memory
 
@@ -57,6 +58,11 @@ class Build(unittest.TestCase):
         self.assertEqual((r["time_ratio_min"], r["time_ratio_max"]), ("0.500", "3.000"))
         self.assertEqual(n["arm_summary"]["full-reexpansion"]["slower"], 1)
         self.assertEqual(n["cells"]["AAA"]["arms"]["no-reset"]["reads_ratio"], "1.5000")
+
+    def test_arms_of_a_memory_cell_on_different_maxreg_are_a_problem(self):
+        counts, tcells, h, ts, mem = rows()
+        mem[0] = dict(mem[0], rho="21")
+        self.assertTrue(any("different splits or maxReg" in p for p in ex.build(counts, tcells, h, ts, mem, BAND_T)[1]))
 
     def test_memory_summary(self):
         n, _ = ex.build(*rows(), BAND_T)

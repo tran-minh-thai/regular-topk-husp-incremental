@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of the growth protocols and of the retail assembly, against values written out by hand.
 
 Run from the datasets/ directory:  python3 -m unittest batching.test_batching -v

@@ -1,6 +1,7 @@
 {
  "generated_by": "tools/export_ablation_numbers.py",
  "inputs": {
+  "experiments/campaign.json": "b667507364dcbce0472ca9c096944e942a15eeca9678592f827ed400bc85bd59",
   "experiments/results-numbers.json": "5b86fd086150763685bd0fdc3665c3c05c07face4b5d51863d6db87bafe15196",
   "results-invariant/m29-ablation-check/20261110T135813/ablation-cells.csv": "2ae8b11552a1dfcf678eec0d6d14dc8bad9df35902e136476ce6b5e288224fec",
   "results/MEASUREMENT_MACHINE.txt": "cae05e4f963126567cb662764320a32dff1f2960345836c25c8d463885a28204",
@@ -829,168 +830,228 @@
    "cells": [
     {
      "dataset": "SIGN",
+     "split": "new-K100",
      "k": "10",
+     "rho": "20",
      "scratch_last_mb": "11.810",
      "no_memo_last_mb": "13.242",
      "method_last_mb": "13.310",
      "state_last_mb": "1.500",
      "state_max_mb": "4.351",
      "state_share_of_scratch": "0.1270",
-     "memo_extra_mb": "0.068"
+     "memo_extra_mb": "0.068",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "LEVIATHAN",
+     "split": "new-K100",
      "k": "10",
+     "rho": "200",
      "scratch_last_mb": "52.739",
      "no_memo_last_mb": "70.973",
      "method_last_mb": "71.239",
      "state_last_mb": "18.500",
      "state_max_mb": "18.500",
      "state_share_of_scratch": "0.3508",
-     "memo_extra_mb": "0.266"
+     "memo_extra_mb": "0.266",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "FIFA",
+     "split": "new-K100",
      "k": "10",
+     "rho": "30",
      "scratch_last_mb": "210.343",
      "no_memo_last_mb": "218.054",
      "method_last_mb": "219.158",
      "state_last_mb": "8.815",
      "state_max_mb": "9.772",
      "state_share_of_scratch": "0.0419",
-     "memo_extra_mb": "1.104"
+     "memo_extra_mb": "1.104",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "BIBLE",
+     "split": "new-K100",
      "k": "10",
+     "rho": "1000",
      "scratch_last_mb": "226.746",
      "no_memo_last_mb": "240.539",
      "method_last_mb": "240.481",
      "state_last_mb": "13.735",
      "state_max_mb": "14.225",
      "state_share_of_scratch": "0.0606",
-     "memo_extra_mb": "-0.058"
+     "memo_extra_mb": "-0.058",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "BMS1",
+     "split": "new-K100",
      "k": "10",
+     "rho": "2000",
      "scratch_last_mb": "49.693",
      "no_memo_last_mb": "49.835",
      "method_last_mb": "49.835",
      "state_last_mb": "0.142",
      "state_max_mb": "0.921",
      "state_share_of_scratch": "0.0029",
-     "memo_extra_mb": "0.000"
+     "memo_extra_mb": "0.000",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "KOSARAK10K",
+     "split": "new-K100",
      "k": "10",
+     "rho": "200",
      "scratch_last_mb": "26.317",
      "no_memo_last_mb": "26.637",
      "method_last_mb": "26.639",
      "state_last_mb": "0.322",
      "state_max_mb": "0.516",
      "state_share_of_scratch": "0.0122",
-     "memo_extra_mb": "0.002"
+     "memo_extra_mb": "0.002",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "C8T1S5I8N5K",
+     "split": "new-K100",
      "k": "10",
+     "rho": "3000",
      "scratch_last_mb": "198.723",
      "no_memo_last_mb": "226.464",
      "method_last_mb": "226.559",
      "state_last_mb": "27.836",
      "state_max_mb": "38.153",
      "state_share_of_scratch": "0.1401",
-     "memo_extra_mb": "0.095"
+     "memo_extra_mb": "0.095",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "ONLINE_RETAIL_II_ALL",
+     "split": "new-K100",
      "k": "10",
+     "rho": "80",
      "scratch_last_mb": "114.472",
      "no_memo_last_mb": "114.401",
      "method_last_mb": "114.323",
      "state_last_mb": "-0.149",
      "state_max_mb": "2.783",
      "state_share_of_scratch": "-0.0013",
-     "memo_extra_mb": "-0.078"
+     "memo_extra_mb": "-0.078",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "TAFENG",
+     "split": "new-K100",
      "k": "10",
+     "rho": "1000",
      "scratch_last_mb": "232.147",
      "no_memo_last_mb": "234.644",
      "method_last_mb": "235.056",
      "state_last_mb": "2.909",
      "state_max_mb": "3.917",
      "state_share_of_scratch": "0.0125",
-     "memo_extra_mb": "0.412"
+     "memo_extra_mb": "0.412",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "SIGN",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "20",
      "scratch_last_mb": "19.703",
      "no_memo_last_mb": "19.888",
      "method_last_mb": "20.586",
      "state_last_mb": "0.883",
      "state_max_mb": "7.057",
      "state_share_of_scratch": "0.0448",
-     "memo_extra_mb": "0.698"
+     "memo_extra_mb": "0.698",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "LEVIATHAN",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "200",
      "scratch_last_mb": "63.911",
      "no_memo_last_mb": "83.904",
      "method_last_mb": "84.929",
      "state_last_mb": "21.018",
      "state_max_mb": "23.575",
      "state_share_of_scratch": "0.3289",
-     "memo_extra_mb": "1.025"
+     "memo_extra_mb": "1.025",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "BMS1",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "2000",
      "scratch_last_mb": "51.624",
      "no_memo_last_mb": "51.166",
      "method_last_mb": "51.166",
      "state_last_mb": "-0.458",
      "state_max_mb": "0.535",
      "state_share_of_scratch": "-0.0089",
-     "memo_extra_mb": "0.000"
+     "memo_extra_mb": "0.000",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "KOSARAK10K",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "200",
      "scratch_last_mb": "27.095",
      "no_memo_last_mb": "27.482",
      "method_last_mb": "27.482",
      "state_last_mb": "0.387",
      "state_max_mb": "0.387",
      "state_share_of_scratch": "0.0143",
-     "memo_extra_mb": "0.000"
+     "memo_extra_mb": "0.000",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "TAFENG",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "1000",
      "scratch_last_mb": "238.253",
      "no_memo_last_mb": "240.324",
      "method_last_mb": "240.297",
      "state_last_mb": "2.044",
      "state_max_mb": "2.582",
      "state_share_of_scratch": "0.0086",
-     "memo_extra_mb": "-0.027"
+     "memo_extra_mb": "-0.027",
+     "rho_level": 2,
+     "rho_levels": 3
     },
     {
      "dataset": "ONLINE_RETAIL_II_ALL",
+     "split": "new-K100",
      "k": "1000",
+     "rho": "80",
      "scratch_last_mb": "115.335",
      "no_memo_last_mb": "115.675",
      "method_last_mb": "115.743",
      "state_last_mb": "0.408",
      "state_max_mb": "1.999",
      "state_share_of_scratch": "0.0035",
-     "memo_extra_mb": "0.068"
+     "memo_extra_mb": "0.068",
+     "rho_level": 2,
+     "rho_levels": 3
     }
    ],
    "summary": {

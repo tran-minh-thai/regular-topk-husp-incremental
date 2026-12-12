@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/selector_decisions.py on hand-made decision rows."""
 
 import pathlib

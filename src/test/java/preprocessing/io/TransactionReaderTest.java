@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package preprocessing.io;
 
 import org.junit.jupiter.api.Test;

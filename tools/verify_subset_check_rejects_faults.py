@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Check that datasets/check_subsets.py REJECTS tampered Ta-Feng subsets.
 
 A copy of the subsets, the whole Ta-Feng file, the customer order and the manifests is made under

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of export_illustration: the definitions it recomputes and the checks that refuse a record."""
 
 import collections

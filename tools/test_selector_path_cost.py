@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests of tools/selector_path_cost.py on decisions written here, with values derived by hand."""
 
 import pathlib

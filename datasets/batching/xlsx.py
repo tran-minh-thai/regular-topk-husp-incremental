@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Read the cells of an .xlsx workbook with the standard library only.
 
 The data tools must run on the measurement machine with nothing but Python

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Memory kept between rounds: mining from scratch, T3 and the method, on fifteen cells.
 
 After every finished round, outside the clock, the runner collects the heap in full and writes the heap still in
